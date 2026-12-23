@@ -1,15 +1,22 @@
 <%- include('header') %>
-<div class="box-container">
-    <form action="/" method="post">
-        <label for="typeF"><p style="padding: 10px;">Type of Loading</p></label>
-
-    <select name="typeF" id="type">
-        <option value="">--Select--</option>
-        <option value="Linear">Linear</option>
-        <option value="Point">Point</option>
-        <option value="Circular">Circular</option>
-    </select>
-        <button type="submit">Next <i class="fa-solid fa-arrow-right"></i></button>
-    </form>
+<div class="intro">
+  <h1>Geotechnical calculators</h1>
+  <p>Stress, settlement, bearing, earth pressure and stability. Every answer comes with its working, assumptions and sources.</p>
+  <label class="find"><span>Find a calculator</span><input type="search" id="find" placeholder="footing, clay, retaining wall" autocomplete="off"></label>
 </div>
+<p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
+<% for (const g of groups) { %>
+<section class="group">
+  <h2><%= g.title %></h2>
+  <ul class="cards">
+    <% for (const c of g.items) { %>
+    <li data-text="<%= [g.title, c.title, c.summary, ...c.sources].join(' ').toLowerCase() %>">
+      <%- include('sketch', { name: c.sketch }) %>
+      <div><h3><a href="/calculators/<%= c.id %>"><%= c.title %></a></h3><p><%= c.summary %></p></div>
+    </li>
+    <% } %>
+  </ul>
+</section>
+<% } %>
+<script type="module" src="/js/home.js"></script>
 <%- include('footer') %>

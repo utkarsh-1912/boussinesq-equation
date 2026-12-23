@@ -1,0 +1,78 @@
+'use strict';
+const path = require('node:path');
+const express = require('express');
+const helmet = require('helmet');
+const compression = require('compression');
+const { groups, byId } = require('./lib/calculators');
+const { calculate, describe, unitTable, InputError, MAX_DECIMALS, DEFAULT_DECIMALS, MAX_ROWS } = require('./lib/engine');
+
+const app = express();
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.disable('x-powered-by');
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      defaultSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:'], fontSrc: ["'self'"],
+      // The app is also run over plain http on a local machine.
+      upgradeInsecureRequests: null,
+    },
+  },
+}));
+app.use(compression());
+app.use(express.static(path.join(__dirname, 'public')));
+for (const font of ['barlow', 'barlow-semi-condensed', 'dm-mono']) {
+  const dir = path.dirname(require.resolve(`@fontsource/${font}/package.json`));
+  app.use(`/fonts/${font}`, express.static(path.join(dir, 'files'), { maxAge: '30d' }));
+}
+app.locals.groups = groups;
+app.locals.unitTable = unitTable();
+app.locals.limits = { maxDecimals: MAX_DECIMALS, defaultDecimals: DEFAULT_DECIMALS, maxRows: MAX_ROWS };
+// Safe to place inside a <script type="application/json"> element.
+app.locals.json = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+app.get('/', (req, res) => res.render('home', { title: 'Geotechnical calculators', current: null }));
+
+app.get('/calculators/:id', (req, res, next) => {
+  const calc = byId.get(req.params.id);
+  if (!calc) return next();
+  res.render('calculator', { title: calc.title, current: calc.id, calc: describe(calc) });
+});
+
+// Addresses from the first version of the app.
+app.get('/Point', (req, res) => res.redirect(301, '/calculators/point-load'));
+app.get('/Linear', (req, res) => res.redirect(301, '/calculators/line-load'));
+app.get('/Circular', (req, res) => res.redirect(301, '/calculators/circular-load'));
+
+const api = express.Router();
+api.use(express.json({ limit: '32kb' }));
+api.get('/calculators', (req, res) => {
+  res.json({
+    units: app.locals.unitTable,
+    groups: groups.map((g) => ({ id: g.id, title: g.title, calculators: g.items.map(describe) })),
+  });
+});
+api.get('/calculators/:id', (req, res, next) => {
+  const calc = byId.get(req.params.id);
+  if (!calc) return next();
+  res.json(describe(calc));
+});
+api.post('/calculate/:id', (req, res, next) => {
+  const calc = byId.get(req.params.id);
+  if (!calc) return next();
+  const { inputs, units, decimals } = req.body || {};
+  res.json(calculate(calc, inputs, { units, decimals }));
+});
+api.use((req, res) => res.status(404).json({ error: 'There is no such calculator or address.' }));
+// eslint-disable-next-line no-unused-vars
+api.use((err, req, res, next) => {
+  if (err instanceof InputError) return res.status(422).json({ error: err.message, fields: err.fields });
+  if (err.status >= 400 && err.status < 500) return res.status(err.status).json({ error: 'The request could not be read. Send JSON.' });
+  console.error(err);
+  res.status(500).json({ error: 'The calculation failed. Check the inputs and try again.' });
+});
+app.use('/api', api);
+
+app.use((req, res) => res.status(404).render('missing', { title: 'Page not found', current: null }));
+
+module.exports = app;

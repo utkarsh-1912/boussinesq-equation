@@ -1,4 +1,44 @@
-# Boussinesq-equation-calculate
-![civ1](https://user-images.githubusercontent.com/79002186/170123488-443342dd-84f9-4884-a6bf-f0ddbddcc7ca.png)\
-To Calculate Stresses at various point using Boussinesq equation.\
-Link : https://floating-inlet-99168.herokuapp.com/
+# CiviLITE
+
+Geotechnical calculators with working, charts, sources and 0 to 30 decimal places (5 by default).
+
+| Group | Calculators |
+|---|---|
+| Stress under loads | Point, line, strip, rectangular and circular loads (Boussinesq, with Westergaard for point and rectangular loads), several loads together |
+| Soil and water | Effective stress in layers, weight and volume relations, permeability tests, upward seepage |
+| Foundations | Bearing capacity (Vesic, Hansen, Meyerhof, Terzaghi), immediate settlement, consolidation, single piles |
+| Walls and slopes | Rankine, Coulomb and Mononobe-Okabe earth pressure, infinite slopes |
+
+For study and preliminary checks. Confirm any design with site data and the local code.
+
+## Run
+
+Needs Node.js 20 or newer.
+
+```sh
+npm install
+npm start      # http://localhost:2000, or set PORT
+npm test
+```
+
+## Precision
+
+Inputs are read as exact decimals and calculated with 80 significant digits, so all 30 decimals shown are
+correct for the formula. That is accuracy of arithmetic, not of the soil data or the theory. Charts use ordinary
+double precision.
+
+## API
+
+```sh
+curl localhost:2000/api/calculate/point-load -H 'content-type: application/json' \
+  -d '{"inputs":{"Q":"1000","x":"1","y":"0","z":"2","nu":"0.3"},"units":"si","decimals":30}'
+```
+
+- `GET /api/calculators` lists every calculator with its inputs and units.
+- `POST /api/calculate/:id` takes `inputs` (send numbers as strings to keep every digit), `units` (`si` or `us`) and
+  `decimals` (0 to 30). Bad input returns status 422 with a message for each field.
+
+## Add a calculator
+
+Add an object with its fields, sources and a `compute` function to a file in `lib/calculators/`. The page, checks,
+units, API, print and CSV follow from it. Add a test that compares it with a published or independent value.

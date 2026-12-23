@@ -1,0 +1,213 @@
+import { el, svg, compact } from './dom.js';
+
+const M = { top: 34, right: 18, bottom: 40, left: 52 };
+let clips = 0;
+
+function ticks(lo, hi, count) {
+  const raw = (hi - lo) / count;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((s) => s * mag).find((s) => s >= raw);
+  const out = [];
+  for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + step * 1e-9; i++) out.push(Number((i * step).toPrecision(12)));
+  return out;
+}
+const named = (axis) => (axis.unit ? `${axis.label} (${axis.unit})` : axis.label);
+
+function frame(chart, legend) {
+  const plot = el('div', { class: 'plot' });
+  const tip = el('div', { class: 'tip', hidden: true });
+  const box = el('section', { class: 'panel chart' }, el('h3', {}, chart.title), el('p', { class: 'hint' }, chart.subtitle || ''), legend, plot);
+  plot.append(tip);
+  return { box, plot, tip };
+}
+
+function axes(g, { x, y, w, h, chart, sx, sy, xt, yt }) {
+  for (const t of xt) {
+    g.append(svg('path', { class: 'grid', d: `M${sx(t)} ${M.top}V${M.top + h}` }),
+      svg('text', { x: sx(t), y: M.top + h + 16, 'text-anchor': 'middle' }, compact(t)));
+  }
+  for (const t of yt) {
+    g.append(svg('path', { class: 'grid', d: `M${x} ${sy(t)}H${x + w}` }),
+      svg('text', { x: x - 7, y: sy(t) + 4, 'text-anchor': 'end' }, compact(t)));
+  }
+  g.append(svg('text', { class: 'name', x: x + w / 2, y: M.top + h + 34, 'text-anchor': 'middle' }, named(chart.x)),
+    svg('text', { class: 'name', transform: `translate(${x - 40} ${M.top + h / 2}) rotate(-90)`, 'text-anchor': 'middle' }, named(chart.y)));
+}
+
+function showTip(tip, plot, x, y, lines) {
+  tip.replaceChildren(...lines);
+  tip.hidden = false;
+  const max = plot.clientWidth - tip.offsetWidth - 4;
+  tip.style.left = `${Math.max(4, Math.min(max, x + 14))}px`;
+  tip.style.top = `${Math.max(0, y - tip.offsetHeight - 10)}px`;
+}
+
+// Value of a series at a position along the tracked axis (0 = x, 1 = y).
+function valueAt(points, axis, at) {
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    if ((a[axis] <= at && at <= b[axis]) && b[axis] !== a[axis]) {
+      return a[1 - axis] + (b[1 - axis] - a[1 - axis]) * (at - a[axis]) / (b[axis] - a[axis]);
+    }
+  }
+  return null;
+}
+
+function xyChart(chart) {
+  const many = chart.series.length > 1;
+  const key = (i) => el('i', { class: `key k${i + 1}` });
+  const legend = many && el('ul', { class: 'legend' }, ...chart.series.map((s, i) => el('li', {}, key(i), s.name)));
+  const { box, plot, tip } = frame(chart, legend);
+  const track = chart.y.q === 'length' ? 1 : 0;
+
+  const draw = () => {
+    plot.querySelector('svg')?.remove();
+    const W = plot.clientWidth;
+    if (!W) return;
+    const H = Math.min(420, Math.max(280, W * 0.78));
+    const w = W - M.left - M.right, h = H - M.top - M.bottom;
+    const all = [...chart.series.flatMap((s) => s.points), ...(chart.marker ? [[chart.marker.x, chart.marker.y]] : [])];
+    const range = (i, extra = []) => {
+      const v = [...all.map((p) => p[i]), ...extra];
+      const lo = Math.min(0, ...v), hi = Math.max(...v);
+      return [lo, hi === lo ? lo + 1 : hi + (hi - lo) * 0.05];
+    };
+    const [x0, x1] = range(0), [y0, y1] = range(1, chart.reference ? [chart.reference.y] : []);
+    const sx = (v) => M.left + (v - x0) / (x1 - x0) * w;
+    const sy = (v) => (chart.y.down ? M.top + (v - y0) / (y1 - y0) * h : M.top + h - (v - y0) / (y1 - y0) * h);
+    const root = svg('svg', { width: W, height: H, role: 'img', 'aria-label': `${chart.title}. ${named(chart.y)} against ${named(chart.x)}. The values are in the table below.` });
+    axes(root, { x: M.left, y: M.top, w, h, chart, sx, sy, xt: ticks(x0, x1, W < 420 ? 4 : 6), yt: ticks(y0, y1, 6) });
+    if (chart.reference) {
+      const ry = sy(chart.reference.y);
+      root.append(svg('path', { class: 'reference', d: `M${M.left} ${ry}H${M.left + w}` }),
+        svg('text', { x: M.left + w, y: ry - 6, 'text-anchor': 'end' }, chart.reference.label));
+    }
+    chart.series.forEach((s, i) => root.append(svg('path', {
+      class: `line k${i + 1}`, d: s.points.map((p, j) => `${j ? 'L' : 'M'}${sx(p[0]).toFixed(2)} ${sy(p[1]).toFixed(2)}`).join(''),
+    })));
+    if (chart.marker) root.append(svg('circle', { class: 'dot', cx: sx(chart.marker.x), cy: sy(chart.marker.y), r: 5 }));
+    const hair = svg('path', { class: 'hair' });
+    root.append(hair);
+    root.addEventListener('pointermove', (e) => {
+      const r = root.getBoundingClientRect();
+      const px = Math.min(M.left + w, Math.max(M.left, e.clientX - r.left)), py = Math.min(M.top + h, Math.max(M.top, e.clientY - r.top));
+      const at = track ? y0 + (chart.y.down ? py - M.top : M.top + h - py) / h * (y1 - y0) : x0 + (px - M.left) / w * (x1 - x0);
+      const rows = chart.series.map((s, i) => [valueAt(s.points, track, at), s, i]).filter(([v]) => v !== null);
+      if (!rows.length) { tip.hidden = true; hair.setAttribute('d', ''); return; }
+      hair.setAttribute('d', track ? `M${M.left} ${py}H${M.left + w}` : `M${px} ${M.top}V${M.top + h}`);
+      const main = track ? chart.y : chart.x, other = track ? chart.x : chart.y;
+      showTip(tip, plot, px, py + (track ? 0 : 30), [
+        el('span', {}, `${main.label} ${compact(at)} ${main.unit}`),
+        ...rows.map(([v, s, i]) => el('span', {}, many ? key(i) : null, el('b', {}, `${compact(v)} ${other.unit}`), many ? ` ${s.name}` : '')),
+      ]);
+    });
+    root.addEventListener('pointerleave', () => { tip.hidden = true; hair.setAttribute('d', ''); });
+    plot.append(root);
+  };
+
+  // About twelve rows are enough to read the curve.
+  const n = Math.max(...chart.series.map((s) => s.points.length));
+  const step = Math.max(1, Math.ceil((n - 1) / 12));
+  const main = track ? chart.y : chart.x, other = track ? chart.x : chart.y;
+  const rows = chart.series[0].points.filter((_, i) => i % step === 0 || i === n - 1);
+  box.append(el('details', { class: 'data' }, el('summary', {}, 'Show values'), el('div', { class: 'scroll' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, named(main)), ...chart.series.map((s) => el('th', { scope: 'col' }, `${s.name}${other.unit ? ` (${other.unit})` : ''}`)))),
+    el('tbody', {}, ...rows.map((p) => el('tr', {}, el('td', {}, compact(p[track])), ...chart.series.map((s) => {
+      const same = s.points.find((o) => o[track] === p[track]);
+      return el('td', {}, same ? compact(same[1 - track]) : '');
+    }))))))));
+  return { box, draw };
+}
+
+function contourChart(chart) {
+  const { xs, ys, grid, levels, value } = chart;
+  const legend = el('ul', { class: 'legend' }, ...levels.map((l, i) => el('li', {}, el('i', { class: `band b${i + 1}` }), compact(l))), el('li', { class: 'unit' }, `${value.unit} and above`));
+  const { box, plot, tip } = frame(chart, legend);
+  const xLo = xs[0], xHi = xs.at(-1), yHi = ys.at(-1);
+
+  // Bilinear interpolation on the grid the server sent.
+  const at = (x, y) => {
+    const fx = (x - xLo) / (xHi - xLo) * (xs.length - 1), fy = Math.max(0, (y - ys[0]) / (yHi - ys[0]) * (ys.length - 1));
+    const i = Math.min(xs.length - 2, Math.max(0, Math.floor(fx))), j = Math.min(ys.length - 2, Math.floor(fy));
+    const a = fx - i, b = fy - j;
+    return (grid[j][i] * (1 - a) + grid[j][i + 1] * a) * (1 - b) + (grid[j + 1][i] * (1 - a) + grid[j + 1][i + 1] * a) * b;
+  };
+
+  const draw = () => {
+    plot.querySelector('svg')?.remove();
+    plot.querySelector('canvas')?.remove();
+    const W = plot.clientWidth;
+    if (!W) return;
+    // One scale for both axes, so the bulb keeps its true shape.
+    const scale = Math.min((W - M.left - M.right) / (xHi - xLo), 400 / yHi);
+    const w = scale * (xHi - xLo), h = scale * yHi;
+    const left = M.left + (W - M.left - M.right - w) / 2;
+    const H = h + M.top + M.bottom;
+    const sx = (v) => left + (v - xLo) * scale, sy = (v) => M.top + v * scale;
+
+    const css = getComputedStyle(box);
+    const rgb = levels.map((_, i) => css.getPropertyValue(`--b${i + 1}`).trim().match(/[\da-f]{2}/gi).map((c) => parseInt(c, 16)));
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    const cw = Math.round(w * ratio), ch = Math.round(h * ratio);
+    const canvas = el('canvas', { width: cw, height: ch, 'aria-hidden': 'true' });
+    canvas.style.cssText = `left:${left}px;top:${M.top}px;width:${w}px;height:${h}px`;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(cw, ch);
+    for (let j = 0, o = 0; j < ch; j++) {
+      for (let i = 0; i < cw; i++, o += 4) {
+        const v = at(xLo + (i + 0.5) / cw * (xHi - xLo), (j + 0.5) / ch * yHi);
+        let b = -1;
+        while (b + 1 < levels.length && v >= levels[b + 1]) b++;
+        if (b < 0) continue;
+        [img.data[o], img.data[o + 1], img.data[o + 2]] = rgb[b];
+        img.data[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+
+    const id = `clip${++clips}`;
+    const root = svg('svg', { width: W, height: H, role: 'img', 'aria-label': `${chart.title}: ${value.label.toLowerCase()} in ${value.unit}, highest just below the load and fading with depth and distance.` },
+      svg('clipPath', { id }, svg('rect', { x: left, y: 0, width: w, height: H })));
+    axes(root, { x: left, y: M.top, w, h, chart, sx, sy, xt: ticks(xLo, xHi, w < 380 ? 4 : 7), yt: ticks(0, yHi, 5) });
+    root.append(svg('path', { class: 'ground', d: `M${left} ${M.top}H${left + w}` }));
+    const loads = svg('g', { 'clip-path': `url(#${id})` });
+    for (const l of chart.loads) {
+      const a = sx(l.x1), b = sx(l.x2), t = M.top;
+      const pale = /eyond/.test(l.kind) ? ' pale' : '';
+      if (/point/.test(l.kind)) loads.append(svg('path', { class: `arrow${pale}`, d: `M${a} ${t - 26}V${t - 2}m-5-7 5 7 5-7` }));
+      else if (l.kind === 'triangle') loads.append(svg('path', { class: 'footprint', d: `M${a} ${t}H${b}V${t - 18}Z` }));
+      else loads.append(svg('rect', { class: `footprint${pale}`, x: a, y: t - 12, width: Math.max(2, b - a), height: 12 }));
+    }
+    root.append(loads, svg('circle', { class: 'dot', cx: sx(chart.marker.x), cy: sy(chart.marker.y), r: 5 }));
+    root.addEventListener('pointermove', (e) => {
+      const r = root.getBoundingClientRect();
+      const px = e.clientX - r.left, py = e.clientY - r.top;
+      const x = xLo + (px - left) / scale, y = (py - M.top) / scale;
+      if (x < xLo || x > xHi || y < 0 || y > yHi) { tip.hidden = true; return; }
+      showTip(tip, plot, px, py, [el('span', {}, el('b', {}, `${compact(at(x, y))} ${value.unit}`)), el('span', {}, `${compact(x)} ${chart.x.unit} across, ${compact(y)} ${chart.y.unit} deep`)]);
+    });
+    root.addEventListener('pointerleave', () => { tip.hidden = true; });
+    plot.append(canvas, root);
+  };
+  return { box, draw };
+}
+
+let current = [];
+const redraw = () => current.forEach((c) => c.draw());
+addEventListener('themechange', redraw);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
+let width = 0;
+const observer = new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - width) < 1) return;
+  width = entry.contentRect.width;
+  redraw();
+});
+
+export function renderCharts(host, charts) {
+  const open = [...host.querySelectorAll('details')].map((d) => d.open);
+  current = charts.map((c) => (c.type === 'contour' ? contourChart(c) : xyChart(c)));
+  host.replaceChildren(...current.map((c) => c.box));
+  host.querySelectorAll('details').forEach((d, i) => { d.open = Boolean(open[i]); });
+  observer.observe(host);
+  redraw();
+}

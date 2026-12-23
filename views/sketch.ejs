@@ -1,0 +1,24 @@
+<%
+// Small section drawings. .l = load, .g = ground, .s = soil fill, .w = water, .b = built element.
+const arrow = (x, y1, y2) => `<path class="l" d="M${x} ${y1}V${y2}m-3-4 3 4 3-4"/>`;
+const ground = (x1, x2, y) => `<path class="g" d="M${x1} ${y}H${x2}"/>`;
+const bulbs = '<path class="i" d="M27 22c0 11 18 11 18 0M21 22c0 23 30 23 30 0"/>';
+const art = {
+  point: arrow(36, 4, 21) + ground(4, 68, 22) + bulbs,
+  line: arrow(24, 6, 21) + arrow(36, 6, 21) + arrow(48, 6, 21) + '<path class="l" d="M20 6h32"/>' + ground(4, 68, 22) + '<path class="i" d="M12 22l-6 18M60 22l6 18M36 22v18"/>',
+  strip: '<path class="b" d="M24 14h24v8H24z"/>' + arrow(36, 2, 13) + ground(4, 68, 22) + bulbs,
+  rectangle: '<path class="b" d="M14 24 36 14l22 10-22 10z"/>' + arrow(36, 6, 23) + '<path class="i" d="M14 24v14M58 24v14M36 34v10"/>',
+  circle: '<ellipse class="b" cx="36" cy="24" rx="22" ry="8"/>' + arrow(36, 6, 23) + '<path class="i" d="M14 24c0 26 44 26 44 0"/>',
+  multi: '<path class="b" d="M10 16h16v6H10zM46 14h18v8H46z"/>' + arrow(36, 8, 21) + ground(4, 68, 22) + '<path class="i" d="M8 22c0 14 20 14 20 0M44 22c0 16 22 16 22 0"/>',
+  layers: '<path class="s" d="M4 10h64v12H4z"/><path class="w" d="M4 22h64v22H4z"/>' + ground(4, 68, 10) + ground(4, 68, 32) + '<path class="l" d="M36 10 52 32l6 12"/>',
+  phase: '<path class="s" d="M22 28h28v16H22z"/><path class="w" d="M22 16h28v12H22z"/><path class="g" d="M22 6h28v38H22zM22 16h28M22 28h28"/>',
+  permeability: '<path class="w" d="M26 6h20v10H26z"/><path class="s" d="M26 16h20v18H26z"/><path class="g" d="M26 4v34h20V4M36 38v6"/>' + arrow(36, 18, 31),
+  seepage: '<path class="s" d="M8 22h56v22H8z"/><path class="w" d="M8 12h56v10H8z"/>' + ground(8, 64, 22) + '<path class="l" d="M24 40V26m-3 4 3-4 3 4M48 40V26m-3 4 3-4 3 4"/>',
+  footing: ground(4, 68, 12) + '<path class="b" d="M32 6h8v18h10v7H22v-7h10z"/><path class="i" d="M22 31 36 43l14-12M22 31C14 44 4 34 4 14M50 31c8 13 18 3 18-17"/>',
+  clay: '<path class="s" d="M4 22h64v16H4z"/>' + ground(4, 68, 12) + '<path class="g" d="M4 22h64M4 38h64"/>' + arrow(36, 2, 11) + '<path class="l" d="M36 26v8m-3-3 3 3 3-3"/>',
+  pile: '<path class="s" d="M4 28h64v16H4z"/>' + ground(4, 68, 12) + '<path class="b" d="M32 8h8v30h-8z"/><path class="l" d="M27 24v-8m-3 3 3-3 3 3M45 24v-8m-3 3 3-3 3 3"/>',
+  wall: '<path class="s" d="M32 8h36v32H32z"/><path class="b" d="M24 6h8v34h10v4H14v-4h10z"/><path class="l" d="M54 32H36m4-3-4 3 4 3"/>',
+  wallSloped: '<path class="s" d="M32 14 68 4v36H38z"/><path class="b" d="M22 12h9l8 32H14z"/><path class="l" d="m56 26-18 5m4-4-4 4 5 2"/>',
+  slope: '<path class="s" d="M4 38 68 14v12L4 44z"/><path class="g" d="M4 34 68 10"/><path class="i" d="M4 44 68 26"/><path class="l" d="m48 24-20 8m3-4-3 4 5 1"/>',
+};
+%><svg class="sketch" viewBox="0 0 72 48" aria-hidden="true"><%- art[name] %></svg>
