@@ -219,6 +219,8 @@ async function run(asked = false) {
       $('output').hidden = false;
       history.replaceState(null, '', address());
       render(body);
+      // Wide screens have room for the working beside the charts.
+      if (first) $('working-fold').open = matchMedia('(min-width: 1600px)').matches;
       if (first && asked) {
         $('results-title').focus({ preventScroll: true });
         $('results-title').closest('.panel').scrollIntoView({ block: 'nearest' });
