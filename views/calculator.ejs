@@ -1,48 +1,65 @@
 <%- include('header') %>
-<div class="head">
+<div class="band">
   <div>
     <h1><%= calc.title %></h1>
     <p><%= calc.summary %></p>
+    <button type="button" class="ghost" id="about-open">Formula and assumptions</button>
   </div>
   <%- include('sketch', { name: calc.sketch }) %>
 </div>
 <noscript><p class="alert">This page needs JavaScript to calculate. The same results are available from the JSON API at /api/calculate/<%= calc.id %>.</p></noscript>
-<div class="work">
+<div class="work start" id="work">
   <form id="form" class="panel inputs" novalidate aria-labelledby="inputs-title">
-    <div class="panel-top"><h2 id="inputs-title">Inputs</h2><button type="button" class="quiet" id="reset">Reset</button></div>
-    <div class="settings">
-      <fieldset class="seg"><legend>Units</legend>
+    <div class="panel-top"><h2 id="inputs-title">Inputs</h2>
+      <fieldset class="seg"><legend class="sr">Units</legend>
         <label><input type="radio" name="_units" value="si" checked><span>Metric</span></label>
         <label><input type="radio" name="_units" value="us"><span>Imperial</span></label>
       </fieldset>
-      <label class="dp"><span>Decimal places</span><input type="number" id="decimals" min="0" max="<%= limits.maxDecimals %>" step="1" value="<%= limits.defaultDecimals %>" inputmode="numeric"></label>
     </div>
     <div id="fields"></div>
+    <p id="status" class="alert" role="alert" hidden></p>
+    <div class="go">
+      <button type="submit" class="main" id="calculate">Calculate</button>
+      <button type="button" class="quiet" id="example">Use example</button>
+      <button type="button" class="quiet" id="reset">Clear</button>
+    </div>
   </form>
-  <div class="output" id="output" aria-busy="true">
-    <p id="status" class="alert" role="status" hidden></p>
+  <div class="output" id="output" hidden>
     <section class="panel" aria-labelledby="results-title">
-      <div class="panel-top"><h2 id="results-title">Results</h2>
-        <div class="actions"><button type="button" class="quiet" id="link">Copy link</button><button type="button" class="quiet" id="csv">Save CSV</button><button type="button" class="quiet" id="print">Print</button></div>
+      <div class="panel-top"><h2 id="results-title" tabindex="-1">Results</h2>
+        <label class="dp"><span>Decimal places</span><input type="number" id="decimals" min="0" max="<%= limits.maxDecimals %>" step="1" value="<%= limits.defaultDecimals %>" inputmode="numeric"></label>
       </div>
       <div id="primary" class="primary" aria-live="polite" aria-atomic="true"></div>
       <div id="notes"></div>
       <table class="values" id="results"><caption class="sr">All results</caption><tbody></tbody></table>
       <p id="precision" class="hint" hidden>The extra decimals are exact arithmetic. Soil properties are rarely known to better than two or three figures.</p>
+      <div class="actions"><button type="button" class="quiet" id="link">Copy link</button><button type="button" class="quiet" id="csv">Save CSV</button><button type="button" class="quiet" id="print">Print</button></div>
     </section>
     <div id="charts" class="charts"></div>
-    <section class="panel" aria-labelledby="working-title">
-      <h2 id="working-title">Working</h2>
+    <details class="panel fold" id="working-fold">
+      <summary><h2>Working</h2></summary>
       <p class="formula" data-math><%= calc.formula %></p>
       <table class="values" id="working"><caption class="sr">Intermediate values</caption><tbody></tbody></table>
-    </section>
-    <section class="panel method" aria-labelledby="method-title">
-      <h2 id="method-title">Assumptions and sources</h2>
+    </details>
+    <section class="panel method print-only">
+      <h2>Assumptions and sources</h2>
       <ul><% for (const a of calc.assumptions) { %><li data-math><%= a %></li><% } %></ul>
       <p class="hint"><%= calc.sources.join('; ') %></p>
     </section>
   </div>
 </div>
+<dialog id="info" closedby="any" aria-labelledby="info-title">
+  <div class="dialog-top"><h2 id="info-title"></h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <div id="info-body"></div>
+</dialog>
+<dialog id="about" closedby="any" aria-labelledby="about-title">
+  <div class="dialog-top"><h2 id="about-title">Formula and assumptions</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <p class="formula" data-math><%= calc.formula %></p>
+  <h3>Assumptions</h3>
+  <ul class="bullets"><% for (const a of calc.assumptions) { %><li data-math><%= a %></li><% } %></ul>
+  <h3>Sources</h3>
+  <ul class="bullets"><% for (const s of calc.sources) { %><li><%= s %></li><% } %></ul>
+</dialog>
 <script type="application/json" id="data"><%- json({ calc, units: unitTable, limits }) %></script>
 <script type="module" src="/js/calculator.js"></script>
 <%- include('footer') %>

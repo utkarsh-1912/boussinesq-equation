@@ -9,7 +9,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* settings last for this page only */ } },
 };
 
-const state = { units: 'si', decimals: limits.defaultDecimals, values: {}, errors: {}, output: null };
+// `live` turns on at the first calculation; until then the page shows inputs only.
+const state = { live: false, units: 'si', decimals: limits.defaultDecimals, values: {}, errors: {}, output: null };
 const touched = new Set();
 
 // ---- Units -------------------------------------------------------------
@@ -36,10 +37,14 @@ function convertAll(from, to) {
 }
 
 // ---- Starting values: defaults, then saved settings, then the address --------
-const defaults = () => Object.fromEntries(calc.fields.map((f) => [f.id, structuredClone(f.def)]));
+const example = () => Object.fromEntries(calc.fields.map((f) => [f.id, structuredClone(f.def)]));
+const blankRow = (f) => Object.fromEntries(f.columns.map((c) => [c.id, c.type === 'select' ? c.def : '']));
+// Site data starts empty. Choices and standard values under "More options" start filled in.
+const blank = () => Object.fromEntries(calc.fields.map((f) => [f.id,
+  f.type === 'table' ? [blankRow(f)] : f.type === 'select' || f.more ? f.def : '']));
 function start() {
   const url = new URLSearchParams(location.search);
-  state.values = defaults();
+  state.values = blank();
   const units = url.get('units') || store.get('units');
   if (units === 'us') { convertAll('si', 'us'); state.units = 'us'; }
   const saved = url.get('dp') ?? store.get('decimals');
@@ -47,6 +52,7 @@ function start() {
   for (const f of calc.fields) {
     const v = url.get(f.id);
     if (v === null) continue;
+    state.live = true;
     if (f.type !== 'table') { state.values[f.id] = v.slice(0, 60); continue; }
     try {
       const rows = JSON.parse(v);
@@ -79,7 +85,8 @@ function control(f, value, path, label, onchange) {
   }
   const node = el('input', {
     id, type: 'text', inputmode: 'decimal', autocomplete: 'off', maxlength: 60, 'data-path': path, 'aria-label': label,
-    'aria-describedby': `${id}-error${f.help ? ` ${id}-help` : ''}`, oninput: (e) => onchange(e.target.value, false),
+    placeholder: f.optional ? 'Optional' : `e.g. ${convert(f.type === undefined && f.def ? f.def : '1', f.q, 'si', state.units, '')}`,
+    'aria-describedby': `${id}-error`, oninput: (e) => onchange(e.target.value, false),
   });
   node.value = value ?? '';
   return node;
@@ -91,9 +98,9 @@ function fieldNode(f) {
   const set = (v, rebuild) => { state.values[f.id] = v; if (rebuild) buildForm(); schedule(); };
   const u = unit(f.q).label;
   return el('div', { class: 'field' },
-    el('label', { for: id }, f.label, f.symbol && ' ', f.symbol && symbol(f.symbol)),
+    el('div', { class: 'label' }, el('label', { for: id }, f.label, f.symbol && ' ', f.symbol && symbol(f.symbol)), infoButton(f)),
     el('div', { class: 'box' }, control(f, state.values[f.id], f.id, null, set), f.type !== 'select' && u && el('span', { class: 'unit' }, u)),
-    f.help && el('p', { class: 'hint', id: `${id}-help` }, f.help), errorSlot(f.id));
+    errorSlot(f.id));
 }
 
 function tableNode(f) {
@@ -109,31 +116,67 @@ function tableNode(f) {
       el('div', { class: 'cells' }, ...f.columns.filter((c) => shown(c, row)).map((c) => {
         const path = `${f.id}.${i}.${c.id}`;
         const u = c.type === 'select' ? '' : unit(c.q).label;
-        return el('div', { class: 'field' }, el('label', { for: `f-${path.replaceAll('.', '-')}` }, c.label),
+        return el('div', { class: 'field' }, el('div', { class: 'label' }, el('label', { for: `f-${path.replaceAll('.', '-')}` }, c.label), infoButton(c)),
           el('div', { class: 'box' }, control(c, row[c.id], path, null, (v, rebuild) => {
             row[c.id] = v;
-            if (rebuild) {
-              // Newly relevant cells start from their defaults rather than blank.
-              for (const o of f.columns) if (shown(o, row) && !String(row[o.id] ?? '').trim()) row[o.id] = convert(o.def, o.q, 'si', state.units, `${f.id}.${i}.${o.id}`);
-              buildForm();
-            }
+            if (rebuild) buildForm();
             schedule();
           }), u && el('span', { class: 'unit' }, u)), errorSlot(path));
       })))),
     rows.length < limits.maxRows && el('button', {
       type: 'button', class: 'add', 'data-add': f.id,
-      onclick: () => change(() => rows.push(Object.fromEntries(f.columns.map((c) => [c.id, c.type === 'select' ? c.def : convert(c.def, c.q, 'si', state.units, '')]))), `[data-path="${f.id}.${rows.length}.${f.columns[0].id}"]`),
+      onclick: () => change(() => rows.push(blankRow(f)), `[data-path="${f.id}.${rows.length}.${f.columns[0].id}"]`),
     }, `Add ${f.rowName}`));
 }
 
 function buildForm() {
   const focus = document.activeElement?.dataset?.path;
-  $('fields').replaceChildren(...calc.fields.filter((f) => shown(f, state.values)).map((f) => (f.type === 'table' ? tableNode(f) : fieldNode(f))));
+  const node = (f) => (f.type === 'table' ? tableNode(f) : fieldNode(f));
+  const now = calc.fields.filter((f) => shown(f, state.values));
+  const more = now.filter((f) => f.more);
+  const open = $('more')?.open || false;
+  $('fields').replaceChildren(...now.filter((f) => !f.more).map(node));
+  if (more.length) {
+    $('fields').append(el('details', { class: 'fold more', id: 'more', open }, el('summary', {}, 'More options'), el('div', { class: 'fields' }, ...more.map(node))));
+  }
   if (focus) $('fields').querySelector(`[data-path="${CSS.escape(focus)}"]`)?.focus();
   showErrors();
 }
 
+// ---- Pop-up help -----------------------------------------------------------
+function infoButton(f) {
+  return el('button', { type: 'button', class: 'info', 'aria-label': `About ${f.label.toLowerCase()}`, 'aria-haspopup': 'dialog', onclick: () => openInfo(f) }, 'i');
+}
+function openInfo(f) {
+  const u = unit(f.q).label;
+  const show = (n) => `${Number((n / Number(unit(f.q).factor)).toPrecision(3))}`;
+  const limits = [
+    f.above !== undefined && `more than ${show(f.above)}`, f.min !== undefined && `at least ${show(f.min)}`,
+    f.below !== undefined && `less than ${show(f.below)}`, f.max !== undefined && `at most ${show(f.max)}`,
+  ].filter(Boolean);
+  const { text, typical } = f.info;
+  $('info-title').replaceChildren(f.label, ...(f.symbol ? [' ', symbol(f.symbol)] : []));
+  $('info-body').replaceChildren(el('p', {}, text), ...[
+    typical && el('table', { class: 'values' }, el('caption', {}, `Typical values${u ? ` (${u})` : ''}`), el('tbody', {}, ...typical.map(([name, lo, hi]) => el('tr', {},
+      el('th', { scope: 'row' }, name), el('td', { class: 'short' }, el('span', { class: 'num' }, show(lo) === show(hi) ? show(lo) : `${show(lo)} to ${show(hi)}`)))))),
+    f.options && el('p', { class: 'hint' }, `Options: ${f.options.map((o) => o.label).join(', ')}.`),
+    !f.options && el('p', { class: 'hint' }, [u ? `Enter in ${u === '°' ? 'degrees' : u === '%' ? 'percent' : u}` : 'No unit', ...limits].join(', '), f.optional ? '. You can leave this blank.' : '.'),
+  ].filter(Boolean));
+  $('info').showModal();
+}
+$('about-open').addEventListener('click', () => $('about').showModal());
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  // Browsers without closedby: close when the click lands outside the box.
+  for (const d of [$('info'), $('about')]) {
+    d.addEventListener('click', (e) => {
+      const r = d.getBoundingClientRect();
+      if (e.target === d && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) d.close();
+    });
+  }
+}
+
 function showErrors() {
+  if ($('more')?.querySelector('[data-error]') && [...$('more').querySelectorAll('[data-error]')].some((s) => state.errors[s.dataset.error])) $('more').open = true;
   for (const slot of $('fields').querySelectorAll('[data-error]')) {
     const path = slot.dataset.error;
     const input = $('fields').querySelector(`[data-path="${CSS.escape(path)}"]`);
@@ -150,9 +193,13 @@ form.addEventListener('focusout', (e) => {
 
 // ---- Calculating -----------------------------------------------------------
 let timer, request;
-function schedule() { clearTimeout(timer); timer = setTimeout(run, 180); }
+function schedule() {
+  clearTimeout(timer);
+  if (state.live) timer = setTimeout(run, 180);
+}
 
-async function run() {
+/** `asked` is true when the person pressed Calculate, rather than a live update. */
+async function run(asked = false) {
   clearTimeout(timer);
   request?.abort();
   const mine = request = new AbortController();
@@ -165,12 +212,21 @@ async function run() {
     const body = await response.json();
     state.errors = body.fields || {};
     if (response.ok) {
+      const first = !state.live || $('output').hidden;
+      state.live = true;
       state.output = body;
+      $('work').classList.remove('start');
+      $('output').hidden = false;
       history.replaceState(null, '', address());
       render(body);
+      if (first && asked) {
+        $('results-title').focus({ preventScroll: true });
+        $('results-title').closest('.panel').scrollIntoView({ block: 'nearest' });
+      }
     }
     status(response.ok ? '' : body.error);
     showErrors();
+    if (!response.ok && asked) $('fields').querySelector('[aria-invalid="true"]')?.focus();
   } catch (e) {
     if (e.name === 'AbortError') return;
     status('Could not reach the server. Check your connection, then change any value to try again.');
@@ -204,7 +260,12 @@ function render(out) {
 }
 
 // ---- Settings and export -------------------------------------------------
-form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  // Pressing Calculate means every blank counts, including the one in focus.
+  $('fields').querySelectorAll('[data-path]').forEach((n) => touched.add(n.dataset.path));
+  run(true);
+});
 for (const radio of form.elements._units) {
   radio.addEventListener('change', () => {
     const next = form.elements._units.value;
@@ -212,7 +273,7 @@ for (const radio of form.elements._units) {
     state.units = next;
     store.set('units', next);
     buildForm();
-    run();
+    if (state.live) run();
   });
 }
 $('decimals').addEventListener('input', (e) => {
@@ -233,15 +294,38 @@ $('decimals').addEventListener('change', (e) => {
   store.set('decimals', state.decimals);
   schedule();
 });
-$('reset').addEventListener('click', () => {
-  state.values = defaults();
+function fill(values) {
+  state.values = values;
   state.errors = {};
   typed.clear();
   touched.clear();
   if (state.units === 'us') convertAll('si', 'us');
+}
+$('reset').addEventListener('click', () => {
+  request?.abort();
+  clearTimeout(timer);
+  fill(blank());
+  state.live = false;
+  state.output = null;
+  $('output').hidden = true;
+  $('work').classList.add('start');
+  history.replaceState(null, '', location.pathname);
+  status('');
   buildForm();
-  run();
+  $('fields').querySelector('input, select')?.focus();
 });
+$('example').addEventListener('click', () => {
+  fill(example());
+  buildForm();
+  if (state.live) run(); else { status(''); $('calculate').focus(); }
+});
+// Collapsed sections are opened for the printed sheet, then put back.
+let closed = [];
+addEventListener('beforeprint', () => {
+  closed = [...document.querySelectorAll('details.fold:not([open])')];
+  closed.forEach((d) => { d.open = true; });
+});
+addEventListener('afterprint', () => closed.forEach((d) => { d.open = false; }));
 $('link').addEventListener('click', async () => {
   const link = new URL(address(), location.href).href;
   try { await navigator.clipboard.writeText(link); } catch { prompt('Copy this link:', link); return; }
@@ -270,4 +354,4 @@ $('csv').addEventListener('click', () => {
 document.querySelectorAll('[data-math]').forEach(typeset);
 start();
 buildForm();
-run();
+if (state.live) run();

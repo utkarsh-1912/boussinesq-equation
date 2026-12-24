@@ -11,6 +11,9 @@ Geotechnical calculators with working, charts, sources and 0 to 30 decimal place
 
 For study and preliminary checks. Confirm any design with site data and the local code.
 
+Inputs start empty. The **i** beside each one explains it and lists typical values. Results appear after
+**Calculate** and then follow every change.
+
 ## Run
 
 Needs Node.js 20 or newer.
@@ -40,5 +43,6 @@ curl localhost:2000/api/calculate/point-load -H 'content-type: application/json'
 
 ## Add a calculator
 
-Add an object with its fields, sources and a `compute` function to a file in `lib/calculators/`. The page, checks,
+Add an object with its fields, sources and a `compute` function to a file in `lib/calculators/`, and describe each
+input in `lib/calculators/info.js`. The page, checks,
 units, API, print and CSV follow from it. Add a test that compares it with a published or independent value.

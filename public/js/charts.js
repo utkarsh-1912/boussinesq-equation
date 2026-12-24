@@ -2,6 +2,7 @@ import { el, svg, compact } from './dom.js';
 
 const M = { top: 34, right: 18, bottom: 40, left: 52 };
 let clips = 0;
+let paper = 0;
 
 function ticks(lo, hi, count) {
   const raw = (hi - lo) / count;
@@ -62,7 +63,7 @@ function xyChart(chart) {
 
   const draw = () => {
     plot.querySelector('svg')?.remove();
-    const W = plot.clientWidth;
+    const W = paper || plot.clientWidth;
     if (!W) return;
     const H = Math.min(420, Math.max(280, W * 0.78));
     const w = W - M.left - M.right, h = H - M.top - M.bottom;
@@ -121,7 +122,7 @@ function xyChart(chart) {
 
 function contourChart(chart) {
   const { xs, ys, grid, levels, value } = chart;
-  const legend = el('ul', { class: 'legend' }, ...levels.map((l, i) => el('li', {}, el('i', { class: `band b${i + 1}` }), compact(l))), el('li', { class: 'unit' }, `${value.unit} and above`));
+  const legend = el('ul', { class: 'legend' }, ...levels.map((l, i) => el('li', {}, el('i', { class: `swatch b${i + 1}` }), compact(l))), el('li', { class: 'unit' }, `${value.unit} and above`));
   const { box, plot, tip } = frame(chart, legend);
   const xLo = xs[0], xHi = xs.at(-1), yHi = ys.at(-1);
 
@@ -136,7 +137,7 @@ function contourChart(chart) {
   const draw = () => {
     plot.querySelector('svg')?.remove();
     plot.querySelector('canvas')?.remove();
-    const W = plot.clientWidth;
+    const W = paper || plot.clientWidth;
     if (!W) return;
     // One scale for both axes, so the bulb keeps its true shape.
     const scale = Math.min((W - M.left - M.right) / (xHi - xLo), 400 / yHi);
@@ -193,6 +194,21 @@ function contourChart(chart) {
 }
 
 let current = [];
+// On paper two charts share a page width, in light colours whatever the screen shows.
+let screenTheme;
+addEventListener('beforeprint', () => {
+  const root = document.documentElement;
+  screenTheme = root.dataset.theme;
+  root.dataset.theme = 'light';
+  paper = 300;
+  redraw();
+});
+addEventListener('afterprint', () => {
+  const root = document.documentElement;
+  if (screenTheme) root.dataset.theme = screenTheme; else delete root.dataset.theme;
+  paper = 0;
+  redraw();
+});
 const redraw = () => current.forEach((c) => c.draw());
 addEventListener('themechange', redraw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);

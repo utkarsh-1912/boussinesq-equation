@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { Big } = require('../lib/num');
 const { groups, byId } = require('../lib/calculators');
-const { calculate, InputError } = require('../lib/engine');
+const { calculate, describe, InputError } = require('../lib/engine');
 const { factors, consolidation, timeFactor, cornerSettlement } = require('../lib/calculators/foundations');
 const { thrust } = require('../lib/calculators/walls');
 
@@ -203,4 +203,15 @@ test('Coulomb agrees with a direct search for the worst wedge, with every angle 
 test('infinite slope: dry sand gives tan(phi)/tan(beta)', () => {
   const o = run('infinite-slope', { c: '0', hw: '0', phi: '30', beta: '20' });
   near(get(o, 'FS'), Math.tan(Math.PI / 6) / Math.tan(Math.PI / 9), '1e-11');
+});
+
+test('every input explains itself, and typical values are ones the calculator accepts', () => {
+  for (const c of groups.flatMap((g) => g.items)) {
+    for (const f of describe(c).fields.flatMap((x) => x.columns || [x])) {
+      assert.ok(f.info?.text, `${c.id} ${f.id}`);
+      for (const [name, lo, hi] of f.info.typical || []) {
+        assert.ok(lo <= hi && (f.above === undefined || lo > f.above) && (f.max === undefined || hi <= f.max), `${c.id} ${f.id} ${name}`);
+      }
+    }
+  }
 });

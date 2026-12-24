@@ -1,8 +1,11 @@
 <%- include('header') %>
-<div class="intro">
+<div class="band">
+  <div>
   <h1>Geotechnical calculators</h1>
-  <p>Stress, settlement, bearing, earth pressure and stability. Every answer comes with its working, assumptions and sources.</p>
+  <p>Stress, settlement, bearing, earth pressure and stability, each with its working and sources.</p>
   <label class="find"><span>Find a calculator</span><input type="search" id="find" placeholder="footing, clay, retaining wall" autocomplete="off"></label>
+  </div>
+  <%- include('sketch', { name: 'footing' }) %>
 </div>
 <p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
 <% for (const g of groups) { %>
