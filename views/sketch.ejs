@@ -19,6 +19,11 @@ const art = {
   pile: '<path class="s" d="M4 28h64v16H4z"/>' + ground(4, 68, 12) + '<path class="b" d="M32 8h8v30h-8z"/><path class="l" d="M27 24v-8m-3 3 3-3 3 3M45 24v-8m-3 3 3-3 3 3"/>',
   wall: '<path class="s" d="M32 8h36v32H32z"/><path class="b" d="M24 6h8v34h10v4H14v-4h10z"/><path class="l" d="M54 32H36m4-3-4 3 4 3"/>',
   wallSloped: '<path class="s" d="M32 14 68 4v36H38z"/><path class="b" d="M22 12h9l8 32H14z"/><path class="l" d="m56 26-18 5m4-4-4 4 5 2"/>',
+  borehole: '<path class="s" d="M4 14h64v14H4z"/>' + ground(4, 68, 14) + ground(4, 68, 28) + '<path class="g" d="M32 14v26M40 14v26"/><path class="b" d="M29 3h14v5H29z"/><path class="l" d="M36 8v32m-4-5 4 6 4-6"/>',
+  quake: '<path class="s" d="M4 20h64v24H4z"/>' + ground(4, 68, 20) + '<path class="b" d="M29 6h14v14H29z"/><path class="l" d="M8 33h10l4-8 6 16 6-20 6 20 5-12 3 4h16"/>',
+  pileGroup: '<path class="s" d="M4 28h64v16H4z"/>' + ground(4, 68, 12) + '<path class="b" d="M14 6h44v7H14zM18 13h6v27h-6zM33 13h6v27h-6zM48 13h6v27h-6z"/>',
+  pileSide: '<path class="s" d="M4 16h64v28H4z"/>' + ground(4, 68, 16) + '<path class="b" d="M33 6h8v36h-8z"/><path class="l" d="M12 9h18m-4-3 4 3-4 3"/><path class="i" d="M56 20H45m3-2-3 2 3 2M60 27H45m3-2-3 2 3 2"/>',
+  slipCircle: '<path class="s" d="M4 36h14l24-22h26v30H4z"/><path class="g" d="M4 36h14l24-22h26"/><path class="i" d="M18 36c16 8 38-2 40-22"/><path class="l" d="M50 20c-3 8-8 12-15 14m5-5-5 5 6 2"/>',
   slope: '<path class="s" d="M4 38 68 14v12L4 44z"/><path class="g" d="M4 34 68 10"/><path class="i" d="M4 44 68 26"/><path class="l" d="m48 24-20 8m3-4-3 4 5 1"/>',
 };
 %><svg class="sketch" viewBox="0 0 72 48" aria-hidden="true"><%- art[name] %></svg>

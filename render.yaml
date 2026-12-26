@@ -1,0 +1,14 @@
+# Lets Render set the app up from this repository.
+services:
+  - type: web
+    name: civilite
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"

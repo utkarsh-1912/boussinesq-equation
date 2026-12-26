@@ -33,5 +33,15 @@ test('serves every page, old addresses and the catalogue', async () => {
   const old = await fetch(`${base}/Linear`, { redirect: 'manual' });
   assert.equal(old.headers.get('location'), '/calculators/line-load');
   assert.equal((await fetch(`${base}/nope`)).status, 404);
-  assert.equal((await (await fetch(`${base}/api/calculators`)).json()).groups.length, 4);
+  assert.equal((await (await fetch(`${base}/api/calculators`)).json()).groups.length, 5);
+});
+
+test('health check, and a limit on how fast one visitor can calculate', async () => {
+  assert.deepEqual(await (await fetch(`${base}/healthz`)).json(), { ok: true });
+  const { execFileSync } = require('node:child_process');
+  const script = `const s=require('./app').listen(0,async()=>{const u='http://127.0.0.1:'+s.address().port+'/api/calculate/point-load';
+    const out=[];for(let i=0;i<3;i++){const r=await fetch(u,{method:'POST'});out.push(r.status,(await r.json()).error);}console.log(JSON.stringify(out));s.close();process.exit()})`;
+  const out = JSON.parse(execFileSync(process.execPath, ['-e', script], { cwd: `${__dirname}/..`, env: { ...process.env, RATE_LIMIT: '2' } }));
+  assert.deepEqual([out[0], out[2], out[4]], [422, 422, 429]);
+  assert.match(out[5], /Too many/);
 });

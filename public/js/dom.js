@@ -29,7 +29,7 @@ export function symbol(text) {
   return node;
 }
 
-const SYMBOLS = /(Δσz,i|Δσz|σ′v|σ′₀|σ′p|σv|σa|σp|γsat|γd|γw|γi|KAE|PAE|Kp|Ka|Nc|Nq|Nγ|Is|Tv|Hd|Cc|Cr|cv|cu|qu|qb|fs|As|Ab|Qu|Gs|icr|kh|kv|hw|hi|dw|s[cqγ]|d[cqγ])(?![A-Za-z])|\^(\([^)]*\)|[−-]?[\d.]*\d)/gu;
+const SYMBOLS = /(qc|qt|CN|CB|CR|CS|Fr|rd|ru|amax|Mw|mα|Bg|Lg|cb|δb|Pa|Mo|Mr|My|smax|Δσz,i|Δσz|σ′v|σ′₀|σ′p|σv|σa|σp|γsat|γd|γw|γi|KAE|PAE|Kp|Ka|Nc|Nq|Nγ|Is|Tv|Hd|Cc|Cr|cv|cu|qu|qb|fs|As|Ab|Qu|Gs|icr|kh|kv|hw|hi|dw|s[cqγ]|d[cqγ])(?![A-Za-z])|\^(\([^)]*\)|[−-]?[\d.]*\d)/gu;
 
 /** Typeset subscripts and powers inside an element's plain-text formula. */
 export function typeset(node) {

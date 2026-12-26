@@ -7,6 +7,10 @@
   </div>
   <%- include('sketch', { name: 'footing' }) %>
 </div>
+<section id="saved" class="saved" aria-labelledby="saved-title" hidden>
+  <h2 id="saved-title" tabindex="-1">Saved calculations</h2>
+  <ul id="saved-list"></ul>
+</section>
 <p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
 <% for (const g of groups) { %>
 <section class="group">

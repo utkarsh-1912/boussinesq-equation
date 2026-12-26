@@ -3,6 +3,7 @@ const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
 const compression = require('compression');
+const { rateLimit } = require('express-rate-limit');
 const { groups, byId } = require('./lib/calculators');
 const { calculate, describe, unitTable, InputError, MAX_DECIMALS, DEFAULT_DECIMALS, MAX_ROWS } = require('./lib/engine');
 
@@ -10,6 +11,9 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.disable('x-powered-by');
+// Behind one hosting proxy the visitor's address is in a header. Only trust it when told to.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY));
+app.get('/healthz', (req, res) => res.json({ ok: true }));
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -26,6 +30,7 @@ for (const font of ['barlow', 'barlow-semi-condensed', 'dm-mono']) {
   app.use(`/fonts/${font}`, express.static(path.join(dir, 'files'), { maxAge: '30d' }));
 }
 app.locals.groups = groups;
+app.locals.names = Object.fromEntries([...byId].map(([id, c]) => [id, c.title.toLowerCase().replace(/^(spt|cpt)/, (m) => m.toUpperCase())]));
 app.locals.unitTable = unitTable();
 app.locals.limits = { maxDecimals: MAX_DECIMALS, defaultDecimals: DEFAULT_DECIMALS, maxRows: MAX_ROWS };
 // Safe to place inside a <script type="application/json"> element.
@@ -57,7 +62,12 @@ api.get('/calculators/:id', (req, res, next) => {
   if (!calc) return next();
   res.json(describe(calc));
 });
-api.post('/calculate/:id', (req, res, next) => {
+// Enough for steady typing, not for a flood.
+const limiter = rateLimit({
+  windowMs: 60_000, limit: Number(process.env.RATE_LIMIT) || 180, standardHeaders: 'draft-8', legacyHeaders: false,
+  message: { error: 'Too many calculations in a short time. Wait a minute, then try again.' },
+});
+api.post('/calculate/:id', limiter, (req, res, next) => {
   const calc = byId.get(req.params.id);
   if (!calc) return next();
   const { inputs, units, decimals } = req.body || {};

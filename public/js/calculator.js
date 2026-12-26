@@ -1,5 +1,6 @@
 import { el, symbol, typeset } from './dom.js';
 import { renderCharts } from './charts.js';
+import { savedList, saveList } from './saved.js';
 
 const { calc, units: UNITS, limits } = JSON.parse(document.getElementById('data').textContent);
 const $ = (id) => document.getElementById(id);
@@ -60,6 +61,12 @@ function start() {
         state.values[f.id] = rows.slice(0, limits.maxRows).map((r) => Object.fromEntries(f.columns.map((c) => [c.id, String(r?.[c.id] ?? '')])));
       }
     } catch { /* a damaged link falls back to the defaults */ }
+  }
+  if (url.has('from')) {
+    // Arrived with one value passed on from another calculator; the rest is still to fill in.
+    state.live = false;
+    $('from').textContent = `Filled in from ${url.get('from').slice(0, 60)}. Add the other values.`;
+    $('from').hidden = false;
   }
   form.elements._units.value = state.units;
   $('decimals').value = state.decimals;
@@ -165,14 +172,20 @@ function openInfo(f) {
   $('info').showModal();
 }
 $('about-open').addEventListener('click', () => $('about').showModal());
-if (!('closedBy' in HTMLDialogElement.prototype)) {
-  // Browsers without closedby: close when the click lands outside the box.
-  for (const d of [$('info'), $('about')]) {
-    d.addEventListener('click', (e) => {
-      const r = d.getBoundingClientRect();
-      if (e.target === d && (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)) d.close();
-    });
-  }
+// Close a pop-up on any press outside its box. The closedby attribute alone is not enough: some browsers lack it,
+// and some report it without acting on it. A drag that starts inside, such as selecting text, does not close it.
+for (const d of document.querySelectorAll('dialog')) {
+  const outside = (e) => {
+    const r = d.getBoundingClientRect();
+    return e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right;
+  };
+  let began = false;
+  addEventListener('pointerdown', (e) => { began = d.open && outside(e); }, true);
+  addEventListener('click', (e) => {
+    // Pressing Enter on a button also sends a click, at position 0,0, so a real press must have started outside.
+    if (d.open && began && outside(e)) d.close();
+    began = false;
+  }, true);
 }
 
 function showErrors() {
@@ -240,7 +253,7 @@ function status(message) {
   $('status').textContent = message;
   $('status').hidden = !message;
   $('output').classList.toggle('stale', Boolean(message));
-  for (const id of ['link', 'csv', 'print']) $(id).disabled = Boolean(message);
+  for (const id of ['save', 'keep', 'link', 'csv', 'print']) $(id).disabled = Boolean(message);
 }
 
 // ---- Results -----------------------------------------------------------
@@ -259,6 +272,55 @@ function render(out) {
   $('working').tBodies[0].replaceChildren(...out.working.map(line));
   $('precision').hidden = out.decimals <= 6;
   renderCharts($('charts'), out.charts);
+  renderNext(out);
+  renderKept();
+}
+
+// ---- Passing results on ----------------------------------------------------
+const catalogue = JSON.parse($('data').textContent).names;
+function renderNext(out) {
+  const links = calc.links.map((l) => {
+    const r = out.results.find((x) => x.symbol === l.from);
+    if (!r?.full) return null;
+    const url = new URLSearchParams({ [l.field]: r.full, units: state.units, from: calc.title });
+    return el('li', {}, el('a', { href: `/calculators/${l.to}?${url}` }, r.label.replace(/, estimate$/, ''), ' to ', catalogue[l.to]));
+  }).filter(Boolean);
+  $('next').hidden = !links.length;
+  $('next-list').replaceChildren(...links);
+}
+
+// ---- Comparing with a kept case --------------------------------------------
+let kept = null;
+const describeInputs = () => {
+  const out = new Map();
+  const add = (f, value, prefix = '') => out.set(prefix + f.label, f.type === 'select' ? f.options.find((o) => o.value === value).label : `${value} ${unit(f.q).label}`.trim());
+  for (const f of calc.fields.filter((x) => shown(x, state.values))) {
+    if (f.type !== 'table') add(f, state.values[f.id]);
+    else state.values[f.id].forEach((row, i) => f.columns.filter((c) => shown(c, row)).forEach((c) => add(c, row[c.id], `${f.rowName[0].toUpperCase()}${f.rowName.slice(1)} ${i + 1}: `)));
+  }
+  return out;
+};
+$('keep').addEventListener('click', () => {
+  kept = { inputs: describeInputs(), results: state.output.results };
+  renderKept();
+  $('kept-title').focus({ preventScroll: true });
+  $('kept').scrollIntoView({ block: 'nearest' });
+});
+$('kept-clear').addEventListener('click', () => { kept = null; renderKept(); $('keep').focus(); });
+function renderKept() {
+  $('kept').hidden = !kept;
+  if (!kept) return;
+  const now = describeInputs();
+  const changed = [...new Set([...kept.inputs.keys(), ...now.keys()])].filter((k) => kept.inputs.get(k) !== now.get(k))
+    .map((k) => [k, kept.inputs.get(k) || 'Not used', now.get(k) || 'Not used']);
+  const text = (r) => (r ? `${r.approx || r.value}${r.unit ? ` ${r.unit}` : ''}` : 'Not given');
+  const names = [...new Set([...kept.results, ...state.output.results].map((r) => r.label))];
+  const results = names.map((n) => [n, text(kept.results.find((r) => r.label === n)), text(state.output.results.find((r) => r.label === n))]);
+  const body = (name, rows) => el('tbody', {}, el('tr', {}, el('th', { colspan: 3, scope: 'rowgroup', class: 'part' }, name)),
+    ...rows.map((r) => el('tr', {}, el('th', { scope: 'row' }, r[0]), el('td', { class: 'num' }, r[1]), el('td', { class: 'num' }, r[2]))));
+  $('kept-hint').hidden = changed.length > 0;
+  $('kept-table').replaceChildren(el('thead', {}, el('tr', {}, el('td', {}), el('th', { scope: 'col' }, 'Kept'), el('th', { scope: 'col' }, 'Now'))),
+    ...(changed.length ? [body('Inputs that differ', changed)] : []), body('Results', results));
 }
 
 // ---- Settings and export -------------------------------------------------
@@ -313,6 +375,8 @@ $('reset').addEventListener('click', () => {
   $('work').classList.add('start');
   history.replaceState(null, '', location.pathname);
   status('');
+  kept = null;
+  $('from').hidden = true;
   buildForm();
   $('fields').querySelector('input, select')?.focus();
 });
@@ -334,7 +398,38 @@ $('link').addEventListener('click', async () => {
   $('link').textContent = 'Link copied';
   setTimeout(() => { $('link').textContent = 'Copy link'; }, 1800);
 });
-$('print').addEventListener('click', () => print());
+// Details typed for one report are offered again for the next.
+const REPORT = ['project', 'author', 'date'];
+$('print').addEventListener('click', () => {
+  let last = {};
+  try { last = JSON.parse(store.get('report')) || {}; } catch { /* start with empty boxes */ }
+  $('report-project').value = last.project || '';
+  $('report-author').value = last.author || '';
+  const d = new Date();
+  $('report-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  $('report').showModal();
+});
+$('report-form').addEventListener('submit', () => {
+  const v = Object.fromEntries(REPORT.map((k) => [k, $(`report-${k}`).value.trim()]));
+  store.set('report', JSON.stringify({ project: v.project, author: v.author }));
+  const date = v.date && new Date(`${v.date}T12:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  $('report-head').replaceChildren(...[['Project', v.project], ['Prepared by', v.author], ['Date', date]].filter(([, x]) => x)
+    .map(([k, x]) => el('div', {}, el('dt', {}, k), el('dd', {}, x))));
+  // Let the pop-up close before the print window takes over.
+  setTimeout(print, 50);
+});
+$('save').addEventListener('click', () => {
+  $('save-error').hidden = true;
+  $('save-name').value = '';
+  $('save-box').showModal();
+});
+$('save-form').addEventListener('submit', (e) => {
+  const name = $('save-name').value.trim() || calc.title;
+  const ok = saveList([{ id: Date.now(), name, title: calc.title, url: address(), at: new Date().toISOString() }, ...savedList()]);
+  if (!ok) { e.preventDefault(); $('save-error').hidden = false; return; }
+  $('save').textContent = 'Saved';
+  setTimeout(() => { $('save').textContent = 'Save'; }, 1800);
+});
 $('csv').addEventListener('click', () => {
   const rows = [['Section', 'Item', 'Symbol', 'Value', 'Unit']];
   const input = (f, value, prefix = '') => rows.push(['Input', prefix + f.label, f.symbol || '',

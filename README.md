@@ -6,13 +6,15 @@ Geotechnical calculators with working, charts, sources and 0 to 30 decimal place
 |---|---|
 | Stress under loads | Point, line, strip, rectangular and circular loads (Boussinesq, with Westergaard for point and rectangular loads), several loads together |
 | Soil and water | Effective stress in layers, weight and volume relations, permeability tests, upward seepage |
-| Foundations | Bearing capacity (Vesic, Hansen, Meyerhof, Terzaghi), immediate settlement, consolidation, single piles |
-| Walls and slopes | Rankine, Coulomb and Mononobe-Okabe earth pressure, infinite slopes |
+| Site tests | SPT correction, CPT interpretation, liquefaction |
+| Foundations | Bearing capacity (Vesic, Hansen, Meyerhof, Terzaghi), footing size, immediate settlement, consolidation in one or several layers, single piles, pile groups, sideways load on piles |
+| Walls and slopes | Rankine, Coulomb and Mononobe-Okabe earth pressure, retaining wall stability, infinite slopes, slip circles (Bishop) |
 
 For study and preliminary checks. Confirm any design with site data and the local code.
 
 Inputs start empty. The **i** beside each one explains it and lists typical values. Results appear after
-**Calculate** and then follow every change.
+**Calculate** and then follow every change. Results can be saved in the browser, compared with another case, passed to
+a related calculator, exported as CSV or printed as a report.
 
 ## Run
 
@@ -23,6 +25,20 @@ npm install
 npm start      # http://localhost:2000, or set PORT
 npm test
 ```
+
+Browser tests: `npx playwright install chromium` once, then `npm run test:ui`. GitHub runs both sets on every push.
+
+## Put it online
+
+`render.yaml` sets the app up on Render from this repository. Elsewhere, run `npm ci --omit=dev` and `npm start`.
+
+| Setting | Use |
+|---|---|
+| `PORT` | Port to listen on, 2000 by default |
+| `TRUST_PROXY` | Set to `1` behind one hosting proxy, so the request limit applies to each visitor |
+| `RATE_LIMIT` | Calculations allowed per visitor each minute, 180 by default |
+
+`GET /healthz` answers when the app is running.
 
 ## Precision
 

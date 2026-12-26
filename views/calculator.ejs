@@ -8,6 +8,7 @@
   <%- include('sketch', { name: calc.sketch }) %>
 </div>
 <noscript><p class="alert">This page needs JavaScript to calculate. The same results are available from the JSON API at /api/calculate/<%= calc.id %>.</p></noscript>
+<dl id="report-head" class="report-head print-only"></dl>
 <div class="work start" id="work">
   <form id="form" class="panel inputs" novalidate aria-labelledby="inputs-title">
     <div class="panel-top"><h2 id="inputs-title">Inputs</h2>
@@ -16,6 +17,7 @@
         <label><input type="radio" name="_units" value="us"><span>Imperial</span></label>
       </fieldset>
     </div>
+    <p id="from" class="hint from" hidden></p>
     <div id="fields"></div>
     <p id="status" class="alert" role="alert" hidden></p>
     <div class="go">
@@ -33,7 +35,13 @@
       <div id="notes"></div>
       <table class="values" id="results"><caption class="sr">All results</caption><tbody></tbody></table>
       <p id="precision" class="hint" hidden>The extra decimals are exact arithmetic. Soil properties are rarely known to better than two or three figures.</p>
-      <div class="actions"><button type="button" class="quiet" id="link">Copy link</button><button type="button" class="quiet" id="csv">Save CSV</button><button type="button" class="quiet" id="print">Print</button></div>
+      <div class="actions"><button type="button" class="quiet" id="save">Save</button><button type="button" class="quiet" id="keep">Compare</button><button type="button" class="quiet" id="link">Copy link</button><button type="button" class="quiet" id="csv">Save CSV</button><button type="button" class="quiet" id="print">Print report</button></div>
+      <div id="next" class="next" hidden><h3>Use this result</h3><ul id="next-list"></ul></div>
+      <section id="kept" class="kept" aria-labelledby="kept-title" hidden>
+        <div class="panel-top"><h3 id="kept-title" tabindex="-1">Compared with the kept case</h3><button type="button" class="quiet" id="kept-clear">Stop comparing</button></div>
+        <p id="kept-hint" class="hint">Change any input to see both cases side by side.</p>
+        <div class="scroll"><table class="compare" id="kept-table"></table></div>
+      </section>
     </section>
     <div id="charts" class="charts"></div>
     <details class="panel fold" id="working-fold">
@@ -59,7 +67,28 @@
   <ul class="bullets"><% for (const a of calc.assumptions) { %><li data-math><%= a %></li><% } %></ul>
   <h3>Sources</h3>
   <ul class="bullets"><% for (const s of calc.sources) { %><li><%= s %></li><% } %></ul>
+  <h3>How this was checked</h3>
+  <p><%= calc.checked %></p>
 </dialog>
-<script type="application/json" id="data"><%- json({ calc, units: unitTable, limits }) %></script>
+<dialog id="save-box" closedby="any" aria-labelledby="save-title">
+  <div class="dialog-top"><h2 id="save-title">Save this calculation</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <form method="dialog" id="save-form" class="stack">
+    <label for="save-name">Name</label><input type="text" id="save-name" maxlength="80" placeholder="Footing F1, north side" autocomplete="off" autofocus>
+    <p class="hint">Saved in this browser only. Find it again on the home page.</p>
+    <p id="save-error" class="alert" role="alert" hidden>This browser would not save it. Use “Copy link” instead.</p>
+    <button class="main">Save</button>
+  </form>
+</dialog>
+<dialog id="report" closedby="any" aria-labelledby="report-title">
+  <div class="dialog-top"><h2 id="report-title">Print report</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <form method="dialog" id="report-form" class="stack">
+    <label for="report-project">Project</label><input type="text" id="report-project" maxlength="80" autocomplete="off" autofocus>
+    <label for="report-author">Prepared by</label><input type="text" id="report-author" maxlength="80" autocomplete="name">
+    <label for="report-date">Date</label><input type="date" id="report-date">
+    <p class="hint">All optional. To get a PDF, choose “Save as PDF” in the print window.</p>
+    <button class="main">Print</button>
+  </form>
+</dialog>
+<script type="application/json" id="data"><%- json({ calc, units: unitTable, limits, names }) %></script>
 <script type="module" src="/js/calculator.js"></script>
 <%- include('footer') %>

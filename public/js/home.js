@@ -1,3 +1,24 @@
+import { el } from './dom.js';
+import { savedList, saveList } from './saved.js';
+
+function showSaved() {
+  const list = savedList();
+  document.getElementById('saved').hidden = !list.length;
+  document.getElementById('saved-list').replaceChildren(...list.map((s) => el('li', {},
+    el('a', { href: s.url }, s.name),
+    el('span', { class: 'hint' }, `${s.title}, ${new Date(s.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}`),
+    el('button', {
+      type: 'button', class: 'quiet', 'aria-label': `Delete ${s.name}`,
+      onclick: () => {
+        if (!confirm(`Delete “${s.name}”?`)) return;
+        saveList(savedList().filter((o) => o.id !== s.id));
+        showSaved();
+        document.getElementById('saved-title').focus();
+      },
+    }, 'Delete'))));
+}
+showSaved();
+
 const find = document.getElementById('find');
 const groups = [...document.querySelectorAll('.group')];
 
