@@ -32,7 +32,7 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 | Upgrade | Why | Size |
 |---|---|---|
 | Check against worked examples in named books | Many checks are hand calculations or values known from memory. Someone with the books should confirm them | Medium |
-| Slow drainage in the finite elements | Movement is the final amount today, with no time to reach it | Large |
+| Slow drainage in the finite elements | The Settlement tab shows time for vertical drainage. The Movement tab still gives only the final amount | Large |
 
 ## Only if there is demand
 

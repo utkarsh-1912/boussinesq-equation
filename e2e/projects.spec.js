@@ -189,7 +189,12 @@ test('charts enlarge and save, and a report carries its title block and logo', a
   const small = await page.locator('.charts .plot svg').first().evaluate((n) => n.clientWidth);
   await page.getByRole('button', { name: 'Enlarge Pressure bulb' }).click();
   expect(await page.locator('#chart-box .plot svg').evaluate((n) => n.clientWidth)).toBeGreaterThan(small);
-  await page.keyboard.press('Escape');
+  // The title, Save and Close share one row at the top.
+  const middles = await page.locator('#chart-box').evaluate((n) => [...n.querySelectorAll('h3, .icon-tool')].map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
+  expect(middles).toHaveLength(3);
+  expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(2);
+  await page.locator('#chart-box').getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#chart-box')).toBeHidden();
   await page.click('#print');
   await page.fill('#report-project', 'Hill road');
   await page.fill('#report-number', 'C-014');

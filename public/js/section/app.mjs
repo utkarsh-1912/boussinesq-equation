@@ -1,7 +1,7 @@
 import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
-import { settlement, missing } from './settle.mjs';
+import { settlement, missing, drainage, DAY, YEAR } from './settle.mjs';
 import { unsuited } from './fem.mjs';
 import { projects, writable, activeProject, activeId, openProject, drawings, saveDrawings, newId } from '../saved.js';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
@@ -708,16 +708,19 @@ const PANELS = {
     const pickFrom = el('select', { id: 'settle-from', onchange: () => { settleFrom = Number(pickFrom.value); sink(); refresh(); } }, el('option', { value: -1 }, 'The same ground, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
     pickFrom.value = String(settleFrom !== null && settleFrom !== m.at && settleFrom < m.stages.length ? settleFrom : m.at > 0 && settleFrom === null ? 0 : -1);
     const s = settled, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
+    const open = el('input', { type: 'checkbox', onchange: () => change(() => { m.openBase = open.checked; }) });
+    open.checked = m.openBase;
     return [
       el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'settle-from' }, 'Starting from'), el('div', { class: 'box' }, pickFrom)),
-        el('p', { class: 'hint' }, `Works out how far the ground moves by the stage on screen${m.stages.length > 1 ? `, “${m.stages[m.at].name}”` : ''}. To check new fill, draw the original ground, choose Add stage, then use Fill.`)),
+        el('p', { class: 'hint' }, `Works out how far the ground moves by the stage on screen${m.stages.length > 1 ? `, “${m.stages[m.at].name}”` : ''}. To check new fill, draw the original ground, choose Add stage, then use Fill.`),
+        el('label', { class: 'tick-box' }, open, 'Water can also drain out below the base')),
       s?.wrong && el('div', { class: 'alert' }, ...s.wrong.map((w) => el('p', {}, w)), el('p', {}, 'Settlement values are under Soils, in “For settlement”.')),
       !settling && button('Calculate settlement', () => { if (!m.ground) { say('Draw the ground surface first.'); return; } settling = true; sink(); refresh(); appear(...canvas.querySelectorAll('.sunk'), $('panel').querySelector('.result')); }, 'main wide'),
       s && !s.wrong && el('section', { class: 'card result', 'aria-label': 'Settlement' }, el('p', {}, s.worst[1] < 0 ? 'Largest upward movement' : 'Largest settlement'), el('p', { class: 'big' }, `${mm(Math.abs(s.worst[1]))} mm`),
         el('p', { class: 'hint' }, `At x ${show(s.worst[0])} m, when the clay has finished draining. The drawing shows it much larger than life.`),
         el('table', { class: 'values' }, el('caption', {}, 'Along the ground'), el('tbody', {}, ...s.points.filter((_, i) => i % 8 === 0).map(([x, v]) => row(`x ${x.toFixed(1)} m`, `${mm(v)} mm`)))),
         el('p', { class: 'hint' }, `Counts soil down to ${show(s.floor)} m only. ${m.floor === null ? 'Set the level of a hard base under Stability if compressible soil goes deeper.' : ''} New fill is not counted as settling under its own weight.`),
-        el('p', { class: 'hint' }, 'How long it takes: ', el('a', { href: '/calculators/consolidation' }, 'Consolidation settlement'), ' or ', el('a', { href: '/calculators/vertical-drains' }, 'Vertical drains'), '.'))];
+        ...overTime(row))];
   },
   move: () => {
     const g = ground, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
@@ -766,6 +769,18 @@ const PANELS = {
     result && answer()];
   },
 };
+// How long the settlement takes, at the place that moves most.
+const SPANS = [['After 1 month', YEAR / 12], ['After 6 months', YEAR / 2], ['After 1 year', YEAR], ['After 5 years', 5 * YEAR], ['After 20 years', 20 * YEAR]];
+const lasts = (t) => { const [v, unit] = t < DAY ? [t / 3600, 'hours'] : t < 60 * DAY ? [t / DAY, 'days'] : t < 2 * YEAR ? [t / YEAR * 12, 'months'] : [t / YEAR, 'years']; return t < 3600 ? 'Under 1 hour' : `${Number(v.toPrecision(2))} ${unit}`; };
+const timed = () => settled && !settled.wrong && drainage(settled.column, m.soils, m.openBase, m.gw);
+function overTime(row) {
+  const t = timed();
+  if (!t) return [];
+  if (t.dry) return [el('p', { class: 'hint' }, `To see how long it takes, enter the permeability of ${t.dry.map((i) => m.soils[i].name).join(', ')} under Soils, in “For water flow”.`)];
+  return [el('table', { class: 'values' }, el('caption', {}, 'How long it takes'), el('tbody', {}, row('Half of it', lasts(t.when(0.5))), row('90% of it', lasts(t.when(0.9))), ...SPANS.map(([name, at]) => row(name, `${mm(t.by(at))} mm`)))),
+    el('p', { class: 'hint' }, 'At the place that moves most, with all of the load put on at once and water draining straight up or down. Permeability can easily be ten times out, and the time with it. A buried sand layer is not taken as an open drain, so the real time can be shorter.'),
+    el('p', { class: 'hint' }, 'To speed it up, see ', el('a', { href: '/calculators/vertical-drains' }, 'Vertical drains'), '.')];
+}
 const sci = (v) => (v !== 0 && (Math.abs(v) < 0.001 || Math.abs(v) >= 1e5) ? v.toExponential(2) : String(Number(v.toPrecision(3))));
 function answer() {
   const { circle: c, shape, governs, lowest } = result, ok = lowest >= m.target, ends = governs === 'shape' ? [shape.pts[0][0], shape.pts.at(-1)[0]] : [c.xa, c.xb];
@@ -911,6 +926,7 @@ addEventListener('beforeprint', () => {
   $('sheet-title').textContent = [m.name || 'Section', m.stages.length > 1 && m.stages[m.at].name].filter(Boolean).join(': ');
   $('sheet').replaceChildren(...[
     result && answer(), m.stages.length > 1 && stageTable(),
+    timed()?.total && table('How long the settlement takes', ['Time', 'Settlement (mm)'], SPANS.map(([name, at]) => [name, mm(timed().by(at))])),
     settled && !settled.wrong && table('Settlement', ['x (m)', 'Settlement (mm)'], settled.points.filter((_, i) => i % 8 === 0).map(([x, v]) => [x.toFixed(1), mm(v)])),
     table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)', ...(m.seep ? ['Permeability (m/s)'] : []), ...(settling ? ['Settlement'] : [])], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? '', ...(m.seep ? [s.k ?? ''] : []), ...(settling ? [s.law === 'clay' ? `e₀ ${s.e0}, Cc ${s.Cc}, Cr ${s.Cr}, OCR ${s.ocr}` : s.law === 'stiff' ? `${s.M} kPa` : ''] : [])])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),

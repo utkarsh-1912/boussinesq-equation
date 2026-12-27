@@ -85,7 +85,7 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 - `public/js/section/model.mjs`: the drawing as data, checks on opened files, DXF import and export (text DXF, metres).
 - `public/js/section/app.mjs`: drawing, command line, side panel, undo, files and printing.
 
-- `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings.
+- `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings, and how long it takes to drain.
 
 - `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), between stages, with concrete, anchors, standing water and earthquakes, and a factor of safety by strength reduction. Soil can slip along concrete in a thin skin with part of its strength, and can crack where it is pulled.
 

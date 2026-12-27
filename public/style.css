@@ -545,8 +545,12 @@ path.point { stroke: var(--bad); stroke-width: 2; } circle.point { fill: var(--b
 .base.hot { stroke: var(--accent); }
 
 /* Charts */
-.chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; align-items: center; }
-.chart-tools { display: flex; margin-left: auto; }
+.chart-top { display: flex; justify-content: space-between; gap: .75rem; align-items: center; }
+.chart-top > h3.chart-title { margin: 0; padding: 0; }
+.chart-tools { display: flex; flex: none; margin: -.25rem -.625rem -.25rem auto; }
+.icon-tool { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 4px; background: none; color: var(--muted); }
+.icon-tool:hover { background: var(--wash); color: var(--ink); }
+.icon-tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 dialog.large { width: min(96vw, 1200px); max-width: none; }
 dialog.large .chart { border: 0; padding: 0; }
 .charts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }

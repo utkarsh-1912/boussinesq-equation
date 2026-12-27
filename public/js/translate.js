@@ -15,7 +15,7 @@ export function translator({ PAIRS, SAY }) {
     [/^Effective stress at the base of layer (\d+)$/, (_, n) => `${word('Effective stress at the base')}${SAY.comma}${SAY.layer(n)}`],
     [/^Layer (\d+)$/, (_, n) => SAY.layer(n)],
     [/^(Meets|Below) ([\d.e+-]+(?: \S+)?)$/, (_, w, n) => (w === 'Meets' ? SAY.meets(n) : SAY.below(n))],
-    [/^(Rename|Duplicate|Delete|Remove|Update|Move up|Move down|Move) (.+)$/, (_, w, what) => SAY.doing(word(w), what.replace(/^layer (\d+)$/, (__, n) => SAY.layer(n)))],
+    [/^(Enlarge|Rename|Duplicate|Delete|Remove|Update|Move up|Move down|Move) (.+)$/, (_, w, what) => SAY.doing(word(w), what.replace(/^layer (\d+)$/, (__, n) => SAY.layer(n)))],
     [/^(.+) \((\S+)\)$/, (all, name, unit) => (words.has(name) ? `${words.get(name)} (${unit})` : all)],
     [/^About (.+)$/, (_, what) => SAY.about(word(what))],
   ];

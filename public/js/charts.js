@@ -14,12 +14,15 @@ function ticks(lo, hi, count) {
 }
 const named = (axis) => (axis.unit ? `${axis.label} (${axis.unit})` : axis.label);
 
+const tool = (name, tip, d, act) => el('button', { type: 'button', class: 'icon-tool', 'aria-label': name, 'data-tip': tip, onclick: act }, svg('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' }, svg('path', { d })));
+
 function frame(chart, legend) {
   const plot = el('div', { class: 'plot' });
   const tip = el('div', { class: 'tip', hidden: true });
-  const box = el('section', { class: 'panel chart' }, el('div', { class: 'chart-top' }, el('h3', {}, chart.title),
-    el('div', { class: 'chart-tools' }, !chart.large && el('button', { type: 'button', class: 'quiet', 'aria-label': `Enlarge ${chart.title}`, onclick: () => enlarge(chart) }, 'Enlarge'),
-      el('button', { type: 'button', class: 'quiet', 'aria-label': `Save ${chart.title} as an image`, onclick: () => savePicture(chart, box) }, 'Save image'))), el('p', { class: 'hint' }, chart.subtitle || ''), legend, plot);
+  const box = el('section', { class: 'panel chart' }, el('div', { class: 'chart-top' }, el('h3', { class: 'chart-title' }, chart.title),
+    el('div', { class: 'chart-tools' }, !chart.large && tool(`Enlarge ${chart.title}`, 'Enlarge', 'M12 3.5h4.5V8M16.5 3.5 11.5 8.5M8 16.5H3.5V12M3.5 16.5l5-5', () => enlarge(chart)),
+      tool(`Save ${chart.title} as an image`, 'Save image', 'M10 3v9.5M6 8.75l4 4 4-4M3.5 13.5v3h13v-3', () => savePicture(chart, box)),
+      chart.large && tool('Close', 'Close', 'm5 5 10 10M15 5 5 15', () => dialog.close()))), el('p', { class: 'hint' }, chart.subtitle || ''), legend, plot);
   plot.append(tip);
   return { box, plot, tip };
 }

@@ -1183,6 +1183,15 @@ Reading|पाठ्यांक
 Earthquake stress ratio|भूकंप प्रतिबल अनुपात
 Clean-sand blow count|साफ़ रेत की आघात संख्या
 Middle of circle|वृत्त का मध्य
+Water can also drain out below the base|पानी आधार के नीचे से भी निकल सकता है
+How long it takes|कितना समय लगेगा
+Half of it|आधा
+90% of it|90%
+After 1 month|1 महीने बाद
+After 6 months|6 महीने बाद
+After 1 year|1 साल बाद
+After 5 years|5 साल बाद
+After 20 years|20 साल बाद
 `;
 export const LANG = 'hi';
 export const SAY = {

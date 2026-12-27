@@ -1183,6 +1183,15 @@ Reading|Mesure
 Earthquake stress ratio|Rapport de contrainte sismique
 Clean-sand blow count|Nombre de coups en sable propre
 Middle of circle|Centre du cercle
+Water can also drain out below the base|L’eau peut aussi s’évacuer sous la base
+How long it takes|Durée nécessaire
+Half of it|La moitié
+90% of it|90 %
+After 1 month|Après 1 mois
+After 6 months|Après 6 mois
+After 1 year|Après 1 an
+After 5 years|Après 5 ans
+After 20 years|Après 20 ans
 `;
 export const LANG = 'fr';
 export const SAY = {

@@ -237,6 +237,11 @@ test('water flow, tension crack and settlement', async ({ page }) => {
   await page.getByRole('button', { name: 'Calculate settlement' }).click();
   await expect(page.locator('#panel .big')).toHaveText(/^\d+(\.\d)? mm$/);
   await expect(page.locator('.sunk')).toHaveCount(1);
+  const half = page.locator('#panel tr', { hasText: 'Half of it' });
+  await expect(half).toHaveText(/\d+ (hours|days|months|years)$/);
+  const slow = await half.innerText();
+  await page.getByLabel('Water can also drain out below the base').check();
+  await expect(half).not.toHaveText(slow);
   await page.getByRole('button', { name: 'Soils', exact: true }).click();
   await page.locator('#panel summary', { hasText: 'For settlement' }).nth(1).click();
   await page.getByLabel('Compression index', { exact: true }).fill('');

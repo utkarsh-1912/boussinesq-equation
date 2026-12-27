@@ -80,3 +80,26 @@ test('settlement: a strip load, lowered water and standing water', async () => {
   near(settlement(wet, low, -10, 5).worst[1], (18 - 10.19) * (4 * 4 / 2 + 4 * 6) / 10000, 1e-4);
   near(settlement(wet, { ...before, water: [[0, 5], [100, 5]] }, -10, 5).worst[1], 0, 1e-5);
 });
+
+test('settlement over time: Terzaghi, open and closed, and two layers', async () => {
+  const { drainage, YEAR } = await import('../public/js/section/settle.mjs');
+  const slices = (H, n, soil, mv, q = 50) => Array.from({ length: n }, () => ({ dz: H / n, rise: q, short: H / n * mv * q, soil, wet: true }));
+  // cv = k / (mv gw). Half the settlement at Tv = 0.197, 90% at 0.848.
+  const mv = 5e-4, k = 1e-9, cv = k / (mv * 9.81), one = slices(6, 40, 0, mv);
+  for (const [open, path] of [[false, 6], [true, 3]]) {
+    const t = drainage(one, [{ k }], open);
+    near(t.when(0.5) / (0.197 * path ** 2 / cv), 1, 0.02);
+    near(t.when(0.9) / (0.848 * path ** 2 / cv), 1, 0.02);
+    near(t.by(1e5 * YEAR), t.total, 1e-9);
+  }
+  // Free-draining sand under the clay does not open the base, and above it does not slow it down.
+  const sand = slices(4, 24, 1, 1e-6), soils = [{ k }, { k: 1e-3 }];
+  near(drainage([...sand, ...one], soils).when(0.5) / (0.197 * 36 / cv), 1, 0.02);
+  // The clay between two sands, with the lower one open, drains both ways.
+  near(drainage([...sand, ...one, ...sand], soils, true).when(0.5) / (0.197 * 9 / cv), 1, 0.02);
+  // Two halves of one soil are the same as one layer, and two soils agree with fine slices.
+  near(drainage([...slices(3, 20, 0, mv), ...slices(3, 20, 1, mv)], [{ k }, { k }]).when(0.5) / drainage(one, [{ k }]).when(0.5), 1, 1e-6);
+  assert.deepEqual(drainage(one, [{ k: null }]).dry, [0]);
+  // Soil above the water settles at once.
+  near(drainage(one.map((c) => ({ ...c, wet: false })), [{ k: null }]).by(0), 6 * mv * 50, 1e-9);
+});

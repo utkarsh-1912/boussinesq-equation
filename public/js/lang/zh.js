@@ -1183,6 +1183,15 @@ Reading|读数
 Earthquake stress ratio|地震应力比
 Clean-sand blow count|净砂击数
 Middle of circle|莫尔圆圆心
+Water can also drain out below the base|水也可从底面以下排出
+How long it takes|所需时间
+Half of it|完成一半
+90% of it|完成 90%
+After 1 month|1 个月后
+After 6 months|6 个月后
+After 1 year|1 年后
+After 5 years|5 年后
+After 20 years|20 年后
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {
