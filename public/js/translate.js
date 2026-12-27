@@ -1,0 +1,42 @@
+// Lays another language over the English pages. Whole texts are matched, so numbers, formulas and names stay as they are.
+export function translator({ PAIRS, SAY }) {
+  const words = new Map(PAIRS.trim().split('\n').map((l) => l.split('|')));
+  const word = (t) => words.get(t) ?? words.get(t[0].toUpperCase() + t.slice(1)) ?? t;
+  // Sentences with a number or a name inside.
+  const SHAPES = [
+    [/^Combination (\d), (.+)$/, (_, n, rest) => SAY.combination(n, word(rest))],
+    [/^Typical values(.*)$/, (_, u) => SAY.typical(u)],
+    [/^Options: (.+)\.$/, (_, list) => SAY.options(list.split(', ').map(word))],
+    [/^(?:Enter in (.+?)|No unit)((?:, (?:more than|at least|less than|at most) [\d.e+-]+)*)$/, (_, u, limits) => (u ? SAY.enter(SAY[u] ?? u) : SAY.none)
+      + limits.replace(/, (more than|at least|less than|at most) ([\d.e+-]+)/g, (__, w, n) => SAY.comma + SAY[w](n))],
+    [/^Layer (\d+)$/, (_, n) => SAY.layer(n)],
+    [/^About (.+)$/, (_, what) => SAY.about(word(what))],
+  ];
+  return (text) => {
+    const t = text.trim();
+    let found = words.get(t);
+    for (const [shape, make] of SHAPES) { if (found) break; if (shape.test(t)) found = t.replace(shape, make); }
+    return found ? text.replace(t, () => found) : null;
+  };
+}
+
+const ATTRIBUTES = ['aria-label', 'placeholder'];
+export function start(language) {
+  const say = translator(language);
+  const turn = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      // Names a person typed, and code, are left alone.
+      if (node.parentElement?.closest('script, style, .soil-name, [data-own]')) return;
+      const next = say(node.data);
+      if (next && next !== node.data) node.data = next;
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    for (const a of ATTRIBUTES) { const next = node.hasAttribute(a) && say(node.getAttribute(a)); if (next) node.setAttribute(a, next); }
+    for (const child of node.childNodes) turn(child);
+  };
+  document.documentElement.lang = language.LANG;
+  turn(document.body);
+  new MutationObserver((list) => list.forEach((c) => { if (c.type === 'childList') c.addedNodes.forEach(turn); else turn(c.target); }))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+}

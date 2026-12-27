@@ -1,6 +1,5 @@
-// Hindi for the interface: English text on the page, then what replaces it. Text that is not listed stays in English,
-// and so do symbols, units, method names and the legal pages.
-const PAIRS = `
+// English on the left, as it stands on the page.
+export const PAIRS = `
 Calculators|कैलकुलेटर
 Workspace|कार्यक्षेत्र
 Projects|परियोजनाएँ
@@ -854,41 +853,10 @@ Shallow footing|उथली फ़ुटिंग
 Metric and imperial units · 0 to 30 decimal places ·|मीट्रिक और इंपीरियल इकाइयाँ · 0 से 30 दशमलव स्थान ·
 . You can leave this blank.|। इसे खाली छोड़ सकते हैं।
 `;
-const WORDS = new Map(PAIRS.trim().split('\n').map((l) => l.split('|')));
-const LIMIT = { 'more than': 'से अधिक', 'at least': 'या अधिक', 'less than': 'से कम', 'at most': 'या कम' };
-// Sentences with a number or name inside.
-const SHAPES = [
-  [/^Combination (\d), (.+)$/, (_, n, rest) => `संयोजन ${n}, ${WORDS.get(rest[0].toUpperCase() + rest.slice(1)) ?? rest}`],
-  [/^Typical values(.*)$/, (_, u) => `सामान्य मान${u}`],
-  [/^Options: (.+)\.$/, (_, list) => `विकल्प: ${list.split(', ').map((o) => WORDS.get(o) ?? o).join(', ')}।`],
-  [/^(?:Enter in (.+?)|No unit)((?:, (?:more than|at least|less than|at most) [\d.e+-]+)*)$/, (_, u, limits) => (u ? `${{ degrees: 'डिग्री', percent: 'प्रतिशत' }[u] ?? u} में भरें` : 'कोई इकाई नहीं') + limits.replace(/, (more than|at least|less than|at most) ([\d.e+-]+)/g, (__, w, n) => `, ${n} ${LIMIT[w]}`)],
-  [/^Layer (\d+)$/, (_, n) => `परत ${n}`],
-  [/^About (.+)$/, (_, n) => `जानकारी: ${n}`],
-];
-export function hindi(text) {
-  const t = text.trim();
-  let found = WORDS.get(t);
-  for (const [shape, make] of SHAPES) { if (found) break; if (shape.test(t)) found = t.replace(shape, make); }
-  return found ? text.replace(t, () => found) : null;
-}
-
-const ATTRIBUTES = ['aria-label', 'placeholder'];
-function turn(node) {
-  if (node.nodeType === Node.TEXT_NODE) {
-    // Names a person typed, and code, are left alone.
-    if (node.parentElement?.closest('script, style, .soil-name, [data-own]')) return;
-    const next = hindi(node.data);
-    if (next) node.data = next;
-    return;
-  }
-  if (node.nodeType !== Node.ELEMENT_NODE) return;
-  for (const a of ATTRIBUTES) { const next = node.hasAttribute(a) && hindi(node.getAttribute(a)); if (next) node.setAttribute(a, next); }
-  for (const child of node.childNodes) turn(child);
-}
-
-export function start() {
-  document.documentElement.lang = 'hi';
-  turn(document.body);
-  new MutationObserver((list) => list.forEach((c) => { if (c.type === 'childList') c.addedNodes.forEach(turn); else turn(c.target); }))
-    .observe(document.body, { childList: true, subtree: true, characterData: true });
-}
+export const LANG = 'hi';
+export const SAY = {
+  combination: (n, rest) => `संयोजन ${n}, ${rest}`, typical: (u) => `सामान्य मान${u}`, options: (list) => `विकल्प: ${list.join(', ')}।`,
+  enter: (u) => `${u} में भरें`, degrees: 'डिग्री', percent: 'प्रतिशत', none: 'कोई इकाई नहीं', comma: ', ',
+  'more than': (n) => `${n} से अधिक`, 'at least': (n) => `${n} या अधिक`, 'less than': (n) => `${n} से कम`, 'at most': (n) => `${n} या कम`,
+  layer: (n) => `परत ${n}`, about: (what) => `जानकारी: ${what}`,
+};

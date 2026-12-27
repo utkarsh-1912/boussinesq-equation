@@ -1,0 +1,862 @@
+// English on the left, as it stands on the page.
+export const PAIRS = `
+Calculators|计算器
+Workspace|工作区
+Projects|项目
+Skip to content|跳到正文
+Methods and sources|方法与来源
+Terms|条款
+Privacy|隐私
+For study and preliminary checks. A qualified engineer should confirm any design with site data and the local code.|仅供学习和初步校核。任何设计都应由合格的工程师结合现场资料和当地规范确认。
+Geotechnical calculators|岩土工程计算器
+Stress, settlement, bearing, earth pressure and stability, each with its working and sources.|应力、沉降、承载力、土压力和稳定性，每项均附计算过程和来源。
+Find a calculator|查找计算器
+footing, clay, retaining wall|请用英文输入，例如 footing
+Section workspace|剖面工作区
+Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.|绘制地面、土层和水位，然后找出临界滑动面。支持 CAD 的 DXF 文件。
+Open workspace|打开工作区
+Common workflows|常用流程
+Your calculators|您的计算器
+Saved calculations|已保存的计算
+All projects and saved work|所有项目和已保存的内容
+Every method and source listed|查看全部方法和来源
+All calculators|全部计算器
+Stress under loads|荷载下的应力
+Soil and water|土与水
+Site and lab tests|现场与室内试验
+Foundations|基础
+Walls and slopes|挡墙与边坡
+Point load|点荷载
+Line load|线荷载
+Strip load|条形荷载
+Rectangular load|矩形荷载
+Circular load|圆形荷载
+Several loads together|多个荷载叠加
+Effective stress in layers|分层有效应力
+Weight and volume relations|重量与体积关系
+Permeability test|渗透试验
+Upward seepage and boiling|向上渗流与流土
+SPT correction|SPT 修正
+CPT interpretation|CPT 解释
+Liquefaction|液化
+Shear strength from lab tests|室内试验抗剪强度
+Soil classification|土的分类
+Bearing capacity|承载力
+Footing check to a design code|按设计规范校核基础
+Pile check to a design code|按设计规范校核桩
+Retaining wall check to a design code|按设计规范校核挡土墙
+Slope check to a design code|按设计规范校核边坡
+Footing size|基础尺寸
+Immediate settlement|瞬时沉降
+Consolidation settlement|固结沉降
+Settlement through layers|分层沉降
+Vertical drains|竖向排水体
+Single pile capacity|单桩承载力
+Pile group|群桩
+Lateral load on a pile|桩的水平荷载
+Rankine earth pressure|朗肯土压力
+Coulomb and earthquake pressure|库仑与地震土压力
+Retaining wall stability|挡土墙稳定性
+Long slope stability|长边坡稳定性
+Slip circle stability|滑弧稳定性
+Formula and assumptions|公式与假定
+Assumptions|假定
+Sources|来源
+How this was checked|校核方式
+Favourite|收藏
+Inputs|输入
+Results|结果
+Working|计算过程
+Metric|公制
+Imperial|英制
+Fill soil from a project|从项目填入土层参数
+Calculate|计算
+Use example|使用示例
+Clear|清空
+More options|更多选项
+Decimal places|小数位数
+Save|保存
+Print report|打印报告
+More actions|更多操作
+Compare with another case|与另一工况比较
+Copy link|复制链接
+Save CSV|保存 CSV
+Use this result|使用此结果
+Enlarge|放大
+Save image|保存图片
+Show values|显示数值
+Stop comparing|停止比较
+Kept|保留值
+Now|当前值
+Print|打印
+Project|项目
+Client|客户
+Calculation number|计算书编号
+Revision|版本
+Prepared by|编制
+Checked by|校核
+Date|日期
+Logo|徽标
+Remove logo|移除徽标
+Save this calculation|保存此计算
+No project|无项目
+Layer|土层
+Fill in|填入
+Remove|移除
+Delete|删除
+Rename|重命名
+Duplicate|复制一份
+New project|新建项目
+Save a backup|保存备份
+Open a backup|打开备份
+Calculations|计算
+Not in a project|未归入项目
+Add layer|添加土层
+Add load|添加荷载
+Units|单位
+Drawn to scale. Faint sizes are examples until you enter yours.|按比例绘制。浅色尺寸为示例，输入后即更新。
+Calculating|正在计算
+Loading|正在加载
+Check the highlighted value.|请检查突出显示的数值。
+Load|荷载
+Loads|荷载
+Your point|计算点
+Sample|试样
+Test readings|试验读数
+Site tests|现场试验
+Earthquake|地震
+Method|方法
+Footing|基础
+Soil|土
+Water|水
+Clay layer|黏土层
+Stresses|应力
+Time|时间
+Pile|桩
+Load and depth|荷载与深度
+Settlement|沉降
+Group|群桩
+Drains|排水体
+Sieve test|筛分试验
+Wall and load|挡墙与荷载
+Wall|挡墙
+Backfill|回填土
+Ground under the base|底板下的地基
+Slope|边坡
+Code and loads|规范与荷载
+Horizontal offset along x|x 方向水平距离
+Horizontal offset along y|y 方向水平距离
+Depth below the load|荷载以下深度
+Poisson’s ratio|泊松比
+Length of the line|线荷载长度
+Load per unit length|单位长度荷载
+Length|长度
+Width|宽度
+Radius|半径
+Shape|形状
+Pressure shape|压力分布
+Applied pressure|作用压力
+Distance from the centreline|距中心线的距离
+Distance from centre|距中心的距离
+Total load|总荷载
+Width or diameter|宽度或直径
+Soil layers, from the surface down|土层，自地表向下
+Thickness|厚度
+Unit weight above water|水位以上重度
+Unit weight below water|水位以下重度
+Depth to water table|地下水位深度
+Depth to check|计算深度
+Unit weight of water|水的重度
+Bulk unit weight|天然重度
+Water content|含水率
+Specific gravity of solids|土粒比重
+Void ratio|孔隙比
+Initial void ratio|初始孔隙比
+Loosest void ratio|最大孔隙比
+Densest void ratio|最小孔隙比
+Test|试验
+Sample length|试样长度
+Sample cross-section|试样截面积
+Water collected|收集水量
+Head difference|水头差
+Field blow count|实测击数
+Hammer energy|锤击能量
+Cone resistance|锥尖阻力
+Sleeve friction|侧壁摩阻力
+Total vertical stress|竖向总应力
+Effective vertical stress|竖向有效应力
+Depth|深度
+Peak ground acceleration|地面峰值加速度
+Earthquake magnitude|地震震级
+Normal stress|法向应力
+Cell pressure|围压
+Liquid limit|液限
+Plastic limit|塑限
+Method for the main result|主要结果采用的方法
+Footing shape|基础形状
+Founding depth|埋置深度
+Cohesion|黏聚力
+Friction angle|内摩擦角
+Factor of safety|安全系数
+Column load|柱荷载
+Soil modulus|土的模量
+Settlement limit|沉降限值
+Net pressure on the soil|作用于土的净压力
+Depth to hard layer|至硬层的深度
+Clay thickness|黏土厚度
+Compression index|压缩指数
+Recompression index|再压缩指数
+Preconsolidation pressure|先期固结压力
+Overconsolidation ratio|超固结比
+Coefficient of consolidation|固结系数
+Drainage|排水条件
+Design code|设计规范
+Permanent load|永久荷载
+Variable load|可变荷载
+Pattern|布置形式
+Drain spacing|排水体间距
+Pile section|桩截面
+Diameter or side|直径或边长
+Embedded length|入土长度
+Undrained strength|不排水强度
+Rows|排数
+Piles in each row|每排桩数
+Pile diameter|桩径
+Spacing, centre to centre|中心距
+Pile length|桩长
+Adhesion factor|黏着系数
+Ultimate load of one pile|单桩极限荷载
+Pile head|桩顶条件
+Wall height|墙高
+Soil unit weight|土的重度
+Surcharge behind the wall|墙后超载
+Wall friction angle|墙背摩擦角
+Total height, base to top|总高度，底至顶
+Base width|底板宽度
+Toe length|墙趾长度
+Stem thickness|立壁厚度
+Base thickness|底板厚度
+Backfill unit weight|回填土重度
+Backfill friction angle|回填土内摩擦角
+Friction angle under the base|底板下摩擦角
+Allowable ground pressure|地基容许压力
+Concrete unit weight|混凝土重度
+Slope angle|坡角
+Slope height|坡高
+Effective cohesion|有效黏聚力
+Effective friction angle|有效内摩擦角
+Pore pressure ratio|孔隙水压力比
+Sand|砂土
+Clay|黏土
+Rectangle|矩形
+Circle|圆形
+Point|点
+Strip|条形
+Square|方形
+Round|圆形
+Driven|打入桩
+Bored|钻孔桩
+Top and bottom|上下双面
+One side only|仅单面
+Vertical stress increase|竖向应力增量
+Vertical stress increase (Boussinesq)|竖向应力增量（Boussinesq）
+Vertical stress increase (Westergaard)|竖向应力增量（Westergaard）
+Shear stress|剪应力
+Pore water pressure|孔隙水压力
+Porosity|孔隙率
+Degree of saturation|饱和度
+Dry unit weight|干重度
+Saturated unit weight|饱和重度
+Submerged unit weight|浮重度
+Lowest factor of safety|最小安全系数
+Allowable load|容许荷载
+Allowable group load|群桩容许荷载
+Ultimate group load|群桩极限荷载
+Allowable horizontal load|水平容许荷载
+Ultimate horizontal load|水平极限荷载
+Ultimate capacity|极限承载力
+Shaft resistance|桩侧阻力
+Base resistance|桩端阻力
+Group efficiency|群桩效率
+Governed by|控制工况
+Final settlement|最终沉降
+Settlement at the given time|给定时间的沉降
+Smallest width|最小宽度
+Share of resistance used|抗力利用率
+Design load|设计荷载
+Design resistance|设计抗力
+Safe load|安全荷载
+Active thrust|主动土压力合力
+Passive thrust|被动土压力合力
+Factor of safety against sliding|抗滑安全系数
+Factor of safety against overturning|抗倾覆安全系数
+Highest ground pressure|最大地基压力
+Lowest ground pressure|最小地基压力
+Eccentricity|偏心距
+Pressure bulb|压力泡
+Stress with depth|应力随深度变化
+Critical slip circle|临界滑弧
+New|新建
+Open or import|打开或导入
+Save file|保存文件
+Export DXF|导出 DXF
+Example|示例
+Help|帮助
+Select|选择
+Ground|地面
+Cut|开挖
+Fill|填土
+Anchor|锚杆
+Measure|测量
+Boreholes|钻孔
+Lines|线条
+Soils|土层参数
+Walls|结构
+Stability|稳定性
+Movement|位移
+Command|命令
+Snap|捕捉
+Undo|撤销
+Redo|重做
+Finish line|完成线条
+Add stage|添加阶段
+Draw a ground section|绘制地质剖面
+Draw the ground|绘制地面
+Import boreholes|导入钻孔
+Open an example|打开示例
+Calculate every stage|计算所有阶段
+Calculate settlement|计算沉降
+Find how it fails|查找破坏方式
+Work out the movement|计算位移
+Movement starting from|位移起始阶段
+This stage, without its loads|本阶段，不含荷载
+Required factor of safety|要求的安全系数
+Depth of tension crack|张拉裂缝深度
+Level of a hard base|硬底面标高
+Add soil|添加土
+Stiffness|刚度
+Permeability|渗透系数
+Close|关闭
+Account|账户
+Sign in|登录
+Sign out|退出登录
+Create an account|创建账户
+I have an account|我已有账户
+Forgot password|忘记密码
+Back to sign in|返回登录
+User name|用户名
+Password|密码
+New password|新密码
+Current password|当前密码
+Change password|修改密码
+Set a new password|设置新密码
+Recovery code|恢复码
+Write down your recovery code|请记下您的恢复码
+Copy code|复制恢复码
+I have saved the code somewhere safe|我已将恢复码保存在安全的地方
+Go to projects|前往项目
+Delete account|删除账户
+Download my data|下载我的数据
+At least 10 characters. A few unrelated words work well.|至少 10 个字符。几个互不相关的词效果较好。
+At least 10 characters.|至少 10 个字符。
+Signs you out everywhere else.|您在其他所有设备上都会退出登录。
+People you share a project with will see it. It does not have to be your real name.|与您共享项目的人会看到它，不必是真实姓名。
+If you forget your password, this code is the only way back in, because the app holds no email address for you. It is shown once.|如果忘记密码，此恢复码是唯一的找回方式，因为本应用不保存您的电子邮箱。它只显示一次。
+This deletes your account and every project you own, for everyone it is shared with. It cannot be undone. Copies in this browser stay.|这会删除您的账户以及您拥有的每个项目，所有共享者都将失去访问权限。此操作无法撤销。此浏览器中的副本会保留。
+Keep projects in an account to open them on any computer and share them with your team. The calculators work without one.|将项目保存在账户中，即可在任何电脑上打开并与团队共享。不注册也可以使用计算器。
+Keep in my account|保存到我的账户
+In your account|在您的账户中
+Shared, you can look|已共享，仅可查看
+People|成员
+Owner|所有者
+Can change|可修改
+Can look|可查看
+Invite to change|邀请修改
+Invite to look|邀请查看
+End open invitations|终止未使用的邀请
+Invitation link|邀请链接
+Stop sharing|停止共享
+Leave|离开
+Up to date|已是最新
+Offline. Changes will be sent later.|离线。更改将稍后发送。
+You joined the project.|您已加入该项目。
+Keep a site’s soil layers and its calculations together. Enter the soil once, then fill any calculator from it.|将场地的土层和计算放在一起。土层只需输入一次，即可填入任何计算器。
+Find a project or calculation|查找项目或计算
+Project name|项目名称
+From the ground down. Fill in what you know and leave the rest blank.|自地表向下。填写已知的内容，其余留空。
+None yet. Save one from any calculator and choose this project.|暂无。在任一计算器中保存并选择此项目即可。
+Optional|可选
+Could not reach the server. Check your connection, then change any value to try again.|无法连接服务器。请检查网络，然后更改任一数值重试。
+The server took too long to answer. Press Calculate to try again.|服务器响应超时。请按“计算”重试。
+Link copied|链接已复制
+Saved|已保存
+Shallow footing|浅基础
+Metric and imperial units · 0 to 30 decimal places ·|公制和英制单位 · 0 至 30 位小数 ·
+. You can leave this blank.|。可留空。
+Stress at any point below a single concentrated load, by Boussinesq and Westergaard.|单个集中荷载下任一点的应力，采用 Boussinesq 和 Westergaard 解。
+Stress below a load spread along a line, either very long or of a set length.|线荷载下的应力，可为无限长或有限长度。
+Stress below a long wall footing or embankment, with uniform or triangular pressure.|长条形墙基或路堤下的应力，压力为均布或三角形分布。
+Stress at any point below a rectangular footing or raft, inside or outside it.|矩形基础或筏板下任一点的应力，可在其范围内或范围外。
+Stress below a tank or circular footing, at the centre, the edge or beyond.|储罐或圆形基础下的应力，可为中心、边缘或范围外。
+Combined stress at one point from up to 20 footings placed on a plan.|平面上最多 20 个基础在一点产生的叠加应力。
+Total stress, pore pressure and effective stress down a layered profile.|分层土中的总应力、孔隙水压力和有效应力。
+Void ratio, porosity, saturation and unit weights from three laboratory values.|由三个室内指标求孔隙比、孔隙率、饱和度和重度。
+Hydraulic conductivity from a constant-head or falling-head laboratory test.|由常水头或变水头室内试验求渗透系数。
+Safety against a quick condition where water flows up through soil.|水在土中向上流动时抗流土的安全性。
+Corrected blow counts, and estimates of friction angle, density, strength and stiffness.|修正击数，并估算内摩擦角、密实度、强度和刚度。
+Soil type, friction angle or undrained strength from one cone penetration reading.|由一次静力触探读数判断土类、内摩擦角或不排水强度。
+Safety of saturated sand against liquefaction in an earthquake, at each SPT depth.|各 SPT 深度处饱和砂土在地震中的抗液化安全性。
+Cohesion and friction angle from direct shear or triaxial tests, by the Mohr-Coulomb line.|由直剪或三轴试验按 Mohr-Coulomb 线求黏聚力和内摩擦角。
+Group symbol from a sieve test and plasticity limits, by the Unified (USCS) and Indian (IS 1498) systems.|由筛分试验和界限含水率按统一分类法（USCS）和印度标准（IS 1498）确定土类代号。
+Ultimate and allowable pressure for a shallow footing, by four methods side by side.|浅基础的极限和容许压力，四种方法并列。
+Bearing check of a pad footing with the factors of Eurocode 7, IS 6403 or AASHTO LRFD.|按 Eurocode 7、IS 6403 或 AASHTO LRFD 的系数校核独立基础承载力。
+Smallest square footing that carries a column load within both strength and settlement limits.|同时满足强度和沉降要求的最小方形柱基。
+Elastic settlement of a rectangular or circular footing, on deep or shallow soil.|矩形或圆形基础在深厚或浅薄土层上的弹性沉降。
+Settlement of one clay layer when you know the added stress, and how it grows with time.|已知附加应力时单层黏土的沉降及其随时间的发展。
+Settlement of several clay layers under a footing. The added stress in each is worked out for you.|基础下多层黏土的沉降，各层附加应力自动计算。
+How much faster clay settles with wick drains, for a given spacing.|给定间距的塑料排水带能使黏土沉降加快多少。
+Shaft and base resistance of one pile through layers of clay and sand.|单桩穿过黏土和砂土层时的侧阻力和端阻力。
+Downward load on one pile with the factors of Eurocode 7, IS 2911 or AASHTO LRFD.|按 Eurocode 7、IS 2911 或 AASHTO LRFD 的系数校核单桩竖向荷载。
+Capacity of a rectangular pile group in clay or sand, including block failure in clay.|黏土或砂土中矩形群桩的承载力，含黏土中的整体破坏。
+Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|均质黏土或砂土中单桩的水平承载力，采用 Broms 法。
+Pressure on a smooth, upright wall with level backfill, including water and surcharge.|光滑直立墙、水平填土的土压力，含水压力和超载。
+Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|粗糙或倾斜墙背、倾斜填土或地震时的土压力。
+Sliding, overturning and ground pressure for a cantilever wall with level backfill.|水平填土悬臂式挡土墙的抗滑、抗倾覆和地基压力。
+Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|按 Eurocode 7、印度标准或 AASHTO LRFD 的系数校核悬臂式挡土墙的抗滑、抗倾覆和承载力。
+Safety of a long, even slope against shallow sliding, with seepage.|均匀长边坡浅层滑动的安全性，含渗流。
+Safety of a slope of limited height, with a search for the critical slip circle.|有限高度边坡的安全性，自动搜索临界滑弧。
+Critical slip circle of a slope with the factors of Eurocode 7, Indian practice or AASHTO LRFD.|按 Eurocode 7、印度惯例或 AASHTO LRFD 的系数求边坡临界滑弧。
+Radial stress|径向应力
+Tangential stress|切向应力
+Very long|无限长
+Set length|有限长度
+Distance across from the line|至线荷载的垂直距离
+Distance along from mid-length|距中点沿线的距离
+Even|均布
+Rising from zero|由零递增
+Share of applied pressure|占作用压力的比例
+Width, along x|宽度，沿 x
+Length, along y|长度，沿 y
+Distance from centre along x|距中心沿 x 的距离
+Distance from centre along y|距中心沿 y 的距离
+2:1 estimate, average at this depth|2:1 估算，该深度平均值
+At the centre, same depth|中心处，同一深度
+Under the edge, same depth|边缘下，同一深度
+Centre x|中心 x
+Centre y|中心 y
+Your point, x|计算点 x
+Your point, y|计算点 y
+Combined vertical stress increase|叠加竖向应力增量
+Wide surcharge at the surface|地表大面积超载
+Constant head|常水头
+Falling head|变水头
+Standpipe cross-section|测压管截面积
+Head at start|起始水头
+Head at end|终了水头
+Hydraulic conductivity|渗透系数
+Typical soil at this value|该数值对应的典型土类
+Head lost over the soil|土中水头损失
+Flow length through the soil|土中渗流长度
+Critical gradient|临界水力梯度
+Gradient in the soil|土中水力梯度
+Head that would cause boiling|引起流土的水头
+Seepage force per unit volume|单位体积渗流力
+Effective vertical stress at the test|试验处竖向有效应力
+Borehole factor|钻孔修正系数
+Rod length factor|杆长修正系数
+Sampler factor|取样器修正系数
+Corrected blow count|修正击数
+Before stress correction|应力修正前
+Friction angle, estimate|内摩擦角，估算
+Relative density, estimate|相对密实度，估算
+Soil modulus, estimate|土的模量，估算
+Undrained strength, estimate|不排水强度，估算
+Pore pressure behind the cone|锥后孔隙水压力
+Cone area ratio|锥头面积比
+Cone factor for clay|黏土锥头系数
+Soil behaviour index|土类指数
+Soil behaviour|土的类型
+SPT readings, from the top down|SPT 读数，自上而下
+Blow count N₆₀|击数 N₆₀
+Fines|细粒含量
+At depth|所在深度
+Reading 1|读数 1
+Reading 2|读数 2
+Reading 3|读数 3
+Reading 4|读数 4
+Direct shear|直剪
+Triaxial|三轴
+Direct shear tests|直剪试验
+Shear stress at failure|破坏时剪应力
+Triaxial tests|三轴试验
+Deviator stress at failure|破坏时偏应力
+Pore pressure at failure|破坏时孔隙水压力
+Fit of the line, where 1 is perfect|拟合优度，1 为完全吻合
+Sieve results|筛分结果
+Opening|孔径
+Passing|通过率
+Unified group|统一分类代号
+Name|名称
+Indian Standard group|印度标准代号
+Gravel|砾石
+Fines, silt and clay|细粒，粉土和黏土
+Uniformity coefficient|不均匀系数
+Curvature coefficient|曲率系数
+Plasticity limits, if the soil is plastic|界限含水率（塑性土）
+Load eccentricity across the width|沿宽度的荷载偏心距
+Allowable pressure (Vesic)|容许压力（Vesic）
+Ultimate pressure, Vesic|极限压力，Vesic
+Ultimate pressure, Hansen|极限压力，Hansen
+Ultimate pressure, Meyerhof|极限压力，Meyerhof
+Ultimate pressure, Terzaghi|极限压力，Terzaghi
+Allowable pressure (Hansen)|容许压力（Hansen）
+Allowable pressure (Meyerhof)|容许压力（Meyerhof）
+Allowable pressure (Terzaghi)|容许压力（Terzaghi）
+Allowable load per unit length|单位长度容许荷载
+Eurocode 7, Design Approach 1|Eurocode 7，设计方法 1
+Eurocode 7, Design Approach 2|Eurocode 7，设计方法 2
+Eurocode 7, Design Approach 3|Eurocode 7，设计方法 3
+Indian Standard IS 6403|印度标准 IS 6403
+Decided by|决定因素
+Width rounded up to 50 mm|宽度，向上取整至 50 mm
+Pressure at the rounded width|取整宽度下的压力
+Settlement at the rounded width|取整宽度下的沉降
+Settlement at the centre, flexible|中心沉降，柔性
+Settlement at a corner, flexible|角点沉降，柔性
+Settlement of a rigid footing|刚性基础沉降
+Settlement at the edge, flexible|边缘沉降，柔性
+Average settlement, flexible|平均沉降，柔性
+Effective stress now, mid-layer|当前有效应力，层中
+Added stress, mid-layer|附加应力，层中
+Time since loading|加载后的时间
+Average consolidation at the given time|给定时间的平均固结度
+Time to 50%|达到 50% 的时间
+Time to 90%|达到 90% 的时间
+Added load on the footing|基础上的附加荷载
+Footing width|基础宽度
+Footing length|基础长度
+Total settlement under the centre|中心下总沉降
+Triangles|三角形
+Squares|正方形
+Drain width|排水带宽度
+Drain thickness|排水带厚度
+Drainage at the clay faces|黏土上下面的排水条件
+Vertical coefficient of consolidation|竖向固结系数
+Horizontal coefficient of consolidation|水平固结系数
+Smear zone size, in drain diameters|涂抹区尺寸，以排水体直径计
+Permeability of clay over smeared clay|原状黏土与涂抹黏土的渗透系数比
+Consolidation at the given time|给定时间的固结度
+Without drains, at the same time|无排水体，同一时间
+Time to 90% with drains|有排水体达到 90% 的时间
+Time to 90% without drains|无排水体达到 90% 的时间
+Disturbance from installing|施工扰动
+Share carried by the base|桩端承担的比例
+Indian Standards|印度标准
+How the pile is made|成桩方式
+Model factor|模型系数
+Average strength along the pile|沿桩长平均强度
+Strength at the base|桩端处强度
+How the piles are made|成桩方式
+Ultimate, separate piles|极限值，各桩单独
+Ultimate, one block|极限值，整体
+Free to turn|自由转动
+Fixed in a cap|承台固定
+Height of the load above ground|荷载距地面高度
+Yield moment of the pile|桩的屈服弯矩
+Effective unit weight|有效重度
+How it fails|破坏方式
+Active thrust, soil and water|主动合力，土和水
+Height of that thrust above the base|该合力距底部高度
+Overturning moment about the base|对底部的倾覆力矩
+Active thrust, soil only|主动合力，仅土
+Water thrust|水压力合力
+At-rest thrust, soil only|静止合力，仅土
+Passive thrust, soil only|被动合力，仅土
+Wall back slope from vertical|墙背与竖直面的夹角
+Backfill slope|填土坡角
+Horizontal seismic coefficient|水平地震系数
+Vertical seismic coefficient|竖向地震系数
+Height of the thrust above the base|合力距底部高度
+Horizontal part of the thrust|合力的水平分量
+Unit weight of the ground|地基土重度
+Cohesion of the ground|地基土黏聚力
+Friction angle of the ground|地基土内摩擦角
+Soil cover over the underside, in front|墙前底面以上覆土深度
+Factor of safety on bearing|承载力安全系数
+Sliding, share of resistance used|抗滑，抗力利用率
+Overturning, share of resistance used|抗倾覆，抗力利用率
+Bearing, share of resistance used|承载力，抗力利用率
+Vertical depth to the slip surface|至滑动面的竖向深度
+Water height above the slip surface|滑动面以上水位高度
+If the slope were dry|若边坡干燥
+If water reached the surface|若水位到达地表
+Load on the ground behind the crest|坡顶后方地面荷载
+Depth from the toe to a hard layer|坡脚至硬层的深度
+Circle radius|滑弧半径
+Centre, across from the toe|圆心，距坡脚水平距离
+Centre, above the toe|圆心，高于坡脚
+Deepest point below the toe|低于坡脚的最深点
+Factor of safety found|求得的安全系数
+Factor of safety needed|要求的安全系数
+House column|住宅柱
+Office column|办公楼柱
+Clay, drained|黏土，排水
+Clay, undrained|黏土，不排水
+Brick partition|砖隔墙
+Load-bearing wall|承重墙
+Light house|轻型住宅
+Multi-storey footing|多层建筑基础
+Full 10 m water tank|10 m 满水储罐
+Loose sand|松砂
+Dense sand|密砂
+Soft clay|软黏土
+Stiff clay|硬黏土
+Light traffic|轻型交通
+Heavy traffic|重型交通
+1 m of fill|1 m 填土
+Silt|粉土
+Clean sand|纯净砂
+Medium dense sand|中密砂
+Donut hammer|环形锤
+Safety hammer|安全锤
+Automatic hammer|自动锤
+Most soils|多数土类
+Most cones|多数锥头
+Most clays|多数黏土
+Silty sand|粉砂
+Low seismic area|低地震区
+Moderate|中等
+High|高
+Common test stages|常用试验级别
+Low plasticity clay|低塑性黏土
+High plasticity clay|高塑性黏土
+House strip footing|住宅条形基础
+Column footing|柱基
+Common range|常用范围
+Firm clay|中硬黏土
+Very stiff clay|坚硬黏土
+Temporary works|临时工程
+Permanent footings|永久基础
+Footings on sand|砂土上的基础
+Footings on clay|黏土上的基础
+Medium clay|中等黏土
+Soft or organic clay|软黏土或有机黏土
+Silty clay|粉质黏土
+Normally consolidated|正常固结
+Lightly overconsolidated|轻度超固结
+Wick drains|塑料排水带
+Most wick drains|多数塑料排水带
+Most sites|多数场地
+Layered or sensitive clay|层状或灵敏黏土
+Precast driven pile|预制打入桩
+Bored pile|钻孔桩
+With load tests|有载荷试验
+Without load tests|无载荷试验
+Above water|水位以上
+Below water|水位以下
+Footpath|人行道
+Road traffic|道路交通
+Smooth concrete or steel|光滑混凝土或钢
+Rough concrete|粗糙混凝土
+Sand or gravel|砂或砾石
+Silt or clay|粉土或黏土
+Shallow slides|浅层滑动
+Dry|干燥
+Some seepage|少量渗流
+Water near the surface|水位接近地表
+Lasting slope|永久边坡
+Short-lived slope|临时边坡
+The total downward force. A column load acts as a point load once you are deeper than about three footing widths.|向下的总力。深度超过约三倍基础宽度后，柱荷载可视为点荷载。
+Horizontal distance from the load to your point, in the x direction. Enter 0 for directly below the load.|荷载到计算点沿 x 方向的水平距离。正下方填 0。
+Horizontal distance from the load to your point, in the y direction. Enter 0 if you only need one offset.|荷载到计算点沿 y 方向的水平距离。只需一个偏移量时填 0。
+Vertical distance from the level where the load acts down to the point you are checking. Elastic theory gives no answer at the surface itself, so it must be more than 0.|从荷载作用面到计算点的竖向距离。弹性理论在表面处无解，因此必须大于 0。
+How much the soil widens as it is squeezed. It changes the Westergaard, radial and tangential results, but not the main Boussinesq stress.|土受压时向侧向膨胀的程度。它影响 Westergaard、径向和切向结果，不影响主要的 Boussinesq 应力。
+Choose “Very long” when the line runs well beyond your point in both directions, such as a wall. Choose “Set length” to include the ends.|线荷载在两端都远超计算点时（如墙），选“无限长”。需计入端部影响时选“有限长度”。
+Load carried by each unit length of the line.|线荷载每单位长度承担的荷载。
+Total length of the loaded line, end to end.|受荷线段两端之间的总长度。
+Horizontal distance from the line to your point, at right angles to it. Enter 0 for directly below the line.|从线荷载到计算点的垂直水平距离。正下方填 0。
+Distance along the line from its middle to your point. Enter 0 for mid-length.|从线荷载中点到计算点沿线的距离。中点处填 0。
+Choose “Even” for a wall footing. Choose “Rising from zero” for the sloping side of an embankment.|墙基选“均布”。路堤的斜坡部分选“由零递增”。
+Load divided by the area it acts on, at the level where it meets the soil. For rising pressure, enter the value at the high edge.|荷载除以其作用面积，取与土接触面处的值。递增压力填高侧边缘的值。
+Width of the loaded strip, measured across it.|受荷条带的横向宽度。
+Distance across from the middle of the strip to your point. Enter 0 for the middle. Rising pressure increases towards positive x.|从条带中线到计算点的横向距离。中线处填 0。递增压力沿 x 正向增大。
+Load divided by the area it acts on, at the level where it meets the soil.|荷载除以其作用面积，取与土接触面处的值。
+Side of the loaded area along the x direction.|受荷面积沿 x 方向的边长。
+Side of the loaded area along the y direction.|受荷面积沿 y 方向的边长。
+Distance from the middle of the rectangle to your point, along the width. Enter 0 for the centre, or half the width for the edge.|从矩形中心到计算点沿宽度方向的距离。中心填 0，边缘填宽度的一半。
+Distance from the middle of the rectangle to your point, along the length. Enter 0 for the centre, or half the length for the edge.|从矩形中心到计算点沿长度方向的距离。中心填 0，边缘填长度的一半。
+How much the soil widens as it is squeezed. It changes the Westergaard result only.|土受压时向侧向膨胀的程度。它只影响 Westergaard 结果。
+Radius of the loaded circle: half its diameter.|受荷圆的半径，即直径的一半。
+Horizontal distance from the middle of the circle to your point. Enter 0 for the centre, or the radius for the edge.|从圆心到计算点的水平距离。中心填 0，边缘填半径。
+Shape of this footing seen from above. Use “Point” for small footings that are far away compared with their size.|该基础的平面形状。距离远大于自身尺寸的小基础可选“点”。
+Total downward force on this footing, not the pressure. The app divides it by the area.|该基础向下的总力，不是压力。程序会除以面积。
+Position of the middle of this footing. Use one origin for all loads, such as a building corner.|该基础中心的位置。所有荷载使用同一原点，例如建筑物的一角。
+Side along x for a rectangle, or the diameter of a circle.|矩形沿 x 的边长，或圆的直径。
+Side of the rectangle along y.|矩形沿 y 的边长。
+Position of the point you are checking, from the same origin as the loads.|计算点的位置，与荷载使用同一原点。
+Thickness of this layer, measured vertically. The first layer starts at the ground surface.|该层的竖向厚度。第一层从地表开始。
+Weight of the soil per unit volume above the water table, including its natural moisture. Taken from laboratory density tests.|地下水位以上土的单位体积重量，含天然水分。取自室内密度试验。
+Weight of the soil per unit volume when all its voids are full of water. Enter the full saturated value; the app subtracts the water.|孔隙全部充满水时土的单位体积重量。请填完整的饱和值，程序会扣除水的重量。
+Vertical distance from the ground surface down to standing water in a borehole or piezometer. Enter 0 if water is at the surface, or a large depth if there is none.|从地表到钻孔或测压管中稳定水位的竖向距离。水位在地表填 0，无水则填一个很大的深度。
+Weight of water per unit volume. The standard fresh-water value is filled in. Sea water is about 10.05 kN/m³.|单位体积水的重量。已填入淡水标准值。海水约为 10.05 kN/m³。
+Even load over a wide area of the surface, such as fill or traffic. Enter 0 if there is none.|地表大面积的均布荷载，如填土或交通。没有则填 0。
+Depth below the ground surface where you want the stress. It cannot be deeper than the layers you describe.|需要求应力的地表以下深度。不能超过所描述土层的总深度。
+Total weight of the sample divided by its total volume, as it came out of the ground.|试样出土时的总重量除以总体积。
+Weight of water divided by the weight of dry solids, from oven drying.|烘干法测得的水重除以干土粒重。
+How many times heavier the soil grains are than water.|土粒的重量是同体积水的多少倍。
+Void ratio in the loosest state, from a laboratory test. Leave both limits blank if you do not need relative density.|最松状态的孔隙比，由室内试验得到。不需要相对密实度时两个限值都留空。
+Void ratio in the densest state, from a laboratory test. Leave both limits blank if you do not need relative density.|最密状态的孔隙比，由室内试验得到。不需要相对密实度时两个限值都留空。
+Constant head suits sand and gravel. Falling head suits silt and clay, where little water flows.|常水头适用于砂和砾石。变水头适用于渗水很少的粉土和黏土。
+Length of the sample in the direction of flow.|试样沿水流方向的长度。
+Area of the sample at right angles to the flow.|垂直于水流方向的试样面积。
+Constant head: time spent collecting water. Falling head: time for the level to drop from start to end.|常水头：收集水所用时间。变水头：水位从起始降到终了的时间。
+Volume of water collected during the test.|试验期间收集的水的体积。
+Difference between the water levels on either side of the sample. It stays the same during the test.|试样两侧水位之差，试验过程中保持不变。
+Inside area of the thin tube that feeds the sample.|向试样供水的细管的内截面积。
+Water level in the tube above the outlet at the start.|起始时管内水位高出出水口的高度。
+Water level in the tube above the outlet at the end. It must be lower than at the start.|终了时管内水位高出出水口的高度，必须低于起始值。
+Volume of voids divided by volume of solids.|孔隙体积除以土粒体积。
+Drop in water level that drives flow up through the soil, such as the level difference across a sheet pile wall or cofferdam.|驱使水向上流过土体的水位差，如板桩墙或围堰两侧的水位差。
+Distance the water travels up through the soil.|水在土中向上流动的距离。
+Sand gives friction angle, density and stiffness. Clay gives undrained strength.|砂土给出内摩擦角、密实度和刚度。黏土给出不排水强度。
+Blows for the last 300 mm (1 ft) of the test, as written on the borehole log.|试验最后 300 mm（1 ft）的击数，按钻孔记录填写。
+Effective vertical stress at the depth of the test. The “Effective stress in layers” calculator gives this.|试验深度处的竖向有效应力，可由“分层有效应力”计算器得到。
+Share of the theoretical hammer energy that reaches the rods. Use the measured value if you have it.|传到钻杆的锤击能量占理论值的比例。有实测值时请用实测值。
+Correction for borehole size. Use 1.0 for 65 to 115 mm, 1.05 for 150 mm and 1.15 for 200 mm.|钻孔直径修正。65 至 115 mm 取 1.0，150 mm 取 1.05，200 mm 取 1.15。
+Correction for rod length. Use 0.75 for 3 to 4 m, 0.85 for 4 to 6 m, 0.95 for 6 to 10 m and 1.0 for longer rods.|杆长修正。3 至 4 m 取 0.75，4 至 6 m 取 0.85，6 至 10 m 取 0.95，更长取 1.0。
+Correction for the sampler. Use 1.0 for a standard sampler, or 1.1 to 1.3 for one used without its liner.|取样器修正。标准取样器取 1.0，不带衬管时取 1.1 至 1.3。
+Force on the cone tip divided by its area, from the CPT log.|锥尖所受的力除以其面积，取自 CPT 记录。
+Friction on the sleeve behind the cone, from the CPT log.|锥头后方套筒上的摩阻力，取自 CPT 记录。
+Total vertical stress at the test depth, including water.|试验深度处的竖向总应力，含水压力。
+Effective vertical stress at the test depth. The “Effective stress in layers” calculator gives both stresses.|试验深度处的竖向有效应力。“分层有效应力”计算器可给出这两种应力。
+Pore pressure measured just behind the cone. In sand it is close to still water pressure. It can be negative in stiff clay.|紧靠锥头后方测得的孔隙水压力。砂土中接近静水压力，硬黏土中可能为负值。
+Net area ratio of the cone, from its calibration sheet.|锥头的净面积比，取自标定证书。
+Converts cone resistance to undrained strength. Match it to laboratory or vane tests where you can.|将锥尖阻力换算为不排水强度。有条件时应与室内或十字板试验对比确定。
+Depth of this SPT reading below the ground surface. The method applies down to 23 m.|该 SPT 读数在地表以下的深度。本方法适用至 23 m。
+Blow count corrected to 60% energy, before any stress correction. The “SPT correction” calculator gives this.|修正到 60% 能量、未做应力修正的击数，可由“SPT 修正”计算器得到。
+Share of the soil finer than 0.075 mm, from a sieve test.|小于 0.075 mm 的土所占比例，由筛分试验得到。
+Peak ground acceleration at the surface as a share of gravity, from a seismic hazard map or study.|地表峰值加速度与重力加速度之比，取自地震危险性图或专项研究。
+Moment magnitude of the design earthquake.|设计地震的矩震级。
+Direct shear pushes a boxed sample along a flat plane. Triaxial squeezes a cylinder of soil inside a pressurised cell.|直剪使盒中试样沿一平面剪切。三轴在压力室内压缩圆柱形土样。
+Vertical load on the sample divided by its area. Test over the range of stress expected on site.|试样上的竖向荷载除以其面积。试验应覆盖现场预期的应力范围。
+Highest shear stress reached in this test, or the steady value at large movement if you want the residual strength.|该试验达到的最大剪应力；需要残余强度时取大位移下的稳定值。
+Water pressure around the sample, called σ₃.|试样周围的水压力，记作 σ₃。
+Extra vertical stress at failure, called σ₁ − σ₃.|破坏时附加的竖向应力，即 σ₁ − σ₃。
+Pore pressure inside the sample at failure, for undrained tests that measure it. Leave it blank for drained tests and quick undrained tests.|破坏时试样内的孔隙水压力，用于有量测的不排水试验。排水试验和快速不排水试验留空。
+Size of the sieve opening. Include one that everything passes, and the 0.075 mm sieve. The 4.75 mm sieve separates gravel from sand. You can add hydrometer sizes below 0.075 mm.|筛孔尺寸。应包括一个全部通过的筛和 0.075 mm 筛。4.75 mm 筛区分砾石与砂。可添加小于 0.075 mm 的密度计粒径。
+Share of the whole sample, by weight, that passes this opening.|通过该筛孔的土重占整个试样的比例。
+Water content where the soil starts to flow, from the Atterberg limits test. Leave both limits blank for soil that is not plastic.|土开始流动时的含水率，由界限含水率试验得到。非塑性土两个限值都留空。
+Water content where a 3 mm thread of soil starts to crumble.|直径 3 mm 的土条开始断裂时的含水率。
+Sets which method gives the main result. All four are listed for comparison. Vesic is widely used in practice; Terzaghi is the classic, simpler method.|确定主要结果采用哪种方法。四种方法都会列出供比较。Vesic 在实践中应用广泛；Terzaghi 是经典且较简单的方法。
+Shape of the footing seen from above. Use “Strip” when the length is more than about 10 times the width.|基础的平面形状。长度超过宽度约 10 倍时选“条形”。
+The shorter side of the footing, or the diameter of a round one.|基础的短边，或圆形基础的直径。
+The longer side of the footing.|基础的长边。
+How far the load acts from the middle of the footing, across the width. It equals moment divided by vertical load. Enter 0 for a central load.|荷载沿宽度方向偏离基础中心的距离，等于弯矩除以竖向荷载。中心荷载填 0。
+Depth from the lowest nearby ground surface to the underside of the footing.|从附近最低地面到基础底面的深度。
+Strength of the soil that does not depend on pressure. Clean sand has none, so enter 0. For quick loading on clay, enter the undrained strength and use a friction angle of 0.|土中与压力无关的强度。纯净砂没有，填 0。黏土快速加载时填不排水强度，内摩擦角取 0。
+Angle of shearing resistance, from triaxial or shear box tests, or estimated from site tests such as SPT and CPT.|抗剪角，由三轴或直剪试验得到，或由 SPT、CPT 等现场试验估算。
+How many times stronger the ground must be than the load on it. 3 is common for shallow footings.|地基强度应为其所受荷载的多少倍。浅基础常用 3。
+Each code has its own factors. In Eurocode 7 your country’s National Annex says which Design Approach to use.|各规范有各自的系数。Eurocode 7 采用哪种设计方法由所在国的国家附录规定。
+Load that is always there, unfactored: the structure, the footing and the soil on it.|始终存在的荷载，未乘系数：结构、基础及其上覆土。
+Load that comes and goes, unfactored: people, stored goods, traffic or snow.|可变的荷载，未乘系数：人群、堆货、交通或雪。
+Shorter side of the footing.|基础的短边。
+Longer side of the footing.|基础的长边。
+Depth from the lower ground level beside the footing to its underside.|从基础旁较低地面到其底面的深度。
+Characteristic cohesion, before any factor. For quick loading on clay, enter the undrained strength and a friction angle of 0.|未除系数的特征黏聚力。黏土快速加载时填不排水强度，内摩擦角取 0。
+Factor on the net failure pressure.|净破坏压力的安全系数。
+Vertical working load from the column, without safety factors.|柱传来的竖向使用荷载，不含安全系数。
+Stiffness of the soil. Settlement depends on it directly, so it is worth measuring or estimating with care.|土的刚度。沉降直接取决于它，应认真测定或估算。
+How much the soil widens as it is squeezed.|土受压时向侧向膨胀的程度。
+Most settlement the structure can accept.|结构能接受的最大沉降。
+Shape of the footing seen from above.|基础的平面形状。
+Footing pressure minus the weight of soil dug out to make room for it. This extra pressure is what causes settlement.|基底压力减去为其开挖的土重。引起沉降的正是这部分附加压力。
+Distance from the footing down to rock or very stiff soil. Leave blank if the soil is deep.|从基底到岩石或很硬土层的距离。土层很深时留空。
+Full thickness of the clay layer that is being squeezed.|受压黏土层的全部厚度。
+Void ratio of the clay before loading.|加载前黏土的孔隙比。
+Slope of the steep part of the oedometer curve, per tenfold rise in stress.|固结试验曲线陡段的斜率，按应力每增大十倍计。
+Slope of the oedometer curve on unloading and reloading. Often one fifth to one tenth of the compression index.|固结试验曲线卸载再加载段的斜率，通常为压缩指数的五分之一至十分之一。
+Effective vertical stress at the middle of the clay before the new load. The “Effective stress in layers” calculator gives this.|新荷载施加前黏土层中部的竖向有效应力，可由“分层有效应力”计算器得到。
+Largest effective stress the clay has carried in the past, from the oedometer curve. For clay never loaded more than now, enter the same value as the stress now.|黏土历史上承受过的最大有效应力，由固结试验曲线得到。从未承受过更大荷载时，填当前应力。
+Extra vertical stress at the middle of the clay from the new load. The “Stress under loads” calculators give this.|新荷载在黏土层中部产生的附加竖向应力，可由“荷载下的应力”各计算器得到。
+How quickly the clay drains and settles, from the oedometer test.|黏土排水和沉降的快慢，由固结试验得到。
+Choose “Top and bottom” when there is sand or gravel on both sides of the clay. Choose “One side only” when one side is rock or another clay.|黏土上下均为砂或砾石时选“上下双面”。一侧为岩石或另一层黏土时选“仅单面”。
+Time after the load was applied when you want to know the settlement.|加载后需要求沉降的时间。
+Load the footing adds to the ground: the working load minus the weight of soil dug out.|基础给地基增加的荷载：使用荷载减去开挖土重。
+Only clay settles in this calculation. Include sand layers so the stresses are right.|本计算中只有黏土产生沉降。请填入砂层，以保证应力正确。
+Largest past effective stress divided by the stress now. Enter 1 for clay never loaded more than now.|历史最大有效应力除以当前应力。从未承受过更大荷载的黏土填 1。
+How the drains are laid out on plan. Triangles cover the ground slightly more evenly.|排水体的平面布置。三角形布置覆盖略为均匀。
+Distance between the middles of neighbouring drains.|相邻排水体中心之间的距离。
+Width of the flat drain, from its data sheet.|排水带的宽度，取自产品资料。
+Thickness of the flat drain, from its data sheet.|排水带的厚度，取自产品资料。
+Full thickness of the clay. The drains are taken to pass right through it.|黏土的全部厚度。假定排水体贯穿整层。
+How quickly the clay drains sideways, from a horizontal oedometer test or a piezocone. Often 1 to 3 times the vertical value.|黏土侧向排水的快慢，由水平固结试验或孔压触探得到，通常为竖向值的 1 至 3 倍。
+Pushing in a drain disturbs the clay around it. This is the width of that zone divided by the drain diameter. Enter 1 for no disturbance.|打设排水体会扰动周围黏土。这里填扰动区宽度除以排水体直径。无扰动填 1。
+How many times more slowly water moves through the disturbed clay. Enter 1 for no disturbance.|水在扰动黏土中流动慢多少倍。无扰动填 1。
+Time after the load was applied when you want to know the consolidation.|加载后需要求固结度的时间。
+Cross-section of the pile.|桩的横截面。
+Diameter of a round pile, or the side of a square one.|圆桩的直径，或方桩的边长。
+Length of pile in the ground. The layers must reach at least this deep.|桩在土中的长度。土层至少应达到此深度。
+Clay uses undrained strength. Sand uses friction angle.|黏土采用不排水强度，砂土采用内摩擦角。
+Strength of the clay under quick loading, from triaxial, vane or CPT tests.|黏土在快速加载下的强度，由三轴、十字板或 CPT 试验得到。
+How many times stronger the pile must be than its working load.|桩的强度应为其使用荷载的多少倍。
+Load that is always there, unfactored: the structure and the pile itself.|始终存在的荷载，未乘系数：结构和桩自重。
+Bored piles are cast in a drilled hole. Driven piles are hammered or pressed in.|钻孔桩在钻成的孔中浇筑，打入桩用锤击或静压沉入。
+Covers doubt about the calculation method. Your National Annex gives the value, and load tests can lower it.|用于考虑计算方法的不确定性。取值见国家附录，有载荷试验时可降低。
+Clay is checked as separate piles and as one block. Sand starts from the capacity of a single pile.|黏土按各桩单独和整体两种方式校核。砂土以单桩承载力为基础。
+Driving packs sand together. Boring loosens it, so bored piles close together carry less.|打桩使砂土更密实，钻孔使其变松，因此密排钻孔桩承载较低。
+Failure load of one pile on its own, before any factor of safety. The “Single pile capacity” calculator gives this as the ultimate load.|单根桩独立工作时的破坏荷载，未除安全系数。“单桩承载力”计算器中为极限承载力。
+Number of rows of piles.|桩的排数。
+Number of piles in each row.|每排的桩数。
+Distance between the middles of neighbouring piles. Three diameters is common.|相邻桩中心之间的距离，常用三倍桩径。
+Length of pile in the ground.|桩在土中的长度。
+Average undrained strength over the pile length.|沿桩长的平均不排水强度。
+Undrained strength just below the pile tips.|紧靠桩端以下的不排水强度。
+Share of the clay strength that acts on the pile side.|黏土强度中作用于桩侧的比例。
+Clay uses undrained strength. Sand uses friction angle and unit weight.|黏土采用不排水强度，砂土采用内摩擦角和重度。
+Choose “Free to turn” for a single pile with nothing holding its top. Choose “Fixed in a cap” when a stiff cap stops the top turning.|桩顶无约束的单桩选“自由转动”。刚性承台限制桩顶转动时选“承台固定”。
+Height above ground where the horizontal load acts. Enter 0 for ground level.|水平荷载作用点高出地面的高度。在地面处填 0。
+Bending moment at which the pile section yields, from the structural design of the pile.|桩截面屈服时的弯矩，取自桩的结构设计。
+Undrained strength near the top of the pile, which matters most here.|桩上部附近的不排水强度，此处影响最大。
+Unit weight of the sand. Below the water table, use the saturated weight minus the weight of water.|砂土的重度。地下水位以下取饱和重度减去水的重度。
+How many times the failure load exceeds the working load.|破坏荷载为使用荷载的多少倍。
+Height of soil held back, from the base of the wall to the top of the backfill.|挡土高度，从墙底到填土顶面。
+Strength of the backfill that does not depend on pressure. Use 0 for sand or gravel, and for a cautious result in clay.|填土中与压力无关的强度。砂或砾石填 0；黏土要求偏安全的结果时也填 0。
+Even load on the ground behind the wall. Enter 0 if there is none.|墙后地面的均布荷载。没有则填 0。
+Distance from the top of the wall down to the water behind it. For a drained wall, enter the wall height or more.|从墙顶到墙后水位的距离。排水良好的墙填墙高或更大值。
+Friction between the wall and the soil. It cannot exceed the soil friction angle. Often taken as one half to two thirds of it.|墙与土之间的摩擦角，不能超过土的内摩擦角，通常取其二分之一至三分之二。
+Tilt of the back face of the wall from vertical. Positive when the wall leans so that soil rests on it. Enter 0 for a vertical wall.|墙背相对竖直面的倾角。墙倾斜使土压在其上时为正。直立墙填 0。
+Upward slope of the ground behind the wall. Enter 0 for level ground.|墙后地面向上的坡角。水平地面填 0。
+Horizontal earthquake acceleration as a share of gravity. Often half the peak ground acceleration. Enter 0 for no earthquake.|水平地震加速度与重力加速度之比，常取地面峰值加速度的一半。无地震填 0。
+Vertical earthquake acceleration as a share of gravity. Often taken as 0. Positive acts upwards.|竖向地震加速度与重力加速度之比，常取 0。向上为正。
+Height from the underside of the base to the top of the backfill.|从底板底面到填土顶面的高度。
+Full width of the base, from toe to heel.|底板全宽，从墙趾到墙踵。
+Part of the base in front of the stem, on the side away from the backfill.|底板在立壁前方、背离填土一侧的部分。
+Thickness of the upright part. For a tapered stem, use the average.|立壁的厚度。变截面时取平均值。
+Thickness of the base slab.|底板的厚度。
+Friction angle between the concrete base and the ground. Often two thirds of the soil friction angle.|混凝土底板与地基之间的摩擦角，常取土内摩擦角的三分之二。
+Pressure the ground can safely carry. The “Bearing capacity” calculator gives this.|地基能安全承受的压力，可由“承载力”计算器得到。
+Unit weight of the wall. 24 suits reinforced concrete.|墙体重度。钢筋混凝土取 24 合适。
+Unit weight of the soil under and in front of the base.|底板下方及前方土的重度。
+Characteristic cohesion of the soil under the base, drained. Use 0 for sand or gravel.|底板下土的特征黏聚力，排水条件。砂或砾石填 0。
+Characteristic friction angle of the soil under the base, before any factor.|底板下土的特征内摩擦角，未除系数。
+Depth of soil in front of the wall down to the underside of the base. Leave out soil that may be dug away later.|墙前土到底板底面的深度。以后可能被挖除的土不计。
+Factor on the net failure pressure of the ground.|地基净破坏压力的安全系数。
+Angle of the ground surface from horizontal.|地表与水平面的夹角。
+Vertical depth from the surface to the weak layer or the rock the soil could slide on.|从地表到可能滑动的软弱层或岩面的竖向深度。
+Height of the water level above the slip surface, measured vertically. Enter 0 for a dry slope.|滑动面以上水位的竖向高度。干燥边坡填 0。
+Long-term cohesion, from drained tests. Use 0 for sand.|长期黏聚力，由排水试验得到。砂土填 0。
+Vertical height from the toe to the crest.|从坡脚到坡顶的竖向高度。
+Angle of the slope face from horizontal. A slope of 2 across to 1 up is 26.57°.|坡面与水平面的夹角。水平 2、竖直 1 的边坡为 26.57°。
+Cohesion of the soil. For quick loading on clay, use the undrained strength and a friction angle of 0. For sand without cohesion, use the “Long slope stability” calculator.|土的黏聚力。黏土快速加载时用不排水强度，内摩擦角取 0。无黏聚力的砂土请用“长边坡稳定性”计算器。
+Pore pressure as a share of the weight of soil above. Enter 0 for a dry slope.|孔隙水压力与上覆土重之比。干燥边坡填 0。
+Pressure from traffic, buildings or stored goods behind the crest. Leave blank for none.|坡顶后方交通、建筑或堆货产生的压力。没有则留空。
+Depth below the toe to rock or much stronger soil that a slip cannot pass through. Leave blank if there is none nearby.|坡脚以下滑动无法穿过的岩石或坚硬土层的深度。附近没有则留空。
+Smallest factor of safety you accept.|您能接受的最小安全系数。
+`;
+export const LANG = 'zh-Hans';
+export const SAY = {
+  combination: (n, rest) => `组合 ${n}，${rest}`, typical: (u) => `典型值${u}`, options: (list) => `选项：${list.join('、')}。`,
+  enter: (u) => `单位：${u}`, degrees: '度', percent: '百分比', none: '无单位', comma: '，',
+  'more than': (n) => `大于 ${n}`, 'at least': (n) => `不小于 ${n}`, 'less than': (n) => `小于 ${n}`, 'at most': (n) => `不大于 ${n}`,
+  layer: (n) => `第 ${n} 层`, about: (what) => `说明：${what}`,
+};

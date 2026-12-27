@@ -1,0 +1,862 @@
+// English on the left, as it stands on the page.
+export const PAIRS = `
+Calculators|Calculateurs
+Workspace|Atelier
+Projects|Projets
+Skip to content|Aller au contenu
+Methods and sources|Méthodes et sources
+Terms|Conditions
+Privacy|Confidentialité
+For study and preliminary checks. A qualified engineer should confirm any design with site data and the local code.|Pour l’étude et les vérifications préliminaires. Un ingénieur qualifié doit confirmer tout projet avec les données du site et la norme locale.
+Geotechnical calculators|Calculateurs géotechniques
+Stress, settlement, bearing, earth pressure and stability, each with its working and sources.|Contraintes, tassement, portance, poussée des terres et stabilité, chacun avec son calcul détaillé et ses sources.
+Find a calculator|Trouver un calculateur
+footing, clay, retaining wall|en anglais, par exemple footing
+Section workspace|Atelier de coupe
+Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.|Dessinez le terrain, les couches et l’eau, puis trouvez la surface de rupture critique. Compatible avec les fichiers DXF.
+Open workspace|Ouvrir l’atelier
+Common workflows|Enchaînements courants
+Your calculators|Vos calculateurs
+Saved calculations|Calculs enregistrés
+All projects and saved work|Tous les projets et travaux enregistrés
+Every method and source listed|Toutes les méthodes et sources
+All calculators|Tous les calculateurs
+Stress under loads|Contraintes sous charges
+Soil and water|Sol et eau
+Site and lab tests|Essais in situ et en laboratoire
+Foundations|Fondations
+Walls and slopes|Murs et talus
+Point load|Charge ponctuelle
+Line load|Charge linéique
+Strip load|Charge en bande
+Rectangular load|Charge rectangulaire
+Circular load|Charge circulaire
+Several loads together|Plusieurs charges ensemble
+Effective stress in layers|Contrainte effective par couches
+Weight and volume relations|Relations poids-volumes
+Permeability test|Essai de perméabilité
+Upward seepage and boiling|Écoulement ascendant et boulance
+SPT correction|Correction du SPT
+CPT interpretation|Interprétation du CPT
+Liquefaction|Liquéfaction
+Shear strength from lab tests|Résistance au cisaillement en laboratoire
+Soil classification|Classification des sols
+Bearing capacity|Capacité portante
+Footing check to a design code|Vérification normative d’une semelle
+Pile check to a design code|Vérification normative d’un pieu
+Retaining wall check to a design code|Vérification normative d’un mur de soutènement
+Slope check to a design code|Vérification normative d’un talus
+Footing size|Dimension de la semelle
+Immediate settlement|Tassement immédiat
+Consolidation settlement|Tassement de consolidation
+Settlement through layers|Tassement multicouche
+Vertical drains|Drains verticaux
+Single pile capacity|Capacité d’un pieu isolé
+Pile group|Groupe de pieux
+Lateral load on a pile|Charge latérale sur un pieu
+Rankine earth pressure|Poussée des terres de Rankine
+Coulomb and earthquake pressure|Poussée de Coulomb et sismique
+Retaining wall stability|Stabilité d’un mur de soutènement
+Long slope stability|Stabilité d’un talus long
+Slip circle stability|Stabilité par cercle de glissement
+Formula and assumptions|Formule et hypothèses
+Assumptions|Hypothèses
+Sources|Sources
+How this was checked|Comment cela a été vérifié
+Favourite|Favori
+Inputs|Données
+Results|Résultats
+Working|Calcul détaillé
+Metric|Métrique
+Imperial|Impérial
+Fill soil from a project|Reprendre le sol d’un projet
+Calculate|Calculer
+Use example|Utiliser l’exemple
+Clear|Effacer
+More options|Plus d’options
+Decimal places|Décimales
+Save|Enregistrer
+Print report|Imprimer le rapport
+More actions|Plus d’actions
+Compare with another case|Comparer avec un autre cas
+Copy link|Copier le lien
+Save CSV|Enregistrer en CSV
+Use this result|Utiliser ce résultat
+Enlarge|Agrandir
+Save image|Enregistrer l’image
+Show values|Afficher les valeurs
+Stop comparing|Arrêter la comparaison
+Kept|Conservé
+Now|Actuel
+Print|Imprimer
+Project|Projet
+Client|Client
+Calculation number|Numéro du calcul
+Revision|Révision
+Prepared by|Établi par
+Checked by|Vérifié par
+Date|Date
+Logo|Logo
+Remove logo|Retirer le logo
+Save this calculation|Enregistrer ce calcul
+No project|Aucun projet
+Layer|Couche
+Fill in|Remplir
+Remove|Retirer
+Delete|Supprimer
+Rename|Renommer
+Duplicate|Dupliquer
+New project|Nouveau projet
+Save a backup|Enregistrer une sauvegarde
+Open a backup|Ouvrir une sauvegarde
+Calculations|Calculs
+Not in a project|Hors projet
+Add layer|Ajouter une couche
+Add load|Ajouter une charge
+Units|Unités
+Drawn to scale. Faint sizes are examples until you enter yours.|Dessin à l’échelle. Les cotes pâles sont des exemples tant que vous n’avez pas saisi les vôtres.
+Calculating|Calcul en cours
+Loading|Chargement
+Check the highlighted value.|Vérifiez la valeur en surbrillance.
+Load|Charge
+Loads|Charges
+Your point|Votre point
+Sample|Échantillon
+Test readings|Mesures de l’essai
+Site tests|Essais in situ
+Earthquake|Séisme
+Method|Méthode
+Footing|Semelle
+Soil|Sol
+Water|Eau
+Clay layer|Couche d’argile
+Stresses|Contraintes
+Time|Temps
+Pile|Pieu
+Load and depth|Charge et profondeur
+Settlement|Tassement
+Group|Groupe
+Drains|Drains
+Sieve test|Essai de tamisage
+Wall and load|Mur et charge
+Wall|Mur
+Backfill|Remblai
+Ground under the base|Sol sous la base
+Slope|Talus
+Code and loads|Norme et charges
+Horizontal offset along x|Distance horizontale selon x
+Horizontal offset along y|Distance horizontale selon y
+Depth below the load|Profondeur sous la charge
+Poisson’s ratio|Coefficient de Poisson
+Length of the line|Longueur de la ligne
+Load per unit length|Charge par unité de longueur
+Length|Longueur
+Width|Largeur
+Radius|Rayon
+Shape|Forme
+Pressure shape|Répartition de la pression
+Applied pressure|Pression appliquée
+Distance from the centreline|Distance à l’axe
+Distance from centre|Distance au centre
+Total load|Charge totale
+Width or diameter|Largeur ou diamètre
+Soil layers, from the surface down|Couches de sol, depuis la surface
+Thickness|Épaisseur
+Unit weight above water|Poids volumique hors d’eau
+Unit weight below water|Poids volumique sous l’eau
+Depth to water table|Profondeur de la nappe
+Depth to check|Profondeur à vérifier
+Unit weight of water|Poids volumique de l’eau
+Bulk unit weight|Poids volumique humide
+Water content|Teneur en eau
+Specific gravity of solids|Densité des grains
+Void ratio|Indice des vides
+Initial void ratio|Indice des vides initial
+Loosest void ratio|Indice des vides maximal
+Densest void ratio|Indice des vides minimal
+Test|Essai
+Sample length|Longueur de l’échantillon
+Sample cross-section|Section de l’échantillon
+Water collected|Eau recueillie
+Head difference|Différence de charge
+Field blow count|Nombre de coups mesuré
+Hammer energy|Énergie du mouton
+Cone resistance|Résistance de pointe
+Sleeve friction|Frottement latéral
+Total vertical stress|Contrainte verticale totale
+Effective vertical stress|Contrainte verticale effective
+Depth|Profondeur
+Peak ground acceleration|Accélération maximale au sol
+Earthquake magnitude|Magnitude du séisme
+Normal stress|Contrainte normale
+Cell pressure|Pression de confinement
+Liquid limit|Limite de liquidité
+Plastic limit|Limite de plasticité
+Method for the main result|Méthode du résultat principal
+Footing shape|Forme de la semelle
+Founding depth|Profondeur d’assise
+Cohesion|Cohésion
+Friction angle|Angle de frottement
+Factor of safety|Coefficient de sécurité
+Column load|Charge du poteau
+Soil modulus|Module du sol
+Settlement limit|Tassement admissible
+Net pressure on the soil|Pression nette sur le sol
+Depth to hard layer|Profondeur de la couche dure
+Clay thickness|Épaisseur d’argile
+Compression index|Indice de compression
+Recompression index|Indice de recompression
+Preconsolidation pressure|Pression de préconsolidation
+Overconsolidation ratio|Rapport de surconsolidation
+Coefficient of consolidation|Coefficient de consolidation
+Drainage|Drainage
+Design code|Norme de calcul
+Permanent load|Charge permanente
+Variable load|Charge variable
+Pattern|Maillage
+Drain spacing|Espacement des drains
+Pile section|Section du pieu
+Diameter or side|Diamètre ou côté
+Embedded length|Longueur en terre
+Undrained strength|Résistance non drainée
+Rows|Rangées
+Piles in each row|Pieux par rangée
+Pile diameter|Diamètre du pieu
+Spacing, centre to centre|Entraxe
+Pile length|Longueur du pieu
+Adhesion factor|Facteur d’adhérence
+Ultimate load of one pile|Charge ultime d’un pieu
+Pile head|Tête du pieu
+Wall height|Hauteur du mur
+Soil unit weight|Poids volumique du sol
+Surcharge behind the wall|Surcharge derrière le mur
+Wall friction angle|Angle de frottement du mur
+Total height, base to top|Hauteur totale, de la base au sommet
+Base width|Largeur de la base
+Toe length|Longueur du patin
+Stem thickness|Épaisseur du voile
+Base thickness|Épaisseur de la base
+Backfill unit weight|Poids volumique du remblai
+Backfill friction angle|Angle de frottement du remblai
+Friction angle under the base|Angle de frottement sous la base
+Allowable ground pressure|Pression admissible du sol
+Concrete unit weight|Poids volumique du béton
+Slope angle|Angle du talus
+Slope height|Hauteur du talus
+Effective cohesion|Cohésion effective
+Effective friction angle|Angle de frottement effectif
+Pore pressure ratio|Coefficient de pression interstitielle
+Sand|Sable
+Clay|Argile
+Rectangle|Rectangle
+Circle|Cercle
+Point|Point
+Strip|Filante
+Square|Carré
+Round|Rond
+Driven|Battu
+Bored|Foré
+Top and bottom|Dessus et dessous
+One side only|Un seul côté
+Vertical stress increase|Augmentation de contrainte verticale
+Vertical stress increase (Boussinesq)|Augmentation de contrainte verticale (Boussinesq)
+Vertical stress increase (Westergaard)|Augmentation de contrainte verticale (Westergaard)
+Shear stress|Contrainte de cisaillement
+Pore water pressure|Pression interstitielle
+Porosity|Porosité
+Degree of saturation|Degré de saturation
+Dry unit weight|Poids volumique sec
+Saturated unit weight|Poids volumique saturé
+Submerged unit weight|Poids volumique déjaugé
+Lowest factor of safety|Coefficient de sécurité minimal
+Allowable load|Charge admissible
+Allowable group load|Charge admissible du groupe
+Ultimate group load|Charge ultime du groupe
+Allowable horizontal load|Charge horizontale admissible
+Ultimate horizontal load|Charge horizontale ultime
+Ultimate capacity|Capacité ultime
+Shaft resistance|Résistance de fût
+Base resistance|Résistance de pointe
+Group efficiency|Efficacité du groupe
+Governed by|Cas déterminant
+Final settlement|Tassement final
+Settlement at the given time|Tassement à l’instant donné
+Smallest width|Largeur minimale
+Share of resistance used|Taux de travail
+Design load|Charge de calcul
+Design resistance|Résistance de calcul
+Safe load|Charge sûre
+Active thrust|Poussée active
+Passive thrust|Butée
+Factor of safety against sliding|Sécurité au glissement
+Factor of safety against overturning|Sécurité au renversement
+Highest ground pressure|Pression maximale au sol
+Lowest ground pressure|Pression minimale au sol
+Eccentricity|Excentricité
+Pressure bulb|Bulbe de pression
+Stress with depth|Contrainte selon la profondeur
+Critical slip circle|Cercle de glissement critique
+New|Nouveau
+Open or import|Ouvrir ou importer
+Save file|Enregistrer
+Export DXF|Exporter DXF
+Example|Exemple
+Help|Aide
+Select|Choisir
+Ground|Terrain
+Cut|Déblai
+Fill|Remblai
+Anchor|Ancrage
+Measure|Mesurer
+Boreholes|Sondages
+Lines|Lignes
+Soils|Sols
+Walls|Murs
+Stability|Stabilité
+Movement|Déplac.
+Command|Commande
+Snap|Grille
+Undo|Annuler
+Redo|Rétablir
+Finish line|Terminer la ligne
+Add stage|Ajouter une phase
+Draw a ground section|Dessiner une coupe du terrain
+Draw the ground|Dessiner le terrain
+Import boreholes|Importer des sondages
+Open an example|Ouvrir un exemple
+Calculate every stage|Calculer toutes les phases
+Calculate settlement|Calculer le tassement
+Find how it fails|Trouver le mode de rupture
+Work out the movement|Calculer le déplacement
+Movement starting from|Déplacement à partir de
+This stage, without its loads|Cette phase, sans ses charges
+Required factor of safety|Coefficient de sécurité requis
+Depth of tension crack|Profondeur de la fissure de traction
+Level of a hard base|Niveau du substratum
+Add soil|Ajouter un sol
+Stiffness|Rigidité
+Permeability|Perméabilité
+Close|Fermer
+Account|Compte
+Sign in|Se connecter
+Sign out|Se déconnecter
+Create an account|Créer un compte
+I have an account|J’ai déjà un compte
+Forgot password|Mot de passe oublié
+Back to sign in|Retour à la connexion
+User name|Nom d’utilisateur
+Password|Mot de passe
+New password|Nouveau mot de passe
+Current password|Mot de passe actuel
+Change password|Changer le mot de passe
+Set a new password|Définir un nouveau mot de passe
+Recovery code|Code de récupération
+Write down your recovery code|Notez votre code de récupération
+Copy code|Copier le code
+I have saved the code somewhere safe|J’ai mis le code en lieu sûr
+Go to projects|Aller aux projets
+Delete account|Supprimer le compte
+Download my data|Télécharger mes données
+At least 10 characters. A few unrelated words work well.|Au moins 10 caractères. Quelques mots sans rapport conviennent bien.
+At least 10 characters.|Au moins 10 caractères.
+Signs you out everywhere else.|Vous déconnecte partout ailleurs.
+People you share a project with will see it. It does not have to be your real name.|Les personnes avec qui vous partagez un projet le verront. Ce n’est pas forcément votre vrai nom.
+If you forget your password, this code is the only way back in, because the app holds no email address for you. It is shown once.|Si vous oubliez votre mot de passe, ce code est le seul moyen de revenir, car l’application ne connaît pas votre adresse e-mail. Il n’est affiché qu’une fois.
+This deletes your account and every project you own, for everyone it is shared with. It cannot be undone. Copies in this browser stay.|Cela supprime votre compte et tous les projets dont vous êtes propriétaire, pour toutes les personnes concernées. C’est irréversible. Les copies dans ce navigateur restent.
+Keep projects in an account to open them on any computer and share them with your team. The calculators work without one.|Gardez vos projets dans un compte pour les ouvrir sur tout ordinateur et les partager avec votre équipe. Les calculateurs fonctionnent sans compte.
+Keep in my account|Garder dans mon compte
+In your account|Dans votre compte
+Shared, you can look|Partagé, consultation seule
+People|Personnes
+Owner|Propriétaire
+Can change|Peut modifier
+Can look|Peut consulter
+Invite to change|Inviter à modifier
+Invite to look|Inviter à consulter
+End open invitations|Annuler les invitations en cours
+Invitation link|Lien d’invitation
+Stop sharing|Arrêter le partage
+Leave|Quitter
+Up to date|À jour
+Offline. Changes will be sent later.|Hors ligne. Les modifications seront envoyées plus tard.
+You joined the project.|Vous avez rejoint le projet.
+Keep a site’s soil layers and its calculations together. Enter the soil once, then fill any calculator from it.|Réunissez les couches de sol d’un site et ses calculs. Saisissez le sol une fois, puis remplissez n’importe quel calculateur.
+Find a project or calculation|Trouver un projet ou un calcul
+Project name|Nom du projet
+From the ground down. Fill in what you know and leave the rest blank.|Depuis la surface vers le bas. Remplissez ce que vous connaissez et laissez le reste vide.
+None yet. Save one from any calculator and choose this project.|Aucun pour l’instant. Enregistrez-en un depuis un calculateur et choisissez ce projet.
+Optional|Facultatif
+Could not reach the server. Check your connection, then change any value to try again.|Serveur injoignable. Vérifiez votre connexion, puis changez une valeur pour réessayer.
+The server took too long to answer. Press Calculate to try again.|Le serveur a mis trop de temps à répondre. Appuyez sur Calculer pour réessayer.
+Link copied|Lien copié
+Saved|Enregistré
+Shallow footing|Semelle superficielle
+Metric and imperial units · 0 to 30 decimal places ·|Unités métriques et impériales · 0 à 30 décimales ·
+. You can leave this blank.|. Vous pouvez laisser ce champ vide.
+Stress at any point below a single concentrated load, by Boussinesq and Westergaard.|Contrainte en tout point sous une charge concentrée, selon Boussinesq et Westergaard.
+Stress below a load spread along a line, either very long or of a set length.|Contrainte sous une charge répartie sur une ligne, très longue ou de longueur donnée.
+Stress below a long wall footing or embankment, with uniform or triangular pressure.|Contrainte sous une longue semelle de mur ou un remblai, à pression uniforme ou triangulaire.
+Stress at any point below a rectangular footing or raft, inside or outside it.|Contrainte en tout point sous une semelle rectangulaire ou un radier, dessous ou à côté.
+Stress below a tank or circular footing, at the centre, the edge or beyond.|Contrainte sous un réservoir ou une semelle circulaire, au centre, au bord ou au-delà.
+Combined stress at one point from up to 20 footings placed on a plan.|Contrainte cumulée en un point sous 20 semelles au plus, placées en plan.
+Total stress, pore pressure and effective stress down a layered profile.|Contrainte totale, pression interstitielle et contrainte effective dans un sol en couches.
+Void ratio, porosity, saturation and unit weights from three laboratory values.|Indice des vides, porosité, saturation et poids volumiques à partir de trois mesures de laboratoire.
+Hydraulic conductivity from a constant-head or falling-head laboratory test.|Perméabilité par essai à charge constante ou à charge variable.
+Safety against a quick condition where water flows up through soil.|Sécurité contre la boulance lorsque l’eau remonte à travers le sol.
+Corrected blow counts, and estimates of friction angle, density, strength and stiffness.|Nombre de coups corrigé, et estimation du frottement, de la densité, de la résistance et de la rigidité.
+Soil type, friction angle or undrained strength from one cone penetration reading.|Type de sol, angle de frottement ou résistance non drainée à partir d’une mesure au pénétromètre.
+Safety of saturated sand against liquefaction in an earthquake, at each SPT depth.|Sécurité du sable saturé contre la liquéfaction lors d’un séisme, à chaque profondeur SPT.
+Cohesion and friction angle from direct shear or triaxial tests, by the Mohr-Coulomb line.|Cohésion et angle de frottement par cisaillement direct ou triaxial, selon la droite de Mohr-Coulomb.
+Group symbol from a sieve test and plasticity limits, by the Unified (USCS) and Indian (IS 1498) systems.|Symbole du sol d’après le tamisage et les limites de plasticité, selon USCS et la norme indienne IS 1498.
+Ultimate and allowable pressure for a shallow footing, by four methods side by side.|Pression ultime et admissible d’une semelle superficielle, selon quatre méthodes côte à côte.
+Bearing check of a pad footing with the factors of Eurocode 7, IS 6403 or AASHTO LRFD.|Vérification de la portance d’une semelle isolée avec les coefficients de l’Eurocode 7, IS 6403 ou AASHTO LRFD.
+Smallest square footing that carries a column load within both strength and settlement limits.|Plus petite semelle carrée qui porte un poteau en respectant résistance et tassement.
+Elastic settlement of a rectangular or circular footing, on deep or shallow soil.|Tassement élastique d’une semelle rectangulaire ou circulaire, sur sol épais ou mince.
+Settlement of one clay layer when you know the added stress, and how it grows with time.|Tassement d’une couche d’argile pour une surcontrainte connue, et son évolution dans le temps.
+Settlement of several clay layers under a footing. The added stress in each is worked out for you.|Tassement de plusieurs couches d’argile sous une semelle. La surcontrainte de chacune est calculée pour vous.
+How much faster clay settles with wick drains, for a given spacing.|Gain de rapidité du tassement de l’argile avec des drains, pour un espacement donné.
+Shaft and base resistance of one pile through layers of clay and sand.|Résistance de fût et de pointe d’un pieu à travers des couches d’argile et de sable.
+Downward load on one pile with the factors of Eurocode 7, IS 2911 or AASHTO LRFD.|Charge verticale sur un pieu avec les coefficients de l’Eurocode 7, IS 2911 ou AASHTO LRFD.
+Capacity of a rectangular pile group in clay or sand, including block failure in clay.|Capacité d’un groupe rectangulaire de pieux dans l’argile ou le sable, y compris la rupture en bloc dans l’argile.
+Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|Capacité latérale d’un pieu dans une argile ou un sable uniforme, par la méthode de Broms.
+Pressure on a smooth, upright wall with level backfill, including water and surcharge.|Pression sur un mur lisse et vertical à remblai horizontal, avec eau et surcharge.
+Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|Pression sur un mur rugueux ou incliné, un remblai en pente ou lors d’un séisme.
+Sliding, overturning and ground pressure for a cantilever wall with level backfill.|Glissement, renversement et pression au sol d’un mur cantilever à remblai horizontal.
+Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|Glissement, renversement et portance d’un mur cantilever avec les coefficients de l’Eurocode 7, des normes indiennes ou AASHTO LRFD.
+Safety of a long, even slope against shallow sliding, with seepage.|Sécurité d’un talus long et régulier contre le glissement superficiel, avec écoulement.
+Safety of a slope of limited height, with a search for the critical slip circle.|Sécurité d’un talus de hauteur limitée, avec recherche du cercle critique.
+Critical slip circle of a slope with the factors of Eurocode 7, Indian practice or AASHTO LRFD.|Cercle de glissement critique d’un talus avec les coefficients de l’Eurocode 7, la pratique indienne ou AASHTO LRFD.
+Radial stress|Contrainte radiale
+Tangential stress|Contrainte tangentielle
+Very long|Très longue
+Set length|Longueur donnée
+Distance across from the line|Distance perpendiculaire à la ligne
+Distance along from mid-length|Distance le long de la ligne depuis le milieu
+Even|Uniforme
+Rising from zero|Croissante depuis zéro
+Share of applied pressure|Part de la pression appliquée
+Width, along x|Largeur, selon x
+Length, along y|Longueur, selon y
+Distance from centre along x|Distance au centre selon x
+Distance from centre along y|Distance au centre selon y
+2:1 estimate, average at this depth|Estimation 2:1, moyenne à cette profondeur
+At the centre, same depth|Au centre, même profondeur
+Under the edge, same depth|Sous le bord, même profondeur
+Centre x|Centre x
+Centre y|Centre y
+Your point, x|Votre point, x
+Your point, y|Votre point, y
+Combined vertical stress increase|Augmentation cumulée de contrainte verticale
+Wide surcharge at the surface|Surcharge étendue en surface
+Constant head|Charge constante
+Falling head|Charge variable
+Standpipe cross-section|Section du tube
+Head at start|Charge initiale
+Head at end|Charge finale
+Hydraulic conductivity|Conductivité hydraulique
+Typical soil at this value|Sol typique pour cette valeur
+Head lost over the soil|Perte de charge dans le sol
+Flow length through the soil|Longueur d’écoulement dans le sol
+Critical gradient|Gradient critique
+Gradient in the soil|Gradient dans le sol
+Head that would cause boiling|Charge provoquant la boulance
+Seepage force per unit volume|Force d’écoulement par unité de volume
+Effective vertical stress at the test|Contrainte verticale effective à l’essai
+Borehole factor|Facteur de forage
+Rod length factor|Facteur de longueur des tiges
+Sampler factor|Facteur de carottier
+Corrected blow count|Nombre de coups corrigé
+Before stress correction|Avant correction de contrainte
+Friction angle, estimate|Angle de frottement, estimation
+Relative density, estimate|Densité relative, estimation
+Soil modulus, estimate|Module du sol, estimation
+Undrained strength, estimate|Résistance non drainée, estimation
+Pore pressure behind the cone|Pression interstitielle derrière le cône
+Cone area ratio|Rapport de surfaces du cône
+Cone factor for clay|Facteur de cône pour l’argile
+Soil behaviour index|Indice de comportement du sol
+Soil behaviour|Comportement du sol
+SPT readings, from the top down|Mesures SPT, de haut en bas
+Blow count N₆₀|Nombre de coups N₆₀
+Fines|Fines
+At depth|À la profondeur
+Reading 1|Mesure 1
+Reading 2|Mesure 2
+Reading 3|Mesure 3
+Reading 4|Mesure 4
+Direct shear|Cisaillement direct
+Triaxial|Triaxial
+Direct shear tests|Essais de cisaillement direct
+Shear stress at failure|Contrainte de cisaillement à la rupture
+Triaxial tests|Essais triaxiaux
+Deviator stress at failure|Déviateur à la rupture
+Pore pressure at failure|Pression interstitielle à la rupture
+Fit of the line, where 1 is perfect|Qualité de l’ajustement, 1 étant parfait
+Sieve results|Résultats du tamisage
+Opening|Ouverture
+Passing|Passant
+Unified group|Groupe USCS
+Name|Nom
+Indian Standard group|Groupe de la norme indienne
+Gravel|Gravier
+Fines, silt and clay|Fines, limon et argile
+Uniformity coefficient|Coefficient d’uniformité
+Curvature coefficient|Coefficient de courbure
+Plasticity limits, if the soil is plastic|Limites de plasticité, si le sol est plastique
+Load eccentricity across the width|Excentricité de la charge selon la largeur
+Allowable pressure (Vesic)|Pression admissible (Vesic)
+Ultimate pressure, Vesic|Pression ultime, Vesic
+Ultimate pressure, Hansen|Pression ultime, Hansen
+Ultimate pressure, Meyerhof|Pression ultime, Meyerhof
+Ultimate pressure, Terzaghi|Pression ultime, Terzaghi
+Allowable pressure (Hansen)|Pression admissible (Hansen)
+Allowable pressure (Meyerhof)|Pression admissible (Meyerhof)
+Allowable pressure (Terzaghi)|Pression admissible (Terzaghi)
+Allowable load per unit length|Charge admissible par unité de longueur
+Eurocode 7, Design Approach 1|Eurocode 7, approche de calcul 1
+Eurocode 7, Design Approach 2|Eurocode 7, approche de calcul 2
+Eurocode 7, Design Approach 3|Eurocode 7, approche de calcul 3
+Indian Standard IS 6403|Norme indienne IS 6403
+Decided by|Critère déterminant
+Width rounded up to 50 mm|Largeur arrondie aux 50 mm supérieurs
+Pressure at the rounded width|Pression à la largeur arrondie
+Settlement at the rounded width|Tassement à la largeur arrondie
+Settlement at the centre, flexible|Tassement au centre, souple
+Settlement at a corner, flexible|Tassement à un angle, souple
+Settlement of a rigid footing|Tassement d’une semelle rigide
+Settlement at the edge, flexible|Tassement au bord, souple
+Average settlement, flexible|Tassement moyen, souple
+Effective stress now, mid-layer|Contrainte effective actuelle, à mi-couche
+Added stress, mid-layer|Surcontrainte, à mi-couche
+Time since loading|Temps depuis le chargement
+Average consolidation at the given time|Consolidation moyenne à l’instant donné
+Time to 50%|Temps jusqu’à 50%
+Time to 90%|Temps jusqu’à 90%
+Added load on the footing|Charge ajoutée sur la semelle
+Footing width|Largeur de la semelle
+Footing length|Longueur de la semelle
+Total settlement under the centre|Tassement total sous le centre
+Triangles|Triangles
+Squares|Carrés
+Drain width|Largeur du drain
+Drain thickness|Épaisseur du drain
+Drainage at the clay faces|Drainage aux faces de l’argile
+Vertical coefficient of consolidation|Coefficient de consolidation vertical
+Horizontal coefficient of consolidation|Coefficient de consolidation horizontal
+Smear zone size, in drain diameters|Taille de la zone remaniée, en diamètres de drain
+Permeability of clay over smeared clay|Rapport de perméabilité, argile intacte sur remaniée
+Consolidation at the given time|Consolidation à l’instant donné
+Without drains, at the same time|Sans drains, au même instant
+Time to 90% with drains|Temps jusqu’à 90% avec drains
+Time to 90% without drains|Temps jusqu’à 90% sans drains
+Disturbance from installing|Remaniement dû à la pose
+Share carried by the base|Part reprise par la pointe
+Indian Standards|Normes indiennes
+How the pile is made|Mode d’exécution du pieu
+Model factor|Facteur de modèle
+Average strength along the pile|Résistance moyenne le long du pieu
+Strength at the base|Résistance à la pointe
+How the piles are made|Mode d’exécution des pieux
+Ultimate, separate piles|Ultime, pieux séparés
+Ultimate, one block|Ultime, en bloc
+Free to turn|Libre en rotation
+Fixed in a cap|Encastrée dans une semelle
+Height of the load above ground|Hauteur de la charge au-dessus du sol
+Yield moment of the pile|Moment plastique du pieu
+Effective unit weight|Poids volumique effectif
+How it fails|Mode de rupture
+Active thrust, soil and water|Poussée active, sol et eau
+Height of that thrust above the base|Hauteur de cette poussée au-dessus de la base
+Overturning moment about the base|Moment de renversement à la base
+Active thrust, soil only|Poussée active, sol seul
+Water thrust|Poussée de l’eau
+At-rest thrust, soil only|Poussée au repos, sol seul
+Passive thrust, soil only|Butée, sol seul
+Wall back slope from vertical|Inclinaison du parement arrière par rapport à la verticale
+Backfill slope|Pente du remblai
+Horizontal seismic coefficient|Coefficient sismique horizontal
+Vertical seismic coefficient|Coefficient sismique vertical
+Height of the thrust above the base|Hauteur de la poussée au-dessus de la base
+Horizontal part of the thrust|Composante horizontale de la poussée
+Unit weight of the ground|Poids volumique du sol d’assise
+Cohesion of the ground|Cohésion du sol d’assise
+Friction angle of the ground|Angle de frottement du sol d’assise
+Soil cover over the underside, in front|Hauteur de sol devant, au-dessus de la sous-face
+Factor of safety on bearing|Coefficient de sécurité sur la portance
+Sliding, share of resistance used|Glissement, taux de travail
+Overturning, share of resistance used|Renversement, taux de travail
+Bearing, share of resistance used|Portance, taux de travail
+Vertical depth to the slip surface|Profondeur verticale de la surface de glissement
+Water height above the slip surface|Hauteur d’eau au-dessus de la surface de glissement
+If the slope were dry|Si le talus était sec
+If water reached the surface|Si l’eau atteignait la surface
+Load on the ground behind the crest|Charge sur le terrain derrière la crête
+Depth from the toe to a hard layer|Profondeur d’une couche dure sous le pied
+Circle radius|Rayon du cercle
+Centre, across from the toe|Centre, distance horizontale au pied
+Centre, above the toe|Centre, au-dessus du pied
+Deepest point below the toe|Point le plus bas sous le pied
+Factor of safety found|Coefficient de sécurité obtenu
+Factor of safety needed|Coefficient de sécurité requis
+House column|Poteau de maison
+Office column|Poteau de bureaux
+Clay, drained|Argile, drainée
+Clay, undrained|Argile, non drainée
+Brick partition|Cloison en brique
+Load-bearing wall|Mur porteur
+Light house|Maison légère
+Multi-storey footing|Semelle d’immeuble
+Full 10 m water tank|Réservoir plein, 10 m d’eau
+Loose sand|Sable lâche
+Dense sand|Sable dense
+Soft clay|Argile molle
+Stiff clay|Argile raide
+Light traffic|Trafic léger
+Heavy traffic|Trafic lourd
+1 m of fill|1 m de remblai
+Silt|Limon
+Clean sand|Sable propre
+Medium dense sand|Sable moyennement dense
+Donut hammer|Mouton annulaire
+Safety hammer|Mouton de sécurité
+Automatic hammer|Mouton automatique
+Most soils|La plupart des sols
+Most cones|La plupart des cônes
+Most clays|La plupart des argiles
+Silty sand|Sable limoneux
+Low seismic area|Zone peu sismique
+Moderate|Modéré
+High|Élevé
+Common test stages|Paliers d’essai courants
+Low plasticity clay|Argile peu plastique
+High plasticity clay|Argile très plastique
+House strip footing|Semelle filante de maison
+Column footing|Semelle de poteau
+Common range|Plage courante
+Firm clay|Argile ferme
+Very stiff clay|Argile très raide
+Temporary works|Ouvrages provisoires
+Permanent footings|Semelles permanentes
+Footings on sand|Semelles sur sable
+Footings on clay|Semelles sur argile
+Medium clay|Argile moyenne
+Soft or organic clay|Argile molle ou organique
+Silty clay|Argile limoneuse
+Normally consolidated|Normalement consolidée
+Lightly overconsolidated|Légèrement surconsolidée
+Wick drains|Drains plats
+Most wick drains|La plupart des drains plats
+Most sites|La plupart des sites
+Layered or sensitive clay|Argile stratifiée ou sensible
+Precast driven pile|Pieu préfabriqué battu
+Bored pile|Pieu foré
+With load tests|Avec essais de chargement
+Without load tests|Sans essais de chargement
+Above water|Hors d’eau
+Below water|Sous l’eau
+Footpath|Trottoir
+Road traffic|Circulation routière
+Smooth concrete or steel|Béton lisse ou acier
+Rough concrete|Béton rugueux
+Sand or gravel|Sable ou gravier
+Silt or clay|Limon ou argile
+Shallow slides|Glissements superficiels
+Dry|Sec
+Some seepage|Un peu d’écoulement
+Water near the surface|Eau proche de la surface
+Lasting slope|Talus permanent
+Short-lived slope|Talus provisoire
+The total downward force. A column load acts as a point load once you are deeper than about three footing widths.|Force totale vers le bas. Au-delà d’environ trois largeurs de semelle en profondeur, la charge d’un poteau agit comme une charge ponctuelle.
+Horizontal distance from the load to your point, in the x direction. Enter 0 for directly below the load.|Distance horizontale entre la charge et votre point, selon x. Saisissez 0 juste sous la charge.
+Horizontal distance from the load to your point, in the y direction. Enter 0 if you only need one offset.|Distance horizontale entre la charge et votre point, selon y. Saisissez 0 si une seule distance suffit.
+Vertical distance from the level where the load acts down to the point you are checking. Elastic theory gives no answer at the surface itself, so it must be more than 0.|Distance verticale entre le niveau d’application de la charge et le point vérifié. La théorie élastique ne donne rien à la surface même : la valeur doit dépasser 0.
+How much the soil widens as it is squeezed. It changes the Westergaard, radial and tangential results, but not the main Boussinesq stress.|Dilatation latérale du sol quand il est comprimé. Elle modifie les résultats de Westergaard, radial et tangentiel, mais pas la contrainte principale de Boussinesq.
+Choose “Very long” when the line runs well beyond your point in both directions, such as a wall. Choose “Set length” to include the ends.|Choisissez « Très longue » si la ligne dépasse largement votre point des deux côtés, comme un mur. Choisissez « Longueur donnée » pour tenir compte des extrémités.
+Load carried by each unit length of the line.|Charge portée par chaque unité de longueur de la ligne.
+Total length of the loaded line, end to end.|Longueur totale de la ligne chargée, d’un bout à l’autre.
+Horizontal distance from the line to your point, at right angles to it. Enter 0 for directly below the line.|Distance horizontale perpendiculaire entre la ligne et votre point. Saisissez 0 juste sous la ligne.
+Distance along the line from its middle to your point. Enter 0 for mid-length.|Distance le long de la ligne, du milieu à votre point. Saisissez 0 au milieu.
+Choose “Even” for a wall footing. Choose “Rising from zero” for the sloping side of an embankment.|Choisissez « Uniforme » pour une semelle de mur, « Croissante depuis zéro » pour le flanc d’un remblai.
+Load divided by the area it acts on, at the level where it meets the soil. For rising pressure, enter the value at the high edge.|Charge divisée par sa surface d’application, au contact du sol. Pour une pression croissante, saisissez la valeur au bord le plus chargé.
+Width of the loaded strip, measured across it.|Largeur de la bande chargée, en travers.
+Distance across from the middle of the strip to your point. Enter 0 for the middle. Rising pressure increases towards positive x.|Distance entre l’axe de la bande et votre point. Saisissez 0 sur l’axe. La pression croissante augmente vers les x positifs.
+Load divided by the area it acts on, at the level where it meets the soil.|Charge divisée par sa surface d’application, au contact du sol.
+Side of the loaded area along the x direction.|Côté de la surface chargée selon x.
+Side of the loaded area along the y direction.|Côté de la surface chargée selon y.
+Distance from the middle of the rectangle to your point, along the width. Enter 0 for the centre, or half the width for the edge.|Distance entre le centre du rectangle et votre point, selon la largeur. 0 au centre, la moitié de la largeur au bord.
+Distance from the middle of the rectangle to your point, along the length. Enter 0 for the centre, or half the length for the edge.|Distance entre le centre du rectangle et votre point, selon la longueur. 0 au centre, la moitié de la longueur au bord.
+How much the soil widens as it is squeezed. It changes the Westergaard result only.|Dilatation latérale du sol quand il est comprimé. Elle ne modifie que le résultat de Westergaard.
+Radius of the loaded circle: half its diameter.|Rayon du cercle chargé, soit la moitié du diamètre.
+Horizontal distance from the middle of the circle to your point. Enter 0 for the centre, or the radius for the edge.|Distance horizontale entre le centre du cercle et votre point. 0 au centre, le rayon au bord.
+Shape of this footing seen from above. Use “Point” for small footings that are far away compared with their size.|Forme de cette semelle vue de dessus. Prenez « Point » pour une petite semelle éloignée par rapport à sa taille.
+Total downward force on this footing, not the pressure. The app divides it by the area.|Force totale vers le bas sur cette semelle, et non la pression. L’application la divise par la surface.
+Position of the middle of this footing. Use one origin for all loads, such as a building corner.|Position du centre de cette semelle. Gardez la même origine pour toutes les charges, par exemple un angle du bâtiment.
+Side along x for a rectangle, or the diameter of a circle.|Côté selon x d’un rectangle, ou diamètre d’un cercle.
+Side of the rectangle along y.|Côté du rectangle selon y.
+Position of the point you are checking, from the same origin as the loads.|Position du point vérifié, depuis la même origine que les charges.
+Thickness of this layer, measured vertically. The first layer starts at the ground surface.|Épaisseur verticale de cette couche. La première commence à la surface du sol.
+Weight of the soil per unit volume above the water table, including its natural moisture. Taken from laboratory density tests.|Poids du sol par unité de volume au-dessus de la nappe, humidité naturelle comprise. Mesuré en laboratoire.
+Weight of the soil per unit volume when all its voids are full of water. Enter the full saturated value; the app subtracts the water.|Poids du sol par unité de volume quand tous les vides sont pleins d’eau. Saisissez la valeur saturée entière ; l’application déduit l’eau.
+Vertical distance from the ground surface down to standing water in a borehole or piezometer. Enter 0 if water is at the surface, or a large depth if there is none.|Distance verticale de la surface à l’eau stabilisée dans un forage ou un piézomètre. 0 si l’eau est en surface, une grande profondeur s’il n’y en a pas.
+Weight of water per unit volume. The standard fresh-water value is filled in. Sea water is about 10.05 kN/m³.|Poids de l’eau par unité de volume. La valeur courante de l’eau douce est déjà saisie. L’eau de mer est à environ 10.05 kN/m³.
+Even load over a wide area of the surface, such as fill or traffic. Enter 0 if there is none.|Charge uniforme sur une grande surface, comme un remblai ou du trafic. Saisissez 0 s’il n’y en a pas.
+Depth below the ground surface where you want the stress. It cannot be deeper than the layers you describe.|Profondeur sous la surface où vous voulez la contrainte. Elle ne peut pas dépasser les couches décrites.
+Total weight of the sample divided by its total volume, as it came out of the ground.|Poids total de l’échantillon divisé par son volume total, tel qu’extrait du sol.
+Weight of water divided by the weight of dry solids, from oven drying.|Poids de l’eau divisé par le poids des grains secs, après étuvage.
+How many times heavier the soil grains are than water.|Combien de fois les grains du sol sont plus lourds que l’eau.
+Void ratio in the loosest state, from a laboratory test. Leave both limits blank if you do not need relative density.|Indice des vides à l’état le plus lâche, en laboratoire. Laissez les deux limites vides si la densité relative est inutile.
+Void ratio in the densest state, from a laboratory test. Leave both limits blank if you do not need relative density.|Indice des vides à l’état le plus dense, en laboratoire. Laissez les deux limites vides si la densité relative est inutile.
+Constant head suits sand and gravel. Falling head suits silt and clay, where little water flows.|La charge constante convient au sable et au gravier. La charge variable convient au limon et à l’argile, où l’eau passe peu.
+Length of the sample in the direction of flow.|Longueur de l’échantillon dans le sens de l’écoulement.
+Area of the sample at right angles to the flow.|Section de l’échantillon perpendiculaire à l’écoulement.
+Constant head: time spent collecting water. Falling head: time for the level to drop from start to end.|Charge constante : durée de recueil de l’eau. Charge variable : durée de la baisse du niveau initial au niveau final.
+Volume of water collected during the test.|Volume d’eau recueilli pendant l’essai.
+Difference between the water levels on either side of the sample. It stays the same during the test.|Différence entre les niveaux d’eau de part et d’autre de l’échantillon. Elle reste constante pendant l’essai.
+Inside area of the thin tube that feeds the sample.|Section intérieure du tube fin qui alimente l’échantillon.
+Water level in the tube above the outlet at the start.|Niveau d’eau initial dans le tube, au-dessus de la sortie.
+Water level in the tube above the outlet at the end. It must be lower than at the start.|Niveau d’eau final dans le tube, au-dessus de la sortie. Il doit être plus bas qu’au début.
+Volume of voids divided by volume of solids.|Volume des vides divisé par le volume des grains.
+Drop in water level that drives flow up through the soil, such as the level difference across a sheet pile wall or cofferdam.|Différence de niveau qui fait remonter l’eau dans le sol, par exemple de part et d’autre d’un rideau de palplanches ou d’un batardeau.
+Distance the water travels up through the soil.|Distance parcourue par l’eau en remontant dans le sol.
+Sand gives friction angle, density and stiffness. Clay gives undrained strength.|Le sable donne l’angle de frottement, la densité et la rigidité. L’argile donne la résistance non drainée.
+Blows for the last 300 mm (1 ft) of the test, as written on the borehole log.|Coups pour les derniers 300 mm (1 ft) de l’essai, tels que notés sur la coupe de sondage.
+Effective vertical stress at the depth of the test. The “Effective stress in layers” calculator gives this.|Contrainte verticale effective à la profondeur de l’essai. Le calculateur « Contrainte effective par couches » la donne.
+Share of the theoretical hammer energy that reaches the rods. Use the measured value if you have it.|Part de l’énergie théorique du mouton qui atteint les tiges. Utilisez la valeur mesurée si vous l’avez.
+Correction for borehole size. Use 1.0 for 65 to 115 mm, 1.05 for 150 mm and 1.15 for 200 mm.|Correction de diamètre du forage : 1.0 de 65 à 115 mm, 1.05 pour 150 mm et 1.15 pour 200 mm.
+Correction for rod length. Use 0.75 for 3 to 4 m, 0.85 for 4 to 6 m, 0.95 for 6 to 10 m and 1.0 for longer rods.|Correction de longueur des tiges : 0.75 de 3 à 4 m, 0.85 de 4 à 6 m, 0.95 de 6 à 10 m et 1.0 au-delà.
+Correction for the sampler. Use 1.0 for a standard sampler, or 1.1 to 1.3 for one used without its liner.|Correction du carottier : 1.0 pour un modèle standard, 1.1 à 1.3 s’il est utilisé sans gaine.
+Force on the cone tip divided by its area, from the CPT log.|Force sur la pointe divisée par sa surface, d’après le diagramme CPT.
+Friction on the sleeve behind the cone, from the CPT log.|Frottement sur le manchon derrière le cône, d’après le diagramme CPT.
+Total vertical stress at the test depth, including water.|Contrainte verticale totale à la profondeur de l’essai, eau comprise.
+Effective vertical stress at the test depth. The “Effective stress in layers” calculator gives both stresses.|Contrainte verticale effective à la profondeur de l’essai. Le calculateur « Contrainte effective par couches » donne les deux contraintes.
+Pore pressure measured just behind the cone. In sand it is close to still water pressure. It can be negative in stiff clay.|Pression interstitielle mesurée juste derrière le cône. Proche de la pression hydrostatique dans le sable, elle peut être négative dans l’argile raide.
+Net area ratio of the cone, from its calibration sheet.|Rapport de surface nette du cône, d’après sa fiche d’étalonnage.
+Converts cone resistance to undrained strength. Match it to laboratory or vane tests where you can.|Convertit la résistance de pointe en résistance non drainée. Calez-le si possible sur des essais de laboratoire ou au scissomètre.
+Depth of this SPT reading below the ground surface. The method applies down to 23 m.|Profondeur de cette mesure SPT sous la surface. La méthode s’applique jusqu’à 23 m.
+Blow count corrected to 60% energy, before any stress correction. The “SPT correction” calculator gives this.|Nombre de coups ramené à 60% d’énergie, avant correction de contrainte. Le calculateur « Correction du SPT » le donne.
+Share of the soil finer than 0.075 mm, from a sieve test.|Part du sol plus fine que 0.075 mm, par tamisage.
+Peak ground acceleration at the surface as a share of gravity, from a seismic hazard map or study.|Accélération maximale en surface rapportée à la pesanteur, d’après une carte ou une étude sismique.
+Moment magnitude of the design earthquake.|Magnitude de moment du séisme de calcul.
+Direct shear pushes a boxed sample along a flat plane. Triaxial squeezes a cylinder of soil inside a pressurised cell.|Le cisaillement direct fait glisser un échantillon en boîte sur un plan. Le triaxial comprime un cylindre de sol dans une cellule sous pression.
+Vertical load on the sample divided by its area. Test over the range of stress expected on site.|Charge verticale sur l’échantillon divisée par sa surface. Couvrez la plage de contraintes attendue sur le site.
+Highest shear stress reached in this test, or the steady value at large movement if you want the residual strength.|Contrainte de cisaillement maximale de l’essai, ou valeur stabilisée à grand déplacement pour la résistance résiduelle.
+Water pressure around the sample, called σ₃.|Pression de l’eau autour de l’échantillon, notée σ₃.
+Extra vertical stress at failure, called σ₁ − σ₃.|Contrainte verticale supplémentaire à la rupture, notée σ₁ − σ₃.
+Pore pressure inside the sample at failure, for undrained tests that measure it. Leave it blank for drained tests and quick undrained tests.|Pression interstitielle dans l’échantillon à la rupture, pour les essais non drainés qui la mesurent. Laissez vide pour les essais drainés et non drainés rapides.
+Size of the sieve opening. Include one that everything passes, and the 0.075 mm sieve. The 4.75 mm sieve separates gravel from sand. You can add hydrometer sizes below 0.075 mm.|Ouverture du tamis. Incluez un tamis où tout passe, et celui de 0.075 mm. Le tamis de 4.75 mm sépare gravier et sable. Vous pouvez ajouter des tailles de sédimentométrie sous 0.075 mm.
+Share of the whole sample, by weight, that passes this opening.|Part de l’échantillon total, en poids, qui passe cette ouverture.
+Water content where the soil starts to flow, from the Atterberg limits test. Leave both limits blank for soil that is not plastic.|Teneur en eau à laquelle le sol commence à couler, par l’essai d’Atterberg. Laissez les deux limites vides pour un sol non plastique.
+Water content where a 3 mm thread of soil starts to crumble.|Teneur en eau à laquelle un rouleau de sol de 3 mm commence à s’effriter.
+Sets which method gives the main result. All four are listed for comparison. Vesic is widely used in practice; Terzaghi is the classic, simpler method.|Choisit la méthode du résultat principal. Les quatre sont affichées pour comparaison. Vesic est très utilisée en pratique ; Terzaghi est la méthode classique, plus simple.
+Shape of the footing seen from above. Use “Strip” when the length is more than about 10 times the width.|Forme de la semelle vue de dessus. Prenez « Filante » si la longueur dépasse environ 10 fois la largeur.
+The shorter side of the footing, or the diameter of a round one.|Petit côté de la semelle, ou diamètre si elle est ronde.
+The longer side of the footing.|Grand côté de la semelle.
+How far the load acts from the middle of the footing, across the width. It equals moment divided by vertical load. Enter 0 for a central load.|Distance entre la charge et le milieu de la semelle, selon la largeur. Elle vaut le moment divisé par la charge verticale. Saisissez 0 pour une charge centrée.
+Depth from the lowest nearby ground surface to the underside of the footing.|Profondeur entre le terrain voisin le plus bas et la sous-face de la semelle.
+Strength of the soil that does not depend on pressure. Clean sand has none, so enter 0. For quick loading on clay, enter the undrained strength and use a friction angle of 0.|Résistance du sol indépendante de la pression. Le sable propre n’en a pas : saisissez 0. Pour un chargement rapide sur argile, saisissez la résistance non drainée et un angle de frottement de 0.
+Angle of shearing resistance, from triaxial or shear box tests, or estimated from site tests such as SPT and CPT.|Angle de résistance au cisaillement, par essai triaxial ou à la boîte, ou estimé par essais in situ comme le SPT et le CPT.
+How many times stronger the ground must be than the load on it. 3 is common for shallow footings.|Combien de fois le sol doit être plus résistant que la charge. 3 est courant pour les semelles superficielles.
+Each code has its own factors. In Eurocode 7 your country’s National Annex says which Design Approach to use.|Chaque norme a ses propres coefficients. Pour l’Eurocode 7, l’Annexe nationale de votre pays indique l’approche de calcul à utiliser.
+Load that is always there, unfactored: the structure, the footing and the soil on it.|Charge toujours présente, non pondérée : la structure, la semelle et le sol qui la recouvre.
+Load that comes and goes, unfactored: people, stored goods, traffic or snow.|Charge qui va et vient, non pondérée : personnes, stockage, trafic ou neige.
+Shorter side of the footing.|Petit côté de la semelle.
+Longer side of the footing.|Grand côté de la semelle.
+Depth from the lower ground level beside the footing to its underside.|Profondeur entre le terrain le plus bas près de la semelle et sa sous-face.
+Characteristic cohesion, before any factor. For quick loading on clay, enter the undrained strength and a friction angle of 0.|Cohésion caractéristique, avant tout coefficient. Pour un chargement rapide sur argile, saisissez la résistance non drainée et un angle de frottement de 0.
+Factor on the net failure pressure.|Coefficient sur la pression nette de rupture.
+Vertical working load from the column, without safety factors.|Charge verticale de service du poteau, sans coefficient de sécurité.
+Stiffness of the soil. Settlement depends on it directly, so it is worth measuring or estimating with care.|Rigidité du sol. Le tassement en dépend directement : mesurez-la ou estimez-la avec soin.
+How much the soil widens as it is squeezed.|Dilatation latérale du sol quand il est comprimé.
+Most settlement the structure can accept.|Tassement maximal que la structure peut accepter.
+Shape of the footing seen from above.|Forme de la semelle vue de dessus.
+Footing pressure minus the weight of soil dug out to make room for it. This extra pressure is what causes settlement.|Pression de la semelle moins le poids du sol excavé pour la placer. C’est ce supplément qui provoque le tassement.
+Distance from the footing down to rock or very stiff soil. Leave blank if the soil is deep.|Distance entre la semelle et le rocher ou un sol très raide. Laissez vide si le sol est profond.
+Full thickness of the clay layer that is being squeezed.|Épaisseur totale de la couche d’argile comprimée.
+Void ratio of the clay before loading.|Indice des vides de l’argile avant chargement.
+Slope of the steep part of the oedometer curve, per tenfold rise in stress.|Pente de la partie raide de la courbe œdométrique, pour une contrainte multipliée par dix.
+Slope of the oedometer curve on unloading and reloading. Often one fifth to one tenth of the compression index.|Pente de la courbe œdométrique en déchargement et rechargement. Souvent un cinquième à un dixième de l’indice de compression.
+Effective vertical stress at the middle of the clay before the new load. The “Effective stress in layers” calculator gives this.|Contrainte verticale effective au milieu de l’argile avant la nouvelle charge. Le calculateur « Contrainte effective par couches » la donne.
+Largest effective stress the clay has carried in the past, from the oedometer curve. For clay never loaded more than now, enter the same value as the stress now.|Plus grande contrainte effective subie par l’argile dans le passé, d’après la courbe œdométrique. Si elle n’a jamais été plus chargée, saisissez la contrainte actuelle.
+Extra vertical stress at the middle of the clay from the new load. The “Stress under loads” calculators give this.|Contrainte verticale ajoutée au milieu de l’argile par la nouvelle charge. Les calculateurs « Contraintes sous charges » la donnent.
+How quickly the clay drains and settles, from the oedometer test.|Vitesse à laquelle l’argile se draine et tasse, par essai œdométrique.
+Choose “Top and bottom” when there is sand or gravel on both sides of the clay. Choose “One side only” when one side is rock or another clay.|Choisissez « Dessus et dessous » s’il y a du sable ou du gravier des deux côtés de l’argile. Choisissez « Un seul côté » si l’un des côtés est du rocher ou une autre argile.
+Time after the load was applied when you want to know the settlement.|Temps après la mise en charge pour lequel vous voulez le tassement.
+Load the footing adds to the ground: the working load minus the weight of soil dug out.|Charge ajoutée au sol par la semelle : la charge de service moins le poids du sol excavé.
+Only clay settles in this calculation. Include sand layers so the stresses are right.|Seule l’argile tasse dans ce calcul. Incluez les couches de sable pour que les contraintes soient justes.
+Largest past effective stress divided by the stress now. Enter 1 for clay never loaded more than now.|Plus grande contrainte effective passée divisée par la contrainte actuelle. Saisissez 1 pour une argile jamais plus chargée.
+How the drains are laid out on plan. Triangles cover the ground slightly more evenly.|Disposition des drains en plan. Les triangles couvrent le terrain un peu plus régulièrement.
+Distance between the middles of neighbouring drains.|Distance entre les centres de drains voisins.
+Width of the flat drain, from its data sheet.|Largeur du drain plat, d’après sa fiche technique.
+Thickness of the flat drain, from its data sheet.|Épaisseur du drain plat, d’après sa fiche technique.
+Full thickness of the clay. The drains are taken to pass right through it.|Épaisseur totale de l’argile. Les drains sont supposés la traverser entièrement.
+How quickly the clay drains sideways, from a horizontal oedometer test or a piezocone. Often 1 to 3 times the vertical value.|Vitesse de drainage latéral de l’argile, par essai œdométrique horizontal ou au piézocône. Souvent 1 à 3 fois la valeur verticale.
+Pushing in a drain disturbs the clay around it. This is the width of that zone divided by the drain diameter. Enter 1 for no disturbance.|L’enfoncement d’un drain remanie l’argile autour. C’est la largeur de cette zone divisée par le diamètre du drain. Saisissez 1 sans remaniement.
+How many times more slowly water moves through the disturbed clay. Enter 1 for no disturbance.|Combien de fois l’eau circule plus lentement dans l’argile remaniée. Saisissez 1 sans remaniement.
+Time after the load was applied when you want to know the consolidation.|Temps après la mise en charge pour lequel vous voulez la consolidation.
+Cross-section of the pile.|Section transversale du pieu.
+Diameter of a round pile, or the side of a square one.|Diamètre d’un pieu rond, ou côté d’un pieu carré.
+Length of pile in the ground. The layers must reach at least this deep.|Longueur du pieu dans le sol. Les couches doivent atteindre au moins cette profondeur.
+Clay uses undrained strength. Sand uses friction angle.|L’argile utilise la résistance non drainée, le sable l’angle de frottement.
+Strength of the clay under quick loading, from triaxial, vane or CPT tests.|Résistance de l’argile sous chargement rapide, par essais triaxiaux, au scissomètre ou CPT.
+How many times stronger the pile must be than its working load.|Combien de fois le pieu doit être plus résistant que sa charge de service.
+Load that is always there, unfactored: the structure and the pile itself.|Charge toujours présente, non pondérée : la structure et le pieu lui-même.
+Bored piles are cast in a drilled hole. Driven piles are hammered or pressed in.|Les pieux forés sont coulés dans un trou. Les pieux battus sont enfoncés par choc ou par vérinage.
+Covers doubt about the calculation method. Your National Annex gives the value, and load tests can lower it.|Couvre l’incertitude de la méthode de calcul. L’Annexe nationale donne la valeur, et des essais de chargement peuvent la réduire.
+Clay is checked as separate piles and as one block. Sand starts from the capacity of a single pile.|L’argile est vérifiée en pieux séparés et en bloc. Le sable part de la capacité d’un pieu isolé.
+Driving packs sand together. Boring loosens it, so bored piles close together carry less.|Le battage densifie le sable. Le forage le desserre : des pieux forés rapprochés portent moins.
+Failure load of one pile on its own, before any factor of safety. The “Single pile capacity” calculator gives this as the ultimate load.|Charge de rupture d’un pieu seul, avant tout coefficient de sécurité. Le calculateur « Capacité d’un pieu isolé » la donne comme capacité ultime.
+Number of rows of piles.|Nombre de rangées de pieux.
+Number of piles in each row.|Nombre de pieux dans chaque rangée.
+Distance between the middles of neighbouring piles. Three diameters is common.|Distance entre les centres de pieux voisins. Trois diamètres est courant.
+Length of pile in the ground.|Longueur du pieu dans le sol.
+Average undrained strength over the pile length.|Résistance non drainée moyenne sur la longueur du pieu.
+Undrained strength just below the pile tips.|Résistance non drainée juste sous la pointe des pieux.
+Share of the clay strength that acts on the pile side.|Part de la résistance de l’argile qui agit sur le fût.
+Clay uses undrained strength. Sand uses friction angle and unit weight.|L’argile utilise la résistance non drainée ; le sable, l’angle de frottement et le poids volumique.
+Choose “Free to turn” for a single pile with nothing holding its top. Choose “Fixed in a cap” when a stiff cap stops the top turning.|Choisissez « Libre en rotation » pour un pieu isolé dont rien ne tient la tête. Choisissez « Encastrée dans une semelle » si une semelle rigide empêche la tête de tourner.
+Height above ground where the horizontal load acts. Enter 0 for ground level.|Hauteur au-dessus du sol où agit la charge horizontale. Saisissez 0 au niveau du sol.
+Bending moment at which the pile section yields, from the structural design of the pile.|Moment de flexion auquel la section du pieu plastifie, d’après son calcul de structure.
+Undrained strength near the top of the pile, which matters most here.|Résistance non drainée près du haut du pieu, la plus importante ici.
+Unit weight of the sand. Below the water table, use the saturated weight minus the weight of water.|Poids volumique du sable. Sous la nappe, prenez le poids saturé moins celui de l’eau.
+How many times the failure load exceeds the working load.|Combien de fois la charge de rupture dépasse la charge de service.
+Height of soil held back, from the base of the wall to the top of the backfill.|Hauteur de sol retenue, de la base du mur au sommet du remblai.
+Strength of the backfill that does not depend on pressure. Use 0 for sand or gravel, and for a cautious result in clay.|Résistance du remblai indépendante de la pression. Prenez 0 pour le sable ou le gravier, et pour un résultat prudent dans l’argile.
+Even load on the ground behind the wall. Enter 0 if there is none.|Charge uniforme sur le terrain derrière le mur. Saisissez 0 s’il n’y en a pas.
+Distance from the top of the wall down to the water behind it. For a drained wall, enter the wall height or more.|Distance entre le sommet du mur et l’eau derrière lui. Pour un mur drainé, saisissez la hauteur du mur ou davantage.
+Friction between the wall and the soil. It cannot exceed the soil friction angle. Often taken as one half to two thirds of it.|Frottement entre le mur et le sol. Il ne peut pas dépasser l’angle de frottement du sol. Souvent la moitié aux deux tiers de celui-ci.
+Tilt of the back face of the wall from vertical. Positive when the wall leans so that soil rests on it. Enter 0 for a vertical wall.|Inclinaison du parement arrière par rapport à la verticale. Positive quand le sol repose sur le mur. Saisissez 0 pour un mur vertical.
+Upward slope of the ground behind the wall. Enter 0 for level ground.|Pente montante du terrain derrière le mur. Saisissez 0 pour un terrain horizontal.
+Horizontal earthquake acceleration as a share of gravity. Often half the peak ground acceleration. Enter 0 for no earthquake.|Accélération sismique horizontale rapportée à la pesanteur. Souvent la moitié de l’accélération maximale au sol. Saisissez 0 sans séisme.
+Vertical earthquake acceleration as a share of gravity. Often taken as 0. Positive acts upwards.|Accélération sismique verticale rapportée à la pesanteur. Souvent prise égale à 0. Positive vers le haut.
+Height from the underside of the base to the top of the backfill.|Hauteur entre la sous-face de la base et le sommet du remblai.
+Full width of the base, from toe to heel.|Largeur totale de la base, du patin au talon.
+Part of the base in front of the stem, on the side away from the backfill.|Partie de la base devant le voile, du côté opposé au remblai.
+Thickness of the upright part. For a tapered stem, use the average.|Épaisseur de la partie verticale. Pour un voile à épaisseur variable, prenez la moyenne.
+Thickness of the base slab.|Épaisseur de la dalle de base.
+Friction angle between the concrete base and the ground. Often two thirds of the soil friction angle.|Angle de frottement entre la base en béton et le sol. Souvent les deux tiers de l’angle de frottement du sol.
+Pressure the ground can safely carry. The “Bearing capacity” calculator gives this.|Pression que le sol peut porter en sécurité. Le calculateur « Capacité portante » la donne.
+Unit weight of the wall. 24 suits reinforced concrete.|Poids volumique du mur. 24 convient au béton armé.
+Unit weight of the soil under and in front of the base.|Poids volumique du sol sous la base et devant elle.
+Characteristic cohesion of the soil under the base, drained. Use 0 for sand or gravel.|Cohésion caractéristique du sol sous la base, drainée. Prenez 0 pour le sable ou le gravier.
+Characteristic friction angle of the soil under the base, before any factor.|Angle de frottement caractéristique du sol sous la base, avant tout coefficient.
+Depth of soil in front of the wall down to the underside of the base. Leave out soil that may be dug away later.|Hauteur de sol devant le mur jusqu’à la sous-face de la base. Ne comptez pas le sol qui pourrait être excavé plus tard.
+Factor on the net failure pressure of the ground.|Coefficient sur la pression nette de rupture du sol.
+Angle of the ground surface from horizontal.|Angle de la surface du terrain avec l’horizontale.
+Vertical depth from the surface to the weak layer or the rock the soil could slide on.|Profondeur verticale entre la surface et la couche faible ou le rocher sur lequel le sol pourrait glisser.
+Height of the water level above the slip surface, measured vertically. Enter 0 for a dry slope.|Hauteur verticale de l’eau au-dessus de la surface de glissement. Saisissez 0 pour un talus sec.
+Long-term cohesion, from drained tests. Use 0 for sand.|Cohésion à long terme, par essais drainés. Prenez 0 pour le sable.
+Vertical height from the toe to the crest.|Hauteur verticale du pied à la crête.
+Angle of the slope face from horizontal. A slope of 2 across to 1 up is 26.57°.|Angle de la face du talus avec l’horizontale. Une pente de 2 en base pour 1 en hauteur vaut 26.57°.
+Cohesion of the soil. For quick loading on clay, use the undrained strength and a friction angle of 0. For sand without cohesion, use the “Long slope stability” calculator.|Cohésion du sol. Pour un chargement rapide sur argile, prenez la résistance non drainée et un angle de frottement de 0. Pour un sable sans cohésion, utilisez le calculateur « Stabilité d’un talus long ».
+Pore pressure as a share of the weight of soil above. Enter 0 for a dry slope.|Pression interstitielle rapportée au poids du sol au-dessus. Saisissez 0 pour un talus sec.
+Pressure from traffic, buildings or stored goods behind the crest. Leave blank for none.|Pression due au trafic, aux bâtiments ou au stockage derrière la crête. Laissez vide s’il n’y en a pas.
+Depth below the toe to rock or much stronger soil that a slip cannot pass through. Leave blank if there is none nearby.|Profondeur sous le pied du rocher ou d’un sol bien plus résistant que le glissement ne peut traverser. Laissez vide s’il n’y en a pas à proximité.
+Smallest factor of safety you accept.|Plus petit coefficient de sécurité que vous acceptez.
+`;
+export const LANG = 'fr';
+export const SAY = {
+  combination: (n, rest) => `Combinaison ${n}, ${rest[0].toLowerCase()}${rest.slice(1)}`, typical: (u) => `Valeurs courantes${u}`, options: (list) => `Choix : ${list.join(', ')}.`,
+  enter: (u) => `À saisir en ${u}`, degrees: 'degrés', percent: 'pour cent', none: 'Sans unité', comma: ', ',
+  'more than': (n) => `plus de ${n}`, 'at least': (n) => `au moins ${n}`, 'less than': (n) => `moins de ${n}`, 'at most': (n) => `au plus ${n}`,
+  layer: (n) => `Couche ${n}`, about: (what) => `À propos : ${what}`,
+};
