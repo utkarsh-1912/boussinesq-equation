@@ -1,4 +1,4 @@
-import { el, svg } from '../dom.js';
+import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES } from './model.mjs';
@@ -69,8 +69,30 @@ function zoom(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2)
   const x = view.x + px / view.k, y = view.y - py / view.k;
   view.k = Math.min(2000, Math.max(0.2, view.k * factor));
   view.x = x - px / view.k; view.y = y + py / view.k;
-  draw();
 }
+/** Change the view and glide there, so it is clear where the drawing went. */
+let gliding = 0;
+function glide(change) {
+  cancelAnimationFrame(gliding);
+  const from = { ...view };
+  change();
+  const to = { ...view }, start = performance.now(), W = canvas.clientWidth / 2, H = canvas.clientHeight / 2;
+  if (calm()) { draw(); return; }
+  // Follows the middle of the drawing and the logarithm of the scale, which looks even.
+  const mid = (v) => [v.x + W / v.k, v.y - H / v.k], [a, b] = [mid(from), mid(to)];
+  const frame = (now) => {
+    const t = Math.min(1, Math.max(0, (now - start) / 200)), e = 1 - (1 - t) ** 3;
+    if (t === 1) Object.assign(view, to);
+    else {
+      view.k = from.k * (to.k / from.k) ** e;
+      view.x = a[0] + (b[0] - a[0]) * e - W / view.k; view.y = a[1] + (b[1] - a[1]) * e + H / view.k;
+      gliding = requestAnimationFrame(frame);
+    }
+    draw();
+  };
+  gliding = requestAnimationFrame(frame);
+}
+const stopGliding = () => cancelAnimationFrame(gliding);
 const nice = (raw) => { const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((s) => s * p).find((s) => s >= raw); };
 
 // ---- Drawing -------------------------------------------------------------------
@@ -99,7 +121,7 @@ function draw() {
       }
     }
     const old = m.at > 0 && m.stages[m.at - 1].ground;
-    if (old && JSON.stringify(old) !== JSON.stringify(m.ground)) out.push(line('ghost', path(old)));
+    if (old && JSON.stringify(old) !== JSON.stringify(m.ground)) out.push(line('earlier', path(old)));
     fills.forEach((d, i) => d && out.push(line('fill', d, { fill: m.soils[i].colour, stroke: m.soils[i].colour })));
     if (m.floor !== null) out.push(line('hard', path([[m.ground[0][0], m.floor], [m.ground.at(-1)[0], m.floor]])));
   }
@@ -190,6 +212,7 @@ let drag = null;
 const fingers = new Map();
 canvas.addEventListener('pointerdown', (e) => {
   if (e.button > 1) return;
+  stopGliding();
   if (document.activeElement?.closest('#panel')) document.activeElement.blur(); // finish that edit first
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
@@ -210,6 +233,7 @@ canvas.addEventListener('pointermove', (e) => {
     const s = spread(), r = canvas.getBoundingClientRect();
     view.x -= (s.x - drag.pinch.x) / view.k; view.y += (s.y - drag.pinch.y) / view.k;
     zoom(s.d / drag.pinch.d, s.x - r.left, s.y - r.top);
+    draw();
     drag.pinch = s;
     return;
   }
@@ -246,8 +270,10 @@ canvas.addEventListener('dblclick', () => { if (draft) finish(); });
 canvas.addEventListener('contextmenu', (e) => { if (draft) { e.preventDefault(); finish(); } });
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
+  stopGliding();
   const r = canvas.getBoundingClientRect();
   zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+  draw();
 }, { passive: false });
 
 // ---- Tools ---------------------------------------------------------------------
@@ -329,7 +355,7 @@ function erase() {
 // ---- Command line ----------------------------------------------------------------
 const COMMANDS = {
   ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), stage: () => newStage(), measure: () => use('measure'), select: () => use('select'),
-  fit: () => { fit(); draw(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
+  fit: () => glide(fit), undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
   help: () => $('help').showModal(),
 };
 $('command').addEventListener('keydown', (e) => {
@@ -511,6 +537,9 @@ function buttons() {
   $('project').value = m.name;
 }
 
+/** Fade something in that has just been put there. */
+function appear(...items) { for (const i of items) i?.animate({ opacity: [0, 1] }, { duration: calm() ? 80 : 220, easing: 'ease-out' }); }
+
 // ---- Calculating -----------------------------------------------------------------
 let worker, job = 0;
 /** Works out the stage on screen, or with true every stage that has no answer yet. */
@@ -530,6 +559,7 @@ function calculate(every) {
       say(`Worst stage: ${m.stages[worst].name}, ${answerOf(worst).lowest.toFixed(3)}.${list.length < m.stages.length ? ' Some stages are not ready.' : ''}`);
     } else say(`Lowest factor of safety ${result.lowest.toFixed(3)}.`);
     refresh();
+    if (todo.length) appear(...canvas.querySelectorAll('.mass, .slip, .radius, .centre, .answer'), $('panel').querySelector('.result'));
   };
   if (!todo.length) { finish(); return; }
   worker = new Worker('/js/section/worker.mjs', { type: 'module' });
@@ -572,26 +602,27 @@ $('file').addEventListener('change', async (e) => {
     }
   } catch (err) { say(err.message); }
 });
-$('new').addEventListener('click', () => { if (m.ground && !confirm('Clear this section? You can still undo it.')) return; replace(blank()); say('Cleared.'); });
-for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { if (m.ground && !confirm('Replace this section with the example? You can still undo it.')) return; replace(example()); tab = 'check'; say('Example loaded. Press Calculate.'); refresh(); });
+$('new').addEventListener('click', () => { const had = m.ground; replace(blank()); say(had ? 'Cleared. Press Undo to bring it back.' : 'Cleared.'); });
+for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { const had = m.ground; replace(example()); tab = 'check'; say(`Example loaded. Press Calculate.${had ? ' Undo brings your section back.' : ''}`); refresh(); });
 $('draw-ground').addEventListener('click', () => use('ground'));
 $('project').addEventListener('change', (e) => change(() => { m.name = e.target.value.trim().slice(0, 60); }));
 $('undo').addEventListener('click', () => step(undo, redo));
 $('redo').addEventListener('click', () => step(redo, undo));
 $('finish').addEventListener('click', finish);
-$('zoom-in').addEventListener('click', () => zoom(1.3));
-$('zoom-out').addEventListener('click', () => zoom(1 / 1.3));
-$('fit').addEventListener('click', () => { fit(); draw(); });
+$('zoom-in').addEventListener('click', () => glide(() => zoom(1.3)));
+$('zoom-out').addEventListener('click', () => glide(() => zoom(1 / 1.3)));
+$('fit').addEventListener('click', () => glide(fit));
 $('help-open').addEventListener('click', () => $('help').showModal());
 $('help').addEventListener('click', (e) => { const r = $('help').getBoundingClientRect(); if (e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('help').close(); });
 for (const b of document.querySelectorAll('[data-tool]')) b.addEventListener('click', () => use(b.dataset.tool));
-for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { tab = b.dataset.tab; refresh(); });
+for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; refresh(); appear($('panel')); });
 $('calculate').addEventListener('click', () => { calculate(); });
 
 // ---- Printing --------------------------------------------------------------------
 $('print').addEventListener('click', () => print());
 let before;
 addEventListener('beforeprint', () => {
+  stopGliding();
   before = { ...view, theme: document.documentElement.dataset.theme };
   document.documentElement.dataset.theme = 'light';
   canvas.style.cssText = 'width:680px;height:400px';

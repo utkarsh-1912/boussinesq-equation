@@ -71,7 +71,7 @@ test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
   await expect(page.locator('#stages .num')).toHaveCount(3);
   const first = await page.locator('#stages .num').first().textContent();
   await bar.nth(2).click();
-  await expect(page.locator('.ghost')).toHaveCount(1);
+  await expect(page.locator('.earlier')).toHaveCount(1);
   await bar.nth(3).click();
   await expect(bar).toHaveCount(5);
   await type(page, 'cut', '30,12', '40,12', '');
@@ -134,6 +134,7 @@ test('example, DXF out and back, and bad files', async ({ page }) => {
 
 for (const width of [320, 390, 860, 1100, 1920]) {
   test(`workspace has no sideways scrolling at ${width} px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     await page.click('#example-2');
     for (const tab of ['Lines', 'Soils', 'Loads', 'Stability']) {

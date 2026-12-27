@@ -5,12 +5,19 @@
     const saved = localStorage.getItem('theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch { /* storage may be blocked */ }
+  // A page fade can be called off, for example by a quick second click. That is not an error.
+  for (const type of ['pageswap', 'pagereveal']) addEventListener(type, (e) => { const t = e.viewTransition; if (t) for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {}); });
   addEventListener('DOMContentLoaded', () => {
+    let next; // the change itself waits for the fade to start, so a second press must not read the page
     document.getElementById('theme').addEventListener('click', () => {
-      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'light' : 'dark';
-      try { localStorage.setItem('theme', root.dataset.theme); } catch { /* keep for this page only */ }
-      dispatchEvent(new Event('themechange'));
+      const theme = next ?? root.dataset.theme, dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      next = dark ? 'light' : 'dark';
+      const swap = () => {
+        root.dataset.theme = next;
+        dispatchEvent(new Event('themechange'));
+      };
+      try { localStorage.setItem('theme', next); } catch { /* keep for this page only */ }
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap).ready.catch(() => {}); else swap();
     });
     const menu = document.getElementById('menu');
     if (menu) {

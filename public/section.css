@@ -16,7 +16,7 @@
 .stage-bar .num { color: var(--muted); font-size: .875rem; }
 .stage-bar .plus { color: var(--accent); }
 .stage-bar :focus-visible { outline-offset: -3px; }
-.ghost { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.earlier { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 5; }
 .tools button { display: grid; justify-items: center; gap: .125rem; width: 72px; padding: .5rem 0; border: 0; border-left: 3px solid transparent; background: none; color: #e6e8ea; font-size: .8125rem; }
 .tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tools button:hover { background: #3a3f46; }
@@ -101,3 +101,4 @@
   #sheet-title { margin-bottom: .75rem; font: 600 1.75rem var(--head); } #sheet table { break-inside: avoid; }
   .studio, #sheet { margin-bottom: 1rem; } #sheet > * + * { margin-top: 1rem; } #sheet caption { text-align: left; font-weight: 600; } #sheet .compare td, #sheet .compare th { text-align: left; padding-left: 0; padding-right: .75rem; }
 }
+.stage-bar button, .tabs button, .tools button { transition: background-color var(--quick), border-color var(--quick), color var(--quick); }

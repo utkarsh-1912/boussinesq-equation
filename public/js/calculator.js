@@ -1,4 +1,4 @@
-import { el, symbol, typeset } from './dom.js';
+import { el, symbol, typeset, arrive } from './dom.js';
 import { renderCharts } from './charts.js';
 import { startDrawing } from './drawing.js';
 import { showLoader, hideLoader } from './loader.js';
@@ -256,10 +256,12 @@ async function run(asked = false) {
       const first = !state.live || $('output').hidden;
       state.live = true;
       state.output = body;
+      const appears = $('output').hidden;
       $('work').classList.remove('start');
       $('output').hidden = false;
       history.replaceState(null, '', address());
       render(body);
+      if (appears) arrive($('output'));
       // Wide screens have room for the working beside the charts.
       if (first) $('working-fold').open = matchMedia('(min-width: 1600px)').matches;
       if (first && asked) {
@@ -413,13 +415,14 @@ $('reset').addEventListener('click', () => {
   fill(blank());
   state.live = false;
   state.output = null;
+  history.replaceState(null, '', location.pathname);
+  kept = null;
   $('output').hidden = true;
   $('work').classList.add('start');
-  history.replaceState(null, '', location.pathname);
   status('');
-  kept = null;
   $('from').hidden = true;
   buildForm();
+  arrive($('fields'));
   $('fields').querySelector('input, select')?.focus();
 });
 $('example').addEventListener('click', () => {

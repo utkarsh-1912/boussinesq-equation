@@ -52,3 +52,10 @@ export const compact = (n) => {
   if (a >= 1e6 || a < 1e-3) return n.toExponential(2).replace('e+', 'e');
   return Number(n.toPrecision(4)).toLocaleString('en', { maximumFractionDigits: 6 });
 };
+
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Let something that was just shown slide into place. */
+export function arrive(item) {
+  item.animate(calm() ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ['translateY(16px)', 'none'] }, { duration: calm() ? 80 : 200, easing: 'cubic-bezier(0, 0, .38, .9)' });
+}

@@ -236,6 +236,7 @@ test('the drawing follows the inputs', async ({ page }) => {
 for (const width of [320, 390, 860, 1100, 1920]) {
   test(`no sideways scrolling at ${width} px`, async ({ page }) => {
     test.slow();
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     const check = async (where) => expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);
     for (const path of ['/', '/terms', '/privacy']) {
@@ -249,3 +250,23 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     }
   });
 }
+
+test('moves smoothly, and hardly at all when asked not to', async ({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+  await page.goto('/calculators/point-load');
+  const openInfo = async () => { await page.locator('.info').first().click(); return page.evaluate(() => getComputedStyle(document.getElementById('info')).transitionDuration.split(',')[0]); };
+  expect(await openInfo()).toBe('0.2s');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#info')).toBeHidden();
+  await page.click('#example');
+  await page.click('#calculate');
+  await expect(page.locator('#output')).toBeVisible();
+  // A press in the middle of the fade counts.
+  await page.evaluate(() => { document.getElementById('theme').click(); document.getElementById('theme').click(); });
+  await page.click('#theme');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.click('#reset');
+  await expect(page.locator('#output')).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await openInfo()).toBe('0.1s');
+});
