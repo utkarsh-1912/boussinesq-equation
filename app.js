@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const compression = require('compression');
 const { rateLimit } = require('express-rate-limit');
 const { groups, byId } = require('./lib/calculators');
+const { CHECKED } = require('./lib/calculators/info');
 const { calculate, describe, unitTable, InputError, MAX_DECIMALS, DEFAULT_DECIMALS, MAX_ROWS } = require('./lib/engine');
 
 const app = express();
@@ -49,6 +50,7 @@ app.locals.contact = 'https://github.com/utkarsh-1912/boussinesq-equation/issues
 // Change this date whenever the wording of either page changes.
 app.locals.legalDate = '27 December 2026';
 app.get('/section', (req, res) => res.render('section', { title: 'Section workspace', current: null, wide: true }));
+app.get('/methods', (req, res) => res.render('methods', { title: 'Methods and sources', current: null, checked: CHECKED }));
 app.get('/terms', (req, res) => res.render('terms', { title: 'Terms of use', current: null }));
 app.get('/privacy', (req, res) => res.render('privacy', { title: 'Privacy', current: null }));
 

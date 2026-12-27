@@ -4,21 +4,37 @@
   <h1>Geotechnical calculators</h1>
   <p>Stress, settlement, bearing, earth pressure and stability, each with its working and sources.</p>
   <label class="find"><span>Find a calculator</span><input type="search" id="find" placeholder="footing, clay, retaining wall" autocomplete="off"></label>
+  <ul class="pills" aria-label="Jump to a group"><% for (const g of groups) { %><li><a href="#<%= g.id %>"><%= g.title %></a></li><% } %></ul>
+  <p class="facts">Metric and imperial units · 0 to 30 decimal places · <a href="/methods">Every method and source listed</a></p>
   </div>
-  <%- include('sketch', { name: 'footing' }) %>
+  <figure class="hero-art"><%- include('sketch', { name: 'footing' }) %><figcaption>Bearing failure</figcaption></figure>
 </div>
 <a class="promo" href="/section">
   <svg class="sketch" viewBox="0 0 72 48" aria-hidden="true"><path class="s" d="M4 36h14l24-22h26v30H4z"/><path class="g" d="M4 36h14l24-22h26M4 42c20-4 40 2 64-6"/><path class="l" d="M14 36c14 10 40 0 42-22"/></svg>
-  <span><b>Section workspace</b><span>Draw the ground, layers and water, then find the most dangerous slip. Works with DXF files from CAD.</span></span>
+  <span><b>Section workspace</b><span>Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.</span></span>
+  <span class="go-to">Open workspace <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span>
 </a>
+<%
+const flows = [
+  ['Shallow footing', [['bearing-capacity', 'Bearing capacity'], ['footing-size', 'Footing size'], ['elastic-settlement', 'Settlement']]],
+  ['Building on soft clay', [['effective-stress', 'Stress now'], ['rectangular-load', 'Added stress'], ['consolidation', 'Consolidation'], ['vertical-drains', 'Vertical drains']]],
+  ['Retaining wall', [['shear-strength', 'Soil strength'], ['rankine-pressure', 'Earth pressure'], ['retaining-wall', 'Wall stability']]],
+];
+%>
+<section class="flows" aria-labelledby="flows-title">
+  <h2 id="flows-title">Common workflows</h2>
+  <ul><% for (const [name, steps] of flows) { %>
+    <li><h3><%= name %></h3><ol><% for (const [id, text] of steps) { %><li><a href="/calculators/<%= id %>"><%= text %></a></li><% } %></ol></li><% } %>
+  </ul>
+</section>
 <section id="saved" class="saved" aria-labelledby="saved-title" hidden>
   <h2 id="saved-title" tabindex="-1">Saved calculations</h2>
   <ul id="saved-list"></ul>
 </section>
 <p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
 <% for (const g of groups) { %>
-<section class="group">
-  <h2><%= g.title %></h2>
+<section class="group" id="<%= g.id %>">
+  <h2 tabindex="-1"><%= g.title %></h2>
   <ul class="cards">
     <% for (const c of g.items) { %>
     <li data-text="<%= [g.title, c.title, c.summary, ...c.sources].join(' ').toLowerCase() %>">

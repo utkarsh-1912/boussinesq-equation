@@ -6,8 +6,8 @@ Geotechnical calculators with working, charts, sources and 0 to 30 decimal place
 |---|---|
 | Stress under loads | Point, line, strip, rectangular and circular loads (Boussinesq, with Westergaard for point and rectangular loads), several loads together |
 | Soil and water | Effective stress in layers, weight and volume relations, permeability tests, upward seepage |
-| Site tests | SPT correction, CPT interpretation, liquefaction |
-| Foundations | Bearing capacity (Vesic, Hansen, Meyerhof, Terzaghi), footing size, immediate settlement, consolidation in one or several layers, single piles, pile groups, sideways load on piles |
+| Site and lab tests | SPT correction, CPT interpretation, liquefaction, shear strength (direct shear and triaxial), soil classification (USCS and IS 1498) |
+| Foundations | Bearing capacity (Vesic, Hansen, Meyerhof, Terzaghi), footing size, immediate settlement, consolidation in one or several layers, vertical drains, single piles, pile groups, lateral load on piles |
 | Walls and slopes | Rankine, Coulomb and Mononobe-Okabe earth pressure, retaining wall stability, infinite slopes, slip circles (Bishop) |
 
 For study and preliminary checks. Confirm any design with site data and the local code.

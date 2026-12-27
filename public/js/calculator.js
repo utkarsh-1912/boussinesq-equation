@@ -426,7 +426,9 @@ $('reset').addEventListener('click', () => {
   $('fields').querySelector('input, select')?.focus();
 });
 $('example').addEventListener('click', () => {
-  fill(example());
+  // Keeps the choices already made, such as the kind of test.
+  const chosen = Object.fromEntries(calc.fields.filter((f) => f.type === 'select').map((f) => [f.id, state.values[f.id]]));
+  fill({ ...example(), ...chosen });
   buildForm();
   if (state.live) run(); else { status(''); $('calculate').focus(); }
 });

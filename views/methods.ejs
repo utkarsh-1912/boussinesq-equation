@@ -1,0 +1,23 @@
+<%- include('header') %>
+<article class="prose methods">
+  <h1>Methods and sources</h1>
+  <p>Every calculator, the published work it follows and how its answers were checked. The formula, assumptions and working are also shown inside each calculator.</p>
+  <p><b>What is not included:</b> partial or load factors from design codes such as IS, Eurocode 7 or AASHTO. Where a standard is listed, it is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.</p>
+  <ul class="pills on-page" aria-label="Jump to a group"><% for (const g of groups) { %><li><a href="#<%= g.id %>"><%= g.title %></a></li><% } %><li><a href="#workspace">Section workspace</a></li></ul>
+  <% for (const g of groups) { %>
+  <section class="panel" id="<%= g.id %>">
+    <h2><%= g.title %></h2>
+    <div class="scroll"><table class="method-list">
+      <thead><tr><th scope="col">Calculator</th><th scope="col">Sources</th><th scope="col">How it was checked</th></tr></thead>
+      <tbody><% for (const c of g.items) { %><tr><th scope="row"><a href="/calculators/<%= c.id %>"><%= c.title %></a></th><td data-label="Sources"><%= c.sources.join('; ') %></td><td data-label="Checked"><%= checked[c.id] %></td></tr>
+      <% } %></tbody>
+    </table></div>
+  </section>
+  <% } %>
+  <section class="panel" id="workspace">
+    <h2>Section workspace</h2>
+    <p>Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory. <a href="/section">Open the workspace</a> and choose Help for the results.</p>
+  </section>
+  <p>Found a mistake? <a href="<%= contact %>">Report it on GitHub</a> with the calculator, your inputs and the answer you expected.</p>
+</article>
+<%- include('footer') %>

@@ -168,3 +168,18 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     }
   });
 }
+
+for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [390, 800], [320, 640]]) {
+  test(`every tool is in sight at ${width} by ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/section');
+    const hidden = await page.evaluate(() => {
+      const tray = document.querySelector('.tools').getBoundingClientRect();
+      return [...document.querySelectorAll('[data-tool]')].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 40 || r.left < tray.left - 1 || r.right > tray.right + 1 || r.bottom > tray.bottom + 1; }).map((b) => b.dataset.tool);
+    });
+    expect(hidden).toEqual([]);
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Example', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled();
+  });
+}

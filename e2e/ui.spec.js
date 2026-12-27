@@ -173,7 +173,7 @@ test('footer text and links sit on one line', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 900 });
   await page.goto('/');
   const middles = await page.locator('.foot > p, .foot a').evaluateAll((all) => all.map((n) => { const r = n.getBoundingClientRect(); return r.top + r.height / 2; }));
-  expect(middles).toHaveLength(4);
+  expect(middles).toHaveLength(5);
   expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(1);
 });
 
@@ -269,4 +269,42 @@ test('moves smoothly, and hardly at all when asked not to', async ({ page }) => 
   await expect(page.locator('#output')).toBeHidden();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await openInfo()).toBe('0.1s');
+});
+
+test('home: jump links, workflows and icon labels', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#find', 'liquefaction');
+  await expect(page.locator('.flows')).toBeHidden();
+  await expect(page.locator('.cards li:visible')).toHaveCount(1);
+  await page.locator('.pills').getByRole('link', { name: 'Foundations' }).click();
+  await expect(page.locator('#foundations')).toBeInViewport();
+  await expect(page.locator('.cards li:visible')).toHaveCount(29);
+  await expect(page.locator('.flows')).toBeVisible();
+  await page.keyboard.press('Home');
+  await page.waitForFunction(() => scrollY === 0);
+  const theme = page.locator('#theme');
+  await expect(theme).toHaveAccessibleName('Switch to dark mode');
+  await theme.hover();
+  await expect(page.locator('#tip')).toHaveText('Switch to dark mode');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#tip')).toBeHidden();
+  await theme.click();
+  await expect(theme).toHaveAccessibleName('Switch to light mode');
+});
+
+test('lab tests: circles, grading curve on a log scale, and drains', async ({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+  await page.goto('/calculators/shear-strength');
+  await page.locator('[data-path="test"]').selectOption('triaxial');
+  await page.click('#example'); await page.click('#calculate');
+  await expect(page.locator('#primary .big')).toBeVisible();
+  await expect(page.locator('[data-path="test"]')).toHaveValue('triaxial'); // the example keeps the chosen test
+  await expect(page.locator('.legend')).toContainText('Mohr circles');
+  await page.goto('/calculators/soil-classification');
+  await page.click('#example'); await page.click('#calculate');
+  await expect(page.locator('#primary .big')).toHaveText('SP');
+  await expect(page.locator('.chart svg text').filter({ hasText: /^0\.01$/ })).toHaveCount(1);
+  await page.goto('/calculators/vertical-drains');
+  await page.click('#example'); await page.click('#calculate');
+  await expect(page.locator('#primary .big')).toContainText('81.12874');
 });

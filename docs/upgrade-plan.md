@@ -1,6 +1,6 @@
 # Upgrade plan
 
-Version 2 has 26 calculators. This list shows what the plan covered and what is left.
+The app has 29 calculators. This list shows what the plan covered and what is left.
 
 ## Done in version 2
 
@@ -12,12 +12,16 @@ Version 2 has 26 calculators. This list shows what the plan covered and what is 
   settings for Render.
 - Each calculator says how it was checked, under "Formula and assumptions".
 
+## Done since
+
+- Lab tests: shear strength and soil classification. Foundations: vertical drains.
+- Home page: jump links, common workflows and clearer card text. A page that lists every method, source and check.
+
 ## Next
 
 | Upgrade | Why | Size |
 |---|---|---|
 | Check against worked examples in named books | Many checks are hand calculations or values known from memory. Someone with the books should confirm them | Medium |
-| Put it online | Hosting settings are ready. It needs a hosting account and a decision to go public | Small |
 | One soil profile used everywhere | Enter the site's layers once and reuse them | Medium |
 | Works without internet | Needs the engine to run in the browser as well as on the server | Medium |
 | Pile groups in sand, layered slopes, surcharge and water in slip circles | Not covered by the new calculators | Large |

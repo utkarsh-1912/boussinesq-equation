@@ -22,7 +22,7 @@ showSaved();
 const find = document.getElementById('find');
 const groups = [...document.querySelectorAll('.group')];
 
-find.addEventListener('input', () => {
+const filter = () => {
   const words = find.value.toLowerCase().split(/[\s,]+/).filter(Boolean);
   let shown = 0;
   for (const group of groups) {
@@ -35,4 +35,8 @@ find.addEventListener('input', () => {
     group.hidden = !any;
   }
   document.getElementById('none').hidden = shown > 0;
-});
+  document.querySelector('.flows').hidden = words.length > 0;
+};
+find.addEventListener('input', filter);
+// A search may have hidden the group being jumped to.
+document.querySelector('.pills').addEventListener('click', (e) => { if (e.target.closest('a') && find.value) { find.value = ''; filter(); } });

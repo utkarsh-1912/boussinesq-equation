@@ -57,8 +57,10 @@ function valueAt(points, axis, at) {
 function xyChart(chart) {
   const many = chart.series.length > 1;
   const key = (i) => el('i', { class: `key k${i + 1}` });
-  const legend = many && el('ul', { class: 'legend' }, ...chart.series.map((s, i) => el('li', {}, key(i), s.name)));
+  const legend = many && el('ul', { class: 'legend' }, ...chart.series.map((s, i) => el('li', {}, s.style === 'points' ? el('i', { class: 'key-dot' }) : key(i), s.name)));
   const { box, plot, tip } = frame(chart, legend);
+  const log = Boolean(chart.x.log), lx = log ? Math.log10 : (v) => v, back = log ? (v) => 10 ** v : (v) => v;
+  const plain = chart.series.filter((s) => !s.style); // the rest are drawn, but are not curves to read off
   const track = chart.y.q === 'length' && !chart.equal ? 1 : 0;
 
   const draw = () => {
@@ -74,7 +76,8 @@ function xyChart(chart) {
       return [lo, hi === lo ? lo + 1 : hi + (hi - lo) * 0.05];
     };
     const ref = chart.reference;
-    const [x0, x1] = range(0, ref?.x === undefined ? [] : [ref.x]), [y0, y1] = range(1, ref?.y === undefined ? [] : [ref.y]);
+    const xs = all.map((p) => p[0]);
+    const [x0, x1] = log ? [Math.floor(lx(Math.min(...xs)) - 1e-9), Math.ceil(lx(Math.max(...xs)) + 1e-9)] : range(0, ref?.x === undefined ? [] : [ref.x]), [y0, y1] = range(1, ref?.y === undefined ? [] : [ref.y]);
     if (chart.equal) {
       // One scale for both directions, so a circle looks like one.
       const scale = Math.min(w / (x1 - x0), 420 / (y1 - y0));
@@ -82,10 +85,10 @@ function xyChart(chart) {
       h = scale * (y1 - y0);
       H = h + M.top + M.bottom;
     }
-    const sx = (v) => M.left + (v - x0) / (x1 - x0) * w;
+    const sx = (v) => M.left + (lx(v) - x0) / (x1 - x0) * w;
     const sy = (v) => (chart.y.down ? M.top + (v - y0) / (y1 - y0) * h : M.top + h - (v - y0) / (y1 - y0) * h);
     const root = svg('svg', { width: W, height: H, role: 'img', 'aria-label': `${chart.title}. ${named(chart.y)} against ${named(chart.x)}. The values are in the table below.` });
-    axes(root, { x: M.left, y: M.top, w, h, chart, sx, sy, xt: ticks(x0, x1, W < 420 ? 4 : 6), yt: ticks(y0, y1, 6) });
+    axes(root, { x: M.left, y: M.top, w, h, chart, sx, sy, xt: log ? Array.from({ length: x1 - x0 + 1 }, (_, i) => 10 ** (x0 + i)) : ticks(x0, x1, W < 420 ? 4 : 6), yt: ticks(y0, y1, 6) });
     if (ref?.x !== undefined) {
       root.append(svg('path', { class: 'reference', d: `M${sx(ref.x)} ${M.top}V${M.top + h}` }),
         svg('text', { x: sx(ref.x), y: M.top - 8, 'text-anchor': 'middle' }, ref.label));
@@ -94,18 +97,18 @@ function xyChart(chart) {
       root.append(svg('path', { class: 'reference', d: `M${M.left} ${ry}H${M.left + w}` }),
         svg('text', { x: M.left + w, y: ry - 6, 'text-anchor': 'end' }, chart.reference.label));
     }
-    chart.series.forEach((s, i) => root.append(svg('path', {
+    chart.series.forEach((s, i) => s.style !== 'points' && root.append(svg('path', {
       class: `line k${i + 1}`, d: s.points.map((p, j) => `${j ? 'L' : 'M'}${sx(p[0]).toFixed(2)} ${sy(p[1]).toFixed(2)}`).join(''),
     })));
-    if (chart.dots) chart.series.forEach((s) => s.points.forEach((p) => root.append(svg('circle', { class: 'dot', cx: sx(p[0]), cy: sy(p[1]), r: 4 }))));
+    chart.series.forEach((s) => (chart.dots || s.style === 'points') && s.points.forEach((p) => root.append(svg('circle', { class: 'dot', cx: sx(p[0]), cy: sy(p[1]), r: 4 }))));
     if (chart.marker) root.append(svg('circle', { class: 'dot', cx: sx(chart.marker.x), cy: sy(chart.marker.y), r: 5 }));
     const hair = svg('path', { class: 'hair' });
     root.append(hair);
     root.addEventListener('pointermove', (e) => {
       const r = root.getBoundingClientRect();
       const px = Math.min(M.left + w, Math.max(M.left, e.clientX - r.left)), py = Math.min(M.top + h, Math.max(M.top, e.clientY - r.top));
-      const at = track ? y0 + (chart.y.down ? py - M.top : M.top + h - py) / h * (y1 - y0) : x0 + (px - M.left) / w * (x1 - x0);
-      const rows = chart.series.map((s, i) => [valueAt(s.points, track, at), s, i]).filter(([v]) => v !== null);
+      const at = track ? y0 + (chart.y.down ? py - M.top : M.top + h - py) / h * (y1 - y0) : back(x0 + (px - M.left) / w * (x1 - x0));
+      const rows = plain.map((s) => [valueAt(s.points, track, at), s, chart.series.indexOf(s)]).filter(([v]) => v !== null);
       if (!rows.length) { tip.hidden = true; hair.setAttribute('d', ''); return; }
       hair.setAttribute('d', track ? `M${M.left} ${py}H${M.left + w}` : `M${px} ${M.top}V${M.top + h}`);
       const main = track ? chart.y : chart.x, other = track ? chart.x : chart.y;
@@ -119,14 +122,14 @@ function xyChart(chart) {
   };
 
   // About twelve rows are enough to read the curve.
-  const base = chart.series.reduce((a, s) => (s.points.length > a.points.length ? s : a));
+  const base = plain.reduce((a, s) => (s.points.length > a.points.length ? s : a));
   const n = base.points.length;
   const step = Math.max(1, Math.ceil((n - 1) / 12));
   const main = track ? chart.y : chart.x, other = track ? chart.x : chart.y;
   const rows = base.points.filter((_, i) => i % step === 0 || i === n - 1);
   box.append(el('details', { class: 'data' }, el('summary', {}, 'Show values'), el('div', { class: 'scroll' }, el('table', {},
-    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, named(main)), ...chart.series.map((s) => el('th', { scope: 'col' }, `${s.name}${other.unit ? ` (${other.unit})` : ''}`)))),
-    el('tbody', {}, ...rows.map((p) => el('tr', {}, el('td', {}, compact(p[track])), ...chart.series.map((s) => {
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, named(main)), ...plain.map((s) => el('th', { scope: 'col' }, `${s.name}${other.unit ? ` (${other.unit})` : ''}`)))),
+    el('tbody', {}, ...rows.map((p) => el('tr', {}, el('td', {}, compact(p[track])), ...plain.map((s) => {
       const v = s === base ? p[1 - track] : valueAt(s.points, track, p[track]);
       return el('td', {}, v === null ? '' : compact(v));
     }))))))));

@@ -20,7 +20,10 @@ const failsOn = (field, fn) => assert.throws(fn, (e) => e instanceof InputError 
 test('every calculator runs on its defaults, in both unit systems, with finite results', () => {
   for (const c of groups.flatMap((g) => g.items)) {
     for (const units of ['si', 'us']) {
-      const out = calculate(c, defaults(c), { units, decimals: 30 });
+      const { UNITS } = require('../lib/units');
+      const scale = (f, v) => (units === 'us' && f.type !== 'select' && v !== '' && v !== undefined ? new Big(v).times(UNITS[f.q || 'ratio'].si[1]).div(UNITS[f.q || 'ratio'].us[1]).toSignificantDigits(20).toString() : v);
+      const inputs = Object.fromEntries(c.fields.map((f) => [f.id, f.type === 'table' ? f.def.map((r) => Object.fromEntries(f.columns.map((k) => [k.id, scale(k, r[k.id])]))) : scale(f, f.def)]));
+      const out = calculate(c, inputs, { units, decimals: 30 });
       assert.equal(out.results.filter((r) => r.primary).length, 1, c.id);
       for (const r of [...out.results, ...out.working]) if (r.unit !== '' || r.approx) assert.match(r.value, /^-?\d+\.\d{30}$/, `${c.id} ${r.label}`);
       assert.doesNotMatch(JSON.stringify(out), /NaN|Infinity/, c.id);
@@ -29,6 +32,14 @@ test('every calculator runs on its defaults, in both unit systems, with finite r
         for (const row of ch.grid || []) assert.ok(row.every(Number.isFinite), c.id);
       }
     }
+  }
+});
+
+test('the example works with every choice', () => {
+  for (const c of groups.flatMap((g) => g.items)) {
+    let sets = [{}];
+    for (const f of c.fields.filter((x) => x.type === 'select')) sets = sets.flatMap((s) => f.options.map((o) => ({ ...s, [f.id]: o.value })));
+    for (const s of sets) assert.doesNotThrow(() => calculate(c, { ...defaults(c), ...s }), `${c.id} ${JSON.stringify(s)}`);
   }
 });
 

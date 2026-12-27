@@ -8,12 +8,17 @@
   // The browser may call off a page fade, for example after a quick second click. The page itself still opens, so this is not an error.
   addEventListener('unhandledrejection', (e) => { if (e.reason instanceof DOMException && /transition/i.test(e.reason.message)) e.preventDefault(); });
   addEventListener('DOMContentLoaded', () => {
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    const name = () => document.getElementById('theme').setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    name();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', name);
     let next; // the change itself waits for the fade to start, so a second press must not read the page
     document.getElementById('theme').addEventListener('click', () => {
       const theme = next ?? root.dataset.theme, dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       next = dark ? 'light' : 'dark';
       const swap = () => {
         root.dataset.theme = next;
+        name();
         dispatchEvent(new Event('themechange'));
       };
       try { localStorage.setItem('theme', next); } catch { /* keep for this page only */ }

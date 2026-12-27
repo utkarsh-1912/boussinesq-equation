@@ -61,9 +61,9 @@ function fit() {
   const pts = m.ground ? [...m.ground, [m.ground[0][0], floorOf(m)], ...m.layers.flatMap((l) => l.points)] : [[0, 0], [40, 20]];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  view.k = Math.min((W - 90) / Math.max(1, x1 - x0), (H - 110) / Math.max(1, y1 - y0));
+  view.k = Math.min((W - 90) / Math.max(1, x1 - x0), (H - 180) / Math.max(1, y1 - y0)); // room for load arrows under the buttons
   view.x = (x0 + x1) / 2 - W / 2 / view.k;
-  view.y = (y0 + y1) / 2 + (H - 10) / 2 / view.k;
+  view.y = (y0 + y1) / 2 + (H + 40) / 2 / view.k;
 }
 function zoom(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2) {
   const x = view.x + px / view.k, y = view.y - py / view.k;
