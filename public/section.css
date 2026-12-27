@@ -42,6 +42,9 @@
 .draft { fill: none; stroke: #c2410c; stroke-width: 2; } .draft-dot { fill: #c2410c; }
 .cross { stroke: var(--edge); stroke-dasharray: 2 4; pointer-events: none; }
 .surcharge { fill: none; stroke: #c2410c; stroke-width: 1.5; }
+.pond { fill: #4a90d9; fill-opacity: .35; }
+.anchor { fill: none; stroke: var(--ink); stroke-width: 2; } .bond { fill: none; stroke: #1b7f4b; stroke-width: 7; stroke-opacity: .75; } .head { fill: var(--ink); }
+.slip.second { stroke-width: 1.5; stroke-dasharray: 7 5; }
 .mass { fill: #b3261e; fill-opacity: .22; } .slip { fill: none; stroke: #b3261e; stroke-width: 3; }
 .radius { fill: none; stroke: #b3261e; stroke-dasharray: 5 5; } .centre { fill: #b3261e; }
 :root[data-theme="dark"] .slip, :root[data-theme="dark"] .radius { stroke: #ff6b60; } :root[data-theme="dark"] .centre { fill: #ff6b60; }

@@ -24,7 +24,7 @@ test('draws a section by typing, calculates, undoes and keeps it after a reload'
   await page.click('#calculate');
   await expect(page.locator('#panel .big')).toHaveText(/^0\.98\d$/);
   await expect(page.locator('#panel .verdict')).toHaveText('Below 1.5');
-  await expect(page.locator('.slip')).toHaveCount(1);
+  await expect(page.locator('.slip')).toHaveCount(2);
   // An edit removes the old answer, and the very next click still counts.
   await page.getByLabel('Required factor of safety').fill('0.9');
   await page.locator('#panel .main').click();
@@ -59,6 +59,27 @@ test('draws with the mouse, moves a point and deletes a line', async ({ page }) 
   await expect(y).toHaveValue(before);
   await page.getByRole('button', { name: 'Delete Ground surface' }).click();
   await expect(page.locator('#empty')).toBeVisible();
+});
+
+test('anchor and standing water', async ({ page }) => {
+  await page.click('#example-2');
+  await page.click('#calculate');
+  const big = page.locator('#panel .big');
+  await expect(big).toBeVisible();
+  const before = Number(await big.textContent());
+  await type(page, 'anchor', '20,0', '40,12.5');
+  await expect(page.locator('.anchor')).toHaveCount(1);
+  await page.getByLabel('Force, kN/m').fill('200');
+  await page.click('#calculate');
+  await expect(page.locator('#panel .result')).toContainText('Anchor 1');
+  expect(Number(await big.textContent())).toBeGreaterThan(before);
+  // An end above the ground is refused.
+  await type(page, 'anchor', '14,0', '16,30');
+  await expect(page.locator('#say')).toContainText('below the ground');
+  await type(page, 'select', 'water', '0,9', '45,9', '');
+  await expect(page.locator('.pond').first()).toBeAttached();
+  await page.click('#calculate');
+  await expect(big).toBeVisible();
 });
 
 test('example, DXF out and back, and bad files', async ({ page }) => {

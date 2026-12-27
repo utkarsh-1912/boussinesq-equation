@@ -10,14 +10,63 @@ const three = {
   layers: [{ soil: 1, points: [[20, 25], [30, 25], [40, 27], [50, 29], [54, 31], [70, 31]] }, { soil: 2, points: [[20, 25], [30, 25], [40, 27], [52, 24], [70, 24]] }],
 };
 
+const circleOf = async (section) => (await load()).analyse(section).circle;
+
 test('published test slopes', async () => {
   const { analyse } = await load();
-  const one = analyse({ ground, soil: 0, soils: [soil(3, 19.6, 20)], layers: [], floor: 20 });
+  const one = await circleOf({ ground, soil: 0, soils: [soil(3, 19.6, 20)], layers: [], floor: 20 });
   near(one.bishop, 0.987, 0.01); near(one.spencer, 0.986, 0.01);
   const r = analyse(three);
-  near(r.bishop, 1.405, 0.01); near(r.spencer, 1.375, 0.01);
-  // The same slope with an earthquake of 0.15 of the weight: 1.015 by Bishop.
-  near(analyse({ ...three, kh: 0.15 }).bishop, 1.015, 0.01);
+  near(r.circle.bishop, 1.405, 0.01); near(r.circle.spencer, 1.375, 0.01);
+  assert.ok(r.shape.spencer <= r.circle.spencer + 0.002 && r.shape.spencer > 1.33);
+  // The same slope with an earthquake of 0.15 of the weight.
+  const quake = await circleOf({ ...three, kh: 0.15 });
+  near(quake.bishop, 1.015, 0.01); near(quake.spencer, 0.991, 0.01);
+  // A thin weak layer: 1.24 to 1.27, far below the worst circle. Tension near the top makes this one slightly lower.
+  const seam = analyse({ ground: [[20, 27.75], [43, 27.75], [67.5, 40], [84, 40]], soil: 0, floor: 20, soils: [soil(28.5, 20, 18.84), soil(0, 10, 18.84)], layers: [{ soil: 1, points: [[20, 27], [84, 27]] }, { soil: 0, points: [[20, 26.5], [84, 26.5]] }] });
+  assert.ok(seam.lowest > 1.21 && seam.lowest < 1.27, `${seam.lowest}`); assert.equal(seam.governs, 'shape'); assert.ok(seam.circle.bishop > 1.45);
+});
+
+test('still water over a slope acts like buoyant weight, exactly', async () => {
+  const { analyse, spencer, bishop, internals } = await load();
+  const base = { ground, soil: 0, layers: [], floor: 20 }, dry = { ...base, soils: [soil(10, 22, 19 - 9.81)] }, wet = { ...base, soils: [soil(10, 22, 19)], gw: 9.81 };
+  const c = analyse(dry).circle, cut = (s) => internals.slice(s, internals.roundBase(c), 200);
+  for (const level of [36, 60]) {
+    const s = cut({ ...wet, water: [[20, level], [70, level]] });
+    near(spencer(s).F, spencer(cut(dry)).F, 1e-3); near(bishop(s, c), bishop(cut(dry), c), 1e-3);
+  }
+});
+
+test('a flat slip matches the hand formula, and a many-sided slip matches its circle', async () => {
+  const { analyse, spencer, internals } = await load();
+  const s = internals.slice({ ground: [[0, 0], [10, 10], [30, 10]], soil: 0, soils: [soil(5, 25, 18)], layers: [] }, internals.lineBase([[0, 0], [20, 10]]), 100);
+  const W = 18 * 50, a = Math.atan(0.5), L = Math.hypot(20, 10);
+  near(spencer(s).F, (5 * L + W * Math.cos(a) * Math.tan(25 * Math.PI / 180)) / (W * Math.sin(a)), 1e-6);
+  const c = analyse(three).circle, b = internals.roundBase(c), pts = Array.from({ length: 81 }, (_, i) => c.xa + (c.xb - c.xa) * i / 80).map((x) => [x, b.y(x)]);
+  near(spencer(internals.slice(three, internals.lineBase(pts), 160)).F, c.spencer, 0.01);
+});
+
+test('anchors: moment by hand, partial bond, and those that miss', async () => {
+  const { bishop, anchorAt, internals } = await load();
+  const base = { ground, soil: 0, soils: [soil(20, 0, 19)], layers: [], floor: 20 };
+  const c = await circleOf(base), rb = internals.roundBase(c), F = (anchors) => bishop(internals.slice({ ...base, anchors }, rb, 200), c);
+  const a = { x: 40, x2: 68, y2: 22, bond: 5, T: 60 }, free = F([]);
+  // With no friction the resistance is fixed, so only the driving moment changes: F = M / (M / F0 - T d).
+  const y1 = 30, len = Math.hypot(28, 8), arm = Math.abs((68 - 40) * (y1 - c.cy) - (40 - c.cx) * (22 - y1)) / len;
+  const n = 4000, resist = Array.from({ length: n }, (_, i) => c.xa + (i + 0.5) * (c.xb - c.xa) / n).reduce((t, x) => t + 20 * (c.xb - c.xa) / n / (1 - ((x - c.cx) / c.R) ** 2) ** 0.5, 0) * c.R;
+  near(F([a]), resist / (resist / free - 60 * arm), 2e-3);
+  assert.equal(anchorAt(base, a, rb).share, 1);
+  const hit = anchorAt(base, a, rb), past = Math.hypot(68 - hit.x, 22 - hit.y);
+  near(anchorAt(base, { ...a, bond: past * 2 }, rb).share, 0.5, 1e-9);
+  near(F([{ ...a, bond: past * 2 }]), F([{ ...a, T: 30 }]), 1e-9);
+  // A strong anchor in a flooded slope must not leave a false slip around its head, whatever the slicing.
+  const { example, analyse, spencer } = await load();
+  const deep = { ...example(), floor: -3, water: [[0, 20], [45, 20]], anchors: [{ x: 20, x2: 41, y2: 1, bond: 5, T: 200 }] }, got = analyse(deep);
+  assert.ok(got.lowest > analyse({ ...deep, anchors: [] }).lowest);
+  const fine = internals.slice(deep, internals.lineBase(got.shape.pts), 500);
+  near(spencer(fine).F, got.shape.spencer, 0.01);
+  assert.equal(anchorAt(base, { ...a, x2: 41, y2: 30 }, rb), null);
+  assert.equal(F([{ ...a, x2: 41, y2: 30 }]), free);
 });
 
 test('agrees with the slip circle calculator, dry and with pore pressure', async () => {
@@ -26,21 +75,21 @@ test('agrees with the slip circle calculator, dry and with pore pressure', async
   const { calculate } = require('../lib/engine');
   const c = byId.get('slip-circle');
   const other = Number(calculate(c, { H: '10', beta: '26.565051177', c: '10', phi: '22', g: '19', ru: '0', hard: '5' }).results[0].value);
-  near(analyse({ ground, soil: 0, soils: [soil(10, 22, 19)], layers: [], floor: 20 }).bishop, other, 0.01);
+  near(analyse({ ground, soil: 0, soils: [soil(10, 22, 19)], layers: [], floor: 20 }).circle.bishop, other, 0.01);
   // A soil weighing 19 with water at the surface has the pore pressure ratio 9.81/19.
   const wet = Number(calculate(c, { H: '10', beta: '26.565051177', c: '10', phi: '22', g: '19', ru: String(9.81 / 19), hard: '5' }).results[0].value);
-  near(analyse({ ground, water: ground, gw: 9.81, soil: 0, soils: [soil(10, 22, 19)], layers: [], floor: 20 }).bishop, wet, 0.01);
+  near(analyse({ ground, water: ground, gw: 9.81, soil: 0, soils: [soil(10, 22, 19)], layers: [], floor: 20 }).circle.bishop, wet, 0.01);
 });
 
 test('direction does not matter, layers that change nothing change nothing, and loads and water make it worse', async () => {
   const { analyse } = await load();
   const flip = (p) => p.map(([x, y]) => [90 - x, y]).reverse();
-  const base = analyse(three).bishop;
-  near(analyse({ ...three, ground: flip(ground), layers: three.layers.map((l) => ({ ...l, points: flip(l.points) })) }).bishop, base, 1e-6);
+  const base = analyse(three).circle.bishop;
+  near(analyse({ ...three, ground: flip(ground), layers: three.layers.map((l) => ({ ...l, points: flip(l.points) })) }).circle.bishop, base, 1e-6);
   const plain = { ground, soil: 0, soils: [soil(10, 25), soil(10, 25)], layers: [], floor: 20 };
-  near(analyse({ ...plain, layers: [{ soil: 1, points: [[25, 22], [65, 31]] }] }).bishop, analyse(plain).bishop, 1e-9);
-  assert.ok(analyse({ ...three, loads: [{ x1: 50, x2: 60, q: 40 }] }).bishop < base);
-  assert.ok(analyse({ ...three, water: [[20, 25], [30, 25], [50, 32], [70, 33]] }).bishop < base);
+  near(analyse({ ...plain, layers: [{ soil: 1, points: [[25, 22], [65, 31]] }] }).circle.bishop, analyse(plain).circle.bishop, 1e-9);
+  assert.ok(analyse({ ...three, loads: [{ x1: 50, x2: 60, q: 40 }] }).circle.bishop < base);
+  assert.ok(analyse({ ...three, water: [[20, 25], [30, 25], [50, 32], [70, 33]] }).circle.bishop < base);
   assert.equal(analyse({ ...plain, ground: [[0, 0], [10, 0]] }), null);
 });
 
@@ -57,7 +106,7 @@ test('DXF goes out and comes back, and CAD shapes are read', async () => {
   const m = example();
   assert.deepEqual(problems(m), []);
   assert.deepEqual(clean(JSON.parse(JSON.stringify(m))), m);
-  const { model, skipped } = fromDxf(toDxf(m, { cx: 20, cy: 25, R: 18, xa: 10, xb: 30 }));
+  const { model, skipped } = fromDxf(toDxf(m, { circle: { cx: 20, cy: 25, R: 18, xa: 10, xb: 30 } }));
   assert.deepEqual([model.ground, model.water, model.layers.map((l) => l.points)], [m.ground, m.water, m.layers.map((l) => l.points)]);
   assert.equal(skipped, 1);
   const cad = ['0', 'SECTION', '2', 'ENTITIES', '0', 'LWPOLYLINE', '8', 'TOP', '90', '3', '10', '20', '20', '5', '10', '10', '20', '3', '10', '0', '20', '3', '0', 'LINE', '8', 'clay', '10', '0', '20', '1', '11', '20', '21', '2', '0', 'CIRCLE', '8', 'x', '10', '1', '20', '1', '40', '2', '0', 'ENDSEC', '0', 'EOF'].join('\n');

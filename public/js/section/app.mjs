@@ -1,6 +1,6 @@
 import { el, svg } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
-import { breaks, bandsAt, heightAt } from './engine.mjs';
+import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc } from './model.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -92,10 +92,19 @@ function draw() {
     fills.forEach((d, i) => d && out.push(line('fill', d, { fill: m.soils[i].colour, stroke: m.soils[i].colour })));
     if (m.floor !== null) out.push(line('hard', path([[m.ground[0][0], m.floor], [m.ground.at(-1)[0], m.floor]])));
   }
+  if (m.ground && m.water) { // standing water
+    const w = { ...m, layers: [{ soil: 0, points: m.water }] }, xs = breaks(w);
+    for (let i = 1; i < xs.length; i++) {
+      const [a, b] = [xs[i - 1], xs[i]], g = [a, b].map((x) => heightAt(m.ground, x)), l = [a, b].map((x) => heightAt(m.water, x));
+      if (l[0] + l[1] > g[0] + g[1] + 1e-6) out.push(line('pond', path([[a, l[0]], [b, l[1]], [b, g[1]], [a, g[0]]], 'Z')));
+    }
+  }
   if (result) {
-    const c = result.circle, a = arc(c), top = m.ground.filter((p) => p[0] > c.xa && p[0] < c.xb);
-    out.push(line('mass', path([...a, [c.xb, c.yb], ...top.reverse(), [c.xa, c.ya]], 'Z')), line('slip', path(a)),
-      line('radius', path([[c.xa, c.ya], [c.cx, c.cy], [c.xb, c.yb]])), svg('circle', { class: 'centre', cx: X(c.cx), cy: Y(c.cy), r: 4 }));
+    const c = result.circle, shapes = { circle: c && arc(c), shape: result.shape?.pts }, main = shapes[result.governs], other = shapes[result.governs === 'shape' ? 'circle' : 'shape'];
+    const top = m.ground.filter((p) => p[0] > main[0][0] && p[0] < main.at(-1)[0]);
+    if (other) out.push(line('slip second', path(other)));
+    out.push(line('mass', path([...main, ...top.reverse()], 'Z')), line('slip', path(main)));
+    if (result.governs === 'circle') out.push(line('radius', path([[c.xa, c.ya], [c.cx, c.cy], [c.xb, c.yb]])), svg('circle', { class: 'centre', cx: X(c.cx), cy: Y(c.cy), r: 4 }));
   }
   const chosen = (kind, index) => pick?.kind === kind && (index === undefined || pick.index === index);
   m.layers.forEach((l, i) => out.push(line(chosen('layer', i) ? 'edge on' : 'edge', path(l.points)), line('grab', path(l.points), { 'data-kind': 'layer', 'data-index': i })));
@@ -111,6 +120,11 @@ function draw() {
       out.push(line('surcharge', at.map((x) => `M${X(x)} ${y(x) - 24}V${y(x) - 3}m-3-5 3 5 3-5`).join('') + `M${at.map((x) => `${X(x)} ${y(x) - 24}`).join('L')}`));
       out.push(svg('text', { class: 'mark', x: X((l.x1 + l.x2) / 2), y: y((l.x1 + l.x2) / 2) - 31, 'text-anchor': 'middle' }, `${show(l.q)} kPa`));
     }
+    m.anchors.forEach((a, i) => {
+      const y1 = heightAt(m.ground, a.x), L = Math.hypot(a.x2 - a.x, a.y2 - y1) || 1, t = Math.max(0, 1 - a.bond / L), start = [a.x + (a.x2 - a.x) * t, y1 + (a.y2 - y1) * t];
+      out.push(line('anchor', path([[a.x, y1], [a.x2, a.y2]])), line('bond', path([start, [a.x2, a.y2]])), svg('rect', { class: 'head', x: X(a.x) - 4, y: Y(y1) - 4, width: 8, height: 8 }),
+        svg('text', { class: 'mark', x: X(a.x2) + (a.x2 >= a.x ? 7 : -7), y: Y(a.y2) + 4, 'text-anchor': a.x2 >= a.x ? 'start' : 'end' }, `Anchor ${i + 1}`));
+    });
     const xs = breaks(m), widest = new Map();
     // Name each soil where its band is thickest.
     for (let i = 1; i < xs.length; i++) {
@@ -122,7 +136,11 @@ function draw() {
     }
     widest.forEach((p, i) => out.push(svg('text', { class: 'soil-name', x: X(p.x), y: Y(p.y) + 4, 'text-anchor': 'middle' }, m.soils[i].name)));
   }
-  if (result) out.push(svg('text', { class: 'answer', x: X(result.circle.cx) + 9, y: Math.max(22, Y(result.circle.cy)) - 6 }, `FS = ${result.bishop.toFixed(3)}`));
+  if (result) {
+    const c = result.circle, pts = result.shape?.pts, mid = pts && (pts[0][0] + pts.at(-1)[0]) / 2;
+    const [x, y] = result.governs === 'circle' ? [X(c.cx) + 9, Y(c.cy) - 6] : [X(mid), Y(Math.max(...m.ground.map((p) => p[1]))) - 48];
+    out.push(svg('text', { class: 'answer', x, y: Math.max(22, y), 'text-anchor': result.governs === 'circle' ? 'start' : 'middle' }, `FS = ${result.lowest.toFixed(3)}`));
+  }
   const p = pick && lineOf(pick);
   if (p) p.forEach(([x, y], i) => out.push(svg('rect', { class: i === pick.vertex ? 'node on' : 'node', x: X(x) - 5, y: Y(y) - 5, width: 10, height: 10, 'data-vertex': i })));
   if (draft) {
@@ -222,7 +240,7 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 // ---- Tools ---------------------------------------------------------------------
-const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load' };
+const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load', anchor: 'anchor' };
 function use(next) {
   if (next !== 'select' && next !== 'ground' && next !== 'measure' && !m.ground) { say('Draw the ground surface first.'); return; }
   tool = next; pick = null; measure = next === 'measure' ? [] : null;
@@ -230,6 +248,7 @@ function use(next) {
   say(next === 'select' ? 'Select a line to move its points or edit its numbers. Drag the background to move the view.'
     : next === 'measure' ? 'Click two points to measure between them.'
       : next === 'load' ? 'Click where the load starts, then where it ends.'
+      : next === 'anchor' ? 'Click the head of the anchor on the ground surface, then its far end.'
         : `Click points along the ${NAMES[next]}, from one side to the other. Double-click or press Enter to finish.`);
   refresh();
 }
@@ -252,15 +271,17 @@ function point(p) {
     return;
   }
   if (pts.length > 1 && Math.sign(p[0] - last[0]) !== Math.sign(last[0] - pts[0][0])) { say('Keep going the same way: a line cannot double back.'); return; }
+  if (draft.kind === 'anchor' && !last) p = [p[0], tidy(heightAt(m.ground, p[0]))];
   pts.push(p);
-  if (draft.kind === 'load' && pts.length === 2) { finish(); return; }
+  if (['load', 'anchor'].includes(draft.kind) && pts.length === 2) { finish(); return; }
   draw();
 }
 function finish() {
   if (!draft) return;
   const { kind, pts } = draft;
   if (pts.length < 2) { say('Add at least two points, or press Esc to stop.'); return; }
-  if (pts[0][0] > pts.at(-1)[0]) pts.reverse();
+  if (kind !== 'anchor' && pts[0][0] > pts.at(-1)[0]) pts.reverse();
+  if (kind === 'anchor' && pts[1][1] >= heightAt(m.ground, pts[1][0])) { pts.pop(); say('The far end of an anchor must be below the ground. Click it again.'); draw(); return; }
   const first = !m.ground;
   draft = null; tool = 'select';
   let next = null;
@@ -269,11 +290,12 @@ function finish() {
     if (kind === 'water') { m.water = pts; next = { kind, index: 0, vertex: null }; }
     if (kind === 'layer') { m.layers.push({ soil: addSoil(m), points: pts }); next = { kind, index: m.layers.length - 1, vertex: null }; }
     if (kind === 'load') m.loads.push({ x1: pts[0][0], x2: pts[1][0], q: 10 });
+    if (kind === 'anchor') m.anchors.push({ x: pts[0][0], x2: pts[1][0], y2: pts[1][1], bond: tidy(Math.min(5, Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) / 2)), T: 100 });
   });
   pick = next;
-  tab = kind === 'load' ? 'loads' : 'lines';
+  tab = ['load', 'anchor'].includes(kind) ? 'loads' : 'lines';
   if (first) fit();
-  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', load: 'Load added at 10 kPa. Change its size under Loads.' }[kind]);
+  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', load: 'Load added at 10 kPa. Change its size under Loads.', anchor: 'Anchor added at 100 kN for each metre along the slope. Change it under Loads.' }[kind]);
   refresh();
 }
 function cancel() {
@@ -292,7 +314,7 @@ function erase() {
 
 // ---- Command line ----------------------------------------------------------------
 const COMMANDS = {
-  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), measure: () => use('measure'), select: () => use('select'),
+  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), measure: () => use('measure'), select: () => use('select'),
   fit: () => { fit(); draw(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
   help: () => $('help').showModal(),
 };
@@ -309,8 +331,9 @@ $('command').addEventListener('keydown', (e) => {
     const from = xy[1] ? (draft?.pts ?? measure)?.at(-1) ?? [0, 0] : [0, 0];
     const p = [tidy(from[0] + Number(xy[2])), tidy(from[1] + Number(xy[3]))];
     if (!p.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e5)) { say('That is not a usable coordinate.'); return; }
+    const count = draft?.pts.length;
     point(p);
-    if (draft) say(`${draft.pts.length} point${draft.pts.length === 1 ? '' : 's'}. Press Enter on an empty line to finish.`);
+    if (draft && draft.pts.length > count) say(`${draft.pts.length} point${draft.pts.length === 1 ? '' : 's'}. Press Enter on an empty line to finish.`);
     return;
   }
   const name = Object.keys(COMMANDS).find((k) => k === text) ?? Object.keys(COMMANDS).find((k) => k.startsWith(text));
@@ -391,7 +414,10 @@ const PANELS = {
   }), button('Add soil', () => change(() => addSoil(m)), 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
   loads: () => [...m.loads.map((l, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Load ${i + 1}`), button('Delete', () => change(() => m.loads.splice(i, 1)), 'quiet', { 'aria-label': `Delete load ${i + 1}` })),
     el('div', { class: 'pair' }, field('From x', 'm', () => l.x1, (v) => { l.x1 = Math.min(v, l.x2 - GAP); }), field('To x', 'm', () => l.x2, (v) => { l.x2 = Math.max(v, l.x1 + GAP); }), field('Pressure', 'kPa', () => l.q, (v) => { l.q = v; }, { min: 0 })))),
-  !m.loads.length && el('p', { class: 'hint' }, 'No loads. Choose Load in the toolbar and click its two ends.'),
+  !m.loads.length && !m.anchors.length && el('p', { class: 'hint' }, 'No loads or anchors. Choose Load or Anchor in the toolbar and click its two ends.'),
+  ...m.anchors.map((a, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Anchor ${i + 1}`), button('Delete', () => change(() => m.anchors.splice(i, 1)), 'quiet', { 'aria-label': `Delete anchor ${i + 1}` })),
+    el('div', { class: 'pair' }, field('Head at x', 'm', () => a.x, (v) => { a.x = v; }), field('Force', 'kN/m', () => a.T, (v) => { a.T = v; }, { min: 0 }), field('End x', 'm', () => a.x2, (v) => { a.x2 = v; }), field('End y', 'm', () => a.y2, (v) => { a.y2 = v; }), field('Bonded length', 'm', () => a.bond, (v) => { a.bond = v; }, { min: 0.1, max: 1000 })),
+    el('p', { class: 'hint' }, 'Force for each metre along the slope: the design force of one anchor divided by the spacing. For a soil nail, make the whole length bonded.'))),
   el('div', { class: 'card' }, el('b', {}, 'Earthquake'), field('Sideways force as a share of weight', '', () => m.kh, (v) => { m.kh = v; }, { min: 0, max: 1 }))],
   check: () => {
     const wrong = problems(m);
@@ -407,15 +433,19 @@ const PANELS = {
   },
 };
 function answer() {
-  const ok = result.bishop >= m.target, c = result.circle, edge = (m.ground.at(-1)[0] - m.ground[0][0]) / 500;
-  const row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
-  return el('section', { class: 'card result', 'aria-label': 'Result' }, el('p', {}, 'Lowest factor of safety (Bishop)'), el('p', { class: 'big' }, result.bishop.toFixed(3)),
+  const { circle: c, shape, governs, lowest } = result, ok = lowest >= m.target, ends = governs === 'shape' ? [shape.pts[0][0], shape.pts.at(-1)[0]] : [c.xa, c.xb];
+  const edge = (m.ground.at(-1)[0] - m.ground[0][0]) / 500;
+  const row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b)), or = (v) => v?.toFixed(3) ?? 'No solution';
+  const hits = m.anchors.map((a) => anchorAt(m, a, governs === 'shape' ? { xa: ends[0], xb: ends[1], y: (x) => heightAt(shape.pts, x) } : { xa: c.xa, xb: c.xb, y: (x) => c.cy - Math.sqrt(Math.max(0, c.R ** 2 - (x - c.cx) ** 2)) }));
+  return el('section', { class: 'card result', 'aria-label': 'Result' }, el('p', {}, 'Lowest factor of safety'), el('p', { class: 'big' }, lowest.toFixed(3)),
     el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`),
-    result.bishop < 1 && el('p', { class: 'alert' }, 'Below 1: the slope would slide.'),
-    (c.xa - m.ground[0][0] < edge || m.ground.at(-1)[0] - c.xb < edge) && el('p', { class: 'alert' }, 'The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.'),
-    m.water && breaks({ ...m, layers: [...m.layers, { points: m.water }] }).some((x) => heightAt(m.water, x) > heightAt(m.ground, x) + 1e-6) && el('p', { class: 'alert' }, 'The water is above the ground in places. The weight of standing water is not included.'),
-    el('table', { class: 'values' }, el('caption', {}, 'The same circle by other methods'), el('tbody', {}, row('Spencer', result.spencer?.toFixed(3) ?? (m.kh ? 'Not used with earthquake' : 'No solution')), row('Fellenius (ordinary)', result.fellenius.toFixed(3)))),
-    el('table', { class: 'values' }, el('caption', {}, 'Slip circle'), el('tbody', {}, row('Centre x', `${c.cx.toFixed(2)} m`), row('Centre y', `${c.cy.toFixed(2)} m`), row('Radius', `${c.R.toFixed(2)} m`), row('Meets the ground at x', `${c.xa.toFixed(2)} and ${c.xb.toFixed(2)} m`), row('Circles tried', result.tried.toLocaleString('en')))));
+    lowest < 1 && el('p', { class: 'alert' }, 'Below 1: the slope would slide.'),
+    (ends[0] - m.ground[0][0] < edge || m.ground.at(-1)[0] - ends[1] < edge) && el('p', { class: 'alert' }, 'The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.'),
+    el('table', { class: 'values' }, el('caption', {}, 'Worst slip of each kind'), el('tbody', {}, row('Any shape, Spencer', or(shape?.spencer)), row('Circle, Bishop', or(c?.bishop)))),
+    c && el('table', { class: 'values' }, el('caption', {}, 'The same circle by other methods'), el('tbody', {}, row('Spencer', or(c.spencer)), row('Fellenius (ordinary)', or(c.fellenius)))),
+    m.anchors.length > 0 && el('table', { class: 'values' }, el('caption', {}, 'Anchor force used'), el('tbody', {}, ...hits.map((h, i) => row(`Anchor ${i + 1}`, h ? `${(m.anchors[i].T * h.share).toFixed(1)} kN/m` : 'Not crossed')))),
+    el('table', { class: 'values' }, el('caption', {}, 'Position'), el('tbody', {}, row('Meets the ground at x', `${ends[0].toFixed(2)} and ${ends[1].toFixed(2)} m`),
+      c && row('Circle centre', `${c.cx.toFixed(2)}, ${c.cy.toFixed(2)} m`), c && row('Circle radius', `${c.R.toFixed(2)} m`), row('Slips tried', result.tried.toLocaleString('en')))));
 }
 function panel() {
   stale = false;
@@ -431,7 +461,7 @@ function refresh() {
 function buttons() {
   for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
   $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
-  $('finish').hidden = !draft || draft.kind === 'load';
+  $('finish').hidden = !draft || ['load', 'anchor'].includes(draft.kind);
   $('project').value = m.name;
 }
 
@@ -448,7 +478,7 @@ function calculate() {
     if (data.id !== job) return;
     hideLoader();
     result = data.result;
-    say(result ? `Lowest factor of safety ${result.bishop.toFixed(3)}.` : data.error ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip circle was found. Check the hard base and the shallowest slip setting.');
+    say(result ? `Lowest factor of safety ${result.lowest.toFixed(3)}.` : data.error ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip was found. Check the hard base and the shallowest slip setting.');
     refresh();
   };
   worker.onerror = () => { hideLoader(); say('The calculation could not start. Reload the page and try again.'); };
@@ -463,7 +493,7 @@ function download(text, type, ending) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('save-file').addEventListener('click', () => { download(JSON.stringify(m, null, 1), 'application/json', 'json'); say('Section file saved to your downloads.'); });
-$('save-dxf').addEventListener('click', () => { if (!m.ground) { say('There is nothing to export yet.'); return; } download(toDxf(m, result?.circle), 'application/dxf', 'dxf'); say('DXF saved. It opens in AutoCAD and most CAD programs, in metres.'); });
+$('save-dxf').addEventListener('click', () => { if (!m.ground) { say('There is nothing to export yet.'); return; } download(toDxf(m, result ?? {}), 'application/dxf', 'dxf'); say('DXF saved. It opens in AutoCAD and most CAD programs, in metres.'); });
 $('open-file').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', async (e) => {
   const [file] = e.target.files;
@@ -515,6 +545,7 @@ addEventListener('beforeprint', () => {
     result && answer(),
     table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
+    m.anchors.length && table('Anchors', ['Head x (m)', 'End x, y (m)', 'Bonded length (m)', 'Force (kN/m)'], m.anchors.map((a) => [show(a.x), `${show(a.x2)}, ${show(a.y2)}`, show(a.bond), show(a.T)])),
     m.loads.length && table('Loads', ['From x (m)', 'To x (m)', 'Pressure (kPa)'], m.loads.map((l) => [show(l.x1), show(l.x2), show(l.q)])),
     el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.`)].filter(Boolean));
 });

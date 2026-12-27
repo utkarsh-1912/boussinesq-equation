@@ -1,4 +1,6 @@
 // The drawing as data: starting points, checks on opened files, and DXF exchange with CAD programs.
+import { heightAt } from './engine.mjs';
+
 export const COLOURS = ['#d9b98a', '#a9b8a0', '#c79b83', '#9fb0c4', '#cfc58f', '#b3a0b8', '#8fb3ab', '#c9a7a0'];
 export const PRESETS = [
   ['Loose sand', { g: 16, gsat: 19, c: 0, phi: 30 }], ['Dense sand', { g: 18.5, gsat: 21, c: 0, phi: 38 }],
@@ -8,7 +10,7 @@ export const PRESETS = [
 ];
 const newSoil = (i) => ({ name: `Soil ${i + 1}`, colour: COLOURS[i % COLOURS.length], g: null, gsat: null, c: null, phi: null });
 
-export const blank = () => ({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5 });
+export const blank = () => ({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5 });
 export const example = () => ({
   ...blank(), name: 'Road embankment', target: 1.3,
   ground: [[0, 5], [12, 5], [28, 13], [45, 13]],
@@ -44,6 +46,7 @@ export function problems(m) {
     else if (s.c === 0 && s.phi === 0) out.push(`${s.name} has no strength. Enter a cohesion or a friction angle.`);
     else if (m.water && s.gsat <= m.gw) out.push(`${s.name}: the unit weight below water must be more than ${m.gw}.`);
   }
+  m.anchors.forEach((a, i) => { if (a.y2 >= heightAt(m.ground, a.x2)) out.push(`Anchor ${i + 1} must end below the ground.`); });
   if (m.floor !== null && m.floor >= Math.min(...ys)) out.push('The hard base must be below the lowest ground.');
   return out;
 }
@@ -72,13 +75,14 @@ export function clean(raw) {
   m.layers = (Array.isArray(raw.layers) ? raw.layers : []).slice(0, 40).map((l) => ({ soil: soil(l?.soil), points: line(l?.points) })).filter((l) => l.points);
   m.water = raw.water ? line(raw.water) : null;
   m.loads = (Array.isArray(raw.loads) ? raw.loads : []).slice(0, 40).map((l) => ({ x1: num(l?.x1, -1e5, 1e5, null), x2: num(l?.x2, -1e5, 1e5, null), q: num(l?.q, 0, 1e5, 0) })).filter((l) => l.x1 !== null && l.x2 !== null && l.x2 > l.x1);
+  m.anchors = (Array.isArray(raw.anchors) ? raw.anchors : []).slice(0, 60).map((a) => ({ x: num(a?.x, -1e5, 1e5, null), x2: num(a?.x2, -1e5, 1e5, null), y2: num(a?.y2, -1e5, 1e5, null), bond: num(a?.bond, 0.1, 1000, 5), T: num(a?.T, 0, 1e5, 0) })).filter((a) => a.x !== null && a.x2 !== null && a.y2 !== null);
   m.kh = num(raw.kh, 0, 1, 0); m.gw = num(raw.gw, 9, 11, 9.81); m.floor = num(raw.floor, -1e5, 1e5, null);
   m.minDepth = num(raw.minDepth, 0, 1000, 0.5); m.target = num(raw.target, 0.5, 5, 1.5);
   return m;
 }
 
 /** AutoCAD R12 text DXF, which nearly every CAD program opens. One layer for each kind of line. */
-export function toDxf(m, circle) {
+export function toDxf(m, slips = {}) {
   const out = ['0', 'SECTION', '2', 'ENTITIES'];
   const add = (layer, colour, pts) => {
     out.push('0', 'POLYLINE', '8', layer, '62', String(colour), '66', '1', '70', '0', '10', '0', '20', '0', '30', '0');
@@ -88,7 +92,9 @@ export function toDxf(m, circle) {
   if (m.ground) add('GROUND', 7, m.ground);
   m.layers.forEach((l, i) => add(`LAYER_${i + 1}`, 30, l.points));
   if (m.water) add('WATER', 5, m.water);
-  if (circle) add('SLIP_CIRCLE', 1, arc(circle));
+  m.anchors.forEach((a, i) => { const ends = [[a.x, heightAt(m.ground, a.x)], [a.x2, a.y2]]; add(`ANCHOR_${i + 1}`, 3, ends); });
+  if (slips.circle) add('SLIP_CIRCLE', 1, arc(slips.circle));
+  if (slips.shape) add('SLIP_SHAPE', 1, slips.shape.pts);
   return [...out, '0', 'ENDSEC', '0', 'EOF', ''].join('\r\n');
 }
 export const arc = (c, n = 60) => Array.from({ length: n + 1 }, (_, i) => c.xa + (c.xb - c.xa) * i / n).map((x) => [x, c.cy - Math.sqrt(Math.max(0, c.R ** 2 - (x - c.cx) ** 2))]);
@@ -118,7 +124,7 @@ export function fromDxf(source) {
   let skipped = 0;
   for (const s of found) {
     const pts = (s.pts[0][0] > s.pts.at(-1)[0] ? s.pts.reverse() : s.pts).map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]);
-    const ok = /slip/i.test(s.layer) ? null : line(pts);
+    const ok = /slip|anchor/i.test(s.layer) ? null : line(pts);
     if (ok) usable.push({ layer: s.layer, pts: ok }); else skipped++;
   }
   const take = (pattern) => { const i = usable.findIndex((s) => pattern.test(s.layer)); return i < 0 ? null : usable.splice(i, 1)[0].pts; };
