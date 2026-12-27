@@ -18,7 +18,10 @@
       </fieldset>
     </div>
     <p id="from" class="hint from" hidden></p>
-    <div id="fields"></div>
+    <div class="<%= calc.drawing ? 'body drawn' : 'body' %>">
+      <% if (calc.drawing) { %><figure class="drawing"><div id="drawing"></div><figcaption class="hint">Drawn to scale. Faint sizes are examples until you enter yours.</figcaption></figure><% } %>
+      <div id="fields"></div>
+    </div>
     <p id="status" class="alert" role="alert" hidden></p>
     <div class="go">
       <button type="submit" class="main" id="calculate">Calculate</button>
@@ -35,7 +38,12 @@
       <div id="notes"></div>
       <table class="values" id="results"><caption class="sr">All results</caption><tbody></tbody></table>
       <p id="precision" class="hint" hidden>The extra decimals are exact arithmetic. Soil properties are rarely known to better than two or three figures.</p>
-      <div class="actions"><button type="button" class="quiet" id="save">Save</button><button type="button" class="quiet" id="keep">Compare</button><button type="button" class="quiet" id="link">Copy link</button><button type="button" class="quiet" id="csv">Save CSV</button><button type="button" class="quiet" id="print">Print report</button></div>
+      <div class="actions">
+        <button type="button" class="outline" id="save">Save</button><button type="button" class="outline" id="print">Print report</button>
+        <button type="button" class="quiet" id="actions-open" popovertarget="actions-more">More actions</button>
+        <div id="actions-more" class="menu" popover><button type="button" id="keep">Compare with another case</button><button type="button" id="link">Copy link</button><button type="button" id="csv">Save CSV</button></div>
+        <span id="action-note" class="hint" role="status"></span>
+      </div>
       <div id="next" class="next" hidden><h3>Use this result</h3><ul id="next-list"></ul></div>
       <section id="kept" class="kept" aria-labelledby="kept-title" hidden>
         <div class="panel-top"><h3 id="kept-title" tabindex="-1">Compared with the kept case</h3><button type="button" class="quiet" id="kept-clear">Stop comparing</button></div>

@@ -134,3 +134,11 @@ test('results are only passed to inputs that take the same kind of quantity', ()
     }
   }
 });
+
+test('every input appears under exactly one heading', () => {
+  for (const c of groups.flatMap((g) => g.items)) {
+    const d = describe(c);
+    if (!d.sections) continue;
+    assert.deepEqual(d.sections.flatMap((s) => s.fields).sort(), d.fields.filter((f) => !f.more).map((f) => f.id).sort(), c.id);
+  }
+});

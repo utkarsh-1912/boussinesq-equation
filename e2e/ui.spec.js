@@ -12,6 +12,11 @@ const solve = async (page, id) => {
   await expect(page.locator('.big')).toBeVisible();
 };
 
+const compare = async (page) => {
+  await page.click('#actions-open');
+  await page.click('#keep');
+};
+
 test('starts blank, points out missing values, calculates, then clears', async ({ page }) => {
   await page.goto('/calculators/bearing-capacity');
   await expect(page.locator('#output')).toBeHidden();
@@ -90,7 +95,7 @@ test('passes a result on and waits for the other values', async ({ page }) => {
 
 test('compares two cases', async ({ page }) => {
   await solve(page, 'retaining-wall');
-  await page.click('#keep');
+  await compare(page);
   await page.fill('#f-B', '4');
   await expect(page.locator('#kept-table')).toContainText('Base width');
   await expect(page.locator('#kept-table')).toContainText('3.2 m');
@@ -172,6 +177,62 @@ test('footer text and links sit on one line', async ({ page }) => {
   expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(1);
 });
 
+test('the side list opens on the current group and can be searched', async ({ page }) => {
+  await page.goto('/calculators/pile-group');
+  await expect(page.locator('.side-group[open]')).toHaveCount(1);
+  await page.fill('#side-find', 'slip');
+  await expect(page.locator('.side-group li a:visible')).toHaveText(['Slip circle stability']);
+  await page.fill('#side-find', '');
+  await expect(page.locator('.side-group[open]')).toHaveCount(1);
+  await page.fill('#side-find', 'liquef');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/liquefaction/);
+});
+
+test('Calculate stays in view, and the focused input is not hidden behind it', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/calculators/bearing-capacity');
+  expect((await page.locator('.go').boundingBox()).height).toBeLessThan(90);
+  await page.evaluate(() => document.getElementById('inputs-title').scrollIntoView());
+  await expect(page.locator('#calculate')).toBeInViewport({ ratio: 1 });
+  await page.focus('#f-B');
+  for (let i = 0; i < 12; i++) {
+    const [low, bar] = await page.evaluate(() => [document.activeElement.getBoundingClientRect().bottom, document.querySelector('.go').getBoundingClientRect().top]);
+    if (await page.evaluate(() => Boolean(document.activeElement.dataset.path))) expect(low).toBeLessThanOrEqual(bar + 1);
+    await page.keyboard.press('Tab');
+  }
+});
+
+test('results are judged against their limits', async ({ page }) => {
+  await solve(page, 'retaining-wall');
+  await expect(page.locator('#primary .verdict')).toHaveText('Below 1.5');
+  await page.fill('#f-B', '4');
+  await expect(page.locator('#primary .verdict')).toHaveText('Meets 1.5');
+  await page.fill('#f-qa', '50');
+  await expect(page.locator('#results .verdict.low')).toHaveText('Above 50 kPa');
+});
+
+test('the drawing follows the inputs', async ({ page }) => {
+  await page.goto('/calculators/retaining-wall');
+  const base = page.locator('#drawing .dim[data-for="B"]');
+  await expect(base).toHaveClass(/faint/);
+  await page.fill('#f-B', '4');
+  await expect(base).toHaveText(/B = 4 m/);
+  await expect(base).toHaveClass(/hot/);
+  await page.getByRole('radio', { name: 'Imperial' }).check();
+  await expect(base).toHaveText(/B = 13\.12\d* ft/);
+  await page.fill('#f-H', '123.4567');
+  const [edge, frame] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll('#drawing text')].map((t) => t.getBoundingClientRect().right)), document.getElementById('drawing').getBoundingClientRect().right]);
+  expect(edge).toBeLessThanOrEqual(frame);
+  await page.focus('#f-B');
+  await page.locator('#drawing .dim[data-for="H"] text').click();
+  await expect(page.locator('#f-H')).toBeFocused();
+  // Odd values must never break it.
+  for (const v of ['-', '0', '1e9', '0.0001', 'abc', '']) await page.fill('#f-H', v);
+  await expect(page.locator('#drawing')).not.toContainText('NaN');
+  expect(await page.locator('#drawing').innerHTML()).not.toMatch(/NaN|Infinity/);
+});
+
 for (const width of [320, 390, 860, 1100, 1920]) {
   test(`no sideways scrolling at ${width} px`, async ({ page }) => {
     test.slow();
@@ -183,7 +244,7 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     }
     for (const c of groups.flatMap((g) => g.items)) {
       await solve(page, c.id);
-      await page.click('#keep');
+      await compare(page);
       await check(c.id);
     }
   });

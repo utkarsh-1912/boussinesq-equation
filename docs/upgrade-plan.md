@@ -33,3 +33,11 @@ Version 2 has 26 calculators. This list shows what the plan covered and what is 
 - A new formula needs a source and an independent check before it ships.
 - Each input needs its "i" text, unit and limits.
 - Pages stay blank at the start, and results stay hidden until Calculate.
+
+## Interface plan
+
+Done: Calculate always in view, inputs under headings, searchable side list, clearer result buttons, results compared
+with limits, and live drawings for the footing, retaining wall and slope.
+
+Next: drawings for piles, loads and soil layers; charts that enlarge and download; projects with rename and duplicate;
+recent and favourite calculators; inputs and results as tabs on phones; a title block and logo on reports.

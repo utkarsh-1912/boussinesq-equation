@@ -23,12 +23,17 @@
 <nav class="side" aria-label="Calculators">
   <details id="menu">
     <summary>All calculators</summary>
+    <label class="sr" for="side-find">Find a calculator</label>
+    <input type="search" id="side-find" placeholder="Find a calculator" autocomplete="off">
+    <p id="side-none" class="hint" role="status" hidden>No match. Try a shorter word.</p>
     <% for (const g of groups) { %>
-    <h2><%= g.title %></h2>
+    <details class="fold side-group"<% if (g.items.some((c) => c.id === current)) { %> open<% } %>>
+    <summary><h2><%= g.title %></h2></summary>
     <ul>
-      <% for (const c of g.items) { %><li><a href="/calculators/<%= c.id %>"<% if (c.id === current) { %> aria-current="page"<% } %>><%= c.title %></a></li>
+      <% for (const c of g.items) { %><li data-text="<%= [g.title, c.title, c.summary, ...c.sources].join(' ').toLowerCase() %>"><a href="/calculators/<%= c.id %>"<% if (c.id === current) { %> aria-current="page"<% } %>><%= c.title %></a></li>
       <% } %>
     </ul>
+    </details>
     <% } %>
   </details>
 </nav>

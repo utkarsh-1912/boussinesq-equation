@@ -1,5 +1,6 @@
 import { el, symbol, typeset } from './dom.js';
 import { renderCharts } from './charts.js';
+import { startDrawing } from './drawing.js';
 import { showLoader, hideLoader } from './loader.js';
 import { savedList, saveList } from './saved.js';
 
@@ -143,13 +144,35 @@ function buildForm() {
   const now = calc.fields.filter((f) => shown(f, state.values));
   const more = now.filter((f) => f.more);
   const open = $('more')?.open || false;
-  $('fields').replaceChildren(...now.filter((f) => !f.more).map(node));
+  const plain = now.filter((f) => !f.more);
+  $('fields').replaceChildren(...(calc.sections
+    ? calc.sections.map((s) => [s.title, s.fields.map((id) => plain.find((f) => f.id === id)).filter(Boolean)]).filter(([, list]) => list.length)
+      .map(([title, list]) => el('fieldset', { class: 'part-of' }, el('legend', {}, title), el('div', { class: 'fields' }, ...list.map(node))))
+    : plain.map(node)));
   if (more.length) {
     $('fields').append(el('details', { class: 'fold more', id: 'more', open }, el('summary', {}, 'More options'), el('div', { class: 'fields' }, ...more.map(node))));
   }
   if (focus) $('fields').querySelector(`[data-path="${CSS.escape(focus)}"]`)?.focus();
   showErrors();
+  drawing?.update();
 }
+
+// ---- Drawing beside the inputs ---------------------------------------------
+const drawing = calc.drawing && startDrawing($('drawing'), calc.drawing, (id) => {
+  const f = calc.fields.find((x) => x.id === id);
+  const { factor, label } = unit(f.q);
+  const text = String(state.values[id] ?? '').trim(), n = Number(text), si = n * Number(factor);
+  const known = shown(f, state.values) && text !== '' && Number.isFinite(n) && !(si <= f.above) && !(si < f.min) && !(si > f.max) && !(si >= f.below);
+  return { known, v: known ? n : Number(f.def || 0) / Number(factor), text: `${text}${label === '°' ? '' : ' '}${label}` };
+}, (id) => {
+  const input = $(`f-${id}`);
+  const fold = input?.closest('details');
+  if (fold) fold.open = true;
+  input?.focus();
+  return Boolean(input);
+});
+form.addEventListener('focusin', (e) => drawing?.highlight(e.target.dataset.path || ''));
+form.addEventListener('focusout', () => drawing?.highlight(''));
 
 // ---- Pop-up help -----------------------------------------------------------
 function infoButton(f) {
@@ -208,6 +231,7 @@ form.addEventListener('focusout', (e) => {
 // ---- Calculating -----------------------------------------------------------
 let timer, request;
 function schedule() {
+  drawing?.update();
   clearTimeout(timer);
   if (state.live) timer = setTimeout(run, 180);
 }
@@ -264,15 +288,16 @@ function status(message) {
 
 // ---- Results -----------------------------------------------------------
 const amount = (r) => el('span', { class: 'num' }, r.value, r.approx && el('span', { class: 'approx' }, ` ≈ ${r.approx}`));
+const verdict = (r) => r.check && el('span', { class: r.check.ok ? 'verdict ok' : 'verdict low' }, r.check.text);
 const line = (r) => el('tr', {},
   el('th', { scope: 'row' }, r.label, r.symbol && ' ', r.symbol && symbol(r.symbol), r.formula && typeset(el('span', { class: 'how' }, `= ${r.formula}`)), r.note && typeset(el('span', { class: 'how' }, r.note))),
-  el('td', { class: r.value.length > 16 ? null : 'short' }, amount(r), r.unit && el('span', { class: 'unit' }, ` ${r.unit}`)));
+  el('td', { class: r.value.length > 16 ? null : 'short' }, amount(r), r.unit && el('span', { class: 'unit' }, ` ${r.unit}`), verdict(r)));
 
 function render(out) {
   const main = out.results.find((r) => r.primary);
   $('primary').replaceChildren(
     el('p', {}, main.label, ' ', symbol(main.symbol)),
-    el('p', { class: main.value.length > 16 ? 'big long' : 'big' }, amount(main), main.unit && el('span', { class: 'unit' }, ` ${main.unit}`)));
+    el('p', { class: main.value.length > 16 ? 'big long' : 'big' }, amount(main), main.unit && el('span', { class: 'unit' }, ` ${main.unit}`)), verdict(main) || '');
   $('notes').replaceChildren(...out.notes.map((n) => el('p', { class: 'alert' }, n)));
   $('results').tBodies[0].replaceChildren(...out.results.filter((r) => !r.primary).map(line));
   $('working').tBodies[0].replaceChildren(...out.working.map(line));
@@ -328,6 +353,17 @@ function renderKept() {
   $('kept-table').replaceChildren(el('thead', {}, el('tr', {}, el('td', {}), el('th', { scope: 'col' }, 'Kept'), el('th', { scope: 'col' }, 'Now'))),
     ...(changed.length ? [body('Inputs that differ', changed)] : []), body('Results', results));
 }
+
+// ---- More actions ----------------------------------------------------------
+const menu = $('actions-more');
+menu.addEventListener('beforetoggle', (e) => {
+  if (e.newState !== 'open') return;
+  const r = $('actions-open').getBoundingClientRect(), WIDTH = 232, room = document.documentElement.clientWidth;
+  menu.style.left = `${scrollX + Math.max(8, Math.min(r.left, room - WIDTH - 8))}px`;
+  menu.style.top = `${scrollY + (r.bottom + 150 > innerHeight ? r.top - 150 : r.bottom + 4)}px`;
+});
+// Runs before each button's own action, so that action can move focus afterwards.
+menu.addEventListener('click', () => menu.hidePopover(), true);
 
 // ---- Settings and export -------------------------------------------------
 form.addEventListener('submit', (e) => {
@@ -401,8 +437,8 @@ addEventListener('afterprint', () => closed.forEach((d) => { d.open = false; }))
 $('link').addEventListener('click', async () => {
   const link = new URL(address(), location.href).href;
   try { await navigator.clipboard.writeText(link); } catch { prompt('Copy this link:', link); return; }
-  $('link').textContent = 'Link copied';
-  setTimeout(() => { $('link').textContent = 'Copy link'; }, 1800);
+  $('action-note').textContent = 'Link copied';
+  setTimeout(() => { $('action-note').textContent = ''; }, 2500);
 });
 // Details typed for one report are offered again for the next.
 const REPORT = ['project', 'author', 'date'];
@@ -437,7 +473,7 @@ $('save-form').addEventListener('submit', (e) => {
   setTimeout(() => { $('save').textContent = 'Save'; }, 1800);
 });
 $('csv').addEventListener('click', () => {
-  const rows = [['Section', 'Item', 'Symbol', 'Value', 'Unit']];
+  const rows = [['Section', 'Item', 'Symbol', 'Value', 'Unit', 'Check']];
   const input = (f, value, prefix = '') => rows.push(['Input', prefix + f.label, f.symbol || '',
     f.type === 'select' ? f.options.find((o) => o.value === value).label : value, f.type === 'select' ? '' : unit(f.q).label]);
   for (const f of calc.fields.filter((x) => shown(x, state.values))) {
@@ -445,7 +481,7 @@ $('csv').addEventListener('click', () => {
     state.values[f.id].forEach((row, i) => f.columns.filter((c) => shown(c, row)).forEach((c) => input(c, row[c.id], `${f.rowName} ${i + 1}: `)));
   }
   for (const [name, list] of [['Result', state.output.results], ['Working', state.output.working]]) {
-    for (const r of list) rows.push([name, r.label, r.symbol, r.approx || r.value, r.unit]);
+    for (const r of list) rows.push([name, r.label, r.symbol, r.approx || r.value, r.unit, r.check?.text || '']);
   }
   // The byte-order mark makes spreadsheets read the Greek letters correctly.
   const text = `\ufeff${rows.map((r) => r.map((c) => `"${String(c).replaceAll('"', '""')}"`).join(',')).join('\r\n')}`;

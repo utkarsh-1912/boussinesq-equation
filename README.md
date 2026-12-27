@@ -13,7 +13,8 @@ Geotechnical calculators with working, charts, sources and 0 to 30 decimal place
 For study and preliminary checks. Confirm any design with site data and the local code.
 
 Inputs start empty. The **i** beside each one explains it and lists typical values. Results appear after
-**Calculate** and then follow every change. Results can be saved in the browser, compared with another case, passed to
+**Calculate** and then follow every change, with safety factors compared with common limits. Bearing capacity, retaining wall
+and slip circle pages have a cross-section that follows the inputs. Results can be saved in the browser, compared with another case, passed to
 a related calculator, exported as CSV or printed as a report.
 
 ## Run
