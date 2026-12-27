@@ -123,3 +123,23 @@ test('finite elements: soil that cannot be pulled, and slip along concrete', asy
   near(slab(0.67, 0.3, 10), 0.67 * (tanOf(30) + 10 / 24) / 0.3, 0.1, 'grip of 0.67');
   near(slab(0.5, 0.2, 0.01), 0.5 * tanOf(30) / 0.2, 0.1, 'sand');
 });
+
+test('finite elements over time: Terzaghi, the drained end, and failure before draining', async () => {
+  const { movement } = await load(), { drain } = await import('../public/js/section/drain.mjs'), { read } = await import('../public/js/section/settle.mjs');
+  const wet = (width, s, more = {}) => section([[0, 0], [width, 0]], { ...s, k: 1e-9 }, { water: [[0, 0], [width, 0]], ...more }), M = 5000 * 0.7 / (1.3 * 0.4), cv = 1e-9 * M / 9.81;
+  const a = wet(60, soil(1e4, 0, 20, 5000)), wide = { ...a, loads: [{ x1: 0, x2: 60, q: 50 }] }, total = 50 * 10 / M;
+  for (const [open, path] of [[false, 10], [true, 5]]) {
+    const r = drain(a, wide, -10, open), t = read(r.curve, total);
+    near(r.curve.at(-1)[1], total, 0.01, 'end');
+    near(t.when(0.5), 0.197 * path ** 2 / cv, 0.04, 'half');
+    near(t.when(0.9), 0.848 * path ** 2 / cv, 0.04, '90%');
+    assert.ok(r.curve[0][1] < 0.08 * total, 'nothing moves before water does');
+  }
+  const strip = { ...a, loads: [{ x1: 26, x2: 34, q: 50 }] };
+  near(drain(a, strip, -12).most, movement(a, strip, -12).most, 0.01, 'drained end of a strip load');
+  // Quick loading of clay: (2 + pi) c = 257 kPa.
+  const clay = wet(40, soil(50, 0, 20, 5000)), on = (q) => drain(clay, { ...clay, loads: [{ x1: 18, x2: 22, q }] }, -8);
+  assert.ok(on(230).curve);
+  assert.equal(on(300).fails, 'soon');
+  assert.equal(drain(section([[0, 0], [40, 0]], soil(50, 0)), section([[0, 0], [40, 0]], soil(50, 0)), -8).fails, 'dry');
+});

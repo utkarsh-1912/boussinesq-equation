@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { groups } = require('../lib/calculators');
 const { calculate } = require('../lib/engine');
-const { INFO } = require('../lib/calculators/info');
+const { INFO, CHECKED } = require('../lib/calculators/info');
 
 const SAME = new Set(['Vesic', 'Hansen', 'Meyerhof', 'Terzaghi', 'AASHTO LRFD']);
 const SAMPLE = {
@@ -18,6 +18,7 @@ for (const [code, sample] of Object.entries(SAMPLE)) {
     for (const g of groups) {
       need(g.title);
       for (const c of g.items) {
+        need(CHECKED[c.id]);
         need(c.title); need(c.summary);
         c.assumptions.forEach(need);
         const out = calculate(c, Object.fromEntries(c.fields.map((f) => [f.id, f.def])), { decimals: 3 });

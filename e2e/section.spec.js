@@ -285,3 +285,13 @@ test('movement: cracking and grip are kept with the drawing', async ({ page }) =
   await page.getByRole('button', { name: 'Movement', exact: true }).click();
   await expect(page.getByLabel('Let the soil crack where it is pulled')).toBeChecked();
 });
+
+test('movement over time: at once, then as the water drains', async ({ page }) => {
+  await page.goto('/section');
+  await page.getByRole('button', { name: 'Example', exact: true }).click();
+  await page.getByRole('button', { name: 'Movement', exact: true }).click();
+  await page.getByRole('button', { name: 'Follow it over time' }).click();
+  await expect(page.locator('#panel tr', { hasText: 'Straight away' }).first()).toContainText('mm', { timeout: 25000 });
+  await expect(page.locator('#panel tr', { hasText: '90% of it' })).toHaveText(/(\d+ (hours|days|months|years)|Straight away)$/);
+  await expect(page.locator('.moved')).toHaveCount(1);
+});

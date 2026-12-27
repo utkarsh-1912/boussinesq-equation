@@ -66,6 +66,13 @@ export function settlement(before, after, floor, count = 81) {
 }
 
 export const DAY = 86400, YEAR = 365.25 * DAY;
+/** Reads a list of [time, amount] that grows to `total`. */
+export function read(curve, total) {
+  /** When a share of the settlement has taken place, in seconds. */
+  const when = (share) => { const i = curve.findIndex(([, s]) => s / total >= share); if (i < 1) return i ? null : 0; const [t0, a] = curve[i - 1], [t1, b] = curve[i]; return t0 + (t1 - t0) * (share * total - a) / (b - a); };
+  const by = (t) => { const i = curve.findIndex(([at]) => at >= t); if (i < 0) return total; if (!i) return curve[0][1]; const [t0, a] = curve[i - 1], [t1, b] = curve[i]; return a + (b - a) * (t - t0) / (t1 - t0); };
+  return { when, by };
+}
 /**
  * How the settlement of one column of slices grows while its water drains up, and down too if the base is open.
  * One-dimensional consolidation (Terzaghi) through any order of soils. Each keeps one stiffness, from its own change of
@@ -99,10 +106,7 @@ export function drainage(column, soils, open = false, gw = 9.81) {
     u = next.map((v, i) => (column[i].wet ? v : 0));
     curve.push([t, settled()]);
   }
-  /** When a share of the settlement has taken place, in seconds. */
-  const when = (share) => { const i = curve.findIndex(([, s]) => s / total >= share); if (i < 1) return i ? null : 0; const [t0, a] = curve[i - 1], [t1, b] = curve[i]; return t0 + (t1 - t0) * (share * total - a) / (b - a); };
-  const by = (t) => { const i = curve.findIndex(([at]) => at >= t); if (i < 0) return total; if (!i) return curve[0][1]; const [t0, a] = curve[i - 1], [t1, b] = curve[i]; return a + (b - a) * (t - t0) / (t1 - t0); };
-  return { total, curve, when, by };
+  return { total, curve, ...read(curve, total) };
 }
 
 const NEEDS = { clay: [['e0', 'void ratio'], ['Cc', 'compression index'], ['Cr', 'recompression index'], ['ocr', 'overconsolidation ratio']], stiff: [['M', 'stiffness']] };

@@ -138,7 +138,7 @@ function build(section, m, stiff, push = 0) {
         if (h >= 0) load[h] += (push * g * s.N[k] + bx[k] * u) * det;
       }
       const hard = solid || plates.has(e);
-      pts.push({ e, key: 4 * e + j, hard, dof, bx: Float64Array.from(bx), by: Float64Array.from(by), det, c: soil.c * grip, tan: Math.tan(soil.phi * Math.PI / 180) * grip, skin: grip < 1, E: hard ? CONCRETE.E : (stiff ? soil.E : 1e5) / (grip < 1 ? SOFT : 1), nu: hard ? CONCRETE.nu : NU });
+      pts.push({ e, key: 4 * e + j, hard, dof, bx: Float64Array.from(bx), by: Float64Array.from(by), det, c: soil.c * grip, tan: Math.tan(soil.phi * Math.PI / 180) * grip, skin: grip < 1, k: soil.k ?? 0, E: hard ? CONCRETE.E : (stiff ? soil.E : 1e5) / (grip < 1 ? SOFT : 1), nu: hard ? CONCRETE.nu : NU });
     });
   });
   // Pressure on the surface: standing water, then the drawn loads. Upright faces take water only.
@@ -220,7 +220,7 @@ function settleDown(model, factor, start) {
   for (; rounds < ROUNDS; rounds++) {
     const f = new Float64Array(size);
     for (let i = 0; i < size; i++) f[i] = load[i] + body[i];
-    u = solve(model, f);
+    u = model.solve ? model.solve(f) : solve(model, f);
     if (old) {
       let most = 0, change = 0;
       for (let i = 0; i < size; i++) { most = Math.max(most, Math.abs(u[i])); change = Math.max(change, Math.abs(u[i] - old[i])); }
@@ -296,4 +296,4 @@ export function movement(from, to, floor) {
 }
 /** Movement when the loads of one section are put on. */
 export const loadMovement = (section, floor) => movement({ ...section, loads: [] }, section, floor);
-export const internals = { mesh, build, settleDown };
+export const internals = { mesh, build, settleDown, corners, POINTS };

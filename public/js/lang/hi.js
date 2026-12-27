@@ -1192,6 +1192,99 @@ After 6 months|6 महीने बाद
 After 1 year|1 साल बाद
 After 5 years|5 साल बाद
 After 20 years|20 साल बाद
+Every calculator, the published work it follows and how its answers were checked. The formula, assumptions and working are also shown inside each calculator.|हर कैलकुलेटर, वह जिस प्रकाशित काम पर आधारित है और उसके उत्तर कैसे जाँचे गए। सूत्र, मान्यताएँ और गणना हर कैलकुलेटर में भी दिखती हैं।
+What is not included:|क्या शामिल नहीं है:
+partial or load factors from design codes, except in the four checks to a design code (footing, retaining wall, slope and pile). Elsewhere, a listed standard is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.|डिज़ाइन संहिताओं के आंशिक या भार गुणक, सिवाय संहिता वाली चार जाँचों के (नींव, प्रतिधारक दीवार, ढाल और पाइल)। बाकी जगह दिया मानक परीक्षण या मिट्टी वर्गीकरण के लिए है, डिज़ाइन के लिए नहीं। जाँचें ऐप बनाते समय की गईं, किसी स्वतंत्र समीक्षक ने नहीं कीं।
+How it was checked|इसे कैसे जाँचा गया
+Matches the published axis factor of 0.4775 and the elastic sum of stresses.|अक्ष के प्रकाशित गुणक 0.4775 और प्रतिबलों के प्रत्यास्थ योग से मेल खाता है।
+Matches direct numerical integration of the point load formula to 25 decimals or better.|बिंदु भार सूत्र के सीधे संख्यात्मक समाकलन से 25 या अधिक दशमलव तक मेल खाता है।
+Matches direct numerical integration of the point load formula to 25 decimals or better. Gives Newmark’s 0.1752 for m = n = 1.|बिंदु भार सूत्र के सीधे संख्यात्मक समाकलन से 25 या अधिक दशमलव तक मेल खाता है। m = n = 1 पर न्यूमार्क का 0.1752 देता है।
+Equals the sum of the separate calculators.|अलग-अलग कैलकुलेटरों के योग के बराबर है।
+Hand calculation.|हाथ से गणना।
+Hand calculation at full saturation.|पूर्ण संतृप्ति पर हाथ से गणना।
+Hand calculation. The correlations themselves are approximate.|हाथ से गणना। सहसंबंध स्वयं अनुमानित हैं।
+Hand calculation of the soil index. The correlations themselves are approximate.|मिट्टी सूचकांक की हाथ से गणना। सहसंबंध स्वयं अनुमानित हैं।
+Separate recalculation of the published equations.|प्रकाशित समीकरणों की अलग से पुनर्गणना।
+Tests made up from a known cohesion and friction angle give both back.|ज्ञात संसंजन और घर्षण कोण से बनाए परीक्षण दोनों मान वापस देते हैं।
+Every group in both systems, one made-up soil at a time, and sizes read by hand.|दोनों प्रणालियों का हर समूह, एक-एक बनाई हुई मिट्टी से, और हाथ से पढ़े गए आकार।
+Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|30° और 0° पर सारणी के मानक धारण गुणक, और एक वर्गाकार नींव की हाथ से गणना।
+Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए अलग से पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+The size found is put back into the bearing and settlement calculators.|मिला हुआ आकार धारण और धँसाव कैलकुलेटरों में वापस डालकर जाँचा गया।
+Numerical integration of displacement below a point load.|बिंदु भार के नीचे विस्थापन का संख्यात्मक समाकलन।
+Published time factors of 0.197 at 50% and 0.848 at 90%.|प्रकाशित समय गुणक: 50% पर 0.197 और 90% पर 0.848।
+Separate recalculation with fine slices.|महीन परतों से अलग पुनर्गणना।
+Barron’s exact factor for drains without smear, and the time to 90% put back in.|बिना लेप की नालियों के लिए बैरन का सटीक गुणक, और 90% का समय वापस डालकर जाँचा गया।
+Hand calculation in uniform clay.|एकसमान चिकनी मिट्टी में हाथ से गणना।
+Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|एकल पाइल कैलकुलेटर के पार्श्व और आधार से अलग पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Hand calculation, in clay and in sand.|चिकनी मिट्टी और रेत में हाथ से गणना।
+Force and moment balance checked for each failure mode.|हर विफलता प्रकार के लिए बल और आघूर्ण संतुलन जाँचा गया।
+Hand calculation, dry and with water.|सूखी और पानी सहित स्थिति में हाथ से गणना।
+Direct search for the worst failure wedge, with every angle in play.|सभी कोणों के साथ सबसे ख़राब विफलता फान की सीधी खोज।
+Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए फिसलन, पलटने और धारण की अलग पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Dry sand gives tan φ / tan β.|सूखी रेत tan φ / tan β देती है।
+Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|दो मानक परीक्षण ढालें: लगभग 1.00 (ACADS 1a) और 1.38 (Bishop और Morgenstern)।
+Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|हाथ से गुणक लगाई मिट्टी पर चलाए गए फिसलन वृत्त कैलकुलेटर से मेल खाता है। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|वृत्तों के लिए Bishop (1955), किसी भी आकार की फिसलन के लिए Spencer (1967), और तुलना के लिए Fellenius (1936)। प्रकाशित परीक्षण ढालों (ACADS, Giam और Donald 1989) से जाँचा गया, जिनकी ज्यामिति याददाश्त से भरी गई।
+Open the workspace|कार्यक्षेत्र खोलें
+and choose Help for the results.|और परिणामों के लिए सहायता चुनें।
+Found a mistake?|कोई गलती मिली?
+Report it on GitHub|GitHub पर बताएँ
+with the calculator, your inputs and the answer you expected.|, साथ में कैलकुलेटर, अपने मान और अपेक्षित उत्तर दें।
+How the workspace works|कार्यक्षेत्र कैसे काम करता है
+Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.|एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक, राइट-क्लिक या Enter, और रद्द करने के लिए Esc दबाएँ।
+Points snap to the grid and to other points. Hold Shift to keep the next point level.|बिंदु ग्रिड और दूसरे बिंदुओं से जुड़ जाते हैं। अगला बिंदु समतल रखने के लिए Shift दबाए रखें।
+Scroll or pinch to zoom, and drag the background with Select to move around.|ज़ूम के लिए स्क्रॉल या पिंच करें, और घूमने के लिए चयन टूल से पृष्ठभूमि खींचें।
+A layer line is the top of the soil below it. Lines carry on level beyond their ends.|परत रेखा उसके नीचे की मिट्टी का ऊपरी तल है। रेखाएँ अपने सिरों के आगे समतल चलती हैं।
+reads AGS 4 files and CSV tables. You can also type logs in under|AGS 4 फ़ाइलें और CSV तालिकाएँ पढ़ता है। लॉग यहाँ टाइप भी कर सकते हैं:
+Layers with the same name are joined between boreholes. A layer missing from one log tapers out to nothing there.|एक ही नाम की परतें बोरहोलों के बीच जोड़ी जाती हैं। जो परत किसी लॉग में नहीं है, वह वहाँ पतली होकर ख़त्म होती है।
+Below the end of a short borehole, layers are assumed from the ones beside it, and a note says so.|छोटे बोरहोल के अंत के नीचे परतें पास वाले बोरहोलों से मानी जाती हैं, और एक टिप्पणी यह बताती है।
+Points you draw also snap to the layer boundaries in each borehole.|आपके बनाए बिंदु हर बोरहोल की परत सीमाओं से भी जुड़ते हैं।
+Walls and footings|दीवारें और नींव
+needs two clicks: the foot of its face, then its top. It starts in usual proportions, and any gap behind it is filled.|को दो क्लिक चाहिए: पहले सामने का निचला सिरा, फिर ऊपरी सिरा। यह सामान्य अनुपात में शुरू होती है, और इसके पीछे की खाली जगह भर दी जाती है।
+Slips pass under or beside concrete, never through it. The strength of the concrete itself is not checked.|फिसलन कंक्रीट के नीचे या बगल से जाती है, उसके आर-पार कभी नहीं। कंक्रीट की अपनी सामर्थ्य नहीं जाँची गई।
+Under|टैब
+, each one links to its own calculator for sliding, tipping and bearing, already filled in.|में हर एक का अपने कैलकुलेटर से लिंक है, जो फिसलन, पलटने और धारण के लिए पहले से भरा है।
+Construction stages|निर्माण चरण
+copies the stage on screen. Change the copy and the earlier stage stays as it was. A dashed line shows the ground of the stage before.|स्क्रीन वाले चरण की प्रति बनाता है। प्रति बदलें, पहला चरण वैसा ही रहता है। टूटी रेखा पिछले चरण की ज़मीन दिखाती है।
+digs down to the line you draw.|आपकी बनाई रेखा तक खोदता है।
+builds up to it, in a soil named Fill that you can edit.|उस रेखा तक भरता है, Fill नाम की मिट्टी से जिसे आप बदल सकते हैं।
+Soils and the settings under Stability are shared by every stage. For quick and long-term strengths of one clay, make two soils.|मिट्टियाँ और स्थिरता की सेटिंग सभी चरणों में साझा हैं। एक ही चिकनी मिट्टी की अल्पकालिक और दीर्घकालिक सामर्थ्य के लिए दो मिट्टियाँ बनाएँ।
+Each stage is checked on its own. Draw the water as it would be at each stage.|हर चरण अलग से जाँचा जाता है। पानी वैसा बनाएँ जैसा उस चरण में होगा।
+Command line|कमांड लाइन
+A point at x 12, y 5|x 12, y 5 पर बिंदु
+3 across and 1 down from the last point|पिछले बिंदु से 3 दाएँ और 1 नीचे
+Enter, or|Enter, या
+Finish the line|रेखा पूरी करें
+Choose a tool|टूल चुनें
+Run that action|वह क्रिया चलाएँ
+What is calculated|क्या गणना होती है
+The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.|बिशप विधि से दोनों दिशाओं में खोजा गया सबसे ख़राब वृत्त, और वही वृत्त स्पेंसर और फेलेनियस से।
+The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.|स्पेंसर विधि से किसी भी आकार की सबसे ख़राब फिसलन, उस वृत्त और हर परत रेखा से शुरू करके। दोनों में से छोटा मान उत्तर है।
+Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.|रंध्र दाब जल स्तर के नीचे की गहराई और पानी के इकाई भार का गुणनफल है। ज़मीन के ऊपर बनाया पानी स्थिर पानी माना जाता है: उसका वज़न और ढाल पर उसका धक्का शामिल है।
+An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.|जहाँ फिसलन एंकर को काटती है वहाँ एंकर पूरे बल से खींचता है, या कम बल से अगर उसकी बंधी लंबाई आगे कम बची हो। सिरे से 1 m के भीतर कटा एंकर नहीं गिना जाता। बल को सुरक्षा गुणक से भाग नहीं दिया जाता।
+A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.|खोज सबसे ख़राब फिसलन चूक सकती है। पतली कमज़ोर परतों को अलग परत बनाएँ, क्योंकि हर परत रेखा एक शुरुआती बिंदु है।
+The strength of the anchor itself is not checked.|एंकर की अपनी सामर्थ्य नहीं जाँची गई।
+Water flow, cracks and settlement|जल प्रवाह, दरारें और धँसाव
+With water flow on, the steady water line and pressures come from finite elements. Only the ends of your water line and standing water are used. Sideways and vertical permeability are the same, rain is ignored, and the base is closed.|जल प्रवाह चालू हो तो स्थायी जल रेखा और दाब परिमित अवयव विधि से आते हैं। आपकी जल रेखा के केवल दोनों सिरे और स्थिर पानी लिए जाते हैं। क्षैतिज और ऊर्ध्वाधर पारगम्यता समान हैं, बारिश नहीं ली गई और आधार बंद है।
+A tension crack ends each slip where it first lies that deep below the ground, coming from the top. Water in the crack pushes the mass out. A slip that never gets that deep is not shortened.|तनाव दरार हर फिसलन को वहाँ रोकती है जहाँ ऊपर से आते हुए वह पहली बार उतनी गहराई पर पहुँचती है। दरार का पानी पिंड को बाहर धकेलता है। जो फिसलन उतनी गहराई तक नहीं जाती, वह छोटी नहीं की जाती।
+Settlement spreads new load by Boussinesq as if the ground were level, then shortens each soil vertically. Give the soils a permeability to see how long it takes (Terzaghi’s one-dimensional consolidation, through all layers together). Sideways squeezing, sideways drainage and creep are left out. Near failure the real movement is larger.|धँसाव में नया भार बूसिनेस्क से फैलाया जाता है मानो ज़मीन समतल हो, फिर हर मिट्टी को ऊर्ध्वाधर दबाया जाता है। समय देखने के लिए मिट्टियों की पारगम्यता दें (टर्ज़ागी का एकविमीय संघनन, सभी परतें साथ)। बगल में दबना, बगल की जलनिकासी और विसर्पण शामिल नहीं हैं। विफलता के पास असली विस्थापन अधिक होता है।
+Movement, by finite elements|विस्थापन, परिमित अवयव विधि से
+weakens the soil step by step until the ground can no longer stand. The factor of safety is how much it was weakened.|मिट्टी को थोड़ा-थोड़ा कमज़ोर करता है जब तक ज़मीन टिक न सके। जितनी बार कमज़ोर किया गया, वही सुरक्षा गुणक है।
+goes from one stage to another, so it covers loads, digging, filling and a change of water. New fill shows no movement of its own.|एक चरण से दूसरे चरण तक जाता है, इसलिए भार, खुदाई, भराव और पानी का बदलाव शामिल है। नया भराव अपना विस्थापन नहीं दिखाता।
+Soil that reaches its strength keeps yielding without changing volume.|जो मिट्टी अपनी सामर्थ्य तक पहुँचती है, वह आयतन बदले बिना विकृत होती रहती है।
+Follow it over time|समय के साथ देखें
+works out the movement and the draining water together (Biot), so it shows what happens at once and what comes later. Enter drained strengths for it. Ground that fails before the water drains is reported.|विस्थापन और निकलते पानी को साथ में हल करता है (Biot), इसलिए दिखता है कि क्या तुरंत होता है और क्या बाद में। इसके लिए जलनिकासी वाली सामर्थ्य भरें। पानी निकलने से पहले विफल होने वाली ज़मीन बताई जाती है।
+The other two buttons take clay as fully drained, or as undrained if you enter that strength. Creep is left out.|बाकी दो बटन चिकनी मिट्टी को पूरी जलनिकासी वाली मानते हैं, या अजलनिकासी सामर्थ्य भरने पर वैसी। विसर्पण शामिल नहीं है।
+For a published three-layer test slope (ACADS, Giam and Donald 1989), the worst circle here gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. For the ACADS slope with a thin weak layer, the worst slip of any shape gives 1.22, just under a range of 1.24 to 1.27, because soil here is allowed to pull a little near the top. That errs on the safe side. The layouts of both slopes and the second range were entered from memory, not from the original report.|प्रकाशित तीन-परत परीक्षण ढाल (ACADS, Giam और Donald 1989) के लिए यहाँ सबसे ख़राब वृत्त बिशप से 1.406 और स्पेंसर से 1.378 देता है। प्रकाशित उत्तर 1.405 और 1.375 हैं। पतली कमज़ोर परत वाली ACADS ढाल में किसी भी आकार की सबसे ख़राब फिसलन 1.22 देती है, जो 1.24 से 1.27 की सीमा से थोड़ा नीचे है, क्योंकि यहाँ ऊपर के पास मिट्टी को थोड़ा खिंचने दिया जाता है। यह त्रुटि सुरक्षित पक्ष में है। दोनों ढालों की ज्यामिति और दूसरी सीमा याददाश्त से भरी गई हैं, मूल रिपोर्ट से नहीं।
+A slope under deep still water gives the same answer as a dry slope at its underwater weight, as it should.|गहरे स्थिर पानी के नीचे की ढाल वही उत्तर देती है जो निमज्जित भार वाली सूखी ढाल, जैसा होना चाहिए।
+Flow through a dam with upright faces is within 5% of the exact answer by Dupuit. A cracked straight slip matches statics by hand. Finite elements give 505 to 520 kPa for a strip load on clay that fails at 514 kPa in theory, and stay 1 to 5% below the slip circle on simple slopes, also with an anchor, standing water or an earthquake. Digging and filling over a wide area match the exact elastic answer. Draining under a wide load follows Terzaghi’s theory within 4%. Settlement under wide fill and under a strip load matches hand calculation.|सीधे मुख वाले बाँध से प्रवाह Dupuit के सटीक उत्तर से 5% के भीतर है। दरार वाली सीधी फिसलन हाथ की स्थैतिकी से मेल खाती है। चिकनी मिट्टी पर पट्टी भार की सैद्धांतिक विफलता 514 kPa है और परिमित अवयव 505 से 520 kPa देते हैं; सरल ढालों पर, एंकर, स्थिर पानी या भूकंप के साथ भी, वे फिसलन वृत्त से 1 से 5% नीचे रहते हैं। बड़े क्षेत्र की खुदाई और भराव सटीक प्रत्यास्थ उत्तर से मेल खाते हैं। चौड़े भार के नीचे जलनिकासी टर्ज़ागी के सिद्धांत से 4% के भीतर है। चौड़े भराव और पट्टी भार के नीचे धँसाव हाथ की गणना से मेल खाता है।
+Griffiths and Lane (1999) for finite elements; Biot (1941) for movement over time; Terzaghi (1943) and Boussinesq (1885) for settlement; Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936).|परिमित अवयव के लिए Griffiths और Lane (1999); समय के साथ विस्थापन के लिए Biot (1941); धँसाव के लिए Terzaghi (1943) और Boussinesq (1885); Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936)।
+Soft clay moves in two steps: some at once, the rest as water is squeezed out.|नरम चिकनी मिट्टी दो चरणों में हिलती है: कुछ तुरंत, बाकी जब पानी निचुड़ता है।
+Largest settlement, once the water has drained|पानी निकल जाने पर सबसे अधिक धँसाव
+Straight away|तुरंत
+Highest extra water pressure at the start|शुरुआत में सबसे अधिक अतिरिक्त जल दाब
+Under 1 hour|1 घंटे से कम
+The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|बदलाव एक साथ किया जाता है, और नया भराव खुलकर पानी निकालता माना गया है। ऋण चिह्न का अर्थ ऊपर की ओर है। पारगम्यता आसानी से दस गुना ग़लत हो सकती है, और उसके साथ समय भी।
 `;
 export const LANG = 'hi';
 export const SAY = {

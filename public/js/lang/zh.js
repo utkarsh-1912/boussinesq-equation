@@ -1192,6 +1192,99 @@ After 6 months|6 个月后
 After 1 year|1 年后
 After 5 years|5 年后
 After 20 years|20 年后
+Every calculator, the published work it follows and how its answers were checked. The formula, assumptions and working are also shown inside each calculator.|列出每个计算器、所依据的已发表成果以及结果的核对方法。公式、假定和计算过程也显示在各计算器中。
+What is not included:|不包括的内容：
+partial or load factors from design codes, except in the four checks to a design code (footing, retaining wall, slope and pile). Elsewhere, a listed standard is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.|设计规范中的分项系数或荷载系数，四项规范验算（基础、挡土墙、边坡和桩）除外。其他地方所列标准仅用于试验或土的分类，不用于设计。这些核对是在开发过程中完成的，并非由独立审查人进行。
+How it was checked|核对方法
+Matches the published axis factor of 0.4775 and the elastic sum of stresses.|与公布的轴线系数 0.4775 以及弹性应力之和一致。
+Matches direct numerical integration of the point load formula to 25 decimals or better.|与点荷载公式的直接数值积分在 25 位小数或以上一致。
+Matches direct numerical integration of the point load formula to 25 decimals or better. Gives Newmark’s 0.1752 for m = n = 1.|与点荷载公式的直接数值积分在 25 位小数或以上一致。m = n = 1 时得到纽马克的 0.1752。
+Equals the sum of the separate calculators.|等于各单独计算器结果之和。
+Hand calculation.|手算。
+Hand calculation at full saturation.|完全饱和条件下的手算。
+Hand calculation. The correlations themselves are approximate.|手算。经验关系本身是近似的。
+Hand calculation of the soil index. The correlations themselves are approximate.|对土类指数手算。经验关系本身是近似的。
+Separate recalculation of the published equations.|对已发表公式另行重算。
+Tests made up from a known cohesion and friction angle give both back.|由已知黏聚力和摩擦角构造的试验，可还原这两个值。
+Every group in both systems, one made-up soil at a time, and sizes read by hand.|两种分类中的每个组别，各用一种虚构土样核对，粒径由手工读取。
+Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|30° 和 0° 时的常用承载力系数表值，以及方形基础手算。
+Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|对每种规范另行重算。系数凭记忆录入，请与您手中的规范核对。
+The size found is put back into the bearing and settlement calculators.|将求得的尺寸代回承载力和沉降计算器核对。
+Numerical integration of displacement below a point load.|对点荷载下方的位移作数值积分。
+Published time factors of 0.197 at 50% and 0.848 at 90%.|公布的时间因数：50% 时 0.197，90% 时 0.848。
+Separate recalculation with fine slices.|用细分薄层另行重算。
+Barron’s exact factor for drains without smear, and the time to 90% put back in.|Barron 无涂抹排水体的精确系数，并将 90% 所需时间代回核对。
+Hand calculation in uniform clay.|均匀黏土中的手算。
+Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|由单桩承载力计算器的侧阻和端阻另行重算。系数凭记忆录入，请与您手中的规范核对。
+Hand calculation, in clay and in sand.|在黏土和砂土中分别手算。
+Force and moment balance checked for each failure mode.|对每种破坏模式核对力和力矩平衡。
+Hand calculation, dry and with water.|无水和有水条件下的手算。
+Direct search for the worst failure wedge, with every angle in play.|在所有角度均参与的情况下，直接搜索最不利破坏楔体。
+Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑动、倾覆和承载力另行重算。系数凭记忆录入，请与您手中的规范核对。
+Dry sand gives tan φ / tan β.|干砂得到 tan φ / tan β。
+Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|两个标准算例边坡：约 1.00（ACADS 1a）和 1.38（Bishop 和 Morgenstern）。
+Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|与手工折减土体参数后运行滑弧稳定计算器的结果一致。系数凭记忆录入，请与您手中的规范核对。
+Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|圆弧用 Bishop (1955)，任意形状滑面用 Spencer (1967)，并以 Fellenius (1936) 作比较。已与公布的算例边坡（ACADS，Giam 和 Donald 1989）核对，其几何尺寸凭记忆录入。
+Open the workspace|打开工作区
+and choose Help for the results.|并选择“帮助”查看结果。
+Found a mistake?|发现错误？
+Report it on GitHub|在 GitHub 上报告
+with the calculator, your inputs and the answer you expected.|，并附上计算器名称、您的输入和预期结果。
+How the workspace works|工作区使用说明
+Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.|从一侧到另一侧依次点击各点。双击、右键或按 Enter 结束，按 Esc 取消。
+Points snap to the grid and to other points. Hold Shift to keep the next point level.|点会吸附到网格和其他点。按住 Shift 可使下一点保持水平。
+Scroll or pinch to zoom, and drag the background with Select to move around.|滚动或双指缩放；用“选择”工具拖动背景可平移。
+A layer line is the top of the soil below it. Lines carry on level beyond their ends.|分层线是其下方土层的顶面。线在两端以外水平延伸。
+reads AGS 4 files and CSV tables. You can also type logs in under|可读取 AGS 4 文件和 CSV 表格。也可在此处手工录入钻孔：
+Layers with the same name are joined between boreholes. A layer missing from one log tapers out to nothing there.|名称相同的土层在钻孔之间相连。某钻孔缺少的土层在该处尖灭。
+Below the end of a short borehole, layers are assumed from the ones beside it, and a note says so.|较浅钻孔底部以下的土层按相邻钻孔推定，并会给出说明。
+Points you draw also snap to the layer boundaries in each borehole.|绘制的点也会吸附到各钻孔的土层界面。
+Walls and footings|挡墙和基础
+needs two clicks: the foot of its face, then its top. It starts in usual proportions, and any gap behind it is filled.|需要点击两次：先点墙面底部，再点墙顶。初始尺寸取常用比例，墙后空隙会被填满。
+Slips pass under or beside concrete, never through it. The strength of the concrete itself is not checked.|滑面从混凝土下方或旁边通过，不会穿过混凝土。混凝土本身的强度未验算。
+Under|在
+, each one links to its own calculator for sliding, tipping and bearing, already filled in.|中，每个构件都链接到各自的计算器，已填好数据，可验算滑动、倾覆和承载力。
+Construction stages|施工阶段
+copies the stage on screen. Change the copy and the earlier stage stays as it was. A dashed line shows the ground of the stage before.|会复制屏幕上的阶段。修改副本时，先前阶段保持不变。虚线表示上一阶段的地面。
+digs down to the line you draw.|向下开挖到所画的线。
+builds up to it, in a soil named Fill that you can edit.|填筑到所画的线，所用土名为 Fill，可以编辑。
+Soils and the settings under Stability are shared by every stage. For quick and long-term strengths of one clay, make two soils.|土层和“稳定”中的设置由所有阶段共用。同一黏土的短期和长期强度，请建立两种土。
+Each stage is checked on its own. Draw the water as it would be at each stage.|每个阶段单独验算。请按各阶段的实际情况绘制水位。
+Command line|命令行
+A point at x 12, y 5|位于 x 12、y 5 的点
+3 across and 1 down from the last point|从上一点向右 3、向下 1
+Enter, or|Enter，或
+Finish the line|结束画线
+Choose a tool|选择工具
+Run that action|执行该操作
+What is calculated|计算内容
+The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.|用毕肖普法在两个方向搜索最不利圆弧，并用斯宾塞法和瑞典条分法计算同一圆弧。
+The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.|用斯宾塞法求任意形状的最不利滑面，从该圆弧和每条分层线开始搜索。两者中的较低值为结果。
+Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.|孔隙水压力等于地下水位以下深度乘以水的重度。画在地面以上的水视为静水，计入其重量和对坡面的压力。
+An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.|滑面穿过锚杆处按全部锚固力计算；若滑面以外的锚固段过短，则相应减小。在锚头 1 m 以内被切断的锚杆不计。锚固力不除以安全系数。
+A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.|搜索可能漏掉最不利的滑面。请将薄弱夹层单独画成一层，因为每条分层线都是搜索起点。
+The strength of the anchor itself is not checked.|未验算锚杆自身的强度。
+Water flow, cracks and settlement|渗流、裂缝和沉降
+With water flow on, the steady water line and pressures come from finite elements. Only the ends of your water line and standing water are used. Sideways and vertical permeability are the same, rain is ignored, and the base is closed.|启用渗流后，稳定水位线和水压力由有限元求得。只采用水位线的两端和静水。水平与竖向渗透系数相同，不计降雨，底部不透水。
+A tension crack ends each slip where it first lies that deep below the ground, coming from the top. Water in the crack pushes the mass out. A slip that never gets that deep is not shortened.|张拉裂缝使滑面在从坡顶方向首次达到该深度处终止。裂缝中的水会向外推动滑体。始终达不到该深度的滑面不会缩短。
+Settlement spreads new load by Boussinesq as if the ground were level, then shortens each soil vertically. Give the soils a permeability to see how long it takes (Terzaghi’s one-dimensional consolidation, through all layers together). Sideways squeezing, sideways drainage and creep are left out. Near failure the real movement is larger.|沉降计算按地面水平的布辛内斯克解扩散新增荷载，再使各土层竖向压缩。给出土的渗透系数即可看到所需时间（太沙基一维固结，各层一并计算）。不计侧向挤出、侧向排水和蠕变。接近破坏时，实际位移更大。
+Movement, by finite elements|有限元位移分析
+weakens the soil step by step until the ground can no longer stand. The factor of safety is how much it was weakened.|逐步降低土的强度，直到土体无法保持稳定。安全系数即强度降低的倍数。
+goes from one stage to another, so it covers loads, digging, filling and a change of water. New fill shows no movement of its own.|从一个阶段计算到另一个阶段，因此涵盖荷载、开挖、填筑和水位变化。新填土不显示自身位移。
+Soil that reaches its strength keeps yielding without changing volume.|达到强度的土会继续屈服，但体积不变。
+Follow it over time|查看随时间的变化
+works out the movement and the draining water together (Biot), so it shows what happens at once and what comes later. Enter drained strengths for it. Ground that fails before the water drains is reported.|将位移与排水一并求解（Biot），可看出哪些立即发生、哪些随后发生。请填写排水强度。若土体在排水之前破坏，会给出提示。
+The other two buttons take clay as fully drained, or as undrained if you enter that strength. Creep is left out.|另外两个按钮将黏土视为完全排水，或在您填写不排水强度时视为不排水。不计蠕变。
+For a published three-layer test slope (ACADS, Giam and Donald 1989), the worst circle here gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. For the ACADS slope with a thin weak layer, the worst slip of any shape gives 1.22, just under a range of 1.24 to 1.27, because soil here is allowed to pull a little near the top. That errs on the safe side. The layouts of both slopes and the second range were entered from memory, not from the original report.|对于公布的三层算例边坡（ACADS，Giam 和 Donald 1989），此处最不利圆弧的毕肖普法结果为 1.406，斯宾塞法为 1.378。公布值为 1.405 和 1.375。对于含薄弱夹层的 ACADS 边坡，任意形状最不利滑面为 1.22，略低于 1.24 至 1.27 的范围，因为此处允许坡顶附近的土承受少量拉力。该误差偏于安全。两个边坡的几何尺寸和第二个范围均凭记忆录入，并非取自原报告。
+A slope under deep still water gives the same answer as a dry slope at its underwater weight, as it should.|深静水下的边坡与采用浮重度的干边坡结果相同，符合理论。
+Flow through a dam with upright faces is within 5% of the exact answer by Dupuit. A cracked straight slip matches statics by hand. Finite elements give 505 to 520 kPa for a strip load on clay that fails at 514 kPa in theory, and stay 1 to 5% below the slip circle on simple slopes, also with an anchor, standing water or an earthquake. Digging and filling over a wide area match the exact elastic answer. Draining under a wide load follows Terzaghi’s theory within 4%. Settlement under wide fill and under a strip load matches hand calculation.|竖直面坝体的渗流与 Dupuit 精确解相差在 5% 以内。带裂缝的直线滑面与静力手算一致。黏土上条形荷载的理论破坏值为 514 kPa，有限元给出 505 至 520 kPa；对简单边坡，包括有锚杆、静水或地震的情况，有限元结果比滑弧法低 1 至 5%。大面积开挖和填筑与弹性精确解一致。大面积荷载下的排水与太沙基理论相差在 4% 以内。大面积填土和条形荷载下的沉降与手算一致。
+Griffiths and Lane (1999) for finite elements; Biot (1941) for movement over time; Terzaghi (1943) and Boussinesq (1885) for settlement; Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936).|有限元：Griffiths 和 Lane (1999)；随时间的位移：Biot (1941)；沉降：Terzaghi (1943) 和 Boussinesq (1885)；Dupuit (1863)；Bishop (1955)；Spencer (1967)；Fellenius (1936)。
+Soft clay moves in two steps: some at once, the rest as water is squeezed out.|软黏土的位移分两步：一部分立即发生，其余随水被挤出而发生。
+Largest settlement, once the water has drained|排水完成后的最大沉降
+Straight away|立即
+Highest extra water pressure at the start|初始最大超孔隙水压力
+Under 1 hour|不到 1 小时
+The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|变化一次完成，新填土视为自由排水。负号表示向上。渗透系数很容易相差十倍，时间也随之相差十倍。
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {

@@ -1192,6 +1192,99 @@ After 6 months|Après 6 mois
 After 1 year|Après 1 an
 After 5 years|Après 5 ans
 After 20 years|Après 20 ans
+Every calculator, the published work it follows and how its answers were checked. The formula, assumptions and working are also shown inside each calculator.|Chaque calculateur, les travaux publiés qu’il suit et la façon dont ses réponses ont été vérifiées. La formule, les hypothèses et le détail du calcul figurent aussi dans chaque calculateur.
+What is not included:|Ce qui n’est pas compris :
+partial or load factors from design codes, except in the four checks to a design code (footing, retaining wall, slope and pile). Elsewhere, a listed standard is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.|les facteurs partiels ou de charge des codes, sauf dans les quatre vérifications selon un code (semelle, mur de soutènement, pente et pieu). Ailleurs, une norme citée concerne un essai ou une classification de sol, pas le dimensionnement. Les vérifications ont été faites pendant la création de l’application, non par un contrôleur indépendant.
+How it was checked|Comment cela a été vérifié
+Matches the published axis factor of 0.4775 and the elastic sum of stresses.|Correspond au facteur publié de 0.4775 sur l’axe et à la somme élastique des contraintes.
+Matches direct numerical integration of the point load formula to 25 decimals or better.|Correspond à l’intégration numérique directe de la formule de charge ponctuelle à 25 décimales ou mieux.
+Matches direct numerical integration of the point load formula to 25 decimals or better. Gives Newmark’s 0.1752 for m = n = 1.|Correspond à l’intégration numérique directe de la formule de charge ponctuelle à 25 décimales ou mieux. Donne le 0.1752 de Newmark pour m = n = 1.
+Equals the sum of the separate calculators.|Égal à la somme des calculateurs séparés.
+Hand calculation.|Calcul à la main.
+Hand calculation at full saturation.|Calcul à la main à saturation complète.
+Hand calculation. The correlations themselves are approximate.|Calcul à la main. Les corrélations elles-mêmes sont approximatives.
+Hand calculation of the soil index. The correlations themselves are approximate.|Calcul à la main de l’indice de sol. Les corrélations elles-mêmes sont approximatives.
+Separate recalculation of the published equations.|Recalcul séparé des équations publiées.
+Tests made up from a known cohesion and friction angle give both back.|Des essais fictifs créés à partir d’une cohésion et d’un angle connus redonnent les deux.
+Every group in both systems, one made-up soil at a time, and sizes read by hand.|Chaque groupe des deux systèmes, un sol fictif à la fois, et des tailles lues à la main.
+Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|Facteurs de portance usuels des tables à 30° et 0°, et calcul à la main d’une semelle carrée.
+Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé pour chaque code. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+The size found is put back into the bearing and settlement calculators.|La taille trouvée est réintroduite dans les calculateurs de portance et de tassement.
+Numerical integration of displacement below a point load.|Intégration numérique du déplacement sous une charge ponctuelle.
+Published time factors of 0.197 at 50% and 0.848 at 90%.|Facteurs temps publiés de 0.197 à 50 % et 0.848 à 90 %.
+Separate recalculation with fine slices.|Recalcul séparé avec des tranches fines.
+Barron’s exact factor for drains without smear, and the time to 90% put back in.|Facteur exact de Barron pour des drains sans remaniement, et temps à 90 % réintroduit.
+Hand calculation in uniform clay.|Calcul à la main dans une argile uniforme.
+Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé à partir du fût et de la pointe du calculateur de pieu isolé. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Hand calculation, in clay and in sand.|Calcul à la main, dans l’argile et dans le sable.
+Force and moment balance checked for each failure mode.|Équilibre des forces et des moments vérifié pour chaque mode de rupture.
+Hand calculation, dry and with water.|Calcul à la main, à sec et avec de l’eau.
+Direct search for the worst failure wedge, with every angle in play.|Recherche directe du coin de rupture le plus défavorable, tous angles présents.
+Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé du glissement, du renversement et de la portance pour chaque code. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Dry sand gives tan φ / tan β.|Un sable sec donne tan φ / tan β.
+Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|Deux pentes d’essai classiques : environ 1.00 (ACADS 1a) et 1.38 (Bishop et Morgenstern).
+Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|Concorde avec le calculateur de cercle de glissement appliqué à un sol pondéré à la main. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|Bishop (1955) pour les cercles, Spencer (1967) pour les glissements de forme quelconque, et Fellenius (1936) pour comparaison. Vérifié sur des pentes d’essai publiées (ACADS, Giam et Donald 1989), dont la géométrie a été saisie de mémoire.
+Open the workspace|Ouvrez l’atelier
+and choose Help for the results.|et choisissez Aide pour les résultats.
+Found a mistake?|Une erreur ?
+Report it on GitHub|Signalez-la sur GitHub
+with the calculator, your inputs and the answer you expected.|avec le calculateur, vos données et la réponse attendue.
+How the workspace works|Comment fonctionne l’atelier
+Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.|Cliquez des points d’un côté à l’autre. Double-clic, clic droit ou Entrée pour terminer, Échap pour annuler.
+Points snap to the grid and to other points. Hold Shift to keep the next point level.|Les points s’accrochent à la grille et aux autres points. Maintenez Maj pour garder le point suivant au même niveau.
+Scroll or pinch to zoom, and drag the background with Select to move around.|Faites défiler ou pincez pour zoomer, et faites glisser le fond avec Sélection pour vous déplacer.
+A layer line is the top of the soil below it. Lines carry on level beyond their ends.|Une ligne de couche est le dessus du sol situé dessous. Les lignes continuent à l’horizontale au-delà de leurs extrémités.
+reads AGS 4 files and CSV tables. You can also type logs in under|lit les fichiers AGS 4 et les tableaux CSV. Vous pouvez aussi saisir les sondages sous
+Layers with the same name are joined between boreholes. A layer missing from one log tapers out to nothing there.|Les couches de même nom sont reliées entre sondages. Une couche absente d’un sondage s’y amincit jusqu’à zéro.
+Below the end of a short borehole, layers are assumed from the ones beside it, and a note says so.|Sous la fin d’un sondage court, les couches sont supposées d’après les sondages voisins, et une note le signale.
+Points you draw also snap to the layer boundaries in each borehole.|Les points dessinés s’accrochent aussi aux limites de couches de chaque sondage.
+Walls and footings|Murs et semelles
+needs two clicks: the foot of its face, then its top. It starts in usual proportions, and any gap behind it is filled.|demande deux clics : le pied de sa face, puis son sommet. Il commence avec des proportions usuelles, et tout vide derrière lui est comblé.
+Slips pass under or beside concrete, never through it. The strength of the concrete itself is not checked.|Les glissements passent sous le béton ou à côté, jamais à travers. La résistance du béton lui-même n’est pas vérifiée.
+Under|Sous
+, each one links to its own calculator for sliding, tipping and bearing, already filled in.|, chacun renvoie à son propre calculateur, déjà rempli, pour le glissement, le renversement et la portance.
+Construction stages|Phases de travaux
+copies the stage on screen. Change the copy and the earlier stage stays as it was. A dashed line shows the ground of the stage before.|copie la phase à l’écran. Modifiez la copie : la phase précédente reste inchangée. Une ligne en tirets montre le terrain de la phase précédente.
+digs down to the line you draw.|creuse jusqu’à la ligne que vous dessinez.
+builds up to it, in a soil named Fill that you can edit.|remblaie jusqu’à elle, avec un sol nommé Fill que vous pouvez modifier.
+Soils and the settings under Stability are shared by every stage. For quick and long-term strengths of one clay, make two soils.|Les sols et les réglages de Stabilité sont communs à toutes les phases. Pour les résistances à court et à long terme d’une même argile, créez deux sols.
+Each stage is checked on its own. Draw the water as it would be at each stage.|Chaque phase est vérifiée séparément. Dessinez l’eau telle qu’elle serait à chaque phase.
+Command line|Ligne de commande
+A point at x 12, y 5|Un point à x 12, y 5
+3 across and 1 down from the last point|3 vers la droite et 1 vers le bas depuis le dernier point
+Enter, or|Entrée, ou
+Finish the line|Terminer la ligne
+Choose a tool|Choisir un outil
+Run that action|Lancer cette action
+What is calculated|Ce qui est calculé
+The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.|Le cercle le plus défavorable par la méthode de Bishop, cherché dans les deux sens, et le même cercle par Spencer et Fellenius.
+The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.|Le glissement de forme quelconque le plus défavorable par la méthode de Spencer, à partir de ce cercle et de chaque ligne de couche. La plus basse des deux valeurs est la réponse.
+Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.|La pression interstitielle est la profondeur sous la nappe multipliée par le poids volumique de l’eau. L’eau dessinée au-dessus du sol est de l’eau libre : son poids et sa poussée sur la pente sont compris.
+An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.|Un ancrage tire avec toute sa force là où le glissement le coupe, ou moins si trop peu de sa longueur scellée est au-delà. Un ancrage coupé à moins de 1 m de sa tête est ignoré. La force n’est pas divisée par le coefficient de sécurité.
+A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.|Une recherche peut manquer le glissement le plus défavorable. Dessinez les couches minces et faibles comme des couches à part, car chaque ligne de couche est un point de départ.
+The strength of the anchor itself is not checked.|La résistance de l’ancrage lui-même n’est pas vérifiée.
+Water flow, cracks and settlement|Écoulement, fissures et tassement
+With water flow on, the steady water line and pressures come from finite elements. Only the ends of your water line and standing water are used. Sideways and vertical permeability are the same, rain is ignored, and the base is closed.|Avec l’écoulement activé, la ligne d’eau permanente et les pressions viennent des éléments finis. Seules les extrémités de votre ligne d’eau et l’eau libre sont utilisées. Les perméabilités horizontale et verticale sont égales, la pluie est ignorée et la base est fermée.
+A tension crack ends each slip where it first lies that deep below the ground, coming from the top. Water in the crack pushes the mass out. A slip that never gets that deep is not shortened.|Une fissure de traction arrête chaque glissement là où il atteint d’abord cette profondeur sous le sol, en venant du haut. L’eau dans la fissure pousse la masse vers l’extérieur. Un glissement qui n’atteint jamais cette profondeur n’est pas raccourci.
+Settlement spreads new load by Boussinesq as if the ground were level, then shortens each soil vertically. Give the soils a permeability to see how long it takes (Terzaghi’s one-dimensional consolidation, through all layers together). Sideways squeezing, sideways drainage and creep are left out. Near failure the real movement is larger.|Le tassement diffuse la charge nouvelle selon Boussinesq comme si le terrain était horizontal, puis raccourcit chaque sol verticalement. Donnez une perméabilité aux sols pour voir la durée (consolidation unidimensionnelle de Terzaghi, toutes couches ensemble). Le fluage latéral, le drainage latéral et le fluage dans le temps sont exclus. Près de la rupture, le mouvement réel est plus grand.
+Movement, by finite elements|Déplacement, par éléments finis
+weakens the soil step by step until the ground can no longer stand. The factor of safety is how much it was weakened.|affaiblit le sol pas à pas jusqu’à ce que le terrain ne tienne plus. Le coefficient de sécurité est le degré d’affaiblissement.
+goes from one stage to another, so it covers loads, digging, filling and a change of water. New fill shows no movement of its own.|va d’une phase à une autre : charges, excavation, remblai et changement d’eau. Le remblai neuf ne montre aucun mouvement propre.
+Soil that reaches its strength keeps yielding without changing volume.|Un sol qui atteint sa résistance continue de se déformer sans changer de volume.
+Follow it over time|Suivre dans le temps
+works out the movement and the draining water together (Biot), so it shows what happens at once and what comes later. Enter drained strengths for it. Ground that fails before the water drains is reported.|calcule ensemble le mouvement et le drainage de l’eau (Biot) : on voit ce qui se produit tout de suite et ce qui vient plus tard. Saisissez des résistances drainées. Un terrain qui se rompt avant le drainage est signalé.
+The other two buttons take clay as fully drained, or as undrained if you enter that strength. Creep is left out.|Les deux autres boutons prennent l’argile entièrement drainée, ou non drainée si vous saisissez cette résistance. Le fluage est exclu.
+For a published three-layer test slope (ACADS, Giam and Donald 1989), the worst circle here gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. For the ACADS slope with a thin weak layer, the worst slip of any shape gives 1.22, just under a range of 1.24 to 1.27, because soil here is allowed to pull a little near the top. That errs on the safe side. The layouts of both slopes and the second range were entered from memory, not from the original report.|Pour une pente d’essai publiée à trois couches (ACADS, Giam et Donald 1989), le cercle le plus défavorable donne ici 1.406 par Bishop et 1.378 par Spencer. Les réponses publiées sont 1.405 et 1.375. Pour la pente ACADS à couche mince faible, le glissement de forme quelconque donne 1.22, juste sous une plage de 1.24 à 1.27, car le sol peut ici être un peu tendu près du sommet. L’erreur est du côté de la sécurité. La géométrie des deux pentes et la seconde plage ont été saisies de mémoire, non d’après le rapport d’origine.
+A slope under deep still water gives the same answer as a dry slope at its underwater weight, as it should.|Une pente sous une eau profonde et immobile donne la même réponse qu’une pente sèche avec son poids déjaugé, comme il se doit.
+Flow through a dam with upright faces is within 5% of the exact answer by Dupuit. A cracked straight slip matches statics by hand. Finite elements give 505 to 520 kPa for a strip load on clay that fails at 514 kPa in theory, and stay 1 to 5% below the slip circle on simple slopes, also with an anchor, standing water or an earthquake. Digging and filling over a wide area match the exact elastic answer. Draining under a wide load follows Terzaghi’s theory within 4%. Settlement under wide fill and under a strip load matches hand calculation.|L’écoulement à travers une digue à faces verticales est à moins de 5 % de la réponse exacte de Dupuit. Un glissement droit fissuré correspond à la statique à la main. Les éléments finis donnent 505 à 520 kPa pour une bande chargée sur argile qui se rompt à 514 kPa en théorie, et restent 1 à 5 % sous le cercle de glissement sur des pentes simples, aussi avec ancrage, eau libre ou séisme. Excavation et remblai étendus correspondent à la réponse élastique exacte. Le drainage sous une charge étendue suit la théorie de Terzaghi à 4 % près. Le tassement sous un remblai étendu et sous une bande chargée correspond au calcul à la main.
+Griffiths and Lane (1999) for finite elements; Biot (1941) for movement over time; Terzaghi (1943) and Boussinesq (1885) for settlement; Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936).|Griffiths et Lane (1999) pour les éléments finis ; Biot (1941) pour le mouvement dans le temps ; Terzaghi (1943) et Boussinesq (1885) pour le tassement ; Dupuit (1863) ; Bishop (1955) ; Spencer (1967) ; Fellenius (1936).
+Soft clay moves in two steps: some at once, the rest as water is squeezed out.|L’argile molle bouge en deux temps : une part tout de suite, le reste quand l’eau est chassée.
+Largest settlement, once the water has drained|Plus grand tassement, une fois l’eau drainée
+Straight away|Tout de suite
+Highest extra water pressure at the start|Plus forte surpression d’eau au départ
+Under 1 hour|Moins d’une heure
+The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|Le changement est fait d’un seul coup, et le remblai neuf est supposé drainer librement. Un signe moins signifie vers le haut. La perméabilité peut facilement être fausse d’un facteur dix, et la durée avec elle.
 `;
 export const LANG = 'fr';
 export const SAY = {

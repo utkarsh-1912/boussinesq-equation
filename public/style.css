@@ -241,6 +241,10 @@ dialog[open]::backdrop { opacity: 1; transition-duration: var(--move); }
 
 dialog { margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 1.25rem 1.375rem 1.5rem; border: 0; border-top: 5px solid var(--brand); border-radius: 4px; background: var(--surface); color: var(--ink); }
 dialog::backdrop { background: #101214a8; }
+/* The space kept for the scrollbar is outside the backdrop, so it is greyed through the page behind it. */
+:root { background: var(--page); transition: background-color var(--quick); }
+:root:has(dialog:modal) { background: color-mix(in srgb, var(--page), #101214 66%); }
+:root:has(.loader:not([hidden])) { background: color-mix(in srgb, var(--page), rgb(70 76 84) 55%); }
 .dialog-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: .625rem; }
 .dialog-top h2 { padding-top: .5rem; }
 .close { display: grid; place-items: center; width: 44px; height: 44px; margin: -.125rem -.625rem 0 0; border: 0; border-radius: 4px; background: none; }

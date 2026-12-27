@@ -348,3 +348,13 @@ test('sentences with symbols in them are translated too', async ({ page }) => {
   await expect(said).not.toContainText('shallow-footing');
   await expect(said.locator('sub').first()).toBeVisible();
 });
+
+test('a pop-up greys the whole width, with the space for the scrollbar', async ({ page }) => {
+  await page.goto('/calculators/point-load');
+  const ground = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const light = await ground();
+  await page.locator('#about-open').click();
+  await expect.poll(ground).not.toBe(light);
+  await page.keyboard.press('Escape');
+  await expect.poll(ground).toBe(light);
+});

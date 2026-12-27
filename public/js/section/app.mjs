@@ -1,7 +1,7 @@
 import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
-import { settlement, missing, drainage, DAY, YEAR } from './settle.mjs';
+import { settlement, missing, drainage, read, DAY, YEAR } from './settle.mjs';
 import { unsuited } from './fem.mjs';
 import { projects, writable, activeProject, activeId, openProject, drawings, saveDrawings, newId } from '../saved.js';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
@@ -93,17 +93,18 @@ function sink() {
 }
 // Finite elements: asked for by name, and dropped as soon as the drawing changes.
 let ground = null, digger = null, moveFrom = null;
-const FEM = { weaken: 'Finding the failure', move: 'Working out the movement' };
+const FEM = { weaken: 'Finding the failure', move: 'Working out the movement', drain: 'Following the water as it drains' };
 /** The stage that movement starts from, or -1 for this stage without its loads. */
 const startOf = (chosen) => (chosen !== null && chosen < m.stages.length && chosen !== m.at ? chosen : m.at > 0 && chosen === null ? 0 : -1);
 function femProblems(what) {
-  const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
+  const from = what !== 'weaken' ? startOf(moveFrom) : -1, floor = baseFor(from);
   const check = (s, name) => (s.ground ? [...problems(s).filter((p) => !p.startsWith('The ground is flat')), ...unsuited(withBuilt(s), floor)].map((p) => name + p) : ['Draw the ground surface first.']);
   const out = check(m, '');
   if (from >= 0) out.push(...check(stageOf(m, from), `${m.stages[from].name}: `).filter((p) => !out.includes(p.slice(m.stages[from].name.length + 2))));
-  if (what === 'move') {
+  if (what !== 'weaken') {
     if (from < 0 && !withBuilt(m).loads.length) out.push('Add a load first, or start from another stage. This works out how the ground moves from one to the other.');
     for (const i of new Set([m, ...(from >= 0 ? [stageOf(m, from)] : [])].flatMap((s) => [s.soil, ...s.layers.map((l) => l.soil)]))) if (m.soils[i].E === null) out.push(`${m.soils[i].name}: enter the stiffness, under Soils in “For ground movement”.`);
+    if (what === 'drain') for (const i of new Set([m.soil, ...m.layers.map((l) => l.soil)])) if (!(m.soils[i].k > 0)) out.push(`${m.soils[i].name}: enter the permeability, under Soils in “For water flow”.`);
   }
   return out;
 }
@@ -119,15 +120,15 @@ function dig(what) {
   drop();
   const wrong = femProblems(what);
   if (wrong.length) { ground = { wrong }; refresh(); return; }
-  const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
-  const ready = (i) => { const own = inputs(i); return { ...own, floor, grip: m.grip, tear: m.tear, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E }) }; };
+  const from = what !== 'weaken' ? startOf(moveFrom) : -1, floor = baseFor(from);
+  const ready = (i) => { const own = inputs(i); return { ...own, floor, grip: m.grip, tear: m.tear, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E, k: m.soils[k].k }) }; };
   const section = ready(m.at), start = from >= 0 ? ready(from) : { ...section, loads: [] };
   showLoader(FEM[what], () => { drop(); refresh(); say('Cancelled.'); });
   digger = new Worker('/js/section/worker.mjs', { type: 'module' });
   const done = (next) => { drop(); hideLoader(); ground = next; refresh(); appear(...canvas.querySelectorAll('.strain, .moved'), $('panel').querySelector('.result')); };
   digger.onmessage = ({ data }) => done(data.result ? { what, ...data.result } : { wrong: [data.error === 'seepage' ? 'The water flow did not settle to a steady answer. Turn the flow option off and try again.' : 'The calculation failed. Check the lines and soil values.'] });
   digger.onerror = () => done({ wrong: ['The calculation could not start. Reload the page and try again.'] });
-  digger.postMessage(what === 'move' ? { what, section: { ...section, kh: 0 }, from: { ...start, kh: 0 } } : { what, section });
+  digger.postMessage(what !== 'weaken' ? { what, open: m.openBase, section: { ...section, kh: 0 }, from: { ...start, kh: 0 } } : { what, section });
 }
 function change(fn) { const before = snap(); fn(); commit(before); }
 function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); drop(); sink(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
@@ -732,20 +733,27 @@ const PANELS = {
           el('p', { class: 'hint' }, 'The red area shows where the soil shears as it fails. No slip shape was assumed.'),
           el('p', { class: 'hint' }, 'Compare it with the answer under Stability. Expect this one to be a few percent lower.')];
       }
+      if (g.fails === 'dry') return [el('p', { class: 'alert' }, 'No soil here holds water back. Draw the water table above some of the soil, or use “Work out the movement”.')];
+      if (g.fails === 'soon' || g.fails === 'later') return [el('p', { class: 'alert' }, g.fails === 'soon' ? 'The ground fails as soon as the change is made, before the water has time to drain. Building in smaller steps, with time between them, may be needed.' : `The ground fails about ${lasts(g.at)} after the change, while the water is still moving.`)];
       if (g.fails) return [el('p', { class: 'alert' }, g.fails === 'before' ? 'The ground does not stand up even at the start, so there is no movement to work out.' : 'The ground fails on the way to this stage. Use “Find how it fails” to see where.')];
-      const down = g.tops.reduce((a, p) => (p[3] < a[3] ? p : a)), side = g.moved.reduce((a, p) => (Math.abs(p[2]) > Math.abs(a[2]) ? p : a)), up = g.tops.reduce((a, p) => (p[3] > a[3] ? p : a));
-      return [el('p', {}, 'Largest settlement of the ground'), el('p', { class: 'big' }, `${mm(Math.max(0, -down[3]))} mm`), el('p', { class: 'hint' }, `At x ${show(down[0])} m. The drawing shows it much larger than life.`),
-        el('table', { class: 'values' }, el('caption', {}, 'Other movement'), el('tbody', {}, row('Largest sideways', `${mm(Math.abs(side[2]))} mm at x ${side[0].toFixed(1)}, y ${side[1].toFixed(1)}`), up[3] > 1e-5 && row('Largest heave', `${mm(up[3])} mm at x ${up[0].toFixed(1)}`)))];
+      const down = g.tops.reduce((a, p) => (p[3] < a[3] ? p : a)), side = g.moved.reduce((a, p) => (Math.abs(p[2]) > Math.abs(a[2]) ? p : a)), time = g.what === 'drain' && [[0, 0], ...g.curve], end = time && time.at(-1)[1], t = time && read(time, end), up = g.tops.reduce((a, p) => (p[3] > a[3] ? p : a));
+      return [el('p', {}, time ? 'Largest settlement, once the water has drained' : 'Largest settlement of the ground'), el('p', { class: 'big' }, `${mm(Math.max(0, -down[3]))} mm`), el('p', { class: 'hint' }, `At x ${down[0].toFixed(1)} m. The drawing shows it much larger than life.`),
+        el('table', { class: 'values' }, el('caption', {}, 'Other movement'), el('tbody', {}, row('Largest sideways', `${mm(Math.abs(side[2]))} mm at x ${side[0].toFixed(1)}, y ${side[1].toFixed(1)}`), up[3] > 1e-5 && row('Largest heave', `${mm(up[3])} mm at x ${up[0].toFixed(1)}`))),
+        ...(time ? [el('table', { class: 'values' }, el('caption', {}, `Over time, at x ${g.spot[0].toFixed(1)} m`), el('tbody', {}, row('Straight away', `${mm(g.curve[0][1])} mm`), ...SPANS.map(([name, at]) => row(name, `${mm(t.by(at))} mm`)), row('Half of it', t.when(0.5) <= g.curve[0][0] ? 'Straight away' : lasts(t.when(0.5))), row('90% of it', t.when(0.9) <= g.curve[0][0] ? 'Straight away' : lasts(t.when(0.9))), row('Highest extra water pressure at the start', `${g.first.toFixed(1)} kPa`))),
+          el('p', { class: 'hint' }, 'The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.')] : [])];
     };
     const pickFrom = el('select', { id: 'move-from', onchange: () => { moveFrom = Number(pickFrom.value); drop(); refresh(); } }, el('option', { value: -1 }, 'This stage, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
     pickFrom.value = String(startOf(moveFrom));
     const pulls = el('input', { type: 'checkbox', onchange: () => change(() => { m.tear = pulls.checked; }) });
     pulls.checked = m.tear;
+    const open = el('input', { type: 'checkbox', onchange: () => change(() => { m.openBase = open.checked; }) });
+    open.checked = m.openBase;
     return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.'),
       el('label', { class: 'tick-box' }, pulls, 'Let the soil crack where it is pulled'),
       withBuilt(m).blocks.length > 0 && el('div', { class: 'pair' }, field('Grip between soil and concrete', '', () => m.grip, (v) => { m.grip = v; }, { min: 0.3, max: 1 })),
       withBuilt(m).blocks.length > 0 && el('p', { class: 'hint' }, 'The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.')),
       button('Find how it fails', () => dig('weaken'), 'main wide'), el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'move-from' }, 'Movement starting from'), el('div', { class: 'box' }, pickFrom))), button('Work out the movement', () => dig('move'), 'outline wide'),
+      el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Soft clay moves in two steps: some at once, the rest as water is squeezed out.'), el('label', { class: 'tick-box' }, open, 'Water can also drain out below the base')), button('Follow it over time', () => dig('drain'), 'outline wide'),
       g?.wrong && el('div', { class: 'alert' }, ...g.wrong.map((w) => el('p', {}, w))),
       g && !g.wrong && el('section', { class: 'card result', 'aria-label': 'Ground movement' }, ...result().filter(Boolean)),
       el('p', { class: 'hint' }, 'Soil can slip along concrete, but no gap opens between them, so check walls in their own calculator too. Anchors pull with a steady force. Water does not fill the cracks, and earthquakes count only in “Find how it fails”. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
