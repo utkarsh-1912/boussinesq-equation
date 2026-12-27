@@ -84,11 +84,20 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 
 - `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings.
 
-- `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), with a factor of safety by strength reduction. It leaves out walls, footings, anchors, earthquakes and tension cracks.
+- `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), between stages, with concrete, anchors, standing water and earthquakes, and a factor of safety by strength reduction. Concrete is fully stuck to the soil, and tension cracks are left out.
 
 Limits: metric units only.
 
 ## Design codes and languages
 
-- `lib/calculators/codes.js`: footing check to Eurocode 7, IS 6403 and AASHTO LRFD. The factors were entered from memory, so compare them with the code itself before relying on them.
+- `lib/calculators/codes.js`: footing, wall, slope and pile checks to Eurocode 7, Indian Standards and AASHTO LRFD. The factors were entered from memory, so compare them with the code itself before relying on them.
 - `public/js/hi.js`: Hindi wording, one `English|Hindi` pair to a line. Text without a pair stays in English. The wording has not been reviewed by a Hindi-speaking engineer.
+
+## Accounts and shared projects
+
+Off unless a PostgreSQL database is given, so everything stays in the browser by default.
+
+- `DATABASE_URL=postgres://...` turns accounts on. The tables are made on the first request. Use `?sslmode=require` if your host asks for it, and set `TRUST_PROXY=1` behind a hosting proxy so that the sign-in cookie is marked secure.
+- `ACCOUNTS=memory npm start` tries them out with a throwaway database that is lost when the app stops. On Windows PowerShell: `$env:ACCOUNTS="memory"; npm.cmd start`.
+
+`lib/accounts.js` holds sign-in and sharing, `lib/db.js` the tables, and `public/js/cloud.js` keeps browser copies in step. People choose a user name, with no email address, so a recovery code is the only way back after a forgotten password. Whoever turns this on is responsible for the stored data: read the privacy page and the law that applies, and set up database backups.

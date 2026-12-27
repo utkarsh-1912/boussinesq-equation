@@ -44,6 +44,9 @@ Shear strength from lab tests|प्रयोगशाला से अपरू
 Soil classification|मृदा वर्गीकरण
 Bearing capacity|धारण क्षमता
 Footing check to a design code|डिज़ाइन कोड से फ़ुटिंग जाँच
+Pile check to a design code|डिज़ाइन कोड से पाइल जाँच
+Retaining wall check to a design code|डिज़ाइन कोड से प्रतिधारक दीवार जाँच
+Slope check to a design code|डिज़ाइन कोड से ढलान जाँच
 Footing size|फ़ुटिंग का आकार
 Immediate settlement|तात्कालिक धँसाव
 Consolidation settlement|संघनन धँसाव
@@ -335,9 +338,539 @@ Add soil|मृदा जोड़ें
 Stiffness|दृढ़ता
 Permeability|पारगम्यता
 Close|बंद करें
+Stress at any point below a single concentrated load, by Boussinesq and Westergaard.|एक संकेंद्रित भार के नीचे किसी भी बिंदु पर प्रतिबल, Boussinesq और Westergaard विधि से।
+Stress below a load spread along a line, either very long or of a set length.|रेखा पर फैले भार के नीचे प्रतिबल, बहुत लंबी या निश्चित लंबाई की रेखा के लिए।
+Stress below a long wall footing or embankment, with uniform or triangular pressure.|लंबी दीवार की फ़ुटिंग या तटबंध के नीचे प्रतिबल, समान या त्रिभुजाकार दाब के साथ।
+Stress at any point below a rectangular footing or raft, inside or outside it.|आयताकार फ़ुटिंग या राफ़्ट के नीचे किसी भी बिंदु पर प्रतिबल, उसके भीतर या बाहर।
+Stress below a tank or circular footing, at the centre, the edge or beyond.|टंकी या गोल फ़ुटिंग के नीचे प्रतिबल, केंद्र, किनारे या उससे आगे।
+Combined stress at one point from up to 20 footings placed on a plan.|प्लान पर रखी 20 तक फ़ुटिंगों से एक बिंदु पर कुल प्रतिबल।
+Total stress, pore pressure and effective stress down a layered profile.|परतदार ज़मीन में कुल प्रतिबल, रंध्र दाब और प्रभावी प्रतिबल।
+Void ratio, porosity, saturation and unit weights from three laboratory values.|प्रयोगशाला के तीन मानों से रिक्ति अनुपात, सरंध्रता, संतृप्ति और इकाई भार।
+Hydraulic conductivity from a constant-head or falling-head laboratory test.|स्थिर शीर्ष या गिरते शीर्ष परीक्षण से पारगम्यता।
+Safety against a quick condition where water flows up through soil.|मृदा में ऊपर की ओर बहते पानी से होने वाले उबाल के विरुद्ध सुरक्षा।
+Corrected blow counts, and estimates of friction angle, density, strength and stiffness.|सुधारी गई प्रहार संख्या, और घर्षण कोण, घनत्व, सामर्थ्य तथा दृढ़ता के अनुमान।
+Soil type, friction angle or undrained strength from one cone penetration reading.|एक शंकु परीक्षण पाठ से मृदा का प्रकार, घर्षण कोण या अनिकासित सामर्थ्य।
+Safety of saturated sand against liquefaction in an earthquake, at each SPT depth.|भूकंप में संतृप्त रेत की द्रवीकरण से सुरक्षा, हर SPT गहराई पर।
+Cohesion and friction angle from direct shear or triaxial tests, by the Mohr-Coulomb line.|प्रत्यक्ष अपरूपण या त्रिअक्षीय परीक्षण से संसंजन और घर्षण कोण, Mohr-Coulomb रेखा से।
+Group symbol from a sieve test and plasticity limits, by the Unified (USCS) and Indian (IS 1498) systems.|छलनी परीक्षण और सुघट्यता सीमाओं से मृदा का समूह, यूनिफ़ाइड (USCS) और भारतीय (IS 1498) पद्धति से।
+Ultimate and allowable pressure for a shallow footing, by four methods side by side.|उथली फ़ुटिंग का चरम और अनुमेय दाब, चार विधियाँ साथ-साथ।
+Bearing check of a pad footing with the factors of Eurocode 7, IS 6403 or AASHTO LRFD.|Eurocode 7, IS 6403 या AASHTO LRFD के गुणांकों से पैड फ़ुटिंग की धारण जाँच।
+Smallest square footing that carries a column load within both strength and settlement limits.|सबसे छोटी वर्गाकार फ़ुटिंग जो स्तंभ का भार सामर्थ्य और धँसाव दोनों सीमाओं में उठाए।
+Elastic settlement of a rectangular or circular footing, on deep or shallow soil.|आयताकार या गोल फ़ुटिंग का प्रत्यास्थ धँसाव, गहरी या उथली मृदा पर।
+Settlement of one clay layer when you know the added stress, and how it grows with time.|एक चिकनी मिट्टी की परत का धँसाव जब बढ़ा हुआ प्रतिबल ज्ञात हो, और समय के साथ उसकी वृद्धि।
+Settlement of several clay layers under a footing. The added stress in each is worked out for you.|फ़ुटिंग के नीचे चिकनी मिट्टी की कई परतों का धँसाव। हर परत में बढ़ा प्रतिबल अपने-आप निकाला जाता है।
+How much faster clay settles with wick drains, for a given spacing.|दी गई दूरी पर विक नालियों से चिकनी मिट्टी कितनी जल्दी धँसती है।
+Shaft and base resistance of one pile through layers of clay and sand.|चिकनी मिट्टी और रेत की परतों से गुज़रते एक पाइल का पार्श्व और आधार प्रतिरोध।
+Downward load on one pile with the factors of Eurocode 7, IS 2911 or AASHTO LRFD.|Eurocode 7, IS 2911 या AASHTO LRFD के गुणांकों से एक पाइल पर नीचे की ओर भार।
+Capacity of a rectangular pile group in clay or sand, including block failure in clay.|चिकनी मिट्टी या रेत में आयताकार पाइल समूह की क्षमता, चिकनी मिट्टी में खंड विफलता सहित।
+Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|समान चिकनी मिट्टी या रेत में बगल से धकेले गए एक पाइल की क्षमता, Broms विधि से।
+Pressure on a smooth, upright wall with level backfill, including water and surcharge.|चिकनी, सीधी दीवार पर समतल भराव का दाब, पानी और अधिभार सहित।
+Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|खुरदरी या झुकी दीवार, ढालू भराव या भूकंप में दाब।
+Sliding, overturning and ground pressure for a cantilever wall with level backfill.|समतल भराव वाली कैंटिलीवर दीवार की फिसलन, पलटाव और भू-दाब।
+Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|Eurocode 7, भारतीय मानक या AASHTO LRFD के गुणांकों से कैंटिलीवर दीवार की फिसलन, पलटाव और धारण जाँच।
+Safety of a long, even slope against shallow sliding, with seepage.|लंबी, एकसमान ढलान की उथली फिसलन से सुरक्षा, रिसाव सहित।
+Safety of a slope of limited height, with a search for the critical slip circle.|सीमित ऊँचाई की ढलान की सुरक्षा, क्रांतिक सर्पण वृत्त की खोज के साथ।
+Critical slip circle of a slope with the factors of Eurocode 7, Indian practice or AASHTO LRFD.|Eurocode 7, भारतीय प्रथा या AASHTO LRFD के गुणांकों से ढलान का क्रांतिक सर्पण वृत्त।
+Radial stress|त्रिज्य प्रतिबल
+Tangential stress|स्पर्शीय प्रतिबल
+Very long|बहुत लंबी
+Set length|निश्चित लंबाई
+Distance across from the line|रेखा से आड़ी दूरी
+Distance along from mid-length|मध्य से रेखा के साथ दूरी
+Even|समान
+Rising from zero|शून्य से बढ़ता हुआ
+Share of applied pressure|लगाए गए दाब का अंश
+Width, along x|चौड़ाई, x दिशा में
+Length, along y|लंबाई, y दिशा में
+Distance from centre along x|केंद्र से x दिशा में दूरी
+Distance from centre along y|केंद्र से y दिशा में दूरी
+2:1 estimate, average at this depth|2:1 अनुमान, इस गहराई पर औसत
+At the centre, same depth|केंद्र पर, उसी गहराई में
+Under the edge, same depth|किनारे के नीचे, उसी गहराई में
+Centre x|केंद्र x
+Centre y|केंद्र y
+Your point, x|आपका बिंदु, x
+Your point, y|आपका बिंदु, y
+Combined vertical stress increase|कुल ऊर्ध्वाधर प्रतिबल वृद्धि
+Wide surcharge at the surface|सतह पर विस्तृत अधिभार
+Constant head|स्थिर शीर्ष
+Falling head|गिरता शीर्ष
+Standpipe cross-section|नली का अनुप्रस्थ क्षेत्र
+Head at start|आरंभ में शीर्ष
+Head at end|अंत में शीर्ष
+Hydraulic conductivity|जलीय चालकता
+Typical soil at this value|इस मान पर सामान्य मृदा
+Head lost over the soil|मृदा में शीर्ष हानि
+Flow length through the soil|मृदा में प्रवाह की लंबाई
+Critical gradient|क्रांतिक प्रवणता
+Gradient in the soil|मृदा में प्रवणता
+Head that would cause boiling|उबाल लाने वाला शीर्ष
+Seepage force per unit volume|प्रति इकाई आयतन रिसाव बल
+Effective vertical stress at the test|परीक्षण पर प्रभावी ऊर्ध्वाधर प्रतिबल
+Borehole factor|बोरहोल गुणांक
+Rod length factor|छड़ लंबाई गुणांक
+Sampler factor|नमूना-यंत्र गुणांक
+Corrected blow count|सुधारी गई प्रहार संख्या
+Before stress correction|प्रतिबल सुधार से पहले
+Friction angle, estimate|घर्षण कोण, अनुमान
+Relative density, estimate|आपेक्षिक घनत्व, अनुमान
+Soil modulus, estimate|मृदा मापांक, अनुमान
+Undrained strength, estimate|अनिकासित सामर्थ्य, अनुमान
+Pore pressure behind the cone|शंकु के पीछे रंध्र दाब
+Cone area ratio|शंकु क्षेत्र अनुपात
+Cone factor for clay|चिकनी मिट्टी के लिए शंकु गुणांक
+Soil behaviour index|मृदा व्यवहार सूचकांक
+Soil behaviour|मृदा का व्यवहार
+SPT readings, from the top down|SPT पाठ, ऊपर से नीचे की ओर
+Blow count N₆₀|प्रहार संख्या N₆₀
+Fines|महीन कण
+At depth|गहराई पर
+Reading 1|पाठ 1
+Reading 2|पाठ 2
+Reading 3|पाठ 3
+Reading 4|पाठ 4
+Direct shear|प्रत्यक्ष अपरूपण
+Triaxial|त्रिअक्षीय
+Direct shear tests|प्रत्यक्ष अपरूपण परीक्षण
+Shear stress at failure|विफलता पर अपरूपण प्रतिबल
+Triaxial tests|त्रिअक्षीय परीक्षण
+Deviator stress at failure|विफलता पर विचलन प्रतिबल
+Pore pressure at failure|विफलता पर रंध्र दाब
+Fit of the line, where 1 is perfect|रेखा का मेल, 1 यानी पूर्ण
+Sieve results|छलनी के परिणाम
+Opening|छिद्र
+Passing|पार हुआ
+Unified group|यूनिफ़ाइड समूह
+Name|नाम
+Indian Standard group|भारतीय मानक समूह
+Gravel|बजरी
+Fines, silt and clay|महीन कण, गाद और चिकनी मिट्टी
+Uniformity coefficient|समानता गुणांक
+Curvature coefficient|वक्रता गुणांक
+Plasticity limits, if the soil is plastic|सुघट्यता सीमाएँ, यदि मृदा सुघट्य हो
+Load eccentricity across the width|चौड़ाई में भार की उत्केंद्रता
+Allowable pressure (Vesic)|अनुमेय दाब (Vesic)
+Ultimate pressure, Vesic|चरम दाब, Vesic
+Ultimate pressure, Hansen|चरम दाब, Hansen
+Ultimate pressure, Meyerhof|चरम दाब, Meyerhof
+Ultimate pressure, Terzaghi|चरम दाब, Terzaghi
+Allowable pressure (Hansen)|अनुमेय दाब (Hansen)
+Allowable pressure (Meyerhof)|अनुमेय दाब (Meyerhof)
+Allowable pressure (Terzaghi)|अनुमेय दाब (Terzaghi)
+Allowable load per unit length|प्रति इकाई लंबाई अनुमेय भार
+Eurocode 7, Design Approach 1|Eurocode 7, डिज़ाइन पद्धति 1
+Eurocode 7, Design Approach 2|Eurocode 7, डिज़ाइन पद्धति 2
+Eurocode 7, Design Approach 3|Eurocode 7, डिज़ाइन पद्धति 3
+Indian Standard IS 6403|भारतीय मानक IS 6403
+Decided by|किससे तय हुआ
+Width rounded up to 50 mm|50 mm तक पूर्णांकित चौड़ाई
+Pressure at the rounded width|पूर्णांकित चौड़ाई पर दाब
+Settlement at the rounded width|पूर्णांकित चौड़ाई पर धँसाव
+Settlement at the centre, flexible|केंद्र पर धँसाव, लचीली
+Settlement at a corner, flexible|कोने पर धँसाव, लचीली
+Settlement of a rigid footing|दृढ़ फ़ुटिंग का धँसाव
+Settlement at the edge, flexible|किनारे पर धँसाव, लचीली
+Average settlement, flexible|औसत धँसाव, लचीली
+Effective stress now, mid-layer|अभी का प्रभावी प्रतिबल, परत के मध्य में
+Added stress, mid-layer|बढ़ा हुआ प्रतिबल, परत के मध्य में
+Time since loading|भार लगने के बाद का समय
+Average consolidation at the given time|दिए गए समय पर औसत संघनन
+Time to 50%|50% तक का समय
+Time to 90%|90% तक का समय
+Added load on the footing|फ़ुटिंग पर अतिरिक्त भार
+Footing width|फ़ुटिंग की चौड़ाई
+Footing length|फ़ुटिंग की लंबाई
+Total settlement under the centre|केंद्र के नीचे कुल धँसाव
+Triangles|त्रिभुज
+Squares|वर्ग
+Drain width|नाली की चौड़ाई
+Drain thickness|नाली की मोटाई
+Drainage at the clay faces|चिकनी मिट्टी की सतहों पर निकासी
+Vertical coefficient of consolidation|ऊर्ध्वाधर संघनन गुणांक
+Horizontal coefficient of consolidation|क्षैतिज संघनन गुणांक
+Smear zone size, in drain diameters|विक्षुब्ध क्षेत्र का आकार, नाली के व्यासों में
+Permeability of clay over smeared clay|अविक्षुब्ध और विक्षुब्ध मिट्टी की पारगम्यता का अनुपात
+Consolidation at the given time|दिए गए समय पर संघनन
+Without drains, at the same time|नालियों के बिना, उसी समय
+Time to 90% with drains|नालियों के साथ 90% तक का समय
+Time to 90% without drains|नालियों के बिना 90% तक का समय
+Disturbance from installing|स्थापना से हुआ विक्षोभ
+Share carried by the base|आधार द्वारा उठाया गया अंश
+Indian Standards|भारतीय मानक
+How the pile is made|पाइल कैसे बनाया जाता है
+Model factor|मॉडल गुणांक
+Average strength along the pile|पाइल की लंबाई में औसत सामर्थ्य
+Strength at the base|आधार पर सामर्थ्य
+How the piles are made|पाइल कैसे बनाए जाते हैं
+Ultimate, separate piles|चरम, अलग-अलग पाइल
+Ultimate, one block|चरम, एक खंड
+Free to turn|घूमने को स्वतंत्र
+Fixed in a cap|कैप में जकड़ा हुआ
+Height of the load above ground|ज़मीन से भार की ऊँचाई
+Yield moment of the pile|पाइल का पराभव आघूर्ण
+Effective unit weight|प्रभावी इकाई भार
+How it fails|विफलता का प्रकार
+Active thrust, soil and water|सक्रिय बल, मृदा और पानी
+Height of that thrust above the base|आधार से उस बल की ऊँचाई
+Overturning moment about the base|आधार पर पलटाव आघूर्ण
+Active thrust, soil only|सक्रिय बल, केवल मृदा
+Water thrust|पानी का बल
+At-rest thrust, soil only|विराम अवस्था का बल, केवल मृदा
+Passive thrust, soil only|निष्क्रिय बल, केवल मृदा
+Wall back slope from vertical|दीवार की पिछली सतह का ऊर्ध्वाधर से झुकाव
+Backfill slope|भराव की ढलान
+Horizontal seismic coefficient|क्षैतिज भूकंपीय गुणांक
+Vertical seismic coefficient|ऊर्ध्वाधर भूकंपीय गुणांक
+Height of the thrust above the base|आधार से बल की ऊँचाई
+Horizontal part of the thrust|बल का क्षैतिज भाग
+Unit weight of the ground|नीचे की ज़मीन का इकाई भार
+Cohesion of the ground|नीचे की ज़मीन का संसंजन
+Friction angle of the ground|नीचे की ज़मीन का घर्षण कोण
+Soil cover over the underside, in front|सामने, आधार-तल के ऊपर मृदा की गहराई
+Factor of safety on bearing|धारण पर सुरक्षा गुणांक
+Sliding, share of resistance used|फिसलन, प्रतिरोध का प्रयुक्त अंश
+Overturning, share of resistance used|पलटाव, प्रतिरोध का प्रयुक्त अंश
+Bearing, share of resistance used|धारण, प्रतिरोध का प्रयुक्त अंश
+Vertical depth to the slip surface|सर्पण सतह तक ऊर्ध्वाधर गहराई
+Water height above the slip surface|सर्पण सतह के ऊपर पानी की ऊँचाई
+If the slope were dry|यदि ढलान सूखी होती
+If water reached the surface|यदि पानी सतह तक पहुँचता
+Load on the ground behind the crest|शिखर के पीछे ज़मीन पर भार
+Depth from the toe to a hard layer|पंजे से कठोर परत की गहराई
+Circle radius|वृत्त की त्रिज्या
+Centre, across from the toe|केंद्र, पंजे से आड़ी दूरी
+Centre, above the toe|केंद्र, पंजे से ऊँचाई
+Deepest point below the toe|पंजे के नीचे सबसे गहरा बिंदु
+Factor of safety found|प्राप्त सुरक्षा गुणांक
+Factor of safety needed|आवश्यक सुरक्षा गुणांक
+House column|मकान का स्तंभ
+Office column|कार्यालय का स्तंभ
+Clay, drained|चिकनी मिट्टी, निकासित
+Clay, undrained|चिकनी मिट्टी, अनिकासित
+Brick partition|ईंट का विभाजन
+Load-bearing wall|भार वहन करने वाली दीवार
+Light house|हल्का मकान
+Multi-storey footing|बहुमंज़िला इमारत की फ़ुटिंग
+Full 10 m water tank|10 m पानी से भरी टंकी
+Loose sand|ढीली रेत
+Dense sand|सघन रेत
+Soft clay|नरम चिकनी मिट्टी
+Stiff clay|सख़्त चिकनी मिट्टी
+Light traffic|हल्का यातायात
+Heavy traffic|भारी यातायात
+1 m of fill|1 m भराव
+Silt|गाद
+Clean sand|साफ़ रेत
+Medium dense sand|मध्यम सघन रेत
+Donut hammer|डोनट हथौड़ा
+Safety hammer|सेफ़्टी हथौड़ा
+Automatic hammer|स्वचालित हथौड़ा
+Most soils|अधिकतर मृदाएँ
+Most cones|अधिकतर शंकु
+Most clays|अधिकतर चिकनी मिट्टियाँ
+Silty sand|गादयुक्त रेत
+Low seismic area|कम भूकंपीय क्षेत्र
+Moderate|मध्यम
+High|अधिक
+Common test stages|परीक्षण के आम चरण
+Low plasticity clay|कम सुघट्य चिकनी मिट्टी
+High plasticity clay|अधिक सुघट्य चिकनी मिट्टी
+House strip footing|मकान की पट्टी फ़ुटिंग
+Column footing|स्तंभ की फ़ुटिंग
+Common range|आम सीमा
+Firm clay|मध्यम सख़्त चिकनी मिट्टी
+Very stiff clay|बहुत सख़्त चिकनी मिट्टी
+Temporary works|अस्थायी निर्माण
+Permanent footings|स्थायी फ़ुटिंग
+Footings on sand|रेत पर फ़ुटिंग
+Footings on clay|चिकनी मिट्टी पर फ़ुटिंग
+Medium clay|मध्यम चिकनी मिट्टी
+Soft or organic clay|नरम या जैविक चिकनी मिट्टी
+Silty clay|गादयुक्त चिकनी मिट्टी
+Normally consolidated|सामान्य संघनित
+Lightly overconsolidated|थोड़ी अति-संघनित
+Wick drains|विक नालियाँ
+Most wick drains|अधिकतर विक नालियाँ
+Most sites|अधिकतर साइटें
+Layered or sensitive clay|परतदार या संवेदनशील चिकनी मिट्टी
+Precast driven pile|पूर्वनिर्मित ठोका हुआ पाइल
+Bored pile|बोर किया हुआ पाइल
+With load tests|भार परीक्षण के साथ
+Without load tests|भार परीक्षण के बिना
+Above water|पानी के ऊपर
+Below water|पानी के नीचे
+Footpath|पैदल पथ
+Road traffic|सड़क यातायात
+Smooth concrete or steel|चिकना कंक्रीट या इस्पात
+Rough concrete|खुरदरा कंक्रीट
+Sand or gravel|रेत या बजरी
+Silt or clay|गाद या चिकनी मिट्टी
+Shallow slides|उथली फिसलन
+Dry|सूखी
+Some seepage|कुछ रिसाव
+Water near the surface|पानी सतह के पास
+Lasting slope|स्थायी ढलान
+Short-lived slope|अस्थायी ढलान
+The total downward force. A column load acts as a point load once you are deeper than about three footing widths.|नीचे की ओर कुल बल। फ़ुटिंग की चौड़ाई के लगभग तीन गुना से अधिक गहराई पर स्तंभ का भार बिंदु भार जैसा काम करता है।
+Horizontal distance from the load to your point, in the x direction. Enter 0 for directly below the load.|भार से आपके बिंदु तक x दिशा में क्षैतिज दूरी। ठीक नीचे के लिए 0 भरें।
+Horizontal distance from the load to your point, in the y direction. Enter 0 if you only need one offset.|भार से आपके बिंदु तक y दिशा में क्षैतिज दूरी। यदि एक ही दूरी चाहिए तो 0 भरें।
+Vertical distance from the level where the load acts down to the point you are checking. Elastic theory gives no answer at the surface itself, so it must be more than 0.|जहाँ भार लगता है उस स्तर से जाँच के बिंदु तक ऊर्ध्वाधर दूरी। प्रत्यास्थ सिद्धांत सतह पर उत्तर नहीं देता, इसलिए यह 0 से अधिक होनी चाहिए।
+How much the soil widens as it is squeezed. It changes the Westergaard, radial and tangential results, but not the main Boussinesq stress.|दबने पर मृदा कितनी फैलती है। इससे Westergaard, त्रिज्य और स्पर्शीय परिणाम बदलते हैं, मुख्य Boussinesq प्रतिबल नहीं।
+Choose “Very long” when the line runs well beyond your point in both directions, such as a wall. Choose “Set length” to include the ends.|जब रेखा दोनों ओर आपके बिंदु से काफ़ी आगे तक जाए, जैसे दीवार, तो “बहुत लंबी” चुनें। सिरों का असर गिनने के लिए “निश्चित लंबाई” चुनें।
+Load carried by each unit length of the line.|रेखा की हर इकाई लंबाई पर भार।
+Total length of the loaded line, end to end.|भारित रेखा की एक सिरे से दूसरे सिरे तक कुल लंबाई।
+Horizontal distance from the line to your point, at right angles to it. Enter 0 for directly below the line.|रेखा से आपके बिंदु तक समकोण पर क्षैतिज दूरी। ठीक नीचे के लिए 0 भरें।
+Distance along the line from its middle to your point. Enter 0 for mid-length.|रेखा के मध्य से आपके बिंदु तक रेखा के साथ दूरी। मध्य के लिए 0 भरें।
+Choose “Even” for a wall footing. Choose “Rising from zero” for the sloping side of an embankment.|दीवार की फ़ुटिंग के लिए “समान” चुनें। तटबंध के ढालू भाग के लिए “शून्य से बढ़ता हुआ” चुनें।
+Load divided by the area it acts on, at the level where it meets the soil. For rising pressure, enter the value at the high edge.|भार को उसके क्षेत्रफल से भाग दें, जहाँ वह मृदा से मिलता है। बढ़ते दाब के लिए ऊँचे किनारे का मान भरें।
+Width of the loaded strip, measured across it.|भारित पट्टी की आड़ी चौड़ाई।
+Distance across from the middle of the strip to your point. Enter 0 for the middle. Rising pressure increases towards positive x.|पट्टी के मध्य से आपके बिंदु तक आड़ी दूरी। मध्य के लिए 0 भरें। बढ़ता दाब धनात्मक x की ओर बढ़ता है।
+Load divided by the area it acts on, at the level where it meets the soil.|भार को उसके क्षेत्रफल से भाग दें, जहाँ वह मृदा से मिलता है।
+Side of the loaded area along the x direction.|भारित क्षेत्र की x दिशा की भुजा।
+Side of the loaded area along the y direction.|भारित क्षेत्र की y दिशा की भुजा।
+Distance from the middle of the rectangle to your point, along the width. Enter 0 for the centre, or half the width for the edge.|आयत के मध्य से आपके बिंदु तक चौड़ाई की दिशा में दूरी। केंद्र के लिए 0, किनारे के लिए आधी चौड़ाई भरें।
+Distance from the middle of the rectangle to your point, along the length. Enter 0 for the centre, or half the length for the edge.|आयत के मध्य से आपके बिंदु तक लंबाई की दिशा में दूरी। केंद्र के लिए 0, किनारे के लिए आधी लंबाई भरें।
+How much the soil widens as it is squeezed. It changes the Westergaard result only.|दबने पर मृदा कितनी फैलती है। इससे केवल Westergaard परिणाम बदलता है।
+Radius of the loaded circle: half its diameter.|भारित वृत्त की त्रिज्या, यानी व्यास का आधा।
+Horizontal distance from the middle of the circle to your point. Enter 0 for the centre, or the radius for the edge.|वृत्त के मध्य से आपके बिंदु तक क्षैतिज दूरी। केंद्र के लिए 0, किनारे के लिए त्रिज्या भरें।
+Shape of this footing seen from above. Use “Point” for small footings that are far away compared with their size.|ऊपर से देखने पर इस फ़ुटिंग की आकृति। अपने आकार की तुलना में दूर स्थित छोटी फ़ुटिंग के लिए “बिंदु” चुनें।
+Total downward force on this footing, not the pressure. The app divides it by the area.|इस फ़ुटिंग पर नीचे की ओर कुल बल, दाब नहीं। ऐप इसे क्षेत्रफल से भाग देता है।
+Position of the middle of this footing. Use one origin for all loads, such as a building corner.|इस फ़ुटिंग के मध्य की स्थिति। सभी भारों के लिए एक ही मूल बिंदु लें, जैसे इमारत का कोना।
+Side along x for a rectangle, or the diameter of a circle.|आयत की x दिशा की भुजा, या वृत्त का व्यास।
+Side of the rectangle along y.|आयत की y दिशा की भुजा।
+Position of the point you are checking, from the same origin as the loads.|जाँच के बिंदु की स्थिति, भारों वाले ही मूल बिंदु से।
+Thickness of this layer, measured vertically. The first layer starts at the ground surface.|इस परत की ऊर्ध्वाधर मोटाई। पहली परत ज़मीन की सतह से शुरू होती है।
+Weight of the soil per unit volume above the water table, including its natural moisture. Taken from laboratory density tests.|भूजल स्तर के ऊपर मृदा का प्रति इकाई आयतन भार, प्राकृतिक नमी सहित। प्रयोगशाला के घनत्व परीक्षण से लें।
+Weight of the soil per unit volume when all its voids are full of water. Enter the full saturated value; the app subtracts the water.|सभी रिक्तियाँ पानी से भरी होने पर मृदा का प्रति इकाई आयतन भार। पूरा संतृप्त मान भरें; पानी ऐप घटाता है।
+Vertical distance from the ground surface down to standing water in a borehole or piezometer. Enter 0 if water is at the surface, or a large depth if there is none.|ज़मीन की सतह से बोरहोल या पीज़ोमीटर में ठहरे पानी तक ऊर्ध्वाधर दूरी। पानी सतह पर हो तो 0, न हो तो बड़ी गहराई भरें।
+Weight of water per unit volume. The standard fresh-water value is filled in. Sea water is about 10.05 kN/m³.|पानी का प्रति इकाई आयतन भार। मीठे पानी का मानक मान भरा है। समुद्री पानी लगभग 10.05 kN/m³ है।
+Even load over a wide area of the surface, such as fill or traffic. Enter 0 if there is none.|सतह के बड़े क्षेत्र पर समान भार, जैसे भराव या यातायात। न हो तो 0 भरें।
+Depth below the ground surface where you want the stress. It cannot be deeper than the layers you describe.|सतह से नीचे वह गहराई जहाँ प्रतिबल चाहिए। यह बताई गई परतों से गहरी नहीं हो सकती।
+Total weight of the sample divided by its total volume, as it came out of the ground.|ज़मीन से निकले नमूने का कुल भार, उसके कुल आयतन से भाग देकर।
+Weight of water divided by the weight of dry solids, from oven drying.|पानी का भार, सूखे ठोस कणों के भार से भाग देकर, ओवन में सुखाने से।
+How many times heavier the soil grains are than water.|मृदा के कण पानी से कितने गुना भारी हैं।
+Void ratio in the loosest state, from a laboratory test. Leave both limits blank if you do not need relative density.|सबसे ढीली अवस्था का रिक्ति अनुपात, प्रयोगशाला से। आपेक्षिक घनत्व न चाहिए तो दोनों सीमाएँ खाली छोड़ें।
+Void ratio in the densest state, from a laboratory test. Leave both limits blank if you do not need relative density.|सबसे सघन अवस्था का रिक्ति अनुपात, प्रयोगशाला से। आपेक्षिक घनत्व न चाहिए तो दोनों सीमाएँ खाली छोड़ें।
+Constant head suits sand and gravel. Falling head suits silt and clay, where little water flows.|स्थिर शीर्ष रेत और बजरी के लिए ठीक है। गिरता शीर्ष गाद और चिकनी मिट्टी के लिए, जहाँ कम पानी बहता है।
+Length of the sample in the direction of flow.|प्रवाह की दिशा में नमूने की लंबाई।
+Area of the sample at right angles to the flow.|प्रवाह के समकोण पर नमूने का क्षेत्रफल।
+Constant head: time spent collecting water. Falling head: time for the level to drop from start to end.|स्थिर शीर्ष: पानी एकत्र करने का समय। गिरता शीर्ष: स्तर के आरंभ से अंत तक गिरने का समय।
+Volume of water collected during the test.|परीक्षण में एकत्रित पानी का आयतन।
+Difference between the water levels on either side of the sample. It stays the same during the test.|नमूने के दोनों ओर के जल स्तरों का अंतर। परीक्षण के दौरान यह स्थिर रहता है।
+Inside area of the thin tube that feeds the sample.|नमूने को पानी देने वाली पतली नली का भीतरी क्षेत्रफल।
+Water level in the tube above the outlet at the start.|आरंभ में निकास के ऊपर नली में जल स्तर।
+Water level in the tube above the outlet at the end. It must be lower than at the start.|अंत में निकास के ऊपर नली में जल स्तर। यह आरंभ से कम होना चाहिए।
+Volume of voids divided by volume of solids.|रिक्तियों का आयतन, ठोस कणों के आयतन से भाग देकर।
+Drop in water level that drives flow up through the soil, such as the level difference across a sheet pile wall or cofferdam.|जल स्तर का वह अंतर जो पानी को मृदा में ऊपर की ओर बहाता है, जैसे शीट पाइल दीवार या कॉफ़रडैम के दोनों ओर।
+Distance the water travels up through the soil.|मृदा में ऊपर की ओर पानी द्वारा तय की गई दूरी।
+Sand gives friction angle, density and stiffness. Clay gives undrained strength.|रेत से घर्षण कोण, घनत्व और दृढ़ता मिलती है। चिकनी मिट्टी से अनिकासित सामर्थ्य।
+Blows for the last 300 mm (1 ft) of the test, as written on the borehole log.|परीक्षण के अंतिम 300 mm (1 ft) के प्रहार, जैसा बोरहोल लॉग में लिखा है।
+Effective vertical stress at the depth of the test. The “Effective stress in layers” calculator gives this.|परीक्षण की गहराई पर प्रभावी ऊर्ध्वाधर प्रतिबल। “परतों में प्रभावी प्रतिबल” कैलकुलेटर यह देता है।
+Share of the theoretical hammer energy that reaches the rods. Use the measured value if you have it.|हथौड़े की सैद्धांतिक ऊर्जा का वह अंश जो छड़ों तक पहुँचता है। मापा हुआ मान हो तो वही लें।
+Correction for borehole size. Use 1.0 for 65 to 115 mm, 1.05 for 150 mm and 1.15 for 200 mm.|बोरहोल के आकार का सुधार। 65 से 115 mm के लिए 1.0, 150 mm के लिए 1.05 और 200 mm के लिए 1.15 लें।
+Correction for rod length. Use 0.75 for 3 to 4 m, 0.85 for 4 to 6 m, 0.95 for 6 to 10 m and 1.0 for longer rods.|छड़ की लंबाई का सुधार। 3 से 4 m के लिए 0.75, 4 से 6 m के लिए 0.85, 6 से 10 m के लिए 0.95 और लंबी छड़ों के लिए 1.0 लें।
+Correction for the sampler. Use 1.0 for a standard sampler, or 1.1 to 1.3 for one used without its liner.|नमूना-यंत्र का सुधार। मानक यंत्र के लिए 1.0, बिना अस्तर वाले के लिए 1.1 से 1.3 लें।
+Force on the cone tip divided by its area, from the CPT log.|शंकु की नोक पर बल, उसके क्षेत्रफल से भाग देकर, CPT लॉग से।
+Friction on the sleeve behind the cone, from the CPT log.|शंकु के पीछे आवरण पर घर्षण, CPT लॉग से।
+Total vertical stress at the test depth, including water.|परीक्षण की गहराई पर कुल ऊर्ध्वाधर प्रतिबल, पानी सहित।
+Effective vertical stress at the test depth. The “Effective stress in layers” calculator gives both stresses.|परीक्षण की गहराई पर प्रभावी ऊर्ध्वाधर प्रतिबल। “परतों में प्रभावी प्रतिबल” कैलकुलेटर दोनों प्रतिबल देता है।
+Pore pressure measured just behind the cone. In sand it is close to still water pressure. It can be negative in stiff clay.|शंकु के ठीक पीछे मापा गया रंध्र दाब। रेत में यह स्थिर पानी के दाब के पास होता है। सख़्त चिकनी मिट्टी में ऋणात्मक हो सकता है।
+Net area ratio of the cone, from its calibration sheet.|शंकु का शुद्ध क्षेत्र अनुपात, उसके अंशांकन पत्र से।
+Converts cone resistance to undrained strength. Match it to laboratory or vane tests where you can.|शंकु प्रतिरोध को अनिकासित सामर्थ्य में बदलता है। जहाँ हो सके, प्रयोगशाला या वेन परीक्षण से मिलाएँ।
+Depth of this SPT reading below the ground surface. The method applies down to 23 m.|इस SPT पाठ की सतह से गहराई। यह विधि 23 m तक लागू है।
+Blow count corrected to 60% energy, before any stress correction. The “SPT correction” calculator gives this.|60% ऊर्जा तक सुधारी प्रहार संख्या, प्रतिबल सुधार से पहले। “SPT सुधार” कैलकुलेटर यह देता है।
+Share of the soil finer than 0.075 mm, from a sieve test.|0.075 mm से महीन मृदा का अंश, छलनी परीक्षण से।
+Peak ground acceleration at the surface as a share of gravity, from a seismic hazard map or study.|सतह पर शिखर भू-त्वरण, गुरुत्व के अंश में, भूकंपीय मानचित्र या अध्ययन से।
+Moment magnitude of the design earthquake.|डिज़ाइन भूकंप का आघूर्ण परिमाण।
+Direct shear pushes a boxed sample along a flat plane. Triaxial squeezes a cylinder of soil inside a pressurised cell.|प्रत्यक्ष अपरूपण में डिब्बे का नमूना एक समतल पर धकेला जाता है। त्रिअक्षीय में मृदा का बेलन दाब कोष्ठ में दबाया जाता है।
+Vertical load on the sample divided by its area. Test over the range of stress expected on site.|नमूने पर ऊर्ध्वाधर भार, उसके क्षेत्रफल से भाग देकर। साइट पर अपेक्षित प्रतिबल की सीमा में परीक्षण करें।
+Highest shear stress reached in this test, or the steady value at large movement if you want the residual strength.|इस परीक्षण में अधिकतम अपरूपण प्रतिबल, या अवशिष्ट सामर्थ्य चाहिए तो बड़े विस्थापन पर स्थिर मान।
+Water pressure around the sample, called σ₃.|नमूने के चारों ओर पानी का दाब, σ₃।
+Extra vertical stress at failure, called σ₁ − σ₃.|विफलता पर अतिरिक्त ऊर्ध्वाधर प्रतिबल, σ₁ − σ₃।
+Pore pressure inside the sample at failure, for undrained tests that measure it. Leave it blank for drained tests and quick undrained tests.|विफलता पर नमूने के भीतर रंध्र दाब, उन अनिकासित परीक्षणों के लिए जो इसे मापते हैं। निकासित और त्वरित अनिकासित परीक्षण में खाली छोड़ें।
+Size of the sieve opening. Include one that everything passes, and the 0.075 mm sieve. The 4.75 mm sieve separates gravel from sand. You can add hydrometer sizes below 0.075 mm.|छलनी के छिद्र का आकार। एक ऐसी छलनी जिससे सब पार हो, और 0.075 mm वाली शामिल करें। 4.75 mm छलनी बजरी को रेत से अलग करती है। 0.075 mm से नीचे हाइड्रोमीटर के आकार जोड़ सकते हैं।
+Share of the whole sample, by weight, that passes this opening.|पूरे नमूने का, भार से, वह अंश जो इस छिद्र से पार होता है।
+Water content where the soil starts to flow, from the Atterberg limits test. Leave both limits blank for soil that is not plastic.|वह जल मात्रा जहाँ मृदा बहने लगती है, ऐटरबर्ग परीक्षण से। असुघट्य मृदा के लिए दोनों सीमाएँ खाली छोड़ें।
+Water content where a 3 mm thread of soil starts to crumble.|वह जल मात्रा जहाँ मृदा का 3 mm मोटा धागा टूटने लगता है।
+Sets which method gives the main result. All four are listed for comparison. Vesic is widely used in practice; Terzaghi is the classic, simpler method.|तय करता है कि मुख्य परिणाम किस विधि से हो। तुलना के लिए चारों दी जाती हैं। Vesic व्यवहार में बहुत प्रचलित है; Terzaghi पुरानी, सरल विधि है।
+Shape of the footing seen from above. Use “Strip” when the length is more than about 10 times the width.|ऊपर से देखने पर फ़ुटिंग की आकृति। लंबाई चौड़ाई के लगभग 10 गुना से अधिक हो तो “पट्टी” चुनें।
+The shorter side of the footing, or the diameter of a round one.|फ़ुटिंग की छोटी भुजा, या गोल फ़ुटिंग का व्यास।
+The longer side of the footing.|फ़ुटिंग की लंबी भुजा।
+How far the load acts from the middle of the footing, across the width. It equals moment divided by vertical load. Enter 0 for a central load.|फ़ुटिंग के मध्य से चौड़ाई की दिशा में भार की दूरी। यह आघूर्ण को ऊर्ध्वाधर भार से भाग देने पर मिलती है। मध्य में भार हो तो 0 भरें।
+Depth from the lowest nearby ground surface to the underside of the footing.|पास की सबसे नीची ज़मीन से फ़ुटिंग के तल तक गहराई।
+Strength of the soil that does not depend on pressure. Clean sand has none, so enter 0. For quick loading on clay, enter the undrained strength and use a friction angle of 0.|मृदा की वह सामर्थ्य जो दाब पर निर्भर नहीं। साफ़ रेत में नहीं होती, इसलिए 0 भरें। चिकनी मिट्टी पर त्वरित भार के लिए अनिकासित सामर्थ्य भरें और घर्षण कोण 0 रखें।
+Angle of shearing resistance, from triaxial or shear box tests, or estimated from site tests such as SPT and CPT.|अपरूपण प्रतिरोध का कोण, त्रिअक्षीय या शियर बॉक्स परीक्षण से, या SPT और CPT जैसे साइट परीक्षणों से अनुमानित।
+How many times stronger the ground must be than the load on it. 3 is common for shallow footings.|ज़मीन उस पर आए भार से कितने गुना मज़बूत होनी चाहिए। उथली फ़ुटिंग के लिए 3 आम है।
+Each code has its own factors. In Eurocode 7 your country’s National Annex says which Design Approach to use.|हर कोड के अपने गुणांक हैं। Eurocode 7 में आपके देश का राष्ट्रीय परिशिष्ट बताता है कि कौन-सी डिज़ाइन पद्धति लेनी है।
+Load that is always there, unfactored: the structure, the footing and the soil on it.|हमेशा रहने वाला भार, बिना गुणांक के: संरचना, फ़ुटिंग और उस पर की मृदा।
+Load that comes and goes, unfactored: people, stored goods, traffic or snow.|आने-जाने वाला भार, बिना गुणांक के: लोग, सामान, यातायात या बर्फ़।
+Shorter side of the footing.|फ़ुटिंग की छोटी भुजा।
+Longer side of the footing.|फ़ुटिंग की लंबी भुजा।
+Depth from the lower ground level beside the footing to its underside.|फ़ुटिंग के पास की निचली ज़मीन से उसके तल तक गहराई।
+Characteristic cohesion, before any factor. For quick loading on clay, enter the undrained strength and a friction angle of 0.|अभिलक्षणिक संसंजन, गुणांक लगाने से पहले। चिकनी मिट्टी पर त्वरित भार के लिए अनिकासित सामर्थ्य भरें और घर्षण कोण 0 रखें।
+Factor on the net failure pressure.|शुद्ध विफलता दाब पर गुणांक।
+Vertical working load from the column, without safety factors.|स्तंभ से आने वाला ऊर्ध्वाधर कार्यकारी भार, सुरक्षा गुणांक के बिना।
+Stiffness of the soil. Settlement depends on it directly, so it is worth measuring or estimating with care.|मृदा की दृढ़ता। धँसाव सीधे इसी पर निर्भर है, इसलिए इसे ध्यान से मापें या आँकें।
+How much the soil widens as it is squeezed.|दबने पर मृदा कितनी फैलती है।
+Most settlement the structure can accept.|अधिकतम धँसाव जो संरचना सह सकती है।
+Shape of the footing seen from above.|ऊपर से देखने पर फ़ुटिंग की आकृति।
+Footing pressure minus the weight of soil dug out to make room for it. This extra pressure is what causes settlement.|फ़ुटिंग का दाब, उसके लिए खोदी गई मृदा का भार घटाकर। यही अतिरिक्त दाब धँसाव करता है।
+Distance from the footing down to rock or very stiff soil. Leave blank if the soil is deep.|फ़ुटिंग से नीचे चट्टान या बहुत सख़्त मृदा तक दूरी। मृदा गहरी हो तो खाली छोड़ें।
+Full thickness of the clay layer that is being squeezed.|दबने वाली चिकनी मिट्टी की परत की पूरी मोटाई।
+Void ratio of the clay before loading.|भार लगने से पहले चिकनी मिट्टी का रिक्ति अनुपात।
+Slope of the steep part of the oedometer curve, per tenfold rise in stress.|ओडोमीटर वक्र के तीखे भाग की ढलान, प्रतिबल में दस गुना वृद्धि पर।
+Slope of the oedometer curve on unloading and reloading. Often one fifth to one tenth of the compression index.|भार हटाने और फिर लगाने पर ओडोमीटर वक्र की ढलान। अक्सर संपीडन सूचकांक का पाँचवाँ से दसवाँ भाग।
+Effective vertical stress at the middle of the clay before the new load. The “Effective stress in layers” calculator gives this.|नए भार से पहले चिकनी मिट्टी के मध्य में प्रभावी ऊर्ध्वाधर प्रतिबल। “परतों में प्रभावी प्रतिबल” कैलकुलेटर यह देता है।
+Largest effective stress the clay has carried in the past, from the oedometer curve. For clay never loaded more than now, enter the same value as the stress now.|चिकनी मिट्टी ने अतीत में जो अधिकतम प्रभावी प्रतिबल सहा, ओडोमीटर वक्र से। यदि कभी अभी से अधिक भार न रहा हो तो अभी का प्रतिबल ही भरें।
+Extra vertical stress at the middle of the clay from the new load. The “Stress under loads” calculators give this.|नए भार से चिकनी मिट्टी के मध्य में अतिरिक्त ऊर्ध्वाधर प्रतिबल। “भार के नीचे प्रतिबल” कैलकुलेटर यह देते हैं।
+How quickly the clay drains and settles, from the oedometer test.|चिकनी मिट्टी कितनी जल्दी पानी छोड़ती और धँसती है, ओडोमीटर परीक्षण से।
+Choose “Top and bottom” when there is sand or gravel on both sides of the clay. Choose “One side only” when one side is rock or another clay.|चिकनी मिट्टी के दोनों ओर रेत या बजरी हो तो “ऊपर और नीचे” चुनें। एक ओर चट्टान या दूसरी चिकनी मिट्टी हो तो “केवल एक ओर” चुनें।
+Time after the load was applied when you want to know the settlement.|भार लगने के बाद का वह समय जब आप धँसाव जानना चाहते हैं।
+Load the footing adds to the ground: the working load minus the weight of soil dug out.|फ़ुटिंग से ज़मीन पर बढ़ा भार: कार्यकारी भार में से खोदी गई मृदा का भार घटाकर।
+Only clay settles in this calculation. Include sand layers so the stresses are right.|इस गणना में केवल चिकनी मिट्टी धँसती है। प्रतिबल सही रहें, इसलिए रेत की परतें भी भरें।
+Largest past effective stress divided by the stress now. Enter 1 for clay never loaded more than now.|अतीत का अधिकतम प्रभावी प्रतिबल, अभी के प्रतिबल से भाग देकर। यदि कभी अधिक भार न रहा हो तो 1 भरें।
+How the drains are laid out on plan. Triangles cover the ground slightly more evenly.|प्लान पर नालियों का विन्यास। त्रिभुज ज़मीन को थोड़ा अधिक समान रूप से ढकते हैं।
+Distance between the middles of neighbouring drains.|पास-पास की नालियों के मध्य बिंदुओं के बीच दूरी।
+Width of the flat drain, from its data sheet.|चपटी नाली की चौड़ाई, उसके डेटा पत्र से।
+Thickness of the flat drain, from its data sheet.|चपटी नाली की मोटाई, उसके डेटा पत्र से।
+Full thickness of the clay. The drains are taken to pass right through it.|चिकनी मिट्टी की पूरी मोटाई। माना जाता है कि नालियाँ आर-पार जाती हैं।
+How quickly the clay drains sideways, from a horizontal oedometer test or a piezocone. Often 1 to 3 times the vertical value.|चिकनी मिट्टी बगल की ओर कितनी जल्दी पानी छोड़ती है, क्षैतिज ओडोमीटर या पीज़ोकोन परीक्षण से। अक्सर ऊर्ध्वाधर मान का 1 से 3 गुना।
+Pushing in a drain disturbs the clay around it. This is the width of that zone divided by the drain diameter. Enter 1 for no disturbance.|नाली धँसाने से आसपास की मिट्टी विक्षुब्ध होती है। यह उस क्षेत्र की चौड़ाई है, नाली के व्यास से भाग देकर। विक्षोभ न हो तो 1 भरें।
+How many times more slowly water moves through the disturbed clay. Enter 1 for no disturbance.|विक्षुब्ध मिट्टी में पानी कितने गुना धीमा चलता है। विक्षोभ न हो तो 1 भरें।
+Time after the load was applied when you want to know the consolidation.|भार लगने के बाद का वह समय जब आप संघनन जानना चाहते हैं।
+Cross-section of the pile.|पाइल का अनुप्रस्थ काट।
+Diameter of a round pile, or the side of a square one.|गोल पाइल का व्यास, या वर्गाकार पाइल की भुजा।
+Length of pile in the ground. The layers must reach at least this deep.|ज़मीन में पाइल की लंबाई। परतें कम से कम इतनी गहरी होनी चाहिए।
+Clay uses undrained strength. Sand uses friction angle.|चिकनी मिट्टी में अनिकासित सामर्थ्य और रेत में घर्षण कोण लगता है।
+Strength of the clay under quick loading, from triaxial, vane or CPT tests.|त्वरित भार में चिकनी मिट्टी की सामर्थ्य, त्रिअक्षीय, वेन या CPT परीक्षण से।
+How many times stronger the pile must be than its working load.|पाइल अपने कार्यकारी भार से कितने गुना मज़बूत होना चाहिए।
+Load that is always there, unfactored: the structure and the pile itself.|हमेशा रहने वाला भार, बिना गुणांक के: संरचना और स्वयं पाइल।
+Bored piles are cast in a drilled hole. Driven piles are hammered or pressed in.|बोर किए पाइल खोदे गए छेद में ढाले जाते हैं। ठोके गए पाइल हथौड़े या दबाव से धँसाए जाते हैं।
+Covers doubt about the calculation method. Your National Annex gives the value, and load tests can lower it.|गणना विधि की अनिश्चितता के लिए। मान आपका राष्ट्रीय परिशिष्ट देता है, और भार परीक्षण से यह घट सकता है।
+Clay is checked as separate piles and as one block. Sand starts from the capacity of a single pile.|चिकनी मिट्टी में अलग पाइल और एक खंड, दोनों तरह जाँच होती है। रेत में एकल पाइल की क्षमता से शुरू होता है।
+Driving packs sand together. Boring loosens it, so bored piles close together carry less.|ठोकने से रेत सघन होती है। बोर करने से ढीली होती है, इसलिए पास-पास के बोर पाइल कम भार उठाते हैं।
+Failure load of one pile on its own, before any factor of safety. The “Single pile capacity” calculator gives this as the ultimate load.|अकेले एक पाइल का विफलता भार, सुरक्षा गुणांक से पहले। “एकल पाइल की क्षमता” कैलकुलेटर इसे चरम क्षमता के रूप में देता है।
+Number of rows of piles.|पाइल की पंक्तियों की संख्या।
+Number of piles in each row.|हर पंक्ति में पाइलों की संख्या।
+Distance between the middles of neighbouring piles. Three diameters is common.|पास-पास के पाइलों के मध्य बिंदुओं के बीच दूरी। तीन व्यास आम है।
+Length of pile in the ground.|ज़मीन में पाइल की लंबाई।
+Average undrained strength over the pile length.|पाइल की लंबाई में औसत अनिकासित सामर्थ्य।
+Undrained strength just below the pile tips.|पाइल की नोक के ठीक नीचे अनिकासित सामर्थ्य।
+Share of the clay strength that acts on the pile side.|चिकनी मिट्टी की सामर्थ्य का वह अंश जो पाइल की बगल पर काम करता है।
+Clay uses undrained strength. Sand uses friction angle and unit weight.|चिकनी मिट्टी में अनिकासित सामर्थ्य; रेत में घर्षण कोण और इकाई भार लगता है।
+Choose “Free to turn” for a single pile with nothing holding its top. Choose “Fixed in a cap” when a stiff cap stops the top turning.|अकेले पाइल के लिए, जिसका ऊपरी सिरा किसी से बँधा न हो, “घूमने को स्वतंत्र” चुनें। दृढ़ कैप सिरे को घूमने से रोके तो “कैप में जकड़ा हुआ” चुनें।
+Height above ground where the horizontal load acts. Enter 0 for ground level.|ज़मीन से ऊपर वह ऊँचाई जहाँ क्षैतिज भार लगता है। ज़मीन के स्तर के लिए 0 भरें।
+Bending moment at which the pile section yields, from the structural design of the pile.|वह बंकन आघूर्ण जिस पर पाइल का काट पराभव करता है, पाइल के संरचनात्मक डिज़ाइन से।
+Undrained strength near the top of the pile, which matters most here.|पाइल के ऊपरी भाग के पास अनिकासित सामर्थ्य, जो यहाँ सबसे महत्वपूर्ण है।
+Unit weight of the sand. Below the water table, use the saturated weight minus the weight of water.|रेत का इकाई भार। भूजल स्तर के नीचे संतृप्त भार में से पानी का भार घटाकर लें।
+How many times the failure load exceeds the working load.|विफलता भार कार्यकारी भार से कितने गुना है।
+Height of soil held back, from the base of the wall to the top of the backfill.|रोकी गई मृदा की ऊँचाई, दीवार के आधार से भराव के ऊपर तक।
+Strength of the backfill that does not depend on pressure. Use 0 for sand or gravel, and for a cautious result in clay.|भराव की वह सामर्थ्य जो दाब पर निर्भर नहीं। रेत या बजरी के लिए, और चिकनी मिट्टी में सुरक्षित परिणाम के लिए 0 लें।
+Even load on the ground behind the wall. Enter 0 if there is none.|दीवार के पीछे ज़मीन पर समान भार। न हो तो 0 भरें।
+Distance from the top of the wall down to the water behind it. For a drained wall, enter the wall height or more.|दीवार के ऊपरी सिरे से उसके पीछे के पानी तक दूरी। निकासी वाली दीवार के लिए दीवार की ऊँचाई या उससे अधिक भरें।
+Friction between the wall and the soil. It cannot exceed the soil friction angle. Often taken as one half to two thirds of it.|दीवार और मृदा के बीच घर्षण। यह मृदा के घर्षण कोण से अधिक नहीं हो सकता। अक्सर उसका आधा से दो-तिहाई लिया जाता है।
+Tilt of the back face of the wall from vertical. Positive when the wall leans so that soil rests on it. Enter 0 for a vertical wall.|दीवार की पिछली सतह का ऊर्ध्वाधर से झुकाव। दीवार ऐसे झुकी हो कि मृदा उस पर टिके, तो धनात्मक। सीधी दीवार के लिए 0 भरें।
+Upward slope of the ground behind the wall. Enter 0 for level ground.|दीवार के पीछे ज़मीन की ऊपर की ओर ढलान। समतल ज़मीन के लिए 0 भरें।
+Horizontal earthquake acceleration as a share of gravity. Often half the peak ground acceleration. Enter 0 for no earthquake.|क्षैतिज भूकंपीय त्वरण, गुरुत्व के अंश में। अक्सर शिखर भू-त्वरण का आधा। भूकंप न हो तो 0 भरें।
+Vertical earthquake acceleration as a share of gravity. Often taken as 0. Positive acts upwards.|ऊर्ध्वाधर भूकंपीय त्वरण, गुरुत्व के अंश में। अक्सर 0 लिया जाता है। धनात्मक ऊपर की ओर है।
+Height from the underside of the base to the top of the backfill.|आधार के तल से भराव के ऊपर तक ऊँचाई।
+Full width of the base, from toe to heel.|आधार की पूरी चौड़ाई, पंजे से एड़ी तक।
+Part of the base in front of the stem, on the side away from the backfill.|आधार का वह भाग जो तने के आगे, भराव से दूसरी ओर है।
+Thickness of the upright part. For a tapered stem, use the average.|खड़े भाग की मोटाई। पतले होते तने के लिए औसत लें।
+Thickness of the base slab.|आधार स्लैब की मोटाई।
+Friction angle between the concrete base and the ground. Often two thirds of the soil friction angle.|कंक्रीट आधार और ज़मीन के बीच घर्षण कोण। अक्सर मृदा के घर्षण कोण का दो-तिहाई।
+Pressure the ground can safely carry. The “Bearing capacity” calculator gives this.|वह दाब जो ज़मीन सुरक्षित रूप से उठा सकती है। “धारण क्षमता” कैलकुलेटर यह देता है।
+Unit weight of the wall. 24 suits reinforced concrete.|दीवार का इकाई भार। प्रबलित कंक्रीट के लिए 24 ठीक है।
+Unit weight of the soil under and in front of the base.|आधार के नीचे और आगे की मृदा का इकाई भार।
+Characteristic cohesion of the soil under the base, drained. Use 0 for sand or gravel.|आधार के नीचे की मृदा का अभिलक्षणिक संसंजन, निकासित। रेत या बजरी के लिए 0 लें।
+Characteristic friction angle of the soil under the base, before any factor.|आधार के नीचे की मृदा का अभिलक्षणिक घर्षण कोण, गुणांक लगाने से पहले।
+Depth of soil in front of the wall down to the underside of the base. Leave out soil that may be dug away later.|दीवार के आगे मृदा की गहराई, आधार के तल तक। जो मृदा बाद में खोदी जा सकती है उसे न गिनें।
+Factor on the net failure pressure of the ground.|ज़मीन के शुद्ध विफलता दाब पर गुणांक।
+Angle of the ground surface from horizontal.|ज़मीन की सतह का क्षैतिज से कोण।
+Vertical depth from the surface to the weak layer or the rock the soil could slide on.|सतह से उस कमज़ोर परत या चट्टान तक ऊर्ध्वाधर गहराई जिस पर मृदा फिसल सकती है।
+Height of the water level above the slip surface, measured vertically. Enter 0 for a dry slope.|सर्पण सतह के ऊपर जल स्तर की ऊर्ध्वाधर ऊँचाई। सूखी ढलान के लिए 0 भरें।
+Long-term cohesion, from drained tests. Use 0 for sand.|दीर्घकालिक संसंजन, निकासित परीक्षण से। रेत के लिए 0 लें।
+Vertical height from the toe to the crest.|पंजे से शिखर तक ऊर्ध्वाधर ऊँचाई।
+Angle of the slope face from horizontal. A slope of 2 across to 1 up is 26.57°.|ढलान की सतह का क्षैतिज से कोण। 2 आड़ा और 1 खड़ा वाली ढलान 26.57° है।
+Cohesion of the soil. For quick loading on clay, use the undrained strength and a friction angle of 0. For sand without cohesion, use the “Long slope stability” calculator.|मृदा का संसंजन। चिकनी मिट्टी पर त्वरित भार के लिए अनिकासित सामर्थ्य लें और घर्षण कोण 0 रखें। बिना संसंजन की रेत के लिए “लंबी ढलान की स्थिरता” कैलकुलेटर प्रयोग करें।
+Pore pressure as a share of the weight of soil above. Enter 0 for a dry slope.|रंध्र दाब, ऊपर की मृदा के भार के अंश में। सूखी ढलान के लिए 0 भरें।
+Pressure from traffic, buildings or stored goods behind the crest. Leave blank for none.|शिखर के पीछे यातायात, इमारतों या सामान का दाब। न हो तो खाली छोड़ें।
+Depth below the toe to rock or much stronger soil that a slip cannot pass through. Leave blank if there is none nearby.|पंजे के नीचे उस चट्टान या बहुत मज़बूत मृदा की गहराई जिससे सर्पण पार नहीं हो सकता। पास में न हो तो खाली छोड़ें।
+Smallest factor of safety you accept.|सबसे छोटा सुरक्षा गुणांक जो आपको स्वीकार है।
+Account|खाता
+Sign in|साइन इन करें
+Sign out|साइन आउट करें
+Create an account|खाता बनाएँ
+I have an account|मेरा खाता है
+Forgot password|पासवर्ड भूल गए
+Back to sign in|साइन इन पर वापस
+User name|उपयोगकर्ता नाम
+Password|पासवर्ड
+New password|नया पासवर्ड
+Current password|वर्तमान पासवर्ड
+Change password|पासवर्ड बदलें
+Set a new password|नया पासवर्ड रखें
+Recovery code|पुनर्प्राप्ति कोड
+Write down your recovery code|अपना पुनर्प्राप्ति कोड लिख लें
+Copy code|कोड कॉपी करें
+I have saved the code somewhere safe|मैंने कोड सुरक्षित जगह रख लिया है
+Go to projects|परियोजनाओं पर जाएँ
+Delete account|खाता मिटाएँ
+Download my data|मेरा डेटा डाउनलोड करें
+At least 10 characters. A few unrelated words work well.|कम से कम 10 अक्षर। कुछ असंबंधित शब्द अच्छे रहते हैं।
+At least 10 characters.|कम से कम 10 अक्षर।
+Signs you out everywhere else.|आपको बाकी सभी जगह से साइन आउट करता है।
+People you share a project with will see it. It does not have to be your real name.|जिनसे आप परियोजना साझा करते हैं वे इसे देखेंगे। यह आपका असली नाम होना ज़रूरी नहीं।
+If you forget your password, this code is the only way back in, because the app holds no email address for you. It is shown once.|पासवर्ड भूलने पर लौटने का यही एक रास्ता है, क्योंकि ऐप के पास आपका ईमेल नहीं है। यह कोड एक ही बार दिखता है।
+This deletes your account and every project you own, for everyone it is shared with. It cannot be undone. Copies in this browser stay.|इससे आपका खाता और आपकी सभी परियोजनाएँ उन सबके लिए मिट जाती हैं जिनसे वे साझा हैं। इसे लौटाया नहीं जा सकता। इस ब्राउज़र की प्रतियाँ रहती हैं।
+Keep projects in an account to open them on any computer and share them with your team. The calculators work without one.|परियोजनाएँ खाते में रखें ताकि उन्हें किसी भी कंप्यूटर पर खोल सकें और टीम से साझा कर सकें। कैलकुलेटर बिना खाते के भी चलते हैं।
+Keep in my account|मेरे खाते में रखें
+In your account|आपके खाते में
+Shared, you can look|साझा, केवल देख सकते हैं
+People|लोग
+Owner|स्वामी
+Can change|बदल सकते हैं
+Can look|देख सकते हैं
+Invite to change|बदलने के लिए आमंत्रित करें
+Invite to look|देखने के लिए आमंत्रित करें
+End open invitations|खुले आमंत्रण समाप्त करें
+Invitation link|आमंत्रण लिंक
+Stop sharing|साझा करना बंद करें
+Leave|छोड़ें
+Up to date|सब अद्यतन है
+Offline. Changes will be sent later.|ऑफ़लाइन। बदलाव बाद में भेजे जाएँगे।
+You joined the project.|आप परियोजना में जुड़ गए।
+Keep a site’s soil layers and its calculations together. Enter the soil once, then fill any calculator from it.|साइट की मृदा परतें और गणनाएँ एक साथ रखें। मृदा एक बार भरें, फिर किसी भी कैलकुलेटर में वहीं से भरें।
+Find a project or calculation|परियोजना या गणना खोजें
+Project name|परियोजना का नाम
+From the ground down. Fill in what you know and leave the rest blank.|सतह से नीचे की ओर। जो पता हो भरें, बाकी खाली छोड़ें।
+None yet. Save one from any calculator and choose this project.|अभी कोई नहीं। किसी भी कैलकुलेटर से सहेजें और यह परियोजना चुनें।
+Optional|वैकल्पिक
+Could not reach the server. Check your connection, then change any value to try again.|सर्वर तक नहीं पहुँच सके। कनेक्शन जाँचें, फिर कोई मान बदलकर दोबारा कोशिश करें।
+The server took too long to answer. Press Calculate to try again.|सर्वर ने बहुत देर लगाई। दोबारा कोशिश के लिए “गणना करें” दबाएँ।
+Link copied|लिंक कॉपी हो गया
+Saved|सहेजा गया
+Shallow footing|उथली फ़ुटिंग
+Metric and imperial units · 0 to 30 decimal places ·|मीट्रिक और इंपीरियल इकाइयाँ · 0 से 30 दशमलव स्थान ·
+. You can leave this blank.|। इसे खाली छोड़ सकते हैं।
 `;
 const WORDS = new Map(PAIRS.trim().split('\n').map((l) => l.split('|')));
-export const hindi = (text) => { const t = text.trim(), found = WORDS.get(t); return found ? text.replace(t, () => found) : null; };
+const LIMIT = { 'more than': 'से अधिक', 'at least': 'या अधिक', 'less than': 'से कम', 'at most': 'या कम' };
+// Sentences with a number or name inside.
+const SHAPES = [
+  [/^Combination (\d), (.+)$/, (_, n, rest) => `संयोजन ${n}, ${WORDS.get(rest[0].toUpperCase() + rest.slice(1)) ?? rest}`],
+  [/^Typical values(.*)$/, (_, u) => `सामान्य मान${u}`],
+  [/^Options: (.+)\.$/, (_, list) => `विकल्प: ${list.split(', ').map((o) => WORDS.get(o) ?? o).join(', ')}।`],
+  [/^(?:Enter in (.+?)|No unit)((?:, (?:more than|at least|less than|at most) [\d.e+-]+)*)$/, (_, u, limits) => (u ? `${{ degrees: 'डिग्री', percent: 'प्रतिशत' }[u] ?? u} में भरें` : 'कोई इकाई नहीं') + limits.replace(/, (more than|at least|less than|at most) ([\d.e+-]+)/g, (__, w, n) => `, ${n} ${LIMIT[w]}`)],
+  [/^Layer (\d+)$/, (_, n) => `परत ${n}`],
+  [/^About (.+)$/, (_, n) => `जानकारी: ${n}`],
+];
+export function hindi(text) {
+  const t = text.trim();
+  let found = WORDS.get(t);
+  for (const [shape, make] of SHAPES) { if (found) break; if (shape.test(t)) found = t.replace(shape, make); }
+  return found ? text.replace(t, () => found) : null;
+}
 
 const ATTRIBUTES = ['aria-label', 'placeholder'];
 function turn(node) {

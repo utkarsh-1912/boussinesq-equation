@@ -4,7 +4,7 @@ const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(v
 const text = (v, max = 80) => String(v ?? '').slice(0, max);
 
 /** Saved calculations. Each is a name and the address that reopens it. */
-const goodSaved = (list) => (Array.isArray(list) ? list.filter((s) => s && typeof s.url === 'string' && s.url.startsWith('/calculators/')) : []);
+export const goodSaved = (list) => (Array.isArray(list) ? list.filter((s) => s && typeof s.url === 'string' && s.url.startsWith('/calculators/')) : []);
 export const savedList = () => goodSaved(read('saved'));
 export const saveList = (list) => write('saved', list.slice(0, 500));
 
@@ -16,9 +16,10 @@ export const SOIL = [
 ];
 export const newId = () => Date.now() * 1000 + Math.floor(Math.random() * 1000);
 export const newLayer = () => ({ name: '', soil: 'clay', ...Object.fromEntries(SOIL.map(([k]) => [k, ''])) });
-const goodProject = (p) => ({
+export const goodProject = (p) => ({
   id: Number(p.id) || newId(), name: text(p.name) || 'Project', units: p.units === 'us' ? 'us' : 'si', dw: text(p.dw, 60),
   layers: (Array.isArray(p.layers) ? p.layers : []).slice(0, 20).map((l) => ({ name: text(l?.name, 40), soil: l?.soil === 'sand' ? 'sand' : 'clay', ...Object.fromEntries(SOIL.map(([k]) => [k, text(l?.[k], 60)])) })),
+  ...(typeof p.cloud?.id === 'string' && { cloud: { id: text(p.cloud.id, 36), version: Number(p.cloud.version) || 0, role: ['owner', 'editor'].includes(p.cloud.role) ? p.cloud.role : 'viewer', by: text(p.cloud.by, 40), print: Number(p.cloud.print) || 0 } }),
 });
 export function projects() {
   const list = read('projects');
@@ -31,7 +32,7 @@ export function restore(raw) {
   const data = JSON.parse(raw);
   if (data?.app !== 'CiviLITE projects') throw new Error('not a backup');
   const ids = new Map(), stamp = newId();
-  const come = (Array.isArray(data.projects) ? data.projects : []).filter((p) => p && typeof p === 'object').map(goodProject).map((p, i) => { ids.set(p.id, stamp + i); return { ...p, id: stamp + i }; });
+  const come = (Array.isArray(data.projects) ? data.projects : []).filter((p) => p && typeof p === 'object').map(goodProject).map((p, i) => { ids.set(p.id, stamp + i); const { cloud, ...own } = p; return { ...own, id: stamp + i }; });
   const calcs = goodSaved(data.saved).map((s, i) => ({ id: stamp + 1000 + i, name: text(s.name), title: text(s.title), url: s.url, at: new Date(s.at).getTime() ? s.at : new Date().toISOString(), project: ids.get(s.project) }));
   if (!saveProjects([...come, ...projects()]) || !saveList([...calcs, ...savedList()])) throw new Error('full');
   return [come.length, calcs.length];

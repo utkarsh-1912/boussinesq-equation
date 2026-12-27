@@ -12,5 +12,5 @@ module.exports = defineConfig({
     // Set CHROMIUM to use a browser that is already installed.
     launchOptions: { executablePath: process.env.CHROMIUM || undefined },
   },
-  webServer: { command: 'node server.js', url: 'http://localhost:2100/healthz', env: { PORT: '2100', RATE_LIMIT: '100000' } },
+  webServer: { command: 'node server.js', url: 'http://localhost:2100/healthz', env: { PORT: '2100', RATE_LIMIT: '100000', ACCOUNTS: 'memory' } },
 });

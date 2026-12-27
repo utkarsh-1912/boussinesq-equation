@@ -1,12 +1,70 @@
 import { el } from './dom.js';
 import { projects, saveProjects, savedList, saveList, SOIL, newLayer, newId, restore } from './saved.js';
 
-const { units: UNITS } = JSON.parse(document.getElementById('data').textContent);
+import { call, sync, upload } from './cloud.js';
+
+const { units: UNITS, accounts: ONLINE } = JSON.parse(document.getElementById('data').textContent);
 const $ = (id) => document.getElementById(id);
 let list = projects();
 const unfolded = new Set();
 const note = (text) => { $('note').textContent = text; };
-function keep() { if (!saveProjects(list)) note('This browser would not save the change. Its storage may be full or blocked.'); }
+function keep() { if (!saveProjects(list)) note('This browser would not save the change. Its storage may be full or blocked.'); later(); }
+
+// ---- Projects in an account ----------------------------------------------------
+let me = null, timer = 0, state = '';
+/** Sends changes a moment after the last one. */
+function later() { if (!me || !projects().some((p) => p.cloud)) return; clearTimeout(timer); timer = setTimeout(step, 1200); }
+async function step() {
+  if (!me || document.hidden) return;
+  const before = JSON.stringify([projects(), savedList()]);
+  try {
+    const notes = await sync();
+    state = 'Up to date';
+    if (notes.length) note(notes.join(' '));
+  } catch (e) { state = e.status === 0 ? 'Offline. Changes will be sent later.' : e.message; if (e.status === 401) { me = null; note('You were signed out. Sign in again to send your changes.'); } }
+  const now = JSON.stringify([projects(), savedList()]), versions = (t) => JSON.parse(t)[0].map((p) => ({ ...p, cloud: p.cloud && { id: p.cloud.id, role: p.cloud.role } }));
+  list = merge(projects());
+  const same = JSON.stringify([versions(before), JSON.parse(before)[1]]) === JSON.stringify([versions(now), JSON.parse(now)[1]]);
+  if (!same) show();
+  document.querySelectorAll('.cloud-state').forEach((n) => { n.textContent = state; });
+}
+/** Keeps the objects that the boxes on the page write to, so typing during a sync is not lost. */
+function merge(fresh) { return fresh.map((p) => { const own = list.find((x) => x.id === p.id); if (!own) return p; const cloud = p.cloud; Object.keys(own).forEach((k) => { if (k !== 'layers') delete own[k]; }); const layers = own.layers; Object.assign(own, p); if (JSON.stringify(layers) === JSON.stringify(p.layers)) own.layers = layers; if (cloud) own.cloud = cloud; return own; }); }
+const attempt = async (fn) => { try { await fn(); } catch (e) { note(e.message); } };
+
+function cloudBar(p) {
+  if (!ONLINE) return null;
+  if (!me) return p.cloud ? el('p', { class: 'hint' }, 'In an account. ', el('a', { href: '/account' }, 'Sign in'), ' to send and receive changes.') : null;
+  if (!p.cloud) return el('div', { class: 'cloud' }, small('Keep in my account', p.name, () => attempt(async () => { await upload(p); list = projects(); show(); note(`“${p.name}” is now in your account. You can invite people to it.`); })));
+  const { role, id } = p.cloud, out = el('div', { class: 'people' });
+  const people = () => attempt(async () => {
+    const all = await call('GET', `shared/${id}/people`), WHAT = { owner: 'Owner', editor: 'Can change', viewer: 'Can look' };
+    out.replaceChildren(el('ul', { class: 'calcs' }, ...all.map((x) => el('li', {}, el('span', { 'data-own': '' }, x.name), el('span', { class: 'hint' }, WHAT[x.role]), role === 'owner' && x.role !== 'owner' && small('Remove', x.name, () => attempt(async () => { await call('POST', `shared/${id}/remove`, { name: x.name }); await people(); }))))),
+      role === 'owner' && el('div', { class: 'bar' }, ...[['editor', 'Invite to change'], ['viewer', 'Invite to look']].map(([kind, label]) => el('button', { type: 'button', class: 'outline', onclick: () => attempt(async () => {
+        const { code, days } = await call('POST', `shared/${id}/invite`, { role: kind }), address = `${location.origin}/projects#join=${code}`;
+        const box = el('input', { type: 'text', readonly: '', 'aria-label': 'Invitation link', class: 'invite' }); box.value = address;
+        out.querySelector('.invite')?.remove(); out.append(box); box.select();
+        try { await navigator.clipboard.writeText(address); note(`Invitation link copied. It works for ${days} days, for anyone who has it.`); } catch { note(`Copy the link below. It works for ${days} days, for anyone who has it.`); }
+      }) }, label)), small('End open invitations', `to ${p.name}`, () => attempt(async () => { await call('POST', `shared/${id}/end-invites`); out.querySelector('.invite')?.remove(); note('Links that were sent out no longer work.'); }))));
+  });
+  return el('div', { class: 'cloud' }, el('span', { class: 'badge' }, role === 'viewer' ? 'Shared, you can look' : 'In your account'), el('span', { class: 'hint cloud-state', role: 'status' }, state), small('People', `in ${p.name}`, people),
+    role === 'owner' ? small('Stop sharing', p.name, () => confirm(`Take “${p.name}” out of your account? Everyone else loses access to it online. A copy stays in this browser.`) && attempt(async () => { await call('DELETE', `shared/${id}`); await step(); show(); }))
+      : small('Leave', p.name, () => confirm(`Leave “${p.name}”? A copy stays in this browser.`) && attempt(async () => { await call('POST', `shared/${id}/leave`); await step(); show(); })), out);
+}
+async function connect() {
+  if (!ONLINE) return;
+  const code = /^#join=([\w-]+)$/.exec(location.hash)?.[1];
+  if (code) { history.replaceState(null, '', location.pathname); try { sessionStorage.setItem('join', code); } catch { /* asked again below */ } }
+  try { me = (await call('GET', 'account')).name; } catch { return; }
+  $('account-link').textContent = me ? 'Account' : 'Sign in';
+  let join = code;
+  try { join = sessionStorage.getItem('join'); } catch { /* use the one from the address */ }
+  if (join && !me) note('You were invited to a project. Sign in or create an account, and it will open here.');
+  if (join && me) { try { sessionStorage.removeItem('join'); } catch { /* nothing kept */ } await attempt(async () => { await call('POST', 'shared/join', { code: join }); note('You joined the project.'); }); }
+  await step(); show();
+  setInterval(step, 30000);
+  addEventListener('visibilitychange', step);
+}
 
 const day = (at) => new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const small = (label, name, onclick) => el('button', { type: 'button', class: 'quiet', 'aria-label': `${label} ${name}`, onclick }, label);
@@ -49,7 +107,7 @@ function soil(p) {
 }
 
 function calculation(s) {
-  const change = (fn) => { const all = savedList(); fn(all, all.findIndex((x) => x.id === s.id)); if (!saveList(all)) note('This browser would not save the change.'); show(); };
+  const change = (fn) => { const all = savedList(); fn(all, all.findIndex((x) => x.id === s.id)); if (!saveList(all)) note('This browser would not save the change.'); later(); show(); };
   const move = el('select', { 'aria-label': `Project for ${s.name}`, onchange: () => change((all, i) => { all[i].project = Number(move.value) || undefined; }) },
     el('option', { value: '' }, 'No project'), ...list.map((p) => el('option', { value: p.id }, p.name)));
   move.value = list.some((p) => p.id === s.project) ? s.project : '';
@@ -68,18 +126,21 @@ function show() {
     const name = el('input', { type: 'text', class: 'title', 'aria-label': 'Project name', maxlength: 80, autocomplete: 'off' });
     name.value = p.name;
     name.addEventListener('change', () => { p.name = name.value.trim() || 'Project'; keep(); show(); });
-    return el('section', { class: 'panel', id: `p${p.id}`, 'aria-label': p.name },
+    const card = el('section', { class: 'panel', id: `p${p.id}`, 'aria-label': p.name },
       el('div', { class: 'panel-top' }, name, el('div', { class: 'tools' },
         small('Duplicate', p.name, () => {
           const id = newId(), copies = all.map((s, i) => ({ ...s, id: id + 1 + i, project: id }));
-          list = [{ ...structuredClone(p), id, name: `${p.name} copy`.slice(0, 80) }, ...list]; keep(); saveList([...copies, ...savedList()]); show();
+          const { cloud, ...own } = structuredClone(p);
+          list = [{ ...own, id, name: `${p.name} copy`.slice(0, 80) }, ...list]; keep(); saveList([...copies, ...savedList()]); show();
         }),
-        small('Delete', p.name, () => {
+        !p.cloud && small('Delete', p.name, () => {
           if (!confirm(`Delete “${p.name}” and its soil layers? Its ${all.length} calculation${all.length === 1 ? '' : 's'} will be kept under “Not in a project”.`)) return;
           list = list.filter((x) => x !== p); keep(); saveList(savedList().map((s) => (s.project === p.id ? { ...s, project: undefined } : s))); show(); $('new').focus();
         }))),
-      soil(p), el('h3', {}, 'Calculations'),
+      cloudBar(p), soil(p), el('h3', {}, 'Calculations'),
       calcs.length ? el('ul', { class: 'calcs' }, ...calcs.map(calculation)) : el('p', { class: 'hint' }, 'None yet. Save one from any calculator and choose this project.'));
+    if (p.cloud?.role === 'viewer') card.querySelectorAll('.title, .fold input, .fold select, .fold button, .calcs select, .calcs .quiet').forEach((n) => { n.disabled = true; });
+    return card;
   }).filter(Boolean);
   const loose = saved.filter((s) => !known.has(s.project) && has(`${s.name} ${s.title}`));
   if (loose.length) cards.push(el('section', { class: 'panel', 'aria-labelledby': 'loose' }, el('h2', { id: 'loose' }, 'Not in a project'), el('ul', { class: 'calcs' }, ...loose.map(calculation))));
@@ -97,7 +158,7 @@ $('new').addEventListener('click', () => {
 function localStorageUnits() { try { return localStorage.getItem('units') === 'us' ? 'us' : 'si'; } catch { return 'si'; } }
 $('find').addEventListener('input', show);
 $('backup').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'CiviLITE projects', projects: list, saved: savedList() }, null, 1)], { type: 'application/json' }));
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'CiviLITE projects', projects: list.map(({ cloud, ...p }) => p), saved: savedList() }, null, 1)], { type: 'application/json' }));
   el('a', { href: url, download: `civilite-projects-${new Date().toISOString().slice(0, 10)}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   note('Backup saved. Workspace drawings are not in it. Use Save file in the workspace for those.');
@@ -117,3 +178,4 @@ $('backup-file').addEventListener('change', async (e) => {
 // Another tab may have changed the lists.
 addEventListener('storage', (e) => { if (e.key === 'projects' || e.key === 'saved') { list = projects(); show(); } });
 show();
+connect();

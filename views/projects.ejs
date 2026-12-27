@@ -10,13 +10,14 @@
   <button type="button" class="main" id="new">New project</button>
   <button type="button" class="outline" id="backup">Save a backup</button>
   <button type="button" class="outline" id="open-backup">Open a backup</button>
+  <% if (accounts) { %><a class="quiet" id="account-link" href="/account">Sign in</a><% } %>
   <input type="file" id="backup-file" accept=".json,application/json" hidden>
   <p id="note" class="hint" role="status"></p>
 </div>
-<p id="empty" class="panel" hidden>No projects yet. Choose New project to add one. Everything here stays in this browser, so save a backup of work that matters.</p>
+<p id="empty" class="panel" hidden>No projects yet. Choose New project to add one. <%= accounts ? 'Projects stay in this browser unless you keep them in an account.' : 'Everything here stays in this browser, so save a backup of work that matters.' %></p>
 <p id="none" class="none" role="status" hidden>Nothing matches that. Try a shorter word.</p>
 <div id="projects" class="projects"></div>
 <noscript><p class="alert">Projects need JavaScript, because they are kept in your browser.</p></noscript>
-<script type="application/json" id="data"><%- json({ units: unitTable }) %></script>
+<script type="application/json" id="data"><%- json({ units: unitTable, accounts }) %></script>
 <script type="module" src="/js/projects.js"></script>
 <%- include('footer') %>

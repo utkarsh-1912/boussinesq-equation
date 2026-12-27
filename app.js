@@ -6,6 +6,8 @@ const compression = require('compression');
 const { rateLimit } = require('express-rate-limit');
 const { groups, byId } = require('./lib/calculators');
 const offline = require('./lib/offline');
+const db = require('./lib/db').open();
+const accounts = require('./lib/accounts');
 const { CHECKED } = require('./lib/calculators/info');
 const { calculate, describe, unitTable, InputError, MAX_DECIMALS, DEFAULT_DECIMALS, MAX_ROWS } = require('./lib/engine');
 
@@ -47,11 +49,13 @@ app.get('/calculators/:id', (req, res, next) => {
 });
 
 app.locals.wide = false;
+app.locals.accounts = Boolean(db);
 app.locals.contact = 'https://github.com/utkarsh-1912/boussinesq-equation/issues';
 // Change this date whenever the wording of either page changes.
 app.locals.legalDate = '27 December 2026';
 app.get('/section', (req, res) => res.render('section', { title: 'Section workspace', current: null, wide: true }));
 app.get('/projects', (req, res) => res.render('projects', { title: 'Projects', current: null }));
+if (db) app.get('/account', (req, res) => res.render('account', { title: 'Account', current: null }));
 app.get('/methods', (req, res) => res.render('methods', { title: 'Methods and sources', current: null, checked: CHECKED }));
 app.get('/terms', (req, res) => res.render('terms', { title: 'Terms of use', current: null }));
 app.get('/privacy', (req, res) => res.render('privacy', { title: 'Privacy', current: null }));
@@ -65,6 +69,7 @@ app.get('/Point', (req, res) => res.redirect(301, '/calculators/point-load'));
 app.get('/Linear', (req, res) => res.redirect(301, '/calculators/line-load'));
 app.get('/Circular', (req, res) => res.redirect(301, '/calculators/circular-load'));
 
+if (db) app.use('/api/online', accounts(db, { strict: !process.env.RATE_LIMIT }));
 const api = express.Router();
 api.use(express.json({ limit: '32kb' }));
 api.get('/calculators', (req, res) => {

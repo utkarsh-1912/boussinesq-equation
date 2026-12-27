@@ -181,7 +181,7 @@ test('the side list opens on the current group and can be searched', async ({ pa
   await page.goto('/calculators/pile-group');
   await expect(page.locator('.side-group[open]')).toHaveCount(1);
   await page.fill('#side-find', 'slip');
-  await expect(page.locator('.side-group li a:visible')).toHaveText(['Slip circle stability']);
+  await expect(page.locator('.side-group li a:visible')).toHaveText(['Slip circle stability', 'Slope check to a design code']);
   await page.fill('#side-find', '');
   await expect(page.locator('.side-group[open]')).toHaveCount(1);
   await page.fill('#side-find', 'liquef');

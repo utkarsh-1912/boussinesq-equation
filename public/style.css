@@ -553,3 +553,14 @@ dialog.large .chart { border: 0; padding: 0; }
   .plot canvas, .swatch, .key { print-color-adjust: exact; }
 }
 .key-dot { display: inline-block; width: 8px; height: 8px; margin-right: .375rem; border-radius: 50%; background: var(--ink); }
+
+/* Accounts and shared projects */
+.forms { display: grid; gap: 1rem; justify-items: start; }
+.narrow { width: min(100%, 460px); } .narrow h2 { margin-top: 0; } .narrow .field { margin-bottom: 1rem; }
+.code { padding: .75rem 1rem; border: 1px dashed var(--accent); font: 500 1.125rem 'DM Mono', monospace; overflow-wrap: anywhere; user-select: all; }
+.cloud { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-bottom: .75rem; } .cloud .people { flex-basis: 100%; }
+.cloud .hint { margin: 0; } .badge { padding: .125rem .5rem; border: 1px solid var(--rule); border-radius: 3px; font-size: .8125rem; }
+.invite { width: 100%; margin-top: .5rem; }
+.narrow p { margin: 0 0 1rem; } .narrow .hint { margin: .25rem 0 0; } .narrow h2 { margin-bottom: 1rem; }
+.narrow .tick-box { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.main:disabled { opacity: .5; cursor: not-allowed; }
