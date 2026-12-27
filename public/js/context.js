@@ -21,9 +21,9 @@
     const button = make('button', { type: 'button', class: 'switcher', popovertarget: 'switch', 'aria-label': `Open project: ${open.name}. Switch project` });
     button.append(make('span', { 'data-own': '' }, open.name));
     menu.addEventListener('beforetoggle', () => { const r = button.getBoundingClientRect(); menu.style.left = `${Math.max(8, r.left + scrollX)}px`; menu.style.top = `${r.bottom + scrollY + 4}px`; });
-    bar.replaceChildren(button, make('div', { class: 'context-links' }, ...VIEWS.map(([id, name]) => make('a', { href: `/project#${id}`, ...(id === here && { 'aria-current': path === '/project' ? 'page' : 'true' }) }, name))), menu);
-    const now = bar.querySelector('.context-links [aria-current]');
-    if (now) now.parentNode.scrollLeft = now.offsetLeft - now.parentNode.offsetLeft - 24;
+    const nudge = (way, d) => { const b = make('button', { type: 'button', class: `nudge ${way}`, tabindex: '-1', 'aria-hidden': 'true' }); b.innerHTML = `<svg viewBox="0 0 20 20"><path d="${d}"/></svg>`; return b; };
+    const links = make('div', { class: 'context-links' }, ...VIEWS.map(([id, name]) => make('a', { href: `/project#${id}`, ...(id === here && { 'aria-current': path === '/project' ? 'page' : 'true' }) }, name)));
+    bar.replaceChildren(button, make('div', { class: 'strip' }, nudge('back', 'm12 5-5 5 5 5'), links, nudge('on', 'm8 5 5 5-5 5')), menu);
   }
   show();
   addEventListener('hashchange', show);

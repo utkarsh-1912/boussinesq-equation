@@ -16,15 +16,15 @@ const tools = [
 <div class="studio">
   <div class="bar">
     <input type="text" id="project" maxlength="60" placeholder="Name this section" aria-label="Section name" autocomplete="off">
-    <a class="kept-in" id="kept-in" href="/project#drawings" hidden></a><button type="button" class="quiet" id="to-project">Save to project</button><button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
+    <div class="strip act-strip"><button type="button" class="nudge back" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button><div class="acts" role="group" aria-label="File"><a class="kept-in" id="kept-in" href="/project#drawings" hidden></a><button type="button" class="quiet" id="to-project">Save to project</button><button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button></div><button type="button" class="nudge on" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
     <button type="button" class="main" id="calculate">Calculate</button>
     <input type="file" id="file" accept=".json,.dxf,.ags,.csv" hidden aria-label="Section, DXF, AGS or CSV file">
   </div>
   <section class="stage" aria-label="Drawing">
-    <div id="stages" class="stage-bar" role="group" aria-label="Construction stages" hidden></div>
-    <div class="tools" role="toolbar" aria-label="Drawing tools">
+    <div class="strip stage-strip"><button type="button" class="nudge back" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button><div id="stages" class="stage-bar" role="group" aria-label="Construction stages" hidden></div><button type="button" class="nudge on" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
+    <div class="strip tool-strip"><button type="button" class="nudge back" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button><div class="tools" role="toolbar" aria-label="Drawing tools">
       <% for (const set of tools) { %><div class="tool-set"><% for (const [id, name, tip, d] of set) { %><button type="button" data-tool="<%= id %>" data-tip="<%= tip %>" data-side="right" aria-description="<%= tip %>" aria-pressed="false"><%- icon(d) %><span><%= name %></span></button><% } %></div><% } %>
-    </div>
+    </div><button type="button" class="nudge on" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
     <div class="sheet-area">
       <div id="canvas"></div>
       <div id="empty" class="empty"><h2>Draw a ground section</h2><p>Click points along the ground surface, add soil layers and water, then find the critical slip surface.</p>
@@ -39,7 +39,7 @@ const tools = [
     </div>
   </section>
   <aside class="inspector" aria-label="Section details">
-    <div class="tabs"><button type="button" data-tab="holes">Boreholes</button><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button><button type="button" data-tab="settle">Settlement</button><button type="button" data-tab="move">Movement</button></div>
+    <div class="strip tab-strip"><button type="button" class="nudge back" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button><div class="tabs" role="group" aria-label="Section details"><button type="button" data-tab="holes">Boreholes</button><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button><button type="button" data-tab="settle">Settlement</button><button type="button" data-tab="move">Movement</button></div><button type="button" class="nudge on" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button></div>
     <div id="panel"></div>
   </aside>
 </div>

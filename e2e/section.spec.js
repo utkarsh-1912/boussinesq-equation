@@ -169,20 +169,30 @@ for (const width of [320, 390, 860, 1100, 1920]) {
   });
 }
 
-for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [1536, 730], [390, 800], [320, 640]]) {
-  test(`every tool is in sight at ${width} by ${height}`, async ({ page }) => {
+for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [768, 1000], [390, 800], [320, 640]]) {
+  test(`tools and tabs scroll in one line, and arrows reach the last, at ${width} by ${height}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height });
-    await page.goto('/section');
-    const hidden = await page.evaluate(() => {
-      const tray = document.querySelector('.tools').getBoundingClientRect();
-      return [...document.querySelectorAll('[data-tool]')].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 40 || r.left < tray.left - 1 || r.right > tray.right + 1 || r.bottom > tray.bottom + 1; }).map((b) => b.dataset.tool);
-    });
-    expect(hidden).toEqual([]);
-    // Beside the drawing the tools stand in one column, whatever the height.
-    if (width > 1000) expect(await page.evaluate(() => new Set([...document.querySelectorAll('[data-tool]')].map((b) => Math.round(b.getBoundingClientRect().left))).size)).toBe(1);
-    await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
-    await page.getByRole('button', { name: 'Example', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled();
+    await page.goto('/');
+    await page.click('#example');
+    await expect(page.locator('.tiles')).toBeVisible();
+    await page.goto('/project#drawings');
+    await page.getByRole('link', { name: 'Access road embankment' }).click();
+    await expect(page.locator('#canvas svg')).toBeVisible();
+    // Full-size buttons in a single row or column: nothing squeezed, wrapped or stacked.
+    const lines = (s, side) => page.locator(s).evaluateAll((all, k) => new Set(all.map((b) => Math.round(b.getBoundingClientRect()[k]))).size, side);
+    expect(await lines('[data-tool]', width > 1000 ? 'left' : 'top')).toBe(1);
+    expect(await lines('[data-tab]', 'top')).toBe(1);
+    expect(await page.locator('[data-tool]').evaluateAll((all) => all.every((b) => b.offsetWidth >= 66 && b.offsetHeight >= 48))).toBe(true);
+    for (const [strip, item] of [['.tool-strip', '[data-tool="measure"]'], ['.tab-strip', '[data-tab="move"]'], ['.act-strip', '#help-open']]) {
+      const on = page.locator(`${strip} > .on`);
+      if (await on.isVisible()) await expect(async () => { await on.evaluate((b) => b.click()); await expect(on).toBeDisabled({ timeout: 100 }); }).toPass({ timeout: 5000 });
+      expect(await page.locator(item).evaluate((n, s) => { const r = n.getBoundingClientRect(), b = document.querySelector(s).children[1].getBoundingClientRect(); return r.left >= b.left - 2 && r.right <= b.right + 2 && r.top >= b.top - 2 && r.bottom <= b.bottom + 2; }, strip), item).toBe(true);
+    }
+    // The chosen tab stays in sight, and the side panel ends above the footer.
+    await page.locator('[data-tab="lines"]').click();
+    expect(await page.evaluate(() => document.querySelector('#panel').getBoundingClientRect().bottom <= document.querySelector('.foot').getBoundingClientRect().top)).toBe(true);
+    expect(await page.locator('#canvas').evaluate((n) => n.clientHeight)).toBeGreaterThan(200);
   });
 }
 

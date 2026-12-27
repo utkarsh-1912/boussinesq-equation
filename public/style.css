@@ -370,7 +370,16 @@ dialog .stack .hint { margin-top: .5rem; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; margin-bottom: 1rem; }
 .bar .main { flex: 0 1 11rem; }
 .context { display: flex; align-items: stretch; gap: .25rem 1rem; padding: 0 clamp(1rem, 3vw, 2rem); background: var(--surface); border-bottom: 1px solid var(--rule); view-transition-name: context; }
-.context-links { display: flex; overflow-x: auto; scrollbar-width: none; }
+/* Buttons that do not fit scroll, with an arrow at each end. */
+.strip { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; }
+.strip > :nth-child(2) { display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.strip > :nth-child(2)::-webkit-scrollbar { display: none; }
+.strip > :nth-child(2) > * { flex: none; }
+.strip:has(> [hidden]:nth-child(2)) { display: none; }
+.nudge { display: none; flex: none; place-items: center; width: 30px; padding: 0; border: 0; background: none; color: var(--accent); }
+[data-over] > .nudge { display: grid; }
+.nudge:hover:enabled { background: var(--wash); } .nudge:disabled { color: var(--edge); opacity: .55; cursor: default; }
+.nudge svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 .context-links a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 .75rem; border-bottom: 3px solid transparent; border-top: 3px solid transparent; color: var(--ink); font-weight: 500; text-decoration: none; }
 .context-links a:hover { background: var(--wash); }
 .context-links a[aria-current] { border-bottom-color: var(--brand); font-weight: 600; }
