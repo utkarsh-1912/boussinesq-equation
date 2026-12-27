@@ -162,7 +162,7 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     await page.click('#example-2');
-    for (const tab of ['Lines', 'Soils', 'Loads', 'Walls', 'Stability']) {
+    for (const tab of ['Boreholes', 'Lines', 'Soils', 'Loads', 'Walls', 'Stability']) {
       await page.getByRole('button', { name: tab, exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), tab).toBeLessThanOrEqual(width);
     }
