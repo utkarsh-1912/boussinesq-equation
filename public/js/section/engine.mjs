@@ -218,9 +218,11 @@ function slice(section, base, n) {
     const a = s * base.angle(x), m = section.soils[soil];
     let fx = -kh * W, fy = -W, moment = kh * turn;
     for (const l of loads) fy -= l.q * Math.max(0, Math.min(l.x2, x1) - Math.max(l.x1, x0));
-    if (level > ground) { // standing water presses square to the ground
-      const p = gw * (level - ground), push = s * p * (g1 - g0);
-      fx += push; fy -= p * b; moment -= push * h;
+    if (level > ground) fy -= gw * (level - ground) * b; // standing water presses square to the ground
+    const z0 = Math.max(0, w0 - g0), z1 = Math.max(0, w1 - g1);
+    if (z0 + z1 > 0) { // its sideways part, exact even where a slice holds an upright face
+      const foot = Math.min(g0, w0), rise = Math.min(g1, w1) - foot, push = s * gw * (z0 + z1) / 2 * rise;
+      fx += push; moment -= push * (foot + rise * (z0 + 2 * z1) / (3 * (z0 + z1)) - y);
     }
     out.push({ x: s * x, y, b, a, dl: b / Math.cos(a), W, ground, u: pore && level <= ground ? pore(x, y) : Math.max(0, level - y) * gw, c: m.c, tan: Math.tan(m.phi * Math.PI / 180), soil, fx, fy, m: moment, sx, sm });
   }

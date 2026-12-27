@@ -325,7 +325,9 @@ Open an example|उदाहरण खोलें
 Calculate every stage|हर चरण की गणना करें
 Calculate settlement|धँसाव की गणना करें
 Find how it fails|देखें यह कैसे टूटता है
-Movement under the loads|भार के नीचे विस्थापन
+Work out the movement|विस्थापन की गणना करें
+Movement starting from|विस्थापन कहाँ से गिनें
+This stage, without its loads|यही चरण, बिना भार
 Required factor of safety|आवश्यक सुरक्षा गुणांक
 Depth of tension crack|तनाव दरार की गहराई
 Level of a hard base|कठोर आधार का स्तर

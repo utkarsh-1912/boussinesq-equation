@@ -240,9 +240,14 @@ test('finite elements: how a slope fails, and movement under a load', async ({ p
   await page.goto('/section');
   await page.getByRole('button', { name: 'Example', exact: true }).click();
   await page.getByRole('button', { name: 'Movement', exact: true }).click();
-  await page.getByRole('button', { name: 'Movement under the loads' }).click();
+  await page.getByRole('button', { name: 'Work out the movement' }).click();
   await expect(page.locator('#panel .big')).toHaveText(/^\d+(\.\d)? mm$/, { timeout: 40000 });
   await expect(page.locator('.moved')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Trench at the toe' }).click();
+  await expect(page.locator('#move-from')).toHaveValue('0');
+  await page.getByRole('button', { name: 'Work out the movement' }).click();
+  await expect(page.locator('.moved')).toHaveCount(1, { timeout: 40000 });
+  await page.getByRole('button', { name: 'Built', exact: true }).click();
   await page.getByRole('button', { name: 'Find how it fails' }).click();
   await expect(page.locator('#panel .big')).toHaveText(/^1\.\d\d$/, { timeout: 40000 });
   expect(await page.locator('.strain').count()).toBeGreaterThan(5);
@@ -251,6 +256,6 @@ test('finite elements: how a slope fails, and movement under a load', async ({ p
   await page.locator('#panel').getByRole('button', { name: /Delete|Remove/ }).first().click();
   await page.getByRole('button', { name: 'Movement', exact: true }).click();
   await expect(page.locator('#panel .big')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Movement under the loads' }).click();
+  await page.getByRole('button', { name: 'Work out the movement' }).click();
   await expect(page.locator('#panel .alert')).toContainText('Add a load first');
 });

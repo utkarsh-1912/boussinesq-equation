@@ -47,30 +47,42 @@ function sink() {
   settled = wrong.length ? { wrong } : { ...settlement(before, own, floor), before, floor, from };
 }
 // Finite elements: asked for by name, and dropped as soon as the drawing changes.
-let ground = null, digger = null;
-const FEM = { weaken: 'Finding the failure', move: 'Loading the ground' };
+let ground = null, digger = null, moveFrom = null;
+const FEM = { weaken: 'Finding the failure', move: 'Working out the movement' };
+/** The stage that movement starts from, or -1 for this stage without its loads. */
+const startOf = (chosen) => (chosen !== null && chosen < m.stages.length && chosen !== m.at ? chosen : m.at > 0 && chosen === null ? 0 : -1);
 function femProblems(what) {
-  const own = withBuilt(m), out = [...problems(m).filter((p) => !p.startsWith('The ground is flat')), ...(m.ground ? unsuited(own) : [])];
+  const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
+  const check = (s, name) => (s.ground ? [...problems(s).filter((p) => !p.startsWith('The ground is flat')), ...unsuited(withBuilt(s), floor)].map((p) => name + p) : ['Draw the ground surface first.']);
+  const out = check(m, '');
+  if (from >= 0) out.push(...check(stageOf(m, from), `${m.stages[from].name}: `).filter((p) => !out.includes(p.slice(m.stages[from].name.length + 2))));
   if (what === 'move') {
-    if (!m.loads.length) out.push('Add a load first. This works out how the ground moves under it.');
-    for (const i of new Set([m.soil, ...m.layers.map((l) => l.soil)])) if (m.soils[i].E === null) out.push(`${m.soils[i].name}: enter the stiffness, under Soils in “For ground movement”.`);
+    if (from < 0 && !withBuilt(m).loads.length) out.push('Add a load first, or start from another stage. This works out how the ground moves from one to the other.');
+    for (const i of new Set([m, ...(from >= 0 ? [stageOf(m, from)] : [])].flatMap((s) => [s.soil, ...s.layers.map((l) => l.soil)]))) if (m.soils[i].E === null) out.push(`${m.soils[i].name}: enter the stiffness, under Soils in “For ground movement”.`);
   }
   return out;
+}
+/** Low enough for both stages, with some ground left under the lowest point. */
+function baseFor(from) {
+  const list = [m, ...(from >= 0 ? [stageOf(m, from)] : [])].filter((s) => s.ground);
+  if (!list.length) return 0;
+  const ys = list.flatMap((s) => s.ground.map((p) => p[1])), low = Math.min(...ys);
+  return Math.min(...list.map(floorOf), low - 0.05 * (Math.max(...ys) - low));
 }
 function drop() { digger?.terminate(); digger = null; ground = null; }
 function dig(what) {
   drop();
   const wrong = femProblems(what);
   if (wrong.length) { ground = { wrong }; refresh(); return; }
-  const section = inputs(m.at), top = Math.max(...m.ground.map((p) => p[1])), low = Math.min(...m.ground.map((p) => p[1]));
-  section.floor = Math.min(section.floor, low - 0.05 * (top - low));
-  section.soils = section.soils.map((s, i) => s && { ...s, E: m.soils[i].E });
+  const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
+  const ready = (i) => { const own = inputs(i); return { ...own, floor, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E }) }; };
+  const section = ready(m.at), start = from >= 0 ? ready(from) : { ...section, loads: [] };
   showLoader(FEM[what]);
   digger = new Worker('/js/section/worker.mjs', { type: 'module' });
   const done = (next) => { drop(); hideLoader(); ground = next; refresh(); appear(...canvas.querySelectorAll('.strain, .moved'), $('panel').querySelector('.result')); };
   digger.onmessage = ({ data }) => done(data.result ? { what, ...data.result } : { wrong: [data.error === 'seepage' ? 'The water flow did not settle to a steady answer. Turn the flow option off and try again.' : 'The calculation failed. Check the lines and soil values.'] });
   digger.onerror = () => done({ wrong: ['The calculation could not start. Reload the page and try again.'] });
-  digger.postMessage({ what, section });
+  digger.postMessage(what === 'move' ? { what, section: { ...section, kh: 0 }, from: { ...start, kh: 0 } } : { what, section });
 }
 function change(fn) { const before = snap(); fn(); commit(before); }
 function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); drop(); sink(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
@@ -672,16 +684,18 @@ const PANELS = {
           el('p', { class: 'hint' }, 'The red area shows where the soil shears as it fails. No slip shape was assumed.'),
           el('p', { class: 'hint' }, 'Compare it with the answer under Stability. Expect this one to be a few percent lower.')];
       }
-      if (g.fails) return [el('p', { class: 'alert' }, g.fails === 'before' ? 'The ground does not stand up under its own weight, even without the loads.' : 'The ground fails under these loads.')];
+      if (g.fails) return [el('p', { class: 'alert' }, g.fails === 'before' ? 'The ground does not stand up even at the start, so there is no movement to work out.' : 'The ground fails on the way to this stage. Use “Find how it fails” to see where.')];
       const down = g.tops.reduce((a, p) => (p[3] < a[3] ? p : a)), side = g.moved.reduce((a, p) => (Math.abs(p[2]) > Math.abs(a[2]) ? p : a)), up = g.tops.reduce((a, p) => (p[3] > a[3] ? p : a));
-      return [el('p', {}, 'Largest settlement under the loads'), el('p', { class: 'big' }, `${mm(-down[3])} mm`), el('p', { class: 'hint' }, `At x ${show(down[0])} m. The drawing shows it much larger than life.`),
+      return [el('p', {}, 'Largest settlement of the ground'), el('p', { class: 'big' }, `${mm(Math.max(0, -down[3]))} mm`), el('p', { class: 'hint' }, `At x ${show(down[0])} m. The drawing shows it much larger than life.`),
         el('table', { class: 'values' }, el('caption', {}, 'Other movement'), el('tbody', {}, row('Largest sideways', `${mm(Math.abs(side[2]))} mm at x ${side[0].toFixed(1)}, y ${side[1].toFixed(1)}`), up[3] > 1e-5 && row('Largest heave', `${mm(up[3])} mm at x ${up[0].toFixed(1)}`)))];
     };
+    const pickFrom = el('select', { id: 'move-from', onchange: () => { moveFrom = Number(pickFrom.value); drop(); refresh(); } }, el('option', { value: -1 }, 'This stage, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
+    pickFrom.value = String(startOf(moveFrom));
     return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.')),
-      button('Find how it fails', () => dig('weaken'), 'main wide'), button('Movement under the loads', () => dig('move'), 'outline wide'),
+      button('Find how it fails', () => dig('weaken'), 'main wide'), el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'move-from' }, 'Movement starting from'), el('div', { class: 'box' }, pickFrom))), button('Work out the movement', () => dig('move'), 'outline wide'),
       g?.wrong && el('div', { class: 'alert' }, ...g.wrong.map((w) => el('p', {}, w))),
       g && !g.wrong && el('section', { class: 'card result', 'aria-label': 'Ground movement' }, ...result().filter(Boolean)),
-      el('p', { class: 'hint' }, 'Leaves out walls, footings, anchors, earthquakes and tension cracks. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
+      el('p', { class: 'hint' }, 'Concrete is taken as fully stuck to the soil, so check walls for sliding in their own calculator too. Anchors pull with a steady force. Tension cracks are left out, and earthquakes count only in “Find how it fails”. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
   },
   check: () => {
     const wrong = problems(m);

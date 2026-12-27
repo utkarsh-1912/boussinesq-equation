@@ -278,7 +278,7 @@ test('home: jump links, workflows and icon labels', async ({ page }) => {
   await expect(page.locator('.cards li:visible')).toHaveCount(1);
   await page.locator('.pills').getByRole('link', { name: 'Foundations' }).click();
   await expect(page.locator('#foundations')).toBeInViewport();
-  await expect(page.locator('.cards li:visible')).toHaveCount(30);
+  await expect(page.locator('.cards li:visible')).toHaveCount(33);
   await expect(page.locator('.flows')).toBeVisible();
   await page.keyboard.press('Home');
   await page.waitForFunction(() => scrollY === 0);
