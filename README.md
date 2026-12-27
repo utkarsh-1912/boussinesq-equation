@@ -69,10 +69,10 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 
 ## Section workspace
 
-`/section` is a drawing workspace: ground, soil layers, water and loads drawn to scale, then a search for the slip, circular or not, with the lowest factor of safety. Anchors, standing water and construction stages are included. It runs in the browser.
+`/section` is a drawing workspace: ground, soil layers, water and loads drawn to scale, then a search for the slip, circular or not, with the lowest factor of safety. Anchors, walls, footings, standing water and construction stages are included. It runs in the browser.
 
 - `public/js/section/engine.mjs`: the analysis (Bishop, Spencer, Fellenius) on any layered section. No dependencies, also used by the tests.
 - `public/js/section/model.mjs`: the drawing as data, checks on opened files, DXF import and export (text DXF, metres).
 - `public/js/section/app.mjs`: drawing, command line, side panel, undo, files and printing.
 
-Limits: no walls, tension cracks or seepage, and metric units only.
+Limits: no tension cracks or seepage, and metric units only.

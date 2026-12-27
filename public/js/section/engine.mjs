@@ -63,7 +63,9 @@ const prepared = new WeakMap();
  */
 function strips(section) {
   if (!prepared.has(section)) {
-    const { water } = section, marks = breaks(water ? { ...section, layers: [...section.layers, { points: water }] } : section), list = [];
+    const { water } = section, corners = breaks(water ? { ...section, layers: [...section.layers, { points: water }] } : section), list = [];
+    const sides = (section.blocks ?? []).flatMap((b) => [b.x1, b.x2]).filter((x) => x > corners[0] && x < corners.at(-1));
+    const marks = [...corners, ...sides].sort((a, b) => a - b).filter((x, i, l) => !i || x - l[i - 1] > 1e-7);
     for (let i = 1; i < marks.length; i++) {
       const [a, b] = [marks[i - 1], marks[i]];
       const flat = (f) => { const l = f(a), k = (f(b) - l) / (b - a); return { y: l, k }; };
@@ -106,6 +108,25 @@ export function anchorAt(section, a, base) {
   return { x: head[0] + dx * lo, y: head[1] + dy * lo, share: Math.min(1, (1 - lo) * L / Math.min(L, a.bond || L)), ux: dx / L, uy: dy / L };
 }
 
+/** Concrete does not shear, so a slip may pass under, over or beside a wall or footing but never through it. Blocks with the same `body` move as one. */
+function cutsConcrete(blocks, base) {
+  const side = new Map();
+  for (const b of blocks) {
+    const from = Math.max(b.x1, base.xa), to = Math.min(b.x2, base.xb);
+    if (to - from < 1e-6) continue;
+    let under = false, over = false;
+    for (let i = 0; i <= 8; i++) {
+      const y = base.y(from + (to - from) * i / 8);
+      if (y <= b.y1 + 1e-6) under = true; else if (y >= b.y2 - 1e-6) over = true; else return true;
+    }
+    if (under && over) return true;
+    const body = b.body ?? b, now = under ? -1 : 1;
+    if (side.has(body) && side.get(body) !== now) return true;
+    side.set(body, now);
+  }
+  return false;
+}
+
 /**
  * Cut the sliding mass into about n slices. Returns null when the shape is not a possible slide.
  * Results are turned so that the mass always slides towards -x. For each slice:
@@ -115,7 +136,8 @@ export function anchorAt(section, a, base) {
  *   sx, sm sideways water force on the two sides of the slice, and its moment. Over the whole mass these cancel.
  */
 function slice(section, base, n) {
-  const { floor = -Infinity, minDepth = 0, loads = [], anchors = [], water, gw = 9.81, kh = 0 } = section;
+  const { floor = -Infinity, minDepth = 0, loads = [], anchors = [], blocks = [], gc = 24, water, gw = 9.81, kh = 0 } = section;
+  if (blocks.length && cutsConcrete(blocks, base)) return null;
   const { xa, xb } = base, s = base.yb >= base.ya ? 1 : -1, out = [];
   let deepest = 0;
   const cuts = [xa];
@@ -156,6 +178,16 @@ function slice(section, base, n) {
       W += dry + soaked; turn += dry * ((top + split) / 2 - y) + soaked * ((split + bottom) / 2 - y);
       soil = t.soil;
     }
+    for (const q of blocks) { // concrete in place of the soil it displaces
+      if (x <= q.x1 || x >= q.x2 || y > q.y1 + 1e-6) continue;
+      const add = (hi, lo, w) => { if (hi > lo) { const f = w * (hi - lo) * b; W += f; turn += f * ((hi + lo) / 2 - y); } };
+      const roof = Math.min(q.y2, ground);
+      add(roof, q.y1, gc);
+      for (let k = 0; k < strip.soils.length; k++) {
+        const hi = Math.min(roof, on(strip.soils[k], strip, x)), lo = Math.max(q.y1, k + 1 < strip.soils.length ? on(strip.soils[k + 1], strip, x) : -Infinity), g = section.soils[strip.soils[k].soil];
+        add(hi, Math.max(lo, wet), -g.g); add(Math.min(hi, wet), lo, -g.gsat);
+      }
+    }
     const a = s * base.angle(x), m = section.soils[soil];
     let fx = -kh * W, fy = -W, moment = kh * turn;
     for (const l of loads) fy -= l.q * Math.max(0, Math.min(l.x2, x1) - Math.max(l.x1, x0));
@@ -185,13 +217,16 @@ function slice(section, base, n) {
 const drive = (s, c) => { const cx = c.yb >= c.ya ? c.cx : -c.cx; return -s.reduce((t, i) => t + (i.x - cx) * i.fy - (i.y - c.cy) * i.fx + i.m, 0) / c.R; };
 
 /** A slip is only believable when its base pushes on the soil. Allows a little pull, as near the top in clay. */
-function pushes(s, normal) {
+const PULL = 0.1;
+/** Searches stop a little short of that limit, so checking the winner with finer slices cannot tip it over. */
+const SEARCH_PULL = 0.09;
+function pushes(s, limit, normal) {
   let push = 0, pull = 0;
   for (const i of s) { const N = normal(i) - (i.tan ? i.u * i.dl : 0); if (N > 0) push += N; else pull -= N; }
-  return pull <= 0.1 * push;
+  return pull <= limit * push;
 }
 
-export function bishop(s, c) {
+export function bishop(s, c, limit = PULL) {
   const D = drive(s, c);
   if (!(D > 0)) return null;
   let F = 1.5;
@@ -207,7 +242,7 @@ export function bishop(s, c) {
     if (!(F > 0)) return null;
     if (change < 1e-10) break;
   }
-  return pushes(s, (i) => { const sin = Math.sin(i.a); return (-i.fy - (i.c - i.u * i.tan) * i.dl * sin / F) / (Math.cos(i.a) + sin * i.tan / F); }) ? F : null;
+  return pushes(s, limit, (i) => { const sin = Math.sin(i.a); return (-i.fy - (i.c - i.u * i.tan) * i.dl * sin / F) / (Math.cos(i.a) + sin * i.tan / F); }) ? F : null;
 }
 
 export function fellenius(s, c) {
@@ -220,7 +255,7 @@ export function fellenius(s, c) {
  * Spencer's method for any shape: the forces between slices, apart from water pressure, share one angle, chosen so that
  * forces and moments both balance. Returns { F, theta } or null. `near` is a likely angle, which makes searches faster.
  */
-export function spencer(s, near) {
+export function spencer(s, near, limit = PULL) {
   // Nothing here depends on F or on the angle, so it is worked out once.
   const parts = s.map((i) => {
     const sin = Math.sin(i.a), cos = Math.cos(i.a), fx = i.fx + i.sx;
@@ -247,8 +282,10 @@ export function spencer(s, near) {
       for (const i of parts) {
         const d = i.cos * C + i.sin * S + (i.sin * C - i.cos * S) * i.tan / F;
         if (d < 0.2) return null;
-        const t = -(i.hold / F + i.pull) / d * (i.x * S - i.y * C) - i.m;
-        turn += t; scale += Math.abs(t);
+        const Q = -(i.hold / F + i.pull) / d;
+        turn += Q * (i.x * S - i.y * C) - i.m;
+        // Not the size of the sum itself, which is nothing at all for a straight slip in balance.
+        scale += Math.abs(Q) * (Math.abs(i.x * S) + Math.abs(i.y * C)) + Math.abs(i.m);
       }
       start = F;
       return { F, theta, sum: Math.abs(turn) < 1e-8 * scale ? 0 : turn, scale };
@@ -283,7 +320,7 @@ export function spencer(s, near) {
   // A real balance: moments cancel, and the base pushes on the soil instead of pulling it.
   const sound = (r) => {
     if (!r || Math.abs(r.sum) > 1e-5 * r.scale) return null;
-    return pushes(s, (i) => {
+    return pushes(s, limit, (i) => {
       const sin = Math.sin(i.a), cos = Math.cos(i.a), t = Math.sin(i.a - r.theta), fx = i.fx + i.sx, known = fx * sin - i.fy * cos;
       return known - ((i.c * i.dl + (known - i.u * i.dl) * i.tan) / r.F + fx * cos + i.fy * sin) / (Math.cos(i.a - r.theta) + t * i.tan / r.F) * t;
     }) ? r : null;
@@ -313,6 +350,18 @@ function descend(at, f, p, moves, limit) {
   return { f, p, tried };
 }
 
+/** Steep rises between two corners of the ground as [x at the bottom, x at the top, height], the highest first. */
+function faces(ground) {
+  const list = [], ys = ground.map((p) => p[1]), high = Math.max(...ys) - Math.min(...ys);
+  for (let i = 0; i < ground.length; i++) {
+    for (let j = i + 1; j < ground.length; j++) {
+      const [a, b] = [ground[i], ground[j]], h = Math.abs(b[1] - a[1]);
+      if (h > high / 20 && b[0] - a[0] < 3 * h) list.push(b[1] > a[1] ? [a[0], b[0], h] : [b[0], a[0], h]);
+    }
+  }
+  return list.sort((p, q) => q[2] - p[2]).slice(0, 60);
+}
+
 /** The circle with the lowest Bishop factor of safety. */
 function searchCircles(section) {
   const from = section.ground[0][0], to = section.ground.at(-1)[0], width = to - from;
@@ -322,20 +371,24 @@ function searchCircles(section) {
     if (c.cy < Math.max(c.ya, c.yb)) return Infinity;
     if ((c.cx > xa && c.cx < xb ? c.cy - c.R : Math.min(c.ya, c.yb)) < (section.floor ?? -Infinity) - 1e-9) return Infinity;
     const s = slice(section, roundBase(c), 30);
-    return (s && bishop(s, c)) ?? Infinity;
+    return (s && bishop(s, c, SEARCH_PULL)) ?? Infinity;
   };
   const xs = [...new Set([...section.ground.map((p) => p[0]), ...Array.from({ length: 31 }, (_, i) => from + width * i / 30)])].sort((a, b) => a - b);
   const found = [];
   let tried = 0;
-  for (let i = 0; i < xs.length; i++) {
-    for (let j = i + 1; j < xs.length; j++) {
-      if (Math.abs(heightAt(section.ground, xs[i]) - heightAt(section.ground, xs[j])) < 1e-6) continue;
-      for (const sag of [0.03, 0.07, 0.12, 0.18, 0.25, 0.33, 0.42]) {
-        const p = [xs[i], xs[j], sag], f = at(p);
-        tried++;
-        if (Number.isFinite(f)) found.push([f, p]);
-      }
+  const start = (x0, x1) => {
+    if (Math.abs(heightAt(section.ground, x0) - heightAt(section.ground, x1)) < 1e-6) return;
+    for (const sag of [0.03, 0.07, 0.12, 0.18, 0.25, 0.33, 0.42]) {
+      const p = [x0, x1, sag], f = at(p);
+      tried++;
+      if (Number.isFinite(f)) found.push([f, p]);
     }
+  };
+  for (let i = 0; i < xs.length; i++) for (let j = i + 1; j < xs.length; j++) start(xs[i], xs[j]);
+  // Those are spaced by the width of the drawing. A short steep face needs starts spaced by its own height.
+  for (const [low, top, h] of faces(section.ground)) {
+    const dir = Math.sign(top - low);
+    for (const p of [0, 0.3, 0.8]) for (const q of [0.15, 0.3, 0.45, 0.6, 0.8, 1.1]) start(...[low - dir * p * h, top + dir * q * h].sort((a, b) => a - b));
   }
   if (!found.length) return { tried };
   found.sort((a, b) => a[0] - b[0]);
@@ -373,7 +426,7 @@ function searchShapes(section, rounds = []) {
   };
   const at = (pts) => {
     if (!possible(pts)) return Infinity;
-    const s = slice(section, lineBase(pts), 30), r = s && spencer(s, near);
+    const s = slice(section, lineBase(pts), 30), r = s && spencer(s, near, SEARCH_PULL);
     if (!r) return Infinity;
     near = r.theta;
     return r.F;
@@ -390,6 +443,7 @@ function searchShapes(section, rounds = []) {
     const y = heightAt(pts, x), gap = Math.min(...[ground, ...tops].map((o) => side * (heightAt(o, x) - y)).filter((d) => d > 1e-6), Infinity);
     return y + side * Math.min(0.05, gap / 2);
   } })));
+  for (const b of section.blocks ?? []) guides.push({ corners: [], y: () => b.y1 - 0.02 });
   if (Number.isFinite(floor)) guides.push({ corners: [], y: () => floor + 0.01 });
   /** Run from a point on the guide up to the ground at a slope. */
   const out = (x, y, dir, slope) => {
@@ -452,11 +506,10 @@ function searchShapes(section, rounds = []) {
 /** Find the most dangerous slips. */
 export function analyse(section) {
   const round = searchCircles(section), free = searchShapes(section, round.circles), out = { tried: round.tried + free.tried, circle: null, shape: free.shape };
-  if (round.circles) {
-    const c = round.circles[0], s = slice(section, roundBase(c), 120);
-    if (s) out.circle = { ...c, bishop: bishop(s, c), fellenius: fellenius(s, c), spencer: spencer(s)?.F ?? null };
+  for (const c of round.circles ?? []) {
+    const s = slice(section, roundBase(c), 120), F = s && bishop(s, c);
+    if (F && (!out.circle || F < out.circle.bishop)) out.circle = { ...c, bishop: F, fellenius: fellenius(s, c), spencer: spencer(s)?.F ?? null };
   }
-  if (!out.circle?.bishop) out.circle = null;
   if (!out.circle && !out.shape) return null;
   out.governs = out.shape && (!out.circle || out.shape.spencer < out.circle.bishop) ? 'shape' : 'circle';
   out.lowest = out.governs === 'shape' ? out.shape.spencer : out.circle.bishop;

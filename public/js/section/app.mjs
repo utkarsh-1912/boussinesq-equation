@@ -1,7 +1,7 @@
 import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
-import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES } from './model.mjs';
+import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -20,9 +20,9 @@ const snap = () => JSON.stringify(sync(m));
 // Answers are kept by what went into them, so a stage keeps its answer until something that matters to it changes.
 const answers = new Map();
 function inputs(i) {
-  const { ground, soil, layers, water, loads, anchors, kh, gw, minDepth, soils } = stageOf(m, i);
+  const { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, soils } = withBuilt(stageOf(m, i));
   const used = new Set([soil, ...layers.map((l) => l.soil)]);
-  return { ground, soil, layers, water, loads, anchors, kh, gw, minDepth, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi }, j) => (used.has(j) ? { g, gsat, c, phi } : null)), floor: ground && floorOf(stageOf(m, i)) };
+  return { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi }, j) => (used.has(j) ? { g, gsat, c, phi } : null)), floor: ground && floorOf(stageOf(m, i)) };
 }
 const answerOf = (i) => answers.get(JSON.stringify(inputs(i)));
 function store() { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } }
@@ -134,7 +134,7 @@ function draw() {
   }
   if (result) {
     const c = result.circle, shapes = { circle: c && arc(c), shape: result.shape?.pts }, main = shapes[result.governs], other = shapes[result.governs === 'shape' ? 'circle' : 'shape'];
-    const top = m.ground.filter((p) => p[0] > main[0][0] && p[0] < main.at(-1)[0]);
+    const top = withBuilt(m).ground.filter((p) => p[0] > main[0][0] && p[0] < main.at(-1)[0]);
     if (other) out.push(line('slip second', path(other)));
     out.push(line('mass', path([...main, ...top.reverse()], 'Z')), line('slip', path(main)));
     if (result.governs === 'circle') out.push(line('radius', path([[c.xa, c.ya], [c.cx, c.cy], [c.xb, c.yb]])), svg('circle', { class: 'centre', cx: X(c.cx), cy: Y(c.cy), r: 4 }));
@@ -146,6 +146,12 @@ function draw() {
     out.push(line(chosen('water') ? 'waterline on' : 'waterline', path(m.water)), line('waterline', `M${X(mid[0]) - 6} ${Y(mid[1]) - 11}h12l-6 9z`), line('grab', path(m.water), { 'data-kind': 'water', 'data-index': 0 }));
   }
   if (m.ground) out.push(line(chosen('ground') ? 'surface-line on' : 'surface-line', path(m.ground)), line('grab', path(m.ground), { 'data-kind': 'ground', 'data-index': 0 }));
+  m.built.forEach((b) => {
+    const q = blocksOf(b), k = m.built.filter((o) => o.kind === b.kind).indexOf(b) + 1, tall = q.at(-1);
+    for (const r of q) out.push(svg('rect', { class: 'solid', x: X(r.x1), y: Y(r.y2), width: (r.x2 - r.x1) * view.k, height: (r.y2 - r.y1) * view.k }));
+    if (b.kind === 'footing' && b.V > 0) out.push(line('surcharge thick', `M${X(b.x)} ${Y(tall.y2) - 40}V${Y(tall.y2) - 2}m-5-8 5 8 5-8`));
+    out.push(svg('text', { class: 'mark', x: X((tall.x1 + tall.x2) / 2), y: Y(tall.y2) - (b.kind === 'footing' && b.V > 0 ? 46 : 8), 'text-anchor': 'middle' }, `${b.kind === 'wall' ? 'Wall' : 'Footing'} ${k}`));
+  });
   if (m.ground) {
     for (const l of m.loads) {
       const n = Math.max(2, Math.round((l.x2 - l.x1) * view.k / 22));
@@ -277,7 +283,7 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 // ---- Tools ---------------------------------------------------------------------
-const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load', anchor: 'anchor', cut: 'bottom of the cut', fill: 'top of the fill' };
+const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load', anchor: 'anchor', cut: 'bottom of the cut', fill: 'top of the fill', wall: 'wall', footing: 'footing' };
 function use(next) {
   if (next !== 'select' && next !== 'ground' && next !== 'measure' && !m.ground) { say('Draw the ground surface first.'); return; }
   tool = next; pick = null; measure = next === 'measure' ? [] : null;
@@ -285,6 +291,8 @@ function use(next) {
   say(next === 'select' ? 'Select a line to move its points or edit its numbers. Drag the background to move the view.'
     : next === 'measure' ? 'Click two points to measure between them.'
       : next === 'load' ? 'Click where the load starts, then where it ends.'
+      : next === 'wall' ? 'Click the ground at the foot of the wall face, then the top of the wall.'
+      : next === 'footing' ? 'Click the two bottom corners of the footing.'
       : next === 'anchor' ? 'Click the head of the anchor on the ground surface, then its far end.'
         : `Click points along the ${NAMES[next]}, from one side to the other. Double-click or press Enter to finish.`);
   refresh();
@@ -302,6 +310,11 @@ function point(p) {
   }
   if (!draft) return;
   const pts = draft.pts, last = pts.at(-1);
+  if (draft.kind === 'wall') { // upright, so the two points may share an x
+    pts.push(last ? p : [p[0], tidy(heightAt(m.ground, p[0]))]);
+    if (pts.length === 2) finish(); else draw();
+    return;
+  }
   if (last && Math.abs(p[0] - last[0]) < GAP) {
     // The second press of a double-click lands on the same place.
     if (Math.abs(p[1] - last[1]) > GAP) say('Each point must be further across than the last. For a near-vertical face, move across by at least 0.01 m.');
@@ -310,14 +323,16 @@ function point(p) {
   if (pts.length > 1 && Math.sign(p[0] - last[0]) !== Math.sign(last[0] - pts[0][0])) { say('Keep going the same way: a line cannot double back.'); return; }
   if (draft.kind === 'anchor' && !last) p = [p[0], tidy(heightAt(m.ground, p[0]))];
   pts.push(p);
-  if (['load', 'anchor'].includes(draft.kind) && pts.length === 2) { finish(); return; }
+  if (['load', 'anchor', 'footing'].includes(draft.kind) && pts.length === 2) { finish(); return; }
   draw();
 }
 function finish() {
   if (!draft) return;
   const { kind, pts } = draft;
   if (pts.length < 2) { say('Add at least two points, or press Esc to stop.'); return; }
-  if (kind !== 'anchor' && pts[0][0] > pts.at(-1)[0]) pts.reverse();
+  if (kind === 'wall' && pts[1][1] - pts[0][1] < 0.5) { pts.pop(); say('The top must be at least 0.5 m above the foot. Click it again.'); draw(); return; }
+  if (kind === 'footing' && (Math.abs(pts[1][0] - pts[0][0]) < 0.2 || pts[0][1] > Math.min(heightAt(m.ground, pts[0][0]), heightAt(m.ground, pts[1][0])))) { pts.pop(); say('A footing must be at least 0.2 m wide, with its underside in the ground. Click the second corner again.'); draw(); return; }
+  if (!['anchor', 'wall'].includes(kind) && pts[0][0] > pts.at(-1)[0]) pts.reverse();
   if (kind === 'anchor' && pts[1][1] >= heightAt(m.ground, pts[1][0])) { pts.pop(); say('The far end of an anchor must be below the ground. Click it again.'); draw(); return; }
   const first = !m.ground, count = JSON.stringify(m.ground);
   draft = null; tool = 'select';
@@ -326,6 +341,8 @@ function finish() {
     if (kind === 'ground') { m.ground = pts; next = { kind, index: 0, vertex: null }; }
     if (kind === 'cut') excavate(m, pts);
     if (kind === 'fill') fill(m, pts);
+    if (kind === 'wall') addWall(m, ...pts);
+    if (kind === 'footing') m.built.push({ kind, x: tidy((pts[0][0] + pts[1][0]) / 2), base: pts[0][1], B: tidy(pts[1][0] - pts[0][0]), t: 0.5, V: 100 });
     if (kind === 'water') { m.water = pts; next = { kind, index: 0, vertex: null }; }
     if (kind === 'layer') { m.layers.push({ soil: addSoil(m), points: pts }); next = { kind, index: m.layers.length - 1, vertex: null }; }
     if (kind === 'load') m.loads.push({ x1: pts[0][0], x2: pts[1][0], q: 10 });
@@ -333,9 +350,9 @@ function finish() {
   });
   if (['cut', 'fill'].includes(kind) && JSON.stringify(m.ground) === count) { say(kind === 'cut' ? 'Nothing was cut: that line is above the ground.' : 'Nothing was filled: that line is below the ground.'); refresh(); return; }
   pick = next;
-  tab = ['load', 'anchor'].includes(kind) ? 'loads' : 'lines';
+  tab = ['load', 'anchor'].includes(kind) ? 'loads' : ['wall', 'footing'].includes(kind) ? 'built' : 'lines';
   if (first) fit();
-  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', cut: 'Ground cut.', fill: 'Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.', load: 'Load added at 10 kPa. Change its size under Loads.', anchor: 'Anchor added at 100 kN for each metre along the slope. Change it under Loads.' }[kind]);
+  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', cut: 'Ground cut.', fill: 'Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.', load: 'Load added at 10 kPa. Change its size under Loads.', anchor: 'Anchor added at 100 kN for each metre along the slope. Change it under Loads.', wall: `Wall added in usual proportions.${JSON.stringify(m.ground) === count ? '' : ' The gap behind it is filled with the soil named Fill.'} Change its sizes under Walls.`, footing: 'Footing added with 100 kN for each metre of length. Change it under Walls.' }[kind]);
   refresh();
 }
 function cancel() {
@@ -354,7 +371,7 @@ function erase() {
 
 // ---- Command line ----------------------------------------------------------------
 const COMMANDS = {
-  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), stage: () => newStage(), measure: () => use('measure'), select: () => use('select'),
+  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), wall: () => use('wall'), footing: () => use('footing'), stage: () => newStage(), measure: () => use('measure'), select: () => use('select'),
   fit: () => glide(fit), undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
   help: () => $('help').showModal(),
 };
@@ -488,6 +505,18 @@ const PANELS = {
     el('div', { class: 'pair' }, field('Head at x', 'm', () => a.x, (v) => { a.x = v; }), field('Force', 'kN/m', () => a.T, (v) => { a.T = v; }, { min: 0 }), field('End x', 'm', () => a.x2, (v) => { a.x2 = v; }), field('End y', 'm', () => a.y2, (v) => { a.y2 = v; }), field('Bonded length', 'm', () => a.bond, (v) => { a.bond = v; }, { min: 0.1, max: 1000 })),
     el('p', { class: 'hint' }, 'Force for each metre along the slope: the design force of one anchor divided by the spacing. For a soil nail, make the whole length bonded.'))),
   el('div', { class: 'card' }, el('b', {}, 'Earthquake'), field('Sideways force as a share of weight', '', () => m.kh, (v) => { m.kh = v; }, { min: 0, max: 1 }))],
+  built: () => [...m.built.map((b, i) => {
+    const wall = b.kind === 'wall', name = `${wall ? 'Wall' : 'Footing'} ${m.built.slice(0, i + 1).filter((o) => o.kind === b.kind).length}`;
+    const size = (label, key, min = 0.05, unit = 'm') => field(label, unit, () => b[key], (v) => { b[key] = v; }, { min, max: unit === 'm' ? 1000 : 1e6 });
+    const place = (label, key) => field(label, 'm', () => b[key], (v) => { b[key] = v; });
+    return el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, name), button('Delete', () => change(() => m.built.splice(i, 1)), 'quiet', { 'aria-label': `Delete ${name}` })),
+      el('div', { class: 'pair' }, ...(wall ? [place('Front of stem at x', 'x'), place('Underside level', 'base'), size('Total height', 'H'), size('Base width', 'B'), size('Toe length', 'toe', 0), size('Stem thickness', 'ts'), size('Base thickness', 'tb')]
+        : [place('Middle at x', 'x'), place('Underside level', 'base'), size('Width', 'B'), size('Thickness', 't'), size('Load', 'V', 0, 'kN/m')])),
+      wall && button('Turn to face the other way', () => change(() => { b.side = -b.side; }), 'quiet'),
+      el('a', { href: checkLink(m, b) }, wall ? 'Check sliding, tipping and ground pressure' : 'Check bearing capacity'),
+      el('p', { class: 'hint' }, wall ? 'The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.' : 'The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.'));
+  }), !m.built.length && el('p', { class: 'hint' }, 'No walls or footings. Choose Wall or Footing in the toolbar.'),
+  m.built.length > 0 && el('p', { class: 'hint' }, 'Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.')],
   check: () => {
     const wrong = problems(m);
     return [el('div', { class: 'card' }, el('div', { class: 'pair' },
@@ -533,7 +562,7 @@ function buttons() {
   stageBar();
   for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
   $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
-  $('finish').hidden = !draft || ['load', 'anchor'].includes(draft.kind);
+  $('finish').hidden = !draft || ['load', 'anchor', 'wall', 'footing'].includes(draft.kind);
   $('project').value = m.name;
 }
 
@@ -634,6 +663,7 @@ addEventListener('beforeprint', () => {
     result && answer(), m.stages.length > 1 && stageTable(),
     table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
+    m.built.length && table('Walls and footings', ['Kind', 'x (m)', 'Underside (m)', 'Width (m)', 'Other sizes'], m.built.map((b) => [b.kind === 'wall' ? 'Wall' : 'Footing', show(b.x), show(b.base), show(b.B), b.kind === 'wall' ? `height ${show(b.H)}, toe ${show(b.toe)}, stem ${show(b.ts)}, base ${show(b.tb)} m` : `thickness ${show(b.t)} m, load ${show(b.V)} kN/m`])),
     m.anchors.length && table('Anchors', ['Head x (m)', 'End x, y (m)', 'Bonded length (m)', 'Force (kN/m)'], m.anchors.map((a) => [show(a.x), `${show(a.x2)}, ${show(a.y2)}`, show(a.bond), show(a.T)])),
     m.loads.length && table('Loads', ['From x (m)', 'To x (m)', 'Pressure (kPa)'], m.loads.map((l) => [show(l.x1), show(l.x2), show(l.q)])),
     el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.`)].filter(Boolean));

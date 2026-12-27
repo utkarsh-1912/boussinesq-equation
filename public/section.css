@@ -17,7 +17,7 @@
 .stage-bar .plus { color: var(--accent); }
 .stage-bar :focus-visible { outline-offset: -3px; }
 .earlier { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 5; }
-.tools button { display: grid; justify-items: center; gap: .125rem; width: 72px; padding: .5rem 0; border: 0; border-left: 3px solid transparent; background: none; color: #e6e8ea; font-size: .8125rem; }
+.tools button { display: grid; justify-items: center; gap: 0; width: 72px; flex: none; padding: .3rem 0; border: 0; border-left: 3px solid transparent; background: none; color: #e6e8ea; font-size: .8125rem; }
 .tools svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .tools button:hover { background: #3a3f46; }
 .tools button[aria-pressed="true"] { border-color: #ffc400; background: #3a3f46; color: #ffc400; }
@@ -55,6 +55,8 @@
 .pond { fill: #4a90d9; fill-opacity: .35; }
 .anchor { fill: none; stroke: var(--ink); stroke-width: 2; } .bond { fill: none; stroke: #1b7f4b; stroke-width: 7; stroke-opacity: .75; } .head { fill: var(--ink); }
 .slip.second { stroke-width: 1.5; stroke-dasharray: 7 5; }
+.solid { fill: #8d949c; stroke: #1b1e22; stroke-width: 1.5; stroke-linejoin: round; }
+.surcharge.thick { stroke-width: 3; }
 .mass { fill: #b3261e; fill-opacity: .22; } .slip { fill: none; stroke: #b3261e; stroke-width: 3; }
 .radius { fill: none; stroke: #b3261e; stroke-dasharray: 5 5; } .centre { fill: #b3261e; }
 :root[data-theme="dark"] .slip, :root[data-theme="dark"] .radius { stroke: #ff6b60; } :root[data-theme="dark"] .centre { fill: #ff6b60; }
@@ -66,7 +68,7 @@
 .answer { font-size: 1.125rem; }
 
 .inspector { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule); }
+.tabs { display: grid; grid-template-columns: repeat(5, auto); border-bottom: 1px solid var(--rule); }
 .tabs button { min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 500; }
 .tabs button:hover { background: var(--wash); }
 .tabs button[aria-pressed="true"] { border-color: var(--brand); font-weight: 600; }

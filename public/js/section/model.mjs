@@ -1,5 +1,5 @@
 // The drawing as data: starting points, checks on opened files, and DXF exchange with CAD programs.
-import { heightAt } from './engine.mjs';
+import { heightAt, bandsAt } from './engine.mjs';
 
 export const COLOURS = ['#d9b98a', '#a9b8a0', '#c79b83', '#9fb0c4', '#cfc58f', '#b3a0b8', '#8fb3ab', '#c9a7a0'];
 export const PRESETS = [
@@ -12,7 +12,7 @@ const newSoil = (i) => ({ name: `Soil ${i + 1}`, colour: COLOURS[i % COLOURS.len
 
 // A stage is a whole drawing at one moment of the works. Soils and the settings of the check are shared by all stages.
 // The stage on screen lives in the model itself; sync() copies it back to the list.
-const DRAWING = ['ground', 'soil', 'layers', 'water', 'loads', 'anchors', 'kh'];
+const DRAWING = ['ground', 'soil', 'layers', 'water', 'loads', 'anchors', 'built', 'kh'];
 const drawing = (o) => Object.fromEntries(DRAWING.map((k) => [k, o[k]]));
 export const MAX_STAGES = 20;
 export function sync(m) { m.stages[m.at] = { name: m.stages[m.at].name, ...drawing(m) }; return m; }
@@ -56,6 +56,51 @@ function reshape(ground, line, pickOne) {
   return out;
 }
 
+// ---- Walls and footings -----------------------------------------------------------
+/** The concrete of a wall or footing as upright rectangles. A wall's x is the front face of its stem. */
+export function blocksOf(b) {
+  if (b.kind === 'footing') return [{ x1: b.x - b.B / 2, x2: b.x + b.B / 2, y1: b.base, y2: b.base + b.t }];
+  const across = (p, q) => (b.side > 0 ? { x1: b.x + p, x2: b.x + q } : { x1: b.x - q, x2: b.x - p });
+  return [{ ...across(-b.toe, b.B - b.toe), y1: b.base, y2: b.base + b.tb }, { ...across(0, b.ts), y1: b.base + b.tb, y2: b.base + b.H }];
+}
+/** The section as it is analysed: concrete standing above the ground becomes part of the surface, and footings press on it. */
+export function withBuilt(m) {
+  const blocks = m.built.flatMap((b, body) => blocksOf(b).map((q) => ({ ...q, body })));
+  if (!m.ground || !blocks.length) return { ...m, blocks };
+  let { ground } = m;
+  for (const b of blocks) ground = heap(ground, [[b.x1, b.y2], [b.x2, b.y2]]);
+  const loads = [...m.loads, ...m.built.filter((b) => b.kind === 'footing' && b.V > 0).map((b) => ({ x1: b.x - b.B / 2, x2: b.x + b.B / 2, q: b.V / b.B }))];
+  return { ...m, ground, blocks, loads };
+}
+const near = (v) => Number(v.toFixed(2));
+/** A wall in usual proportions, from the foot of its face at ground level to its top, with the gap behind it filled. */
+export function addWall(m, foot, top) {
+  const h = top[1] - foot[1], H = near(h + Math.max(0.5, h * 0.1)), g = (x) => heightAt(m.ground, x), rise = g(foot[0] + H) - g(foot[0] - H);
+  const side = Math.abs(rise) > 0.05 ? Math.sign(rise) : top[0] >= foot[0] ? 1 : -1;
+  const w = { kind: 'wall', x: foot[0], base: near(foot[1] + h - H), H, B: near(H * 0.6), toe: near(H * 0.15), ts: near(Math.max(0.3, H * 0.08)), tb: near(Math.max(0.3, H * 0.1)), side };
+  m.built.push(w);
+  const back = w.x + side * w.ts, far = side > 0 ? m.ground.at(-1)[0] : m.ground[0][0];
+  if (Math.abs(far - back) > 0.05) fill(m, [[back, top[1]], [far, top[1]]].sort((p, q) => p[0] - q[0]));
+  return w;
+}
+/** Links that open the calculators for one wall or footing with what the drawing already knows. */
+export function checkLink(m, b) {
+  const soilAt = (x, y) => m.soils[bandsAt(m, x).findLast((s) => s.top >= y - 1e-6)?.soil ?? m.soil], url = new URLSearchParams();
+  const put = (o) => { for (const [k, v] of Object.entries(o)) if (v !== null && v !== undefined && Number.isFinite(Number(v))) url.set(k, String(Number(Number(v).toFixed(4)))); };
+  if (b.kind === 'wall') {
+    const heel = b.x + b.side * (b.B - b.toe), back = soilAt(heel, b.base + b.H / 2), under = soilAt(b.x, b.base);
+    const reach = [b.x, b.x + b.side * b.H].sort((p, q) => p - q);
+    put({ H: b.H, B: b.B, toe: b.toe, ts: b.ts, tb: b.tb, g: back.g, phi: back.phi, db: under.phi === null ? null : under.phi * 2 / 3, gc: 24, q0: Math.max(0, ...m.loads.filter((l) => l.x1 < reach[1] && l.x2 > reach[0]).map((l) => l.q)) });
+  } else {
+    const s = soilAt(b.x, b.base), g = Math.min(heightAt(m.ground, b.x - b.B / 2), heightAt(m.ground, b.x + b.B / 2));
+    url.set('shape', 'strip');
+    put({ B: b.B, D: Math.max(0, g - b.base), c: s.c, phi: s.phi, g: s.g, gsat: s.gsat, dw: m.water ? Math.max(0, g - heightAt(m.water, b.x)) : 100, gw: m.gw });
+  }
+  url.set('units', 'si');
+  url.set('from', 'the section workspace');
+  return `/calculators/${b.kind === 'wall' ? 'retaining-wall' : 'bearing-capacity'}?${url}`;
+}
+
 export function excavate(m, line) { m.ground = dig(m.ground, line); }
 /** Fill keeps the old ground as a layer line, so the soil under the fill stays as it was. */
 export function fill(m, line) {
@@ -67,7 +112,7 @@ export function fill(m, line) {
   m.ground = after;
 }
 
-export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
+export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], built: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
 export function example() {
   const m = embankment();
   m.stages[0].name = 'Built';
@@ -117,6 +162,13 @@ export function problems(m) {
     else if (m.water && s.gsat <= m.gw) out.push(`${s.name}: the unit weight below water must be more than ${m.gw}.`);
   }
   m.anchors.forEach((a, i) => { if (a.y2 >= heightAt(m.ground, a.x2)) out.push(`Anchor ${i + 1} must end below the ground.`); });
+  m.built.forEach((b, i) => {
+    const name = `${b.kind === 'wall' ? 'Wall' : 'Footing'} ${m.built.slice(0, i + 1).filter((o) => o.kind === b.kind).length}`, [low] = blocksOf(b);
+    if (b.kind === 'wall' && b.toe + b.ts > b.B) out.push(`${name}: the toe and stem together are wider than the base.`);
+    if (b.kind === 'wall' && b.tb >= b.H) out.push(`${name}: the base is thicker than the whole wall is high.`);
+    if (low.x1 < m.ground[0][0] || low.x2 > m.ground.at(-1)[0]) out.push(`${name} is outside the drawing.`);
+    else if ([low.x1, low.x2, ...m.ground.map((p) => p[0]).filter((x) => x > low.x1 && x < low.x2)].some((x) => heightAt(m.ground, x) < low.y1 - 1e-6)) out.push(`${name}: part of its underside is above the ground.`);
+  });
   if (m.floor !== null && m.floor >= Math.min(...ys)) out.push('The hard base must be below the lowest ground.');
   return out;
 }
@@ -149,6 +201,11 @@ export function clean(raw) {
     d.water = r.water ? line(r.water) : null;
     d.loads = (Array.isArray(r.loads) ? r.loads : []).slice(0, 40).map((l) => ({ x1: num(l?.x1, -1e5, 1e5, null), x2: num(l?.x2, -1e5, 1e5, null), q: num(l?.q, 0, 1e5, 0) })).filter((l) => l.x1 !== null && l.x2 !== null && l.x2 > l.x1);
     d.anchors = (Array.isArray(r.anchors) ? r.anchors : []).slice(0, 60).map((a) => ({ x: num(a?.x, -1e5, 1e5, null), x2: num(a?.x2, -1e5, 1e5, null), y2: num(a?.y2, -1e5, 1e5, null), bond: num(a?.bond, 0.1, 1000, 5), T: num(a?.T, 0, 1e5, 0) })).filter((a) => a.x !== null && a.x2 !== null && a.y2 !== null);
+    d.built = (Array.isArray(r.built) ? r.built : []).slice(0, 20).map((b) => {
+      const n = (k, lo = 0.05, hi = 1000) => num(b?.[k], lo, hi, null);
+      if (b?.kind === 'footing') return { kind: 'footing', x: n('x', -1e5, 1e5), base: n('base', -1e5, 1e5), B: n('B'), t: n('t'), V: n('V', 0, 1e6) };
+      return b?.kind === 'wall' ? { kind: 'wall', x: n('x', -1e5, 1e5), base: n('base', -1e5, 1e5), H: n('H'), B: n('B'), toe: n('toe', 0), ts: n('ts'), tb: n('tb'), side: b.side === -1 ? -1 : 1 } : { x: null };
+    }).filter((b) => Object.values(b).every((v) => v !== null));
     d.kh = num(r.kh, 0, 1, 0);
     return d;
   };
@@ -174,6 +231,7 @@ export function toDxf(m, slips = {}) {
   m.layers.forEach((l, i) => add(`LAYER_${i + 1}`, 30, l.points));
   if (m.water) add('WATER', 5, m.water);
   m.anchors.forEach((a, i) => { const ends = [[a.x, heightAt(m.ground, a.x)], [a.x2, a.y2]]; add(`ANCHOR_${i + 1}`, 3, ends); });
+  m.built.forEach((b, i) => blocksOf(b).forEach((q, j) => add(`${b.kind.toUpperCase()}_${i + 1}_${j + 1}`, 8, [[q.x1, q.y1], [q.x2, q.y1], [q.x2, q.y2], [q.x1, q.y2], [q.x1, q.y1]])));
   if (slips.circle) add('SLIP_CIRCLE', 1, arc(slips.circle));
   if (slips.shape) add('SLIP_SHAPE', 1, slips.shape.pts);
   return [...out, '0', 'ENDSEC', '0', 'EOF', ''].join('\r\n');
@@ -205,7 +263,7 @@ export function fromDxf(source) {
   let skipped = 0;
   for (const s of found) {
     const pts = (s.pts[0][0] > s.pts.at(-1)[0] ? s.pts.reverse() : s.pts).map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]);
-    const ok = /slip|anchor/i.test(s.layer) ? null : line(pts);
+    const ok = /slip|anchor|^(wall|footing)_/i.test(s.layer) ? null : line(pts);
     if (ok) usable.push({ layer: s.layer, pts: ok }); else skipped++;
   }
   const take = (pattern) => { const i = usable.findIndex((s) => pattern.test(s.layer)); return i < 0 ? null : usable.splice(i, 1)[0].pts; };

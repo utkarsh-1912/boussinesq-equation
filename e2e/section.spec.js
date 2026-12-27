@@ -95,6 +95,31 @@ test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
   await expect(bar).toHaveCount(3);
 });
 
+test('places a wall and a footing, and opens their calculators filled in', async ({ page }) => {
+  await type(page, 'ground', '0,5', '20,5', '21,9', '50,9', '');
+  await page.getByRole('button', { name: 'Soils', exact: true }).click();
+  await page.getByLabel('Typical values for Soil 1').selectOption({ label: 'Silty sand' });
+  await type(page, 'wall', '19.5,0', '19.5,9');
+  await expect(page.locator('#say')).toContainText('Wall added');
+  await expect(page.locator('.solid')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Soils', exact: true }).click();
+  await page.getByLabel('Typical values for Fill').selectOption({ label: 'Dense sand' });
+  await type(page, 'footing', '28,8', '30,8');
+  await expect(page.locator('.solid')).toHaveCount(3);
+  await page.click('#calculate');
+  await expect(page.locator('#panel .big')).toHaveText(/^\d\.\d{3}$/);
+  await page.getByRole('button', { name: 'Walls', exact: true }).click();
+  await page.getByRole('link', { name: 'Check bearing capacity' }).click();
+  await expect(page.locator('#from')).toContainText('the section workspace');
+  await expect(page.locator('[data-path="D"]')).toHaveValue('1');
+  await page.goBack();
+  await page.getByRole('button', { name: 'Walls', exact: true }).click();
+  await page.getByRole('link', { name: 'Check sliding' }).click();
+  await page.locator('[data-path="qa"]').fill('200');
+  await page.click('#calculate');
+  await expect(page.locator('#primary .big')).toBeVisible();
+});
+
 test('anchor and standing water', async ({ page }) => {
   await page.click('#example-2');
   await page.click('#calculate');
@@ -137,7 +162,7 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     await page.click('#example-2');
-    for (const tab of ['Lines', 'Soils', 'Loads', 'Stability']) {
+    for (const tab of ['Lines', 'Soils', 'Loads', 'Walls', 'Stability']) {
       await page.getByRole('button', { name: tab, exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), tab).toBeLessThanOrEqual(width);
     }

@@ -5,8 +5,8 @@
     const saved = localStorage.getItem('theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch { /* storage may be blocked */ }
-  // A page fade can be called off, for example by a quick second click. That is not an error.
-  for (const type of ['pageswap', 'pagereveal']) addEventListener(type, (e) => { const t = e.viewTransition; if (t) for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {}); });
+  // The browser may call off a page fade, for example after a quick second click. The page itself still opens, so this is not an error.
+  addEventListener('unhandledrejection', (e) => { if (e.reason instanceof DOMException && /transition/i.test(e.reason.message)) e.preventDefault(); });
   addEventListener('DOMContentLoaded', () => {
     let next; // the change itself waits for the fade to start, so a second press must not read the page
     document.getElementById('theme').addEventListener('click', () => {

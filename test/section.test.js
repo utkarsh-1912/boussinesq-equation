@@ -85,7 +85,7 @@ test('direction does not matter, layers that change nothing change nothing, and 
   const { analyse } = await load();
   const flip = (p) => p.map(([x, y]) => [90 - x, y]).reverse();
   const base = analyse(three).circle.bishop;
-  near(analyse({ ...three, ground: flip(ground), layers: three.layers.map((l) => ({ ...l, points: flip(l.points) })) }).circle.bishop, base, 1e-6);
+  near(analyse({ ...three, ground: flip(ground), layers: three.layers.map((l) => ({ ...l, points: flip(l.points) })) }).circle.bishop, base, 1e-3); // the search steps in another order
   const plain = { ground, soil: 0, soils: [soil(10, 25), soil(10, 25)], layers: [], floor: 20 };
   near(analyse({ ...plain, layers: [{ soil: 1, points: [[25, 22], [65, 31]] }] }).circle.bishop, analyse(plain).circle.bishop, 1e-9);
   assert.ok(analyse({ ...three, loads: [{ x1: 50, x2: 60, q: 40 }] }).circle.bishop < base);
@@ -146,6 +146,75 @@ test('cut, fill and stages', async () => {
   const trench = example(), F = (i) => { show(trench, i); return analyse({ ...trench, floor: floorOf(trench) }).lowest; };
   const built = F(0); show(trench, 2); excavate(trench, [[0, 5], [45, 5]].map(([x]) => [x, 50]));
   assert.ok(F(2) < built);
+});
+
+test('steep faces: found in a wide drawing, both ways round, and straight slips balance', async () => {
+  const { analyse, spencer, internals } = await load();
+  const soils = [{ c: 8, phi: 28, g: 18, gsat: 20 }], turn = (p, w) => p.map(([x, y]) => [w - x, y]).reverse();
+  const run = (ground) => analyse({ ground, soil: 0, soils, layers: [], floor: 1 });
+  const wide = run([[0, 5], [20, 5], [20.8, 9], [50, 9]]), back = run(turn([[0, 5], [20, 5], [20.8, 9], [50, 9]], 50)), close = run([[14, 5], [20, 5], [20.8, 9], [28, 9]]);
+  near(wide.circle.bishop, 0.9574, 0.02); // lowest of a separate fine sweep
+  for (const r of [back, close]) { near(r.circle.bishop, wide.circle.bishop, 0.003); near(r.lowest, wide.lowest, 0.01); }
+  // Planes through the toe of the steep face, against the closed form.
+  for (const deg of [20, 35, 50]) {
+    const a = deg * Math.PI / 180, end = 20 + 4 / Math.tan(a), L = 4 / Math.sin(a), W = 18 * 4 * (end - 20 - 0.8) / 2;
+    const s = internals.slice({ ground: [[0, 5], [20, 5], [20.8, 9], [50, 9]], soil: 0, soils, layers: [] }, internals.lineBase([[20, 5], [end, 9]]), 100);
+    near(spencer(s).F, (8 * L + W * Math.cos(a) * Math.tan(28 * Math.PI / 180)) / (W * Math.sin(a)), 1e-3);
+  }
+});
+
+test('walls and footings: weight, no slip through concrete, and links', async () => {
+  const { analyse, internals, blank, addWall, blocksOf, withBuilt, checkLink, problems, clean, heightAt, floorOf, toDxf, fromDxf, sync } = await load();
+  const base = { ground: [[0, 0], [10, 10], [40, 10]], soil: 0, soils: [{ c: 5, phi: 25, g: 18, gsat: 20 }], layers: [], floor: -20 };
+  const slip = internals.lineBase([[0, 0], [8, 1], [16, 4], [22, 10]]), cut = (more) => internals.slice({ ...base, ...more }, slip, 200), sum = (s, k) => s.reduce((t, i) => t + i[k], 0);
+  const block = { x1: 10, x2: 13, y1: 6, y2: 8 };
+  // 6 m2 of concrete in place of soil, dry and then half under water.
+  near(sum(cut({ blocks: [block] }), 'W') - sum(cut({}), 'W'), 6 * (24 - 18), 1e-6);
+  const water = [[0, 7], [40, 7]];
+  near(sum(cut({ blocks: [block], water }), 'W') - sum(cut({ water }), 'W'), 3 * (24 - 18) + 3 * (24 - 20), 1e-6);
+  // The same weight as soil changes nothing at all.
+  near(sum(cut({ blocks: [block], gc: 18, kh: 0.2 }), 'm'), sum(cut({ kh: 0.2 }), 'm'), 1e-2); // slices start at different places
+  assert.equal(cut({ blocks: [{ x1: 10, x2: 13, y1: 1, y2: 3 }] }), null);
+  assert.equal(cut({ blocks: [{ x1: 11, x2: 11.3, y1: 0, y2: 9 }] }), null);
+  assert.ok(cut({ blocks: [{ x1: 10, x2: 13, y1: -3, y2: -1 }] }));
+
+  // Two touching blocks can part along their joint, but one body cannot.
+  const joint = internals.lineBase([[12, 10], [13, 5], [16, 5], [22, 10]]), pair = [{ x1: 13.1, x2: 16, y1: 4, y2: 5 }, { x1: 13.1, x2: 14, y1: 5, y2: 9 }];
+  assert.equal(internals.slice({ ...base, blocks: pair.map((b) => ({ ...b, y2: b.y2 - 0.01, y1: b.y1 + 0.01, body: 0 })) }, internals.lineBase([[0, 0], [13, 4.5], [16, 4.5], [22, 10]]), 50), null);
+  assert.ok(internals.slice({ ...base, blocks: [pair[0]] }, joint, 50));
+  assert.equal(internals.slice({ ...base, blocks: pair.map((b) => ({ ...b, body: 0 })) }, joint, 50), null);
+
+  for (const flip of [1, -1]) {
+    const turn = (p) => (flip > 0 ? p : p.map(([x, y]) => [50 - x, y]).reverse()), m = blank();
+    Object.assign(m.soils[0], { c: 8, phi: 28, g: 18, gsat: 20 });
+    m.ground = turn([[0, 5], [20, 5], [20.8, 9], [50, 9]]);
+    const bare = analyse({ ...m, floor: floorOf(m) }).lowest, x = flip > 0 ? 19 : 31;
+    const w = addWall(m, [x, 5], [x, 9]);
+    assert.equal(w.side, flip);
+    Object.assign(m.soils[1], { c: 0, phi: 34, g: 19, gsat: 21 });
+    assert.deepEqual(problems(m), []);
+    near(heightAt(withBuilt(m).ground, x + flip * 0.2), 9, 1e-9);
+    const section = { ...withBuilt(m), floor: floorOf(m) }, r = analyse(section);
+    assert.ok(r.lowest > bare + 0.2, `${r.lowest} against ${bare}`);
+    const y = r.governs === 'shape' ? (v) => heightAt(r.shape.pts, v) : (v) => r.circle.cy - Math.sqrt(r.circle.R ** 2 - (v - r.circle.cx) ** 2);
+    const [a, b] = r.governs === 'shape' ? [r.shape.pts[0][0], r.shape.pts.at(-1)[0]] : [r.circle.xa, r.circle.xb];
+    for (const q of section.blocks) for (let v = q.x1 + 0.01; v < q.x2; v += 0.05) if (v > a && v < b) assert.ok(y(v) <= q.y1 + 0.01 || y(v) >= q.y2 - 0.01);
+    const url = new URL(checkLink(m, w), 'http://x');
+    assert.equal(url.pathname, '/calculators/retaining-wall');
+    assert.deepEqual(['H', 'phi', 'g'].map((k) => Number(url.searchParams.get(k))), [w.H, 28, 18]); // the heel reaches past the narrow fill into natural soil
+    near(Number(url.searchParams.get('db')), 28 * 2 / 3, 1e-3);
+    sync(m);
+    assert.deepEqual(clean(JSON.parse(JSON.stringify(m))), m);
+    const back = fromDxf(toDxf(m));
+    assert.equal(back.skipped, blocksOf(w).length); assert.deepEqual(back.model.ground, m.ground);
+    w.base += 3;
+    assert.match(problems(m).join(), /above the ground/);
+  }
+  // A footing presses like a load of the same size.
+  const f = { ...blank(), ...base, ground: [[0, 0], [10, 0], [20, 8], [40, 8]], built: [{ kind: 'footing', x: 24, base: 7, B: 2, t: 0.5, V: 300 }] }, s = withBuilt(f);
+  assert.deepEqual(s.loads, [{ x1: 23, x2: 25, q: 150 }]);
+  assert.ok(analyse(s).lowest < analyse({ ...f, built: [] }).lowest);
+  assert.equal(new URL(checkLink({ ...f }, f.built[0]), 'http://x').searchParams.get('D'), '1');
 });
 
 test('DXF goes out and comes back, and CAD shapes are read', async () => {
