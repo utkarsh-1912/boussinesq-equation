@@ -11,7 +11,7 @@ For study and preliminary checks. A qualified engineer should confirm any design
 Geotechnical calculators|岩土工程计算器
 Stress, settlement, bearing, earth pressure and stability, each with its working and sources.|应力、沉降、承载力、土压力和稳定性，每项均附计算过程和来源。
 Find a calculator|查找计算器
-footing, clay, retaining wall|请用英文输入，例如 footing
+footing, clay, retaining wall|基础、黏土、挡土墙
 Section workspace|剖面工作区
 Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.|绘制地面、土层和水位，然后找出临界滑动面。支持 CAD 的 DXF 文件。
 Open workspace|打开工作区
@@ -852,9 +852,108 @@ Pore pressure as a share of the weight of soil above. Enter 0 for a dry slope.|�
 Pressure from traffic, buildings or stored goods behind the crest. Leave blank for none.|坡顶后方交通、建筑或堆货产生的压力。没有则留空。
 Depth below the toe to rock or much stronger soil that a slip cannot pass through. Leave blank if there is none nearby.|坡脚以下滑动无法穿过的岩石或坚硬土层的深度。附近没有则留空。
 Smallest factor of safety you accept.|您能接受的最小安全系数。
+Overview|概览
+Drawings|图纸
+Drawing|图纸
+Report|报告
+Page|页面
+Calculator|计算器
+Calculation|计算
+All projects|全部项目
+Close project|关闭项目
+Open project|当前项目
+Geotechnical design in one place|一站式岩土工程设计
+Set up a project and enter its ground once. Then use it in 33 calculators and in section drawings, and print it all as one report.|建立项目并一次性输入地层，即可用于 33 个计算器和剖面图，并汇总打印成一份报告。
+Open an example project|打开示例项目
+Bearing failure|承载力破坏
+Your projects|您的项目
+Last changed|最后修改
+Soil layers|土层
+Building on soft clay|软黏土上的建筑
+Stress now|现有应力
+Added stress|附加应力
+Consolidation|固结
+Retaining wall|挡土墙
+Soil strength|土体强度
+Earth pressure|土压力
+Wall stability|墙体稳定
+Nothing matches that. Try a shorter word.|没有匹配项，请换一个更短的词。
+Search everything|搜索全部内容
+Search everything (Ctrl K)|搜索全部内容 (Ctrl K)
+Search calculators, projects and drawings|搜索计算器、项目和图纸
+Search calculators, projects, calculations and drawings|搜索计算器、项目、计算和图纸
+This project is shared with you to look at. Changes are not possible.|此项目仅供您查看，无法更改。
+No project is open|没有打开的项目
+Open a project to see its ground, calculations, drawings and report.|打开项目即可查看其地层、计算、图纸和报告。
+Choose a project|选择项目
+Below a limit|低于限值
+Out of date|已过期
+Steps|步骤
+Describe the ground|描述地层
+Enter each soil layer once, with the water table.|一次性输入各土层和地下水位。
+Add calculations|添加计算
+Each one can take its soil from the ground here.|每项计算都可采用此处的地层。
+Draw a section|绘制剖面
+Check slopes, settlement and movement on a drawing.|在图上校核边坡、沉降和位移。
+Print the report|打印报告
+One document with the ground, results, working and drawings.|一份文件包含地层、结果、计算过程和图纸。
+Project details|项目信息
+Project number|项目编号
+Notes|备注
+These appear on the report.|这些内容会显示在报告中。
+Edit the ground|编辑地层
+From the ground down. Fill in what you know and leave the rest blank. Calculations and drawings take their soil from here.|自地表向下。填写已知内容，其余留空。计算和图纸均采用此处的土层。
+Move up|上移
+Move down|下移
+Consolidation coefficient|固结系数
+Soil column|土层柱状图
+Add calculation|添加计算
+Result|结果
+Checks|校核
+No limit to check|无需校核限值
+All met|全部满足
+All checks met|全部校核满足
+Follows the project|与项目一致
+Typed in|手动输入
+Move to|移动到
+New drawing|新建图纸
+Not calculated yet|尚未计算
+Nothing drawn yet|尚未绘制
+Print or save as PDF|打印或另存为 PDF
+What to include|包含内容
+Working and assumptions|计算过程和假设
+Client, number and names come from Project details on the overview.|客户、编号和姓名取自概览中的项目信息。
+Geotechnical report|岩土工程报告
+Summary of results|结果汇总
+Assumptions and sources|假设和来源
+Section drawings|剖面图
+Section drawing|剖面图纸
+Made with CiviLITE. For study and preliminary checks: a qualified engineer should confirm it with site data and the local code.|由 CiviLITE 生成。仅供学习和初步校核：应由合格的工程师结合现场资料和当地规范确认。
+Needs attention|需要注意
+The ground has changed since this was worked out.|计算之后地层已更改。
+Update|更新
+Update them all|全部更新
+Update all out of date|更新所有过期计算
+calculations use older ground values.|项计算使用了旧的地层数值。
+Each project holds a site’s ground, its calculations and drawings, and one report. Enter the ground once and everything uses it.|每个项目包含场地的地层、计算、图纸和一份报告。地层只需输入一次，处处可用。
+No projects yet. Choose New project to add one. Everything here stays in this browser, so save a backup of work that matters.|还没有项目。选择“新建项目”即可添加。所有内容仅保存在此浏览器中，重要工作请保存备份。
+No projects yet. Choose New project to add one. Projects stay in this browser unless you keep them in an account.|还没有项目。选择“新建项目”即可添加。除非存入账户，否则项目仅保存在此浏览器中。
+Enter layer thicknesses to see the soil column here.|输入土层厚度后，此处显示柱状图。
+No calculations yet|还没有计算
+Choose a calculator, fill its soil from this project, then press Save. Its result and checks are listed here.|选择计算器，从此项目填入土层，然后按“保存”。结果和校核会列在这里。
+No drawings yet|还没有图纸
+Draw the ground in section, then check slopes, settlement, water flow and movement.|绘制地层剖面，然后校核边坡、沉降、渗流和位移。
+In a project, its result and checks are listed with the rest of the work.|保存到项目后，其结果和校核会与其他工作一起列出。
+Save as a new calculation|另存为新计算
+Saved calculation|已保存的计算
+Save to project|保存到项目
+Saved in|已保存于
+To look at, in|仅供查看：
+Take soils from the project|采用项目的土层
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {
+  meets: (v) => `满足 ${v}`, below: (v) => `低于 ${v}`, doing: (v, x) => `${v}：${x}`,
   combination: (n, rest) => `组合 ${n}，${rest}`, typical: (u) => `典型值${u}`, options: (list) => `选项：${list.join('、')}。`,
   enter: (u) => `单位：${u}`, degrees: '度', percent: '百分比', none: '无单位', comma: '，',
   'more than': (n) => `大于 ${n}`, 'at least': (n) => `不小于 ${n}`, 'less than': (n) => `小于 ${n}`, 'at most': (n) => `不大于 ${n}`,

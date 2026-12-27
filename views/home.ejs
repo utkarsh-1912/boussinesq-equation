@@ -1,14 +1,18 @@
 <%- include('header') %>
 <div class="band">
   <div>
-  <h1>Geotechnical calculators</h1>
-  <p>Stress, settlement, bearing, earth pressure and stability, each with its working and sources.</p>
-  <label class="find"><span>Find a calculator</span><input type="search" id="find" placeholder="footing, clay, retaining wall" autocomplete="off"></label>
-  <ul class="pills" aria-label="Jump to a group"><% for (const g of groups) { %><li><a href="#<%= g.id %>"><%= g.title %></a></li><% } %></ul>
+  <h1>Geotechnical design in one place</h1>
+  <p>Set up a project and enter its ground once. Then use it in <%= groups.reduce((n, g) => n + g.items.length, 0) %> calculators and in section drawings, and print it all as one report.</p>
+  <p class="starts"><button type="button" class="main" id="new">New project</button><button type="button" class="ghost" id="example">Open an example project</button></p>
+  <p id="note" role="status" class="facts"></p>
   <p class="facts">Metric and imperial units · 0 to 30 decimal places · <a href="/methods">Every method and source listed</a></p>
   </div>
   <figure class="hero-art"><%- include('sketch', { name: 'footing' }) %><figcaption>Bearing failure</figcaption></figure>
 </div>
+<section id="own" class="own" aria-labelledby="own-title" hidden>
+  <div class="view-top"><h2 id="own-title">Your projects</h2><a href="/projects">All projects and saved work</a></div>
+  <ul class="project-cards" id="own-list"></ul>
+</section>
 <a class="promo" href="/section">
   <svg class="sketch" viewBox="0 0 72 48" aria-hidden="true"><path class="s" d="M4 36h14l24-22h26v30H4z"/><path class="g" d="M4 36h14l24-22h26M4 42c20-4 40 2 64-6"/><path class="l" d="M14 36c14 10 40 0 42-22"/></svg>
   <span><b>Section workspace</b><span>Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.</span></span>
@@ -32,23 +36,28 @@ const flows = [
   <ul class="pills on-page" id="quick-list"></ul>
 </section>
 <section id="saved" class="saved" aria-labelledby="saved-title" hidden>
-  <h2 id="saved-title" tabindex="-1">Saved calculations</h2>
+  <h2 id="saved-title" tabindex="-1">Not in a project</h2>
   <ul id="saved-list"></ul>
-  <p class="hint"><a href="/projects">All projects and saved work</a></p>
 </section>
+<div class="browse" id="calculators">
+  <h2>Calculators</h2>
+  <label class="find"><span>Find a calculator</span><input type="search" id="find" placeholder="footing, clay, retaining wall" autocomplete="off"></label>
+  <ul class="pills on-page" id="jump" aria-label="Jump to a group"><% for (const g of groups) { %><li><a href="#<%= g.id %>"><%= g.title %></a></li><% } %></ul>
+</div>
 <p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
 <% for (const g of groups) { %>
 <section class="group" id="<%= g.id %>">
-  <h2 tabindex="-1"><%= g.title %></h2>
+  <h3 class="group-title" tabindex="-1"><%= g.title %></h3>
   <ul class="cards">
     <% for (const c of g.items) { %>
     <li data-text="<%= [g.title, c.title, c.summary, ...c.sources].join(' ').toLowerCase() %>">
       <%- include('sketch', { name: c.sketch }) %>
-      <div><h3><a href="/calculators/<%= c.id %>"><%= c.title %></a></h3><p><%= c.summary %></p></div>
+      <div><h4><a href="/calculators/<%= c.id %>"><%= c.title %></a></h4><p><%= c.summary %></p></div>
     </li>
     <% } %>
   </ul>
 </section>
 <% } %>
+<script type="application/json" id="data"><%- json({ units: unitTable }) %></script>
 <script type="module" src="/js/home.js"></script>
 <%- include('footer') %>

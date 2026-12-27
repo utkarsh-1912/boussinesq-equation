@@ -852,9 +852,108 @@ Saved|सहेजा गया
 Shallow footing|उथली फ़ुटिंग
 Metric and imperial units · 0 to 30 decimal places ·|मीट्रिक और इंपीरियल इकाइयाँ · 0 से 30 दशमलव स्थान ·
 . You can leave this blank.|। इसे खाली छोड़ सकते हैं।
+Overview|सारांश
+Drawings|आरेख
+Drawing|आरेख
+Report|रिपोर्ट
+Page|पृष्ठ
+Calculator|कैलकुलेटर
+Calculation|गणना
+All projects|सभी परियोजनाएँ
+Close project|परियोजना बंद करें
+Open project|खुली परियोजना
+Geotechnical design in one place|भू-तकनीकी डिज़ाइन, एक ही जगह
+Set up a project and enter its ground once. Then use it in 33 calculators and in section drawings, and print it all as one report.|परियोजना बनाएँ और उसकी ज़मीन का विवरण एक बार भरें। फिर उसे 33 कैलकुलेटरों और काट के आरेखों में इस्तेमाल करें, और सब कुछ एक रिपोर्ट में छापें।
+Open an example project|उदाहरण परियोजना खोलें
+Bearing failure|धारण विफलता
+Your projects|आपकी परियोजनाएँ
+Last changed|अंतिम बदलाव
+Soil layers|मिट्टी की परतें
+Building on soft clay|नरम चिकनी मिट्टी पर निर्माण
+Stress now|अभी का प्रतिबल
+Added stress|बढ़ा हुआ प्रतिबल
+Consolidation|संघनन
+Retaining wall|प्रतिधारक दीवार
+Soil strength|मिट्टी की सामर्थ्य
+Earth pressure|मृदा दाब
+Wall stability|दीवार की स्थिरता
+Nothing matches that. Try a shorter word.|कुछ नहीं मिला। छोटा शब्द आज़माएँ।
+Search everything|सब कुछ खोजें
+Search everything (Ctrl K)|सब कुछ खोजें (Ctrl K)
+Search calculators, projects and drawings|कैलकुलेटर, परियोजनाएँ और आरेख खोजें
+Search calculators, projects, calculations and drawings|कैलकुलेटर, परियोजनाएँ, गणनाएँ और आरेख खोजें
+This project is shared with you to look at. Changes are not possible.|यह परियोजना आपके साथ केवल देखने के लिए साझा है। बदलाव संभव नहीं।
+No project is open|कोई परियोजना खुली नहीं है
+Open a project to see its ground, calculations, drawings and report.|परियोजना खोलें और उसकी ज़मीन, गणनाएँ, आरेख और रिपोर्ट देखें।
+Choose a project|परियोजना चुनें
+Below a limit|सीमा से कम
+Out of date|पुराना
+Steps|चरण
+Describe the ground|ज़मीन का विवरण दें
+Enter each soil layer once, with the water table.|हर मिट्टी की परत और भूजल स्तर एक बार भरें।
+Add calculations|गणनाएँ जोड़ें
+Each one can take its soil from the ground here.|हर गणना अपनी मिट्टी यहीं से ले सकती है।
+Draw a section|काट बनाएँ
+Check slopes, settlement and movement on a drawing.|आरेख पर ढलान, धँसाव और हलचल जाँचें।
+Print the report|रिपोर्ट छापें
+One document with the ground, results, working and drawings.|एक दस्तावेज़ में ज़मीन, परिणाम, हल और आरेख।
+Project details|परियोजना विवरण
+Project number|परियोजना संख्या
+Notes|टिप्पणियाँ
+These appear on the report.|ये रिपोर्ट में दिखते हैं।
+Edit the ground|ज़मीन का विवरण बदलें
+From the ground down. Fill in what you know and leave the rest blank. Calculations and drawings take their soil from here.|ज़मीन से नीचे की ओर। जो पता हो भरें, बाकी खाली छोड़ें। गणनाएँ और आरेख मिट्टी यहीं से लेते हैं।
+Move up|ऊपर ले जाएँ
+Move down|नीचे ले जाएँ
+Consolidation coefficient|संघनन गुणांक
+Soil column|मिट्टी का स्तंभ
+Add calculation|गणना जोड़ें
+Result|परिणाम
+Checks|जाँच
+No limit to check|जाँचने की कोई सीमा नहीं
+All met|सभी पूरी
+All checks met|सभी जाँच पूरी
+Follows the project|परियोजना के अनुसार
+Typed in|हाथ से भरा
+Move to|यहाँ ले जाएँ
+New drawing|नया आरेख
+Not calculated yet|अभी गणना नहीं हुई
+Nothing drawn yet|अभी कुछ नहीं बनाया
+Print or save as PDF|छापें या PDF में सहेजें
+What to include|क्या शामिल करें
+Working and assumptions|हल और मान्यताएँ
+Client, number and names come from Project details on the overview.|ग्राहक, संख्या और नाम सारांश के परियोजना विवरण से आते हैं।
+Geotechnical report|भू-तकनीकी रिपोर्ट
+Summary of results|परिणामों का सारांश
+Assumptions and sources|मान्यताएँ और स्रोत
+Section drawings|काट के आरेख
+Section drawing|काट का आरेख
+Made with CiviLITE. For study and preliminary checks: a qualified engineer should confirm it with site data and the local code.|CiviLITE से बनाई गई। अध्ययन और प्रारंभिक जाँच के लिए: योग्य इंजीनियर इसे स्थल के आँकड़ों और स्थानीय मानक से पुष्ट करें।
+Needs attention|ध्यान दें
+The ground has changed since this was worked out.|इस गणना के बाद ज़मीन का विवरण बदल गया है।
+Update|अद्यतन करें
+Update them all|सभी अद्यतन करें
+Update all out of date|सभी पुरानी अद्यतन करें
+calculations use older ground values.|गणनाएँ ज़मीन के पुराने मान इस्तेमाल करती हैं।
+Each project holds a site’s ground, its calculations and drawings, and one report. Enter the ground once and everything uses it.|हर परियोजना में स्थल की ज़मीन, गणनाएँ, आरेख और एक रिपोर्ट रहती है। ज़मीन का विवरण एक बार भरें, सब उसी का इस्तेमाल करते हैं।
+No projects yet. Choose New project to add one. Everything here stays in this browser, so save a backup of work that matters.|अभी कोई परियोजना नहीं। जोड़ने के लिए “नई परियोजना” चुनें। सब कुछ इसी ब्राउज़र में रहता है, इसलिए ज़रूरी काम का बैकअप सहेजें।
+No projects yet. Choose New project to add one. Projects stay in this browser unless you keep them in an account.|अभी कोई परियोजना नहीं। जोड़ने के लिए “नई परियोजना” चुनें। खाते में न रखें तो परियोजनाएँ इसी ब्राउज़र में रहती हैं।
+Enter layer thicknesses to see the soil column here.|मिट्टी का स्तंभ देखने के लिए परतों की मोटाई भरें।
+No calculations yet|अभी कोई गणना नहीं
+Choose a calculator, fill its soil from this project, then press Save. Its result and checks are listed here.|कैलकुलेटर चुनें, इस परियोजना से मिट्टी भरें, फिर “सहेजें” दबाएँ। परिणाम और जाँच यहाँ दिखेंगे।
+No drawings yet|अभी कोई आरेख नहीं
+Draw the ground in section, then check slopes, settlement, water flow and movement.|ज़मीन की काट बनाएँ, फिर ढलान, धँसाव, जल प्रवाह और हलचल जाँचें।
+In a project, its result and checks are listed with the rest of the work.|परियोजना में इसका परिणाम और जाँच बाकी काम के साथ दिखते हैं।
+Save as a new calculation|नई गणना के रूप में सहेजें
+Saved calculation|सहेजी गई गणना
+Save to project|परियोजना में सहेजें
+Saved in|इसमें सहेजा गया:
+To look at, in|केवल देखने के लिए:
+Take soils from the project|परियोजना से मिट्टी लें
 `;
 export const LANG = 'hi';
 export const SAY = {
+  meets: (v) => `${v} पूरा करता है`, below: (v) => `${v} से कम`, doing: (v, x) => `${v}: ${x}`,
   combination: (n, rest) => `संयोजन ${n}, ${rest}`, typical: (u) => `सामान्य मान${u}`, options: (list) => `विकल्प: ${list.join(', ')}।`,
   enter: (u) => `${u} में भरें`, degrees: 'डिग्री', percent: 'प्रतिशत', none: 'कोई इकाई नहीं', comma: ', ',
   'more than': (n) => `${n} से अधिक`, 'at least': (n) => `${n} या अधिक`, 'less than': (n) => `${n} से कम`, 'at most': (n) => `${n} या कम`,

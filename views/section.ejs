@@ -16,7 +16,7 @@ const tools = [
 <div class="studio">
   <div class="bar">
     <input type="text" id="project" maxlength="60" placeholder="Name this section" aria-label="Section name" autocomplete="off">
-    <button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
+    <a class="kept-in" id="kept-in" href="/project#drawings" hidden></a><button type="button" class="quiet" id="to-project">Save to project</button><button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
     <button type="button" class="main" id="calculate">Calculate</button>
     <input type="file" id="file" accept=".json,.dxf,.ags,.csv" hidden aria-label="Section, DXF, AGS or CSV file">
   </div>
@@ -70,5 +70,6 @@ const tools = [
   <h3>Sources</h3>
   <p>Griffiths and Lane (1999) for finite elements; Terzaghi (1943) and Boussinesq (1885) for settlement; Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936).</p>
 </dialog>
+<script type="application/json" id="data"><%- json(unitTable) %></script>
 <script type="module" src="/js/section/app.mjs"></script>
 <%- include('footer') %>

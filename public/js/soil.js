@@ -1,5 +1,5 @@
 import { el } from './dom.js';
-import { projects, SOIL } from './saved.js';
+import { projects, activeId, SOIL } from './saved.js';
 
 const LAYER = new Set(SOIL.map(([k]) => k));
 const THICK = new Set(['consolidation', 'vertical-drains']); // where H is the thickness of the soil layer
@@ -44,7 +44,7 @@ export function soilValues(calc, project, index, units, system) {
   return out;
 }
 
-/** The pop-up that picks a project and a layer. `use(values, from)` receives what was found. */
+/** The pop-up that picks a project and a layer. `use(values, from, project, layer)` receives what was found. */
 export function soilPicker(calc, units, system, use) {
   const $ = (id) => document.getElementById(id), open = $('soil-open');
   const single = calc.fields.some((f) => takes(calc, f) && f.id !== 'layers' && f.id !== 'dw');
@@ -61,11 +61,15 @@ export function soilPicker(calc, units, system, use) {
     $('soil-none').hidden = list.length > 0;
     $('soil-form').hidden = !list.length;
     $('soil-pick').hidden = !single;
-    if (list.length) { $('soil-project').replaceChildren(...list.map((p) => el('option', { value: p.id }, p.name))); layers(); }
+    if (list.length) {
+      $('soil-project').replaceChildren(...list.map((p) => el('option', { value: p.id, 'data-own': '' }, p.name)));
+      if (list.some((p) => p.id === activeId())) $('soil-project').value = activeId();
+      layers();
+    }
     $('soil-box').showModal();
   });
   $('soil-form').addEventListener('submit', () => {
     const p = list.find((x) => String(x.id) === $('soil-project').value), i = Number($('soil-layer').value) || 0;
-    use(soilValues(calc, p, i, units, system()), `${p.name}${single ? `, layer ${i + 1}${p.layers[i].name ? ` (${p.layers[i].name})` : ''}` : ''}`);
+    use(soilValues(calc, p, i, units, system()), `${p.name}${single ? `, layer ${i + 1}${p.layers[i].name ? ` (${p.layers[i].name})` : ''}` : ''}`, p, single ? p.layers[i].id : 0);
   });
 }

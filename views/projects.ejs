@@ -2,12 +2,13 @@
 <div class="band">
   <div>
     <h1>Projects</h1>
-    <p>Keep a site’s soil layers and its calculations together. Enter the soil once, then fill any calculator from it.</p>
+    <p>Each project holds a site’s ground, its calculations and drawings, and one report. Enter the ground once and everything uses it.</p>
     <label class="find"><span>Find a project or calculation</span><input type="search" id="find" autocomplete="off"></label>
   </div>
 </div>
 <div class="bar">
   <button type="button" class="main" id="new">New project</button>
+  <button type="button" class="outline" id="example">Open an example project</button>
   <button type="button" class="outline" id="backup">Save a backup</button>
   <button type="button" class="outline" id="open-backup">Open a backup</button>
   <% if (accounts) { %><a class="quiet" id="account-link" href="/account">Sign in</a><% } %>
@@ -16,7 +17,8 @@
 </div>
 <p id="empty" class="panel" hidden>No projects yet. Choose New project to add one. <%= accounts ? 'Projects stay in this browser unless you keep them in an account.' : 'Everything here stays in this browser, so save a backup of work that matters.' %></p>
 <p id="none" class="none" role="status" hidden>Nothing matches that. Try a shorter word.</p>
-<div id="projects" class="projects"></div>
+<ul id="projects" class="project-cards"></ul>
+<section id="loose" class="panel loose" aria-labelledby="loose-title" hidden><h2 id="loose-title">Not in a project</h2><ul class="calcs" id="loose-list"></ul></section>
 <noscript><p class="alert">Projects need JavaScript, because they are kept in your browser.</p></noscript>
 <script type="application/json" id="data"><%- json({ units: unitTable, accounts }) %></script>
 <script type="module" src="/js/projects.js"></script>

@@ -1,5 +1,5 @@
 // Projects kept in an account. The copy in this browser stays the one people work on; this file keeps it in step.
-import { projects, saveProjects, savedList, saveList, goodProject, goodSaved, newId } from './saved.js';
+import { projects, saveProjects, savedList, saveList, drawings, saveDrawings, goodProject, goodSaved, goodCalc, goodDrawings, newId } from './saved.js';
 
 export async function call(method, path, body) {
   let r;
@@ -10,8 +10,9 @@ export async function call(method, path, body) {
 }
 
 const bare = ({ cloud, id, ...p }) => p;
-const calcsOf = (p) => savedList().filter((s) => s.project === p.id).map(({ name, title, url, at }) => ({ name, title, url, at }));
-const content = (p) => ({ project: bare(p), saved: calcsOf(p) });
+const calcsOf = (p) => savedList().filter((s) => s.project === p.id).map(goodCalc);
+const plansOf = (p) => drawings().filter((d) => d.project === p.id).map(({ project, ...d }) => d);
+const content = (p) => ({ project: bare(p), saved: calcsOf(p), drawings: plansOf(p) });
 /** A short print of what was last sent or fetched, to tell whether something changed here since. */
 const print = (p) => { let h = 5381; for (const c of JSON.stringify(content(p))) h = (h * 33 + c.codePointAt(0)) % 4294967291; return h; };
 
@@ -24,14 +25,18 @@ function take(got, own) {
   const next = { ...fresh, name: got.name, id, cloud: { id: got.id, version: got.version, role: got.role, by: got.by, print: 0 } };
   const list = projects(), at = list.findIndex((p) => p.id === id);
   if (at >= 0) list[at] = next; else list.unshift(next);
-  const calcs = goodSaved(got.body.saved).slice(0, 200).map((s, i) => ({ id: newId() + i, name: String(s.name ?? '').slice(0, 80), title: String(s.title ?? '').slice(0, 80), url: s.url, at: Number.isNaN(Date.parse(s.at)) ? new Date().toISOString() : s.at, project: id }));
-  if (!saveList([...calcs, ...savedList().filter((s) => s.project !== id)]) || !saveProjects(list)) throw new Error('This browser has no room to keep the project.');
+  // Numbers are kept, so a page that has one of these open still finds it, unless another project here uses them.
+  const others = [savedList().filter((s) => s.project !== id), drawings().filter((d) => d.project !== id)];
+  const numbered = (items, rest) => { const used = new Set(rest.map((x) => x.id)); return items.map((x, i) => { const n = x.id && !used.has(x.id) ? x.id : newId() + i; used.add(n); return { ...x, id: n, project: id }; }); };
+  const calcs = numbered(goodSaved(got.body.saved).slice(0, 200).map(goodCalc), others[0]), plans = numbered(goodDrawings(got.body.drawings).slice(0, 60), others[1]);
+  if (!saveList([...calcs, ...others[0]]) || !saveDrawings([...plans, ...others[1]]) || !saveProjects(list)) throw new Error('This browser has no room to keep the project.');
   settle(id, got.version, got.role);
 }
 /** Keeps someone's own changes as a separate project before theirs is replaced. */
 function split(p) {
   const id = newId(), list = projects();
   saveList([...savedList().filter((s) => s.project === p.id).map((s, i) => ({ ...s, id: id + 1 + i, project: id })), ...savedList()]);
+  saveDrawings([...drawings().filter((d) => d.project === p.id).map((d, i) => ({ ...d, id: id + 500 + i, project: id })), ...drawings()]);
   list.unshift({ ...bare(p), id, name: `${p.name} (your copy)`.slice(0, 80) });
   saveProjects(list);
 }
@@ -72,5 +77,6 @@ async function run() {
 export function clearShared() {
   const gone = new Set(projects().filter((p) => p.cloud).map((p) => p.id));
   saveList(savedList().filter((s) => !gone.has(s.project)));
+  saveDrawings(drawings().filter((d) => !gone.has(d.project)));
   saveProjects(projects().filter((p) => !p.cloud));
 }

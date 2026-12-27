@@ -1,6 +1,7 @@
 /* Section workspace: a drawing area with tools, a command line and a side panel. */
 .layout-wide { padding: 1rem clamp(.5rem, 1.5vw, 1.25rem); }
 .studio { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr); height: calc(100dvh - 7.5rem); min-height: 610px; }
+[data-project] .studio { height: calc(100dvh - 10.375rem); }
 .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; padding: .375rem .5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
 .bar .main { flex: none; margin-left: auto; min-height: 42px; padding: .375rem 1.5rem; }
 #project { flex: 1 1 11rem; max-width: 20rem; min-height: 40px; padding: .25rem .625rem; border: 1px solid transparent; border-radius: 4px; background: var(--sunk); font: 600 1.0625rem var(--head); }

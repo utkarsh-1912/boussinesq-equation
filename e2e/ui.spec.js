@@ -309,16 +309,19 @@ test('lab tests: circles, grading curve on a log scale, and drains', async ({ pa
   await expect(page.locator('#primary .big')).toContainText('81.12874');
 });
 
-test('the interface turns to Hindi and back, and answers stay the same', async ({ page }) => {
+test('the interface changes language and back, and answers stay the same', async ({ page }) => {
   await page.goto('/calculators/bearing-capacity');
-  await page.click('#language');
-  await expect(page.locator('h1')).toHaveText('धारण क्षमता');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
-  await page.click('#example');
-  await page.click('#calculate');
-  await expect(page.locator('#results-title')).toHaveText('परिणाम');
-  const answer = await page.locator('.big').textContent();
-  await page.click('#language');
+  let answer;
+  for (const [code, title, results, lang] of [['hi', 'धारण क्षमता', 'परिणाम', 'hi'], ['zh', '承载力', '结果', 'zh'], ['fr', 'Capacité portante', 'Résultats', 'fr']]) {
+    await page.selectOption('#language', code);
+    await expect(page.locator('h1')).toHaveText(title);
+    await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${lang}`));
+    if (!answer) { await page.click('#example'); await page.click('#calculate'); }
+    await expect(page.locator('#results-title')).toHaveText(results);
+    answer ??= await page.locator('.big').textContent();
+    await expect(page.locator('.big')).toHaveText(answer);
+  }
+  await page.selectOption('#language', 'en');
   await expect(page.locator('h1')).toHaveText('Bearing capacity');
   await expect(page.locator('.big')).toHaveText(answer);
 });

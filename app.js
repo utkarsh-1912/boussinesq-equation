@@ -40,7 +40,7 @@ app.locals.limits = { maxDecimals: MAX_DECIMALS, defaultDecimals: DEFAULT_DECIMA
 // Safe to place inside a <script type="application/json"> element.
 app.locals.json = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
-app.get('/', (req, res) => res.render('home', { title: 'Geotechnical calculators', current: null }));
+app.get('/', (req, res) => res.render('home', { title: 'Geotechnical design', current: null }));
 
 app.get('/calculators/:id', (req, res, next) => {
   const calc = byId.get(req.params.id);
@@ -54,13 +54,15 @@ app.locals.contact = 'https://github.com/utkarsh-1912/boussinesq-equation/issues
 // Change this date whenever the wording of either page changes.
 app.locals.legalDate = '27 December 2026';
 app.get('/section', (req, res) => res.render('section', { title: 'Section workspace', current: null, wide: true }));
+app.get('/project', (req, res) => res.render('project', { title: 'Project', current: null }));
 app.get('/projects', (req, res) => res.render('projects', { title: 'Projects', current: null }));
 if (db) app.get('/account', (req, res) => res.render('account', { title: 'Account', current: null }));
 app.get('/methods', (req, res) => res.render('methods', { title: 'Methods and sources', current: null, checked: CHECKED }));
 app.get('/terms', (req, res) => res.render('terms', { title: 'Terms of use', current: null }));
 app.get('/privacy', (req, res) => res.render('privacy', { title: 'Privacy', current: null }));
 
-const made = { engine: offline.engine(), worker: offline.serviceWorker(['/', '/section', '/projects', '/methods', '/terms', '/privacy', ...[...byId.keys()].map((id) => `/calculators/${id}`)]) };
+const made = { engine: offline.engine(), catalogue: JSON.stringify([...byId.values()].map(describe)), worker: offline.serviceWorker(['/', '/section', '/project', '/projects', '/catalogue.json', '/methods', '/terms', '/privacy', ...[...byId.keys()].map((id) => `/calculators/${id}`)]) };
+app.get('/catalogue.json', (req, res) => res.type('json').set('Cache-Control', 'no-cache').send(made.catalogue));
 app.get('/engine.js', (req, res) => res.type('js').send(made.engine));
 app.get('/sw.js', (req, res) => res.type('js').set('Cache-Control', 'no-cache').send(made.worker));
 

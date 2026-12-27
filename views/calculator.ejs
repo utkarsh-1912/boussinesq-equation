@@ -9,6 +9,7 @@
   <%- include('sketch', { name: calc.sketch }) %>
 </div>
 <noscript><p class="alert">This page needs JavaScript to calculate. The same results are available from the JSON API at /api/calculate/<%= calc.id %>.</p></noscript>
+<p id="opened" class="opened" hidden></p>
 <div id="report-head" class="report-head print-only"></div>
 <div class="views" id="views" role="group" aria-label="Show"><button type="button" data-view="inputs" aria-pressed="true">Inputs</button><button type="button" data-view="results" aria-pressed="false">Results</button></div>
 <div class="work start" id="work">
@@ -87,9 +88,10 @@
   <form method="dialog" id="save-form" class="stack">
     <label for="save-name">Name</label><input type="text" id="save-name" maxlength="80" placeholder="Footing F1, north side" autocomplete="off" autofocus>
     <label for="save-project">Project</label><select id="save-project"></select>
-    <p class="hint">Saved in this browser only. Find it again under Projects.</p>
+    <p class="hint">In a project, its result and checks are listed with the rest of the work.</p>
     <p id="save-error" class="alert" role="alert" hidden>This browser would not save it. Use “Copy link” instead.</p>
     <button class="main">Save</button>
+    <button class="outline" id="save-new" hidden>Save as a new calculation</button>
   </form>
 </dialog>
 <dialog id="soil-box" closedby="any" aria-labelledby="soil-title">

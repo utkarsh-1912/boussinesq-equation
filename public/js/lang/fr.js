@@ -11,7 +11,7 @@ For study and preliminary checks. A qualified engineer should confirm any design
 Geotechnical calculators|Calculateurs géotechniques
 Stress, settlement, bearing, earth pressure and stability, each with its working and sources.|Contraintes, tassement, portance, poussée des terres et stabilité, chacun avec son calcul détaillé et ses sources.
 Find a calculator|Trouver un calculateur
-footing, clay, retaining wall|en anglais, par exemple footing
+footing, clay, retaining wall|semelle, argile, mur
 Section workspace|Atelier de coupe
 Draw the ground, layers and water, then find the critical slip surface. Works with DXF files from CAD.|Dessinez le terrain, les couches et l’eau, puis trouvez la surface de rupture critique. Compatible avec les fichiers DXF.
 Open workspace|Ouvrir l’atelier
@@ -852,9 +852,108 @@ Pore pressure as a share of the weight of soil above. Enter 0 for a dry slope.|P
 Pressure from traffic, buildings or stored goods behind the crest. Leave blank for none.|Pression due au trafic, aux bâtiments ou au stockage derrière la crête. Laissez vide s’il n’y en a pas.
 Depth below the toe to rock or much stronger soil that a slip cannot pass through. Leave blank if there is none nearby.|Profondeur sous le pied du rocher ou d’un sol bien plus résistant que le glissement ne peut traverser. Laissez vide s’il n’y en a pas à proximité.
 Smallest factor of safety you accept.|Plus petit coefficient de sécurité que vous acceptez.
+Overview|Vue d’ensemble
+Drawings|Dessins
+Drawing|Dessin
+Report|Rapport
+Page|Page
+Calculator|Calculateur
+Calculation|Calcul
+All projects|Tous les projets
+Close project|Fermer le projet
+Open project|Projet ouvert
+Geotechnical design in one place|La conception géotechnique en un seul endroit
+Set up a project and enter its ground once. Then use it in 33 calculators and in section drawings, and print it all as one report.|Créez un projet et saisissez son terrain une seule fois. Utilisez-le ensuite dans 33 calculateurs et dans les coupes, puis imprimez le tout en un seul rapport.
+Open an example project|Ouvrir un projet d’exemple
+Bearing failure|Rupture de portance
+Your projects|Vos projets
+Last changed|Dernière modification
+Soil layers|Couches de sol
+Building on soft clay|Construire sur argile molle
+Stress now|Contrainte actuelle
+Added stress|Contrainte ajoutée
+Consolidation|Consolidation
+Retaining wall|Mur de soutènement
+Soil strength|Résistance du sol
+Earth pressure|Poussée des terres
+Wall stability|Stabilité du mur
+Nothing matches that. Try a shorter word.|Aucun résultat. Essayez un mot plus court.
+Search everything|Rechercher partout
+Search everything (Ctrl K)|Rechercher partout (Ctrl K)
+Search calculators, projects and drawings|Rechercher calculateurs, projets et dessins
+Search calculators, projects, calculations and drawings|Rechercher calculateurs, projets, calculs et dessins
+This project is shared with you to look at. Changes are not possible.|Ce projet est partagé avec vous en lecture seule. Aucune modification n’est possible.
+No project is open|Aucun projet ouvert
+Open a project to see its ground, calculations, drawings and report.|Ouvrez un projet pour voir son terrain, ses calculs, ses dessins et son rapport.
+Choose a project|Choisir un projet
+Below a limit|Sous une limite
+Out of date|À mettre à jour
+Steps|Étapes
+Describe the ground|Décrire le terrain
+Enter each soil layer once, with the water table.|Saisissez une fois chaque couche de sol, avec la nappe.
+Add calculations|Ajouter des calculs
+Each one can take its soil from the ground here.|Chacun peut reprendre le sol défini ici.
+Draw a section|Dessiner une coupe
+Check slopes, settlement and movement on a drawing.|Vérifiez pentes, tassements et déplacements sur un dessin.
+Print the report|Imprimer le rapport
+One document with the ground, results, working and drawings.|Un seul document avec le terrain, les résultats, le détail et les dessins.
+Project details|Détails du projet
+Project number|Numéro du projet
+Notes|Notes
+These appear on the report.|Ces éléments figurent dans le rapport.
+Edit the ground|Modifier le terrain
+From the ground down. Fill in what you know and leave the rest blank. Calculations and drawings take their soil from here.|Depuis la surface vers le bas. Remplissez ce que vous savez et laissez le reste vide. Calculs et dessins reprennent ce sol.
+Move up|Monter
+Move down|Descendre
+Consolidation coefficient|Coefficient de consolidation
+Soil column|Colonne de sol
+Add calculation|Ajouter un calcul
+Result|Résultat
+Checks|Vérifications
+No limit to check|Aucune limite à vérifier
+All met|Toutes satisfaites
+All checks met|Toutes les vérifications satisfaites
+Follows the project|Suit le projet
+Typed in|Saisi à la main
+Move to|Déplacer vers
+New drawing|Nouveau dessin
+Not calculated yet|Pas encore calculé
+Nothing drawn yet|Rien de dessiné
+Print or save as PDF|Imprimer ou enregistrer en PDF
+What to include|Que faut-il inclure
+Working and assumptions|Détail et hypothèses
+Client, number and names come from Project details on the overview.|Client, numéro et noms viennent des détails du projet, dans la vue d’ensemble.
+Geotechnical report|Rapport géotechnique
+Summary of results|Synthèse des résultats
+Assumptions and sources|Hypothèses et sources
+Section drawings|Coupes
+Section drawing|Coupe
+Made with CiviLITE. For study and preliminary checks: a qualified engineer should confirm it with site data and the local code.|Réalisé avec CiviLITE. Pour l’étude et les vérifications préliminaires : un ingénieur qualifié doit le confirmer avec les données du site et la norme locale.
+Needs attention|À examiner
+The ground has changed since this was worked out.|Le terrain a changé depuis ce calcul.
+Update|Mettre à jour
+Update them all|Tout mettre à jour
+Update all out of date|Mettre à jour tous les calculs périmés
+calculations use older ground values.|calcul(s) utilisent d’anciennes valeurs du terrain.
+Each project holds a site’s ground, its calculations and drawings, and one report. Enter the ground once and everything uses it.|Chaque projet réunit le terrain d’un site, ses calculs, ses dessins et un rapport. Saisissez le terrain une fois et tout s’en sert.
+No projects yet. Choose New project to add one. Everything here stays in this browser, so save a backup of work that matters.|Aucun projet. Choisissez Nouveau projet pour en ajouter un. Tout reste dans ce navigateur : enregistrez une sauvegarde du travail important.
+No projects yet. Choose New project to add one. Projects stay in this browser unless you keep them in an account.|Aucun projet. Choisissez Nouveau projet pour en ajouter un. Les projets restent dans ce navigateur sauf si vous les gardez dans un compte.
+Enter layer thicknesses to see the soil column here.|Saisissez l’épaisseur des couches pour voir la colonne de sol ici.
+No calculations yet|Aucun calcul
+Choose a calculator, fill its soil from this project, then press Save. Its result and checks are listed here.|Choisissez un calculateur, reprenez le sol du projet, puis enregistrez. Résultat et vérifications s’affichent ici.
+No drawings yet|Aucun dessin
+Draw the ground in section, then check slopes, settlement, water flow and movement.|Dessinez le terrain en coupe, puis vérifiez pentes, tassements, écoulement et déplacements.
+In a project, its result and checks are listed with the rest of the work.|Dans un projet, son résultat et ses vérifications figurent avec le reste du travail.
+Save as a new calculation|Enregistrer comme nouveau calcul
+Saved calculation|Calcul enregistré
+Save to project|Enregistrer dans le projet
+Saved in|Enregistré dans
+To look at, in|En lecture seule, dans
+Take soils from the project|Reprendre les sols du projet
 `;
 export const LANG = 'fr';
 export const SAY = {
+  meets: (v) => `Respecte ${v}`, below: (v) => `Inférieur à ${v}`, doing: (v, x) => `${v} : ${x}`,
   combination: (n, rest) => `Combinaison ${n}, ${rest[0].toLowerCase()}${rest.slice(1)}`, typical: (u) => `Valeurs courantes${u}`, options: (list) => `Choix : ${list.join(', ')}.`,
   enter: (u) => `À saisir en ${u}`, degrees: 'degrés', percent: 'pour cent', none: 'Sans unité', comma: ', ',
   'more than': (n) => `plus de ${n}`, 'at least': (n) => `au moins ${n}`, 'less than': (n) => `moins de ${n}`, 'at most': (n) => `au plus ${n}`,

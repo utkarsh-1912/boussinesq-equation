@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title><%= title %> | CiviLITE</title>
-  <meta name="description" content="Geotechnical calculators with working, charts and up to 30 decimal places.">
+  <meta name="description" content="Geotechnical projects in one place: the ground, 33 calculators, section drawings and one report.">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -21,9 +21,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="/" aria-label="CiviLITE home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v9m-4-4 4 4 4-4"/><path d="M2 13h24"/><path d="M8 13c0 9 12 9 12 0M4 13c0 16 20 16 20 0"/></svg><span>CiviLITE</span></a>
-  <nav class="topnav" aria-label="Main"><a href="/"<% if (!wide && (current || title === "Geotechnical calculators")) { %> aria-current="<%= current ? "true" : "page" %>"<% } %>>Calculators</a><a href="/section"<% if (wide) { %> aria-current="page"<% } %>>Workspace</a><a href="/projects"<% if (title === "Projects") { %> aria-current="page"<% } %>>Projects</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/#calculators"<% if (current) { %> aria-current="true"<% } %>>Calculators</a><a href="/section"<% if (wide) { %> aria-current="page"<% } %>>Workspace</a><a href="/projects"<% if (title === "Projects" || title === "Project") { %> aria-current="page"<% } %>>Projects</a></nav>
+  <button type="button" class="theme search-open" id="search-open" data-tip="Search everything (Ctrl K)" aria-label="Search everything" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="m13 13 4 4"/></svg></button>
   <button type="button" class="theme" id="theme" data-tip aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" class="half"/></svg></button>
 </header>
+<nav class="context" id="context" aria-label="Open project" hidden></nav>
+<script src="/js/context.js"></script>
 <div class="layout<%= current ? '' : wide ? ' layout-home layout-wide' : ' layout-home' %>">
 <% if (current) { %>
 <nav class="side" aria-label="Calculators">

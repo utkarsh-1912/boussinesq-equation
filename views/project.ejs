@@ -1,0 +1,14 @@
+<%- include('header') %>
+<h1 class="sr" id="project-title">Project</h1>
+<p id="note" class="alert info-note" role="status" hidden></p>
+<p id="viewer" class="hint" hidden>This project is shared with you to look at. Changes are not possible.</p>
+<section id="no-project" class="panel centred" hidden>
+  <h2>No project is open</h2>
+  <p>Open a project to see its ground, calculations, drawings and report.</p>
+  <p><a class="outline" href="/projects">Choose a project</a></p>
+</section>
+<div id="view" class="view" tabindex="-1"></div>
+<noscript><p class="alert">Projects need JavaScript, because they are kept in your browser.</p></noscript>
+<script type="application/json" id="data"><%- json({ units: unitTable, accounts }) %></script>
+<script type="module" src="/js/project.js"></script>
+<%- include('footer') %>

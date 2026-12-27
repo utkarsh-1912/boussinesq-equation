@@ -24,6 +24,9 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 - Pile groups in sand, and a load behind the crest in the slip circle calculator. Layers, a water line and part loads are
   in the workspace.
 
+- Projects as the centre of the app: an open project on every page, calculations linked to its ground, drawings kept in it,
+  one report, and search across everything.
+
 ## Next
 
 | Upgrade | Why | Size |
@@ -35,7 +38,7 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 
 - Review of the design code checks (footing, wall, slope, pile) by an engineer who uses each code.
 - Turning on accounts and shared projects. They are built, and need a database and an owner for the data.
-- Hindi for the workspace help, assumptions, methods and legal pages, and other languages. The rest is done and needs review by a Hindi-speaking engineer.
+- Workspace help, assumptions, methods and legal pages in Hindi, Chinese and French, and other languages. The rest is done and needs review by an engineer who speaks each one.
 
 ## Rules for every upgrade
 

@@ -17,8 +17,11 @@ Inputs start empty. The **i** beside each one explains it and lists typical valu
 wall and slope pages have a drawing that follows the inputs. Results can be saved in the browser, compared with another case, passed to
 a related calculator, exported as CSV or printed as a report.
 
-**Projects** (`/projects`) keep a site's soil layers and saved calculations together in the browser. **Fill soil from a
-project** on a calculator copies them in. Backups are JSON files.
+**Projects** tie the work on a site together. The open project stays in a bar on every page, with its overview, ground,
+calculations, drawings and report (`/project`). Soil layers are entered once. **Fill soil from a project** copies them into a
+calculator, and the project marks a calculation as out of date when that soil changes later. Section drawings can be kept in a
+project and take its soils. The report gathers the ground, results, checks, working and drawings. Everything stays in the
+browser, and backups are JSON files. **Ctrl K** searches calculators, projects, calculations and drawings.
 
 After the first visit the app also works without a connection. `lib/offline.js` turns the calculation engine into a browser
 module and lists the files to keep. The network always comes first, so new versions show up at once. Browsers allow this on
@@ -91,7 +94,7 @@ Limits: metric units only.
 ## Design codes and languages
 
 - `lib/calculators/codes.js`: footing, wall, slope and pile checks to Eurocode 7, Indian Standards and AASHTO LRFD. The factors were entered from memory, so compare them with the code itself before relying on them.
-- `public/js/hi.js`: Hindi wording, one `English|Hindi` pair to a line. Text without a pair stays in English. The wording has not been reviewed by a Hindi-speaking engineer.
+- `public/js/lang/`: Hindi, Chinese and French wording, one `English|own` pair to a line and the same keys in each file. Text without a pair stays in English. None of it has been reviewed by an engineer who speaks the language.
 
 ## Accounts and shared projects
 

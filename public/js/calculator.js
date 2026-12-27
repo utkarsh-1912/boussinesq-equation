@@ -2,7 +2,8 @@ import { el, symbol, typeset, arrive } from './dom.js';
 import { renderCharts } from './charts.js';
 import { startDrawing } from './drawing.js';
 import { showLoader, hideLoader } from './loader.js';
-import { savedList, saveList, projects, noteRecent, starred, star, newId } from './saved.js';
+import { savedList, saveList, projects, writable, activeId, openProject, noteRecent, starred, star, newId } from './saved.js';
+import { summarise } from './linked.js';
 import { soilPicker } from './soil.js';
 import { ask } from './ask.js';
 
@@ -15,6 +16,7 @@ const store = {
 };
 
 // `live` turns on at the first calculation; until then the page shows inputs only.
+let opened = null; // the saved calculation this page was opened from
 const state = { live: false, units: 'si', decimals: limits.defaultDecimals, values: {}, errors: {}, output: null };
 const touched = new Set();
 
@@ -50,6 +52,7 @@ const blank = () => Object.fromEntries(calc.fields.map((f) => [f.id,
 function start() {
   const url = new URLSearchParams(location.search);
   state.values = blank();
+  opened = savedList().find((s) => s.id === Number(url.get('calc'))) ?? null;
   const units = url.get('units') || store.get('units');
   if (units === 'us') { convertAll('si', 'us'); state.units = 'us'; }
   const saved = url.get('dp') ?? store.get('decimals');
@@ -75,11 +78,12 @@ function start() {
   form.elements._units.value = state.units;
   $('decimals').value = state.decimals;
 }
-function address() {
+function address(here = false) {
   const url = new URLSearchParams();
   for (const f of calc.fields) if (shown(f, state.values)) url.set(f.id, f.type === 'table' ? JSON.stringify(state.values[f.id]) : state.values[f.id]);
   url.set('units', state.units);
   url.set('dp', state.decimals);
+  if (here && opened) url.set('calc', opened.id);
   return `${location.pathname}?${url}`;
 }
 
@@ -278,7 +282,7 @@ async function run(asked = false) {
       $('work').classList.remove('start');
       $('output').hidden = false;
       $('local').hidden = !local;
-      history.replaceState(null, '', address());
+      history.replaceState(null, '', address(true));
       noteRecent(calc.id);
       if (asked || appears) view('results');
       render(body);
@@ -398,8 +402,9 @@ form.addEventListener('submit', (e) => {
 });
 for (const radio of form.elements._units) {
   radio.addEventListener('change', () => {
-    const next = form.elements._units.value;
+    const next = form.elements._units.value, follows = followed();
     convertAll(state.units, next);
+    follow(follows);
     state.units = next;
     store.set('units', next);
     buildForm();
@@ -435,6 +440,7 @@ $('reset').addEventListener('click', () => {
   request?.abort();
   clearTimeout(timer);
   fill(blank());
+  opened = null; follow([]); showOpened();
   state.live = false;
   state.output = null;
   history.replaceState(null, '', location.pathname);
@@ -491,6 +497,8 @@ $('print').addEventListener('click', () => {
   let last = {};
   try { last = JSON.parse(store.get('report')) || {}; } catch { /* start with empty boxes */ }
   for (const k of REPORT.slice(0, -1)) $(`report-${k}`).value = last[k] || '';
+  const at = projects().find((x) => x.id === (opened?.project ?? activeId()));
+  if (at) { $('report-project').value = at.name; if (at.info.client) $('report-client').value = at.info.client; if (at.info.author) $('report-author').value = at.info.author; }
   $('report-logo').value = '';
   showLogo(/^data:image\/png;base64,/.test(last.logo) ? last.logo : '');
   const d = new Date();
@@ -506,20 +514,38 @@ $('report-form').addEventListener('submit', () => {
   // Let the pop-up close before the print window takes over.
   setTimeout(print, 50);
 });
-let lastProject = savedList()[0]?.project;
-$('save').addEventListener('click', () => {
+// ---- Saving into a project ---------------------------------------------------
+// Values taken from a project layer are remembered, so the project can tell when its ground has moved on.
+let link = null; // { project, layer, values }
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function followed() { return link ? Object.keys(link.values).filter((k) => same(state.values[k], link.values[k])) : []; }
+function follow(fields) { if (link) link.values = Object.fromEntries(fields.map((k) => [k, structuredClone(state.values[k])])); }
+const nameOf = (id) => projects().find((p) => p.id === id)?.name;
+function showOpened() {
+  const project = opened && nameOf(opened.project);
+  $('opened').hidden = !opened;
+  if (opened) $('opened').replaceChildren(el('span', {}, 'Saved calculation'), ': ', el('b', { 'data-own': '' }, opened.name), project ? el('span', {}, ' · ', el('a', { href: '/project#calculations', 'data-own': '', onclick: () => openProject(opened.project) }, project)) : '');
+}
+function saveBox(fresh) {
   $('save-error').hidden = true;
-  $('save-name').value = '';
-  const p = projects();
-  $('save-project').replaceChildren(el('option', { value: '' }, 'No project'), ...p.map((x) => el('option', { value: x.id }, x.name)));
-  $('save-project').value = p.some((x) => x.id === lastProject) ? lastProject : '';
+  const p = writable(), now = fresh ? null : opened, wanted = now ? now.project : link?.project ?? (activeId() || savedList()[0]?.project);
+  $('save-name').value = now?.name ?? '';
+  $('save-project').replaceChildren(el('option', { value: '' }, 'No project'), ...p.map((x) => el('option', { value: x.id, 'data-own': '' }, x.name)));
+  $('save-project').value = p.some((x) => x.id === wanted) ? wanted : '';
+  $('save-new').hidden = !now;
   $('save-box').showModal();
-});
+}
+$('save').addEventListener('click', () => saveBox(false));
 $('save-form').addEventListener('submit', (e) => {
-  const name = $('save-name').value.trim() || calc.title;
-  lastProject = Number($('save-project').value) || undefined;
-  const ok = saveList([{ id: newId(), project: lastProject, name, title: calc.title, url: address(), at: new Date().toISOString() }, ...savedList()]);
-  if (!ok) { e.preventDefault(); $('save-error').hidden = false; return; }
+  const name = $('save-name').value.trim() || calc.title, project = Number($('save-project').value) || undefined, all = savedList(), fields = followed();
+  const at = opened && e.submitter !== $('save-new') ? all.findIndex((s) => s.id === opened.id) : -1;
+  const item = { id: at < 0 ? newId() : opened.id, project, name, title: calc.title, url: address(), at: new Date().toISOString(), result: summarise(state.output),
+    ...(link && link.project === project && fields.length && { link: { layer: link.layer, fields } }) };
+  if (at < 0) all.unshift(item); else all[at] = item;
+  if (!saveList(all)) { e.preventDefault(); $('save-error').hidden = false; return; }
+  opened = item;
+  history.replaceState(null, '', address(true));
+  showOpened();
   $('save').textContent = 'Saved';
   setTimeout(() => { $('save').textContent = 'Save'; }, 1800);
 });
@@ -549,8 +575,9 @@ const showStar = () => {
 };
 $('star').addEventListener('click', () => { star(calc.id, !starred().includes(calc.id)); showStar(); });
 showStar();
-soilPicker(calc, UNITS, () => state.units, (values, from) => {
+soilPicker(calc, UNITS, () => state.units, (values, from, project, layer) => {
   Object.assign(state.values, values);
+  link = { project: project.id, layer, values: structuredClone(values) };
   typed.clear(); touched.clear(); state.errors = {};
   $('from').textContent = Object.keys(values).length ? `Soil filled in from ${from}.` : `${from} has none of the values this calculator needs.`;
   $('from').hidden = false;
@@ -559,5 +586,7 @@ soilPicker(calc, UNITS, () => state.units, (values, from) => {
 
 document.querySelectorAll('[data-math]').forEach(typeset);
 start();
+if (opened?.link) { link = { project: opened.project, layer: opened.link.layer, values: {} }; follow(opened.link.fields); }
+showOpened();
 buildForm();
 if (state.live) run();

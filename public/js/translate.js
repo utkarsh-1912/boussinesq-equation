@@ -10,6 +10,9 @@ export function translator({ PAIRS, SAY }) {
     [/^(?:Enter in (.+?)|No unit)((?:, (?:more than|at least|less than|at most) [\d.e+-]+)*)$/, (_, u, limits) => (u ? SAY.enter(SAY[u] ?? u) : SAY.none)
       + limits.replace(/, (more than|at least|less than|at most) ([\d.e+-]+)/g, (__, w, n) => SAY.comma + SAY[w](n))],
     [/^Layer (\d+)$/, (_, n) => SAY.layer(n)],
+    [/^(Meets|Below) ([\d.e+-]+(?: \S+)?)$/, (_, w, n) => (w === 'Meets' ? SAY.meets(n) : SAY.below(n))],
+    [/^(Rename|Duplicate|Delete|Remove|Update|Move up|Move down|Move) (.+)$/, (_, w, what) => SAY.doing(word(w), what.replace(/^layer (\d+)$/, (__, n) => SAY.layer(n)))],
+    [/^(.+) \((\S+)\)$/, (all, name, unit) => (words.has(name) ? `${words.get(name)} (${unit})` : all)],
     [/^About (.+)$/, (_, what) => SAY.about(word(what))],
   ];
   return (text) => {
@@ -20,7 +23,7 @@ export function translator({ PAIRS, SAY }) {
   };
 }
 
-const ATTRIBUTES = ['aria-label', 'placeholder'];
+const ATTRIBUTES = ['aria-label', 'placeholder', 'data-label', 'data-tip'];
 export function start(language) {
   const say = translator(language);
   const turn = (node) => {

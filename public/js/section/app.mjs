@@ -3,11 +3,13 @@ import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
 import { settlement, missing } from './settle.mjs';
 import { unsuited } from './fem.mjs';
+import { projects, writable, activeProject, activeId, openProject, drawings, saveDrawings, newId } from '../saved.js';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
+const UNITS = JSON.parse($('data').textContent);
 const KEY = 'section';
 const GAP = 0.01; // points on a line are at least this far apart across
 
@@ -28,7 +30,50 @@ function inputs(i) {
   return { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, crack, crackFull, seep, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi, k }, j) => (used.has(j) ? { g, gsat, c, phi, ...(seep && { k }) } : null)), floor: ground && floorOf(stageOf(m, i)) };
 }
 const answerOf = (i) => answers.get(JSON.stringify(inputs(i)));
-function store() { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } }
+// A drawing that belongs to a project is saved there after every change. Any other is kept as the last one drawn.
+let own = null; // the id of the project drawing on screen
+function store() {
+  if (!own) { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } return; }
+  const all = drawings(), d = all.find((x) => x.id === own);
+  if (!d) return;
+  if (projects().find((p) => p.id === d.project)?.cloud?.role === 'viewer') return;
+  sync(m);
+  const done = m.stages.map((_, i) => [answerOf(i)?.lowest, m.stages[i].name]).filter(([F]) => F > 0).sort((a, b) => a[0] - b[0])[0];
+  Object.assign(d, { name: m.name || d.name, at: new Date().toISOString(), data: JSON.parse(snap()), result: done && { F: done[0], target: m.target, stage: m.stages.length > 1 ? done[1] : '' } });
+  if (!saveDrawings(all)) say('This browser would not save the drawing. Use Save file to keep it.');
+}
+function showPlace() {
+  const d = own && drawings().find((x) => x.id === own), p = d && projects().find((x) => x.id === d.project);
+  $('kept-in').hidden = !p; $('to-project').hidden = Boolean(d) || !activeProject();
+  if (p) $('kept-in').replaceChildren(el('span', {}, p.cloud?.role === 'viewer' ? 'To look at, in' : 'Saved in'), ' ', el('b', { 'data-own': '' }, p.name));
+}
+$('to-project').addEventListener('click', () => {
+  const p = writable().find((x) => x.id === activeId());
+  if (!p) { say('This project is shared with you to look at, so nothing can be added to it.'); return; }
+  own = newId();
+  if (!m.name) m.name = `Section ${drawings().filter((d) => d.project === p.id).length + 1}`;
+  if (!saveDrawings([{ id: own, project: p.id, name: m.name, at: new Date().toISOString(), data: JSON.parse(snap()) }, ...drawings()])) { own = null; say('This browser would not save the drawing. Use Save file to keep it.'); return; }
+  history.replaceState(null, '', `/section?drawing=${own}`);
+  store(); showPlace(); buttons();
+  say(`Saved in ${p.name}. Every change is saved there from now on.`);
+});
+/** The soils of the open project, in the units of the workspace. Soils of the same name are updated. */
+function takeSoils() {
+  const p = activeProject(), n = (v, q, lo, hi) => { const x = Number(v) * (q ? Number(UNITS[q][p.units].factor) : 1); return String(v).trim() !== '' && x >= lo && x <= hi ? Number(x.toPrecision(6)) : null; };
+  const put = (s, more) => Object.entries(more).forEach(([k, v]) => { if (v !== null) s[k] = v; });
+  let added = 0, updated = 0;
+  change(() => p.layers.forEach((l, i) => {
+    const name = (l.name || `${l.soil === 'clay' ? 'Clay' : 'Sand'} ${i + 1}`).slice(0, 60);
+    let s = m.soils.find((x) => x.name === name);
+    if (s) updated++; else {
+      const spare = m.soils.length === 1 && m.soils[0].g === null && m.soils[0].c === null ? 0 : addSoil(m);
+      s = m.soils[spare]; s.name = name; added++;
+    }
+    put(s, { g: n(l.g, 'unitWeight', 1, 40), gsat: n(l.gsat, 'unitWeight', 1, 40), c: n(l.c, 'stress', 0, 1e5), phi: n(l.phi, '', 0, 60), E: n(l.E, 'modulus', 1, 1e8), e0: n(l.e0, '', 0.05, 20), Cc: n(l.Cc, '', 1e-4, 20), Cr: n(l.Cr, '', 1e-5, 20), ocr: n(l.ocr, '', 1, 100) });
+    if (s.Cc !== null && s.e0 !== null) { s.law ??= 'clay'; s.Cr ??= s.Cc / 5; s.ocr ??= 1; }
+  }));
+  say(`${added} soil${added === 1 ? '' : 's'} added and ${updated} updated from ${p.name}.`);
+}
 function commit(before) {
   if (before === snap()) { result = answerOf(m.at) ?? null; draw(); return; }
   undo.push(before);
@@ -621,7 +666,7 @@ const PANELS = {
           s.law === 'stiff' && f('Stiffness with no sideways movement', 'M', 'kPa', 1, 1e8), s.law === 'stiff' && el('p', { class: 'hint' }, 'The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.')];
       }),
       more(i, 'move', 'For ground movement', () => [field('Stiffness', 'kPa', () => s.E, (v) => { s.E = v; }, { min: 1, max: 1e8, optional: true }), el('p', { class: 'hint' }, 'Young’s modulus. Rough guide: soft clay 5000, stiff clay 25000, loose sand 15000, dense sand 50000.')]));
-  }), button('Add soil', () => change(() => addSoil(m)), 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
+  }), button('Add soil', () => change(() => addSoil(m)), 'add'), activeProject()?.layers.length > 0 && button('Take soils from the project', takeSoils, 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
   loads: () => [...m.loads.map((l, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Load ${i + 1}`), button('Delete', () => change(() => m.loads.splice(i, 1)), 'quiet', { 'aria-label': `Delete load ${i + 1}` })),
     el('div', { class: 'pair' }, field('From x', 'm', () => l.x1, (v) => { l.x1 = Math.min(v, l.x2 - GAP); }), field('To x', 'm', () => l.x2, (v) => { l.x2 = Math.max(v, l.x1 + GAP); }), field('Pressure', 'kPa', () => l.q, (v) => { l.q = v; }, { min: 0 })))),
   !m.loads.length && !m.anchors.length && el('p', { class: 'hint' }, 'No loads or anchors. Choose Load or Anchor in the toolbar and click its two ends.'),
@@ -750,6 +795,7 @@ function buttons() {
   $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
   $('finish').hidden = !draft || ['load', 'anchor', 'wall', 'footing'].includes(draft.kind);
   $('project').value = m.name;
+  showPlace();
 }
 
 /** Fade something in that has just been put there. */
@@ -773,6 +819,7 @@ function calculate(every) {
       const worst = list.reduce((a, i) => (answerOf(i).lowest < answerOf(a).lowest ? i : a));
       say(`Worst stage: ${m.stages[worst].name}, ${answerOf(worst).lowest.toFixed(3)}.${list.length < m.stages.length ? ' Some stages are not ready.' : ''}`);
     } else say(`Lowest factor of safety ${result.lowest.toFixed(3)}.`);
+    if (own) store();
     refresh();
     if (todo.length) appear(...canvas.querySelectorAll('.mass, .slip, .radius, .centre, .answer'), $('panel').querySelector('.result'));
   };
@@ -875,7 +922,10 @@ addEventListener('afterprint', () => {
   draw();
 });
 
-try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) m = clean(saved); } catch { /* start empty */ }
+const asked = Number(new URLSearchParams(location.search).get('drawing')), found = asked && drawings().find((d) => d.id === asked);
+if (found) { own = asked; if (found.project && found.project !== activeId()) openProject(found.project); } else if (asked) say('That drawing is not in this browser. This is the last one drawn here.');
+try { const saved = found ? found.data : JSON.parse(localStorage.getItem(KEY)); if (saved) m = clean(saved); } catch { /* start empty */ }
+addEventListener('project', refresh);
 let size = '';
 new ResizeObserver(() => { const now = `${canvas.clientWidth}x${canvas.clientHeight}`; if (now === size) return; if (!size) fit(); size = now; draw(); }).observe(canvas);
 refresh();

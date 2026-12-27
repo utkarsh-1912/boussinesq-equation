@@ -10,7 +10,7 @@ find.addEventListener('input', () => {
   groups.forEach((g, i) => {
     let some = false;
     for (const item of g.querySelectorAll('li')) {
-      item.hidden = !words.every((w) => item.dataset.text.includes(w));
+      item.hidden = !words.every((w) => item.dataset.text.includes(w) || item.textContent.toLowerCase().includes(w));
       some ||= !item.hidden;
     }
     g.hidden = !some;
