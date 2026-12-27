@@ -31,7 +31,7 @@ function upright(id, x, y1, y2, name, g, side) {
 }
 
 function footing(host, get) {
-  const B = get('B'), D = get('D'), dw = get('dw'), ecc = get('ecc');
+  const B = get('B'), D = get('D'), dw = get('dw'), ecc = get.has('ecc') ? get('ecc') : { known: false, v: 0, text: '' };
   const b = B.v, depth = D.v + 1.2 * b, t = D.v > 0 ? Math.min(0.28 * b, D.v * 0.6) : 0.2 * b;
   const d = sheet(host, -1.5 * b, 1.5 * b, -depth, 0.5 * b);
   const wet = Math.min(dw.v, depth);

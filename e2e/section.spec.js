@@ -162,14 +162,14 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     await page.click('#example-2');
-    for (const tab of ['Boreholes', 'Lines', 'Soils', 'Loads', 'Walls', 'Stability', 'Settlement']) {
+    for (const tab of ['Boreholes', 'Lines', 'Soils', 'Loads', 'Walls', 'Stability', 'Settlement', 'Movement']) {
       await page.getByRole('button', { name: tab, exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), tab).toBeLessThanOrEqual(width);
     }
   });
 }
 
-for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [390, 800], [320, 640]]) {
+for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [1536, 730], [390, 800], [320, 640]]) {
   test(`every tool is in sight at ${width} by ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/section');
@@ -178,6 +178,8 @@ for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [390, 800]
       return [...document.querySelectorAll('[data-tool]')].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 40 || r.left < tray.left - 1 || r.right > tray.right + 1 || r.bottom > tray.bottom + 1; }).map((b) => b.dataset.tool);
     });
     expect(hidden).toEqual([]);
+    // Beside the drawing the tools stand in one column, whatever the height.
+    if (width > 1000) expect(await page.evaluate(() => new Set([...document.querySelectorAll('[data-tool]')].map((b) => Math.round(b.getBoundingClientRect().left))).size)).toBe(1);
     await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
     await page.getByRole('button', { name: 'Example', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled();
@@ -231,4 +233,24 @@ test('water flow, tension crack and settlement', async ({ page }) => {
   await page.getByLabel('Compression index', { exact: true }).press('Tab');
   await page.getByRole('button', { name: 'Settlement', exact: true }).click();
   await expect(page.locator('#panel .alert')).toContainText('Soft silty clay: enter compression index');
+});
+
+test('finite elements: how a slope fails, and movement under a load', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('/section');
+  await page.getByRole('button', { name: 'Example', exact: true }).click();
+  await page.getByRole('button', { name: 'Movement', exact: true }).click();
+  await page.getByRole('button', { name: 'Movement under the loads' }).click();
+  await expect(page.locator('#panel .big')).toHaveText(/^\d+(\.\d)? mm$/, { timeout: 40000 });
+  await expect(page.locator('.moved')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Find how it fails' }).click();
+  await expect(page.locator('#panel .big')).toHaveText(/^1\.\d\d$/, { timeout: 40000 });
+  expect(await page.locator('.strain').count()).toBeGreaterThan(5);
+  // An answer never outlives the drawing it belongs to.
+  await page.getByRole('button', { name: 'Loads', exact: true }).click();
+  await page.locator('#panel').getByRole('button', { name: /Delete|Remove/ }).first().click();
+  await page.getByRole('button', { name: 'Movement', exact: true }).click();
+  await expect(page.locator('#panel .big')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Movement under the loads' }).click();
+  await expect(page.locator('#panel .alert')).toContainText('Add a load first');
 });

@@ -1,6 +1,6 @@
 # Upgrade plan
 
-The app has 29 calculators. This list shows what the plan covered and what is left.
+The app has 30 calculators. This list shows what the plan covered and what is left.
 
 ## Done in version 2
 
@@ -29,13 +29,13 @@ The app has 29 calculators. This list shows what the plan covered and what is le
 | Upgrade | Why | Size |
 |---|---|---|
 | Check against worked examples in named books | Many checks are hand calculations or values known from memory. Someone with the books should confirm them | Medium |
-| Full stress and strain finite elements | For movement close to walls and near failure. The workspace has finite elements for water flow only | Very large |
+| Walls, footings, anchors and construction stages in the finite elements | The workspace now has stress and movement by finite elements for soil, water and loads only | Large |
 
 ## Only if there is demand
 
-- Design code checks with partial factors, one code at a time, each checked by an engineer who uses it.
+- Design code checks for walls, slopes and piles. The footing check covers Eurocode 7, IS 6403 and AASHTO, and needs review by an engineer who uses each code.
 - Accounts and shared projects. These bring passwords, backups and privacy duties.
-- Hindi and other languages.
+- Hindi for summaries, help and pop-ups, and other languages. Menus, buttons, headings, calculator names and most inputs are done, and need review by a Hindi speaker.
 
 ## Rules for every upgrade
 

@@ -9,7 +9,7 @@ export const PRESETS = [
   ['Soft clay, quick loading', { g: 16.5, gsat: 17, c: 20, phi: 0 }], ['Stiff clay, quick loading', { g: 19, gsat: 20, c: 75, phi: 0 }],
   ['Stiff clay, long term', { g: 19, gsat: 20, c: 5, phi: 25 }],
 ];
-const newSoil = (i) => ({ name: `Soil ${i + 1}`, colour: COLOURS[i % COLOURS.length], g: null, gsat: null, c: null, phi: null, k: null, law: null, M: null, e0: null, Cc: null, Cr: null, ocr: null });
+const newSoil = (i) => ({ name: `Soil ${i + 1}`, colour: COLOURS[i % COLOURS.length], g: null, gsat: null, c: null, phi: null, k: null, law: null, M: null, e0: null, Cc: null, Cr: null, ocr: null, E: null });
 
 // A stage is a whole drawing at one moment of the works. Soils and the settings of the check are shared by all stages.
 // The stage on screen lives in the model itself; sync() copies it back to the list.
@@ -129,9 +129,9 @@ const embankment = () => ({
   ...blank(), name: 'Road embankment', target: 1.3,
   ground: [[0, 5], [12, 5], [28, 13], [45, 13]],
   soils: [
-    { ...newSoil(0), name: 'Compacted fill', g: 19, gsat: 20.5, c: 5, phi: 30, k: 1e-6, law: 'none' },
-    { ...newSoil(1), name: 'Soft silty clay', g: 17, gsat: 18, c: 8, phi: 22, k: 1e-8, law: 'clay', e0: 1.1, Cc: 0.35, Cr: 0.05, ocr: 1.3 },
-    { ...newSoil(4), name: 'Dense sand', g: 18.5, gsat: 21, c: 0, phi: 38, k: 1e-4, law: 'stiff', M: 60000 },
+    { ...newSoil(0), name: 'Compacted fill', g: 19, gsat: 20.5, c: 5, phi: 30, k: 1e-6, E: 20000, law: 'none' },
+    { ...newSoil(1), name: 'Soft silty clay', g: 17, gsat: 18, c: 8, phi: 22, k: 1e-8, E: 6000, law: 'clay', e0: 1.1, Cc: 0.35, Cr: 0.05, ocr: 1.3 },
+    { ...newSoil(4), name: 'Dense sand', g: 18.5, gsat: 21, c: 0, phi: 38, k: 1e-4, E: 45000, law: 'stiff', M: 60000 },
   ],
   layers: [{ soil: 1, points: [[0, 5], [45, 5]] }, { soil: 2, points: [[0, 0], [45, 1]] }],
   water: [[0, 4], [20, 4.5], [45, 6]], loads: [{ x1: 32, x2: 40, q: 15 }],
@@ -199,7 +199,7 @@ export function clean(raw) {
   m.soils = raw.soils.slice(0, 40).map((s, i) => ({
     name: text(s?.name, `Soil ${i + 1}`), colour: /^#[\da-f]{6}$/i.test(s?.colour) ? s.colour : COLOURS[i % COLOURS.length],
     g: num(s?.g, 1, 40, null), gsat: num(s?.gsat, 1, 40, null), c: num(s?.c, 0, 1e5, null), phi: num(s?.phi, 0, 60, null),
-    k: num(s?.k, 1e-14, 10, null), law: ['none', 'clay', 'stiff'].includes(s?.law) ? s.law : null, M: num(s?.M, 1, 1e8, null), e0: num(s?.e0, 0.05, 20, null), Cc: num(s?.Cc, 1e-4, 20, null), Cr: num(s?.Cr, 1e-5, 20, null), ocr: num(s?.ocr, 1, 100, null),
+    k: num(s?.k, 1e-14, 10, null), law: ['none', 'clay', 'stiff'].includes(s?.law) ? s.law : null, M: num(s?.M, 1, 1e8, null), E: num(s?.E, 1, 1e8, null), e0: num(s?.e0, 0.05, 20, null), Cc: num(s?.Cc, 1e-4, 20, null), Cr: num(s?.Cr, 1e-5, 20, null), ocr: num(s?.ocr, 1, 100, null),
   }));
   const soil = (v) => (Number.isInteger(v) && v >= 0 && v < m.soils.length ? v : 0);
   const read = (r) => {

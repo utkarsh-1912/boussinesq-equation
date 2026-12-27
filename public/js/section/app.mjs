@@ -2,6 +2,7 @@ import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
 import { settlement, missing } from './settle.mjs';
+import { unsuited } from './fem.mjs';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
 
@@ -45,8 +46,34 @@ function sink() {
   const before = from < 0 ? { ...m, loads: [], blocks: [] } : withBuilt(stageOf(m, from)), floor = floorOf(from < 0 ? m : stageOf(m, from)), wrong = missing(before, own, floor);
   settled = wrong.length ? { wrong } : { ...settlement(before, own, floor), before, floor, from };
 }
+// Finite elements: asked for by name, and dropped as soon as the drawing changes.
+let ground = null, digger = null;
+const FEM = { weaken: 'Finding the failure', move: 'Loading the ground' };
+function femProblems(what) {
+  const own = withBuilt(m), out = [...problems(m).filter((p) => !p.startsWith('The ground is flat')), ...(m.ground ? unsuited(own) : [])];
+  if (what === 'move') {
+    if (!m.loads.length) out.push('Add a load first. This works out how the ground moves under it.');
+    for (const i of new Set([m.soil, ...m.layers.map((l) => l.soil)])) if (m.soils[i].E === null) out.push(`${m.soils[i].name}: enter the stiffness, under Soils in “For ground movement”.`);
+  }
+  return out;
+}
+function drop() { digger?.terminate(); digger = null; ground = null; }
+function dig(what) {
+  drop();
+  const wrong = femProblems(what);
+  if (wrong.length) { ground = { wrong }; refresh(); return; }
+  const section = inputs(m.at), top = Math.max(...m.ground.map((p) => p[1])), low = Math.min(...m.ground.map((p) => p[1]));
+  section.floor = Math.min(section.floor, low - 0.05 * (top - low));
+  section.soils = section.soils.map((s, i) => s && { ...s, E: m.soils[i].E });
+  showLoader(FEM[what]);
+  digger = new Worker('/js/section/worker.mjs', { type: 'module' });
+  const done = (next) => { drop(); hideLoader(); ground = next; refresh(); appear(...canvas.querySelectorAll('.strain, .moved'), $('panel').querySelector('.result')); };
+  digger.onmessage = ({ data }) => done(data.result ? { what, ...data.result } : { wrong: [data.error === 'seepage' ? 'The water flow did not settle to a steady answer. Turn the flow option off and try again.' : 'The calculation failed. Check the lines and soil values.'] });
+  digger.onerror = () => done({ wrong: ['The calculation could not start. Reload the page and try again.'] });
+  digger.postMessage({ what, section });
+}
 function change(fn) { const before = snap(); fn(); commit(before); }
-function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); sink(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
+function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); drop(); sink(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
 
 // Rebuilding the panel while someone moves between its boxes would lose the box they went to, or the click they are
 // making. After an edit in a box it waits until the pointer is up and no box has the focus.
@@ -163,6 +190,14 @@ function draw() {
     const { points: pts, worst, before } = settled, scale = worst[1] ? 60 / view.k / Math.abs(worst[1]) : 0, base = ([x]) => heightAt(before.ground, x);
     out.push(line('sunk', path([...pts.map((p) => [p[0], base(p)]), ...pts.map((p) => [p[0], base(p) - p[1] * scale]).reverse()], 'Z')));
     if (scale) out.push(svg('text', { class: 'answer', x: X(worst[0]), y: Y(base(worst) - worst[1] * scale) + (worst[1] > 0 ? 36 : -14), 'text-anchor': 'middle' }, `${mm(worst[1])} mm`));
+  }
+  if (tab === 'move' && ground?.shear) {
+    ground.elements.forEach((e, i) => { if (ground.shear[i] > 0.08) out.push(svg('path', { class: 'strain', 'fill-opacity': (0.1 + 0.75 * ground.shear[i]).toFixed(2), d: path(e, 'Z') })); });
+    if (ground.F) out.push(svg('text', { class: 'answer', x: X((m.ground[0][0] + m.ground.at(-1)[0]) / 2), y: Y(Math.max(...m.ground.map((p) => p[1]))) - 34, 'text-anchor': 'middle' }, `FS = ${ground.F.toFixed(2)}`));
+  }
+  if (tab === 'move' && ground?.moved) { // the mesh after loading, drawn far larger than life
+    const scale = ground.most ? 45 / view.k / ground.most : 0, at = (i) => { const [x, y, dx, dy] = ground.moved[i]; return [x + dx * scale, y + dy * scale]; };
+    out.push(svg('path', { class: 'moved', d: ground.elements.map((e) => path(e.map(at), 'Z')).join('') }));
   }
   const chosen = (kind, index) => pick?.kind === kind && (index === undefined || pick.index === index);
   m.layers.forEach((l, i) => out.push(line(chosen('layer', i) ? 'edge on' : 'edge', path(l.points)), line('grab', path(l.points), { 'data-kind': 'layer', 'data-index': i })));
@@ -572,7 +607,8 @@ const PANELS = {
         return [el('div', { class: 'box' }, law),
           s.law === 'clay' && el('div', { class: 'pair' }, f('Void ratio', 'e0', '', 0.05, 20), f('Compression index', 'Cc', '', 1e-4, 20), f('Recompression index', 'Cr', '', 1e-5, 20), f('Overconsolidation ratio', 'ocr', '', 1, 100)),
           s.law === 'stiff' && f('Stiffness with no sideways movement', 'M', 'kPa', 1, 1e8), s.law === 'stiff' && el('p', { class: 'hint' }, 'The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.')];
-      }));
+      }),
+      more(i, 'move', 'For ground movement', () => [field('Stiffness', 'kPa', () => s.E, (v) => { s.E = v; }, { min: 1, max: 1e8, optional: true }), el('p', { class: 'hint' }, 'Young’s modulus. Rough guide: soft clay 5000, stiff clay 25000, loose sand 15000, dense sand 50000.')]));
   }), button('Add soil', () => change(() => addSoil(m)), 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
   loads: () => [...m.loads.map((l, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Load ${i + 1}`), button('Delete', () => change(() => m.loads.splice(i, 1)), 'quiet', { 'aria-label': `Delete load ${i + 1}` })),
     el('div', { class: 'pair' }, field('From x', 'm', () => l.x1, (v) => { l.x1 = Math.min(v, l.x2 - GAP); }), field('To x', 'm', () => l.x2, (v) => { l.x2 = Math.max(v, l.x1 + GAP); }), field('Pressure', 'kPa', () => l.q, (v) => { l.q = v; }, { min: 0 })))),
@@ -625,6 +661,27 @@ const PANELS = {
         el('table', { class: 'values' }, el('caption', {}, 'Along the ground'), el('tbody', {}, ...s.points.filter((_, i) => i % 8 === 0).map(([x, v]) => row(`x ${x.toFixed(1)} m`, `${mm(v)} mm`)))),
         el('p', { class: 'hint' }, `Counts soil down to ${show(s.floor)} m only. ${m.floor === null ? 'Set the level of a hard base under Stability if compressible soil goes deeper.' : ''} New fill is not counted as settling under its own weight.`),
         el('p', { class: 'hint' }, 'How long it takes: ', el('a', { href: '/calculators/consolidation' }, 'Consolidation settlement'), ' or ', el('a', { href: '/calculators/vertical-drains' }, 'Vertical drains'), '.'))];
+  },
+  move: () => {
+    const g = ground, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
+    const result = () => {
+      if (g.what === 'weaken') {
+        const ok = (g.F ?? g.over ?? 0) >= m.target;
+        return [el('p', {}, 'Factor of safety by weakening the soil'), el('p', { class: 'big' }, g.F ? g.F.toFixed(2) : g.over ? 'Over 8' : 'Under 0.1'),
+          el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`),
+          el('p', { class: 'hint' }, 'The red area shows where the soil shears as it fails. No slip shape was assumed.'),
+          el('p', { class: 'hint' }, 'Compare it with the answer under Stability. Expect this one to be a few percent lower.')];
+      }
+      if (g.fails) return [el('p', { class: 'alert' }, g.fails === 'before' ? 'The ground does not stand up under its own weight, even without the loads.' : 'The ground fails under these loads.')];
+      const down = g.tops.reduce((a, p) => (p[3] < a[3] ? p : a)), side = g.moved.reduce((a, p) => (Math.abs(p[2]) > Math.abs(a[2]) ? p : a)), up = g.tops.reduce((a, p) => (p[3] > a[3] ? p : a));
+      return [el('p', {}, 'Largest settlement under the loads'), el('p', { class: 'big' }, `${mm(-down[3])} mm`), el('p', { class: 'hint' }, `At x ${show(down[0])} m. The drawing shows it much larger than life.`),
+        el('table', { class: 'values' }, el('caption', {}, 'Other movement'), el('tbody', {}, row('Largest sideways', `${mm(Math.abs(side[2]))} mm at x ${side[0].toFixed(1)}, y ${side[1].toFixed(1)}`), up[3] > 1e-5 && row('Largest heave', `${mm(up[3])} mm at x ${up[0].toFixed(1)}`)))];
+    };
+    return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.')),
+      button('Find how it fails', () => dig('weaken'), 'main wide'), button('Movement under the loads', () => dig('move'), 'outline wide'),
+      g?.wrong && el('div', { class: 'alert' }, ...g.wrong.map((w) => el('p', {}, w))),
+      g && !g.wrong && el('section', { class: 'card result', 'aria-label': 'Ground movement' }, ...result().filter(Boolean)),
+      el('p', { class: 'hint' }, 'Leaves out walls, footings, anchors, earthquakes and tension cracks. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
   },
   check: () => {
     const wrong = problems(m);

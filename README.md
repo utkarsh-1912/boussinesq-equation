@@ -84,4 +84,11 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 
 - `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings.
 
-Limits: no stress and strain finite elements, so movement near failure is not covered, and metric units only.
+- `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), with a factor of safety by strength reduction. It leaves out walls, footings, anchors, earthquakes and tension cracks.
+
+Limits: metric units only.
+
+## Design codes and languages
+
+- `lib/calculators/codes.js`: footing check to Eurocode 7, IS 6403 and AASHTO LRFD. The factors were entered from memory, so compare them with the code itself before relying on them.
+- `public/js/hi.js`: Hindi wording, one `English|Hindi` pair to a line. Text without a pair stays in English. The wording has not been reviewed by a Hindi-speaking engineer.

@@ -1,6 +1,6 @@
 /* Section workspace: a drawing area with tools, a command line and a side panel. */
 .layout-wide { padding: 1rem clamp(.5rem, 1.5vw, 1.25rem); }
-.studio { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr); height: calc(100dvh - 7.5rem); min-height: 560px; }
+.studio { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto minmax(0, 1fr); height: calc(100dvh - 7.5rem); min-height: 610px; }
 .bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; padding: .375rem .5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
 .bar .main { flex: none; margin-left: auto; min-height: 42px; padding: .375rem 1.5rem; }
 #project { flex: 1 1 11rem; max-width: 20rem; min-height: 40px; padding: .25rem .625rem; border: 1px solid transparent; border-radius: 4px; background: var(--sunk); font: 600 1.0625rem var(--head); }
@@ -67,6 +67,8 @@
 .strata { table-layout: fixed; width: 100%; } .strata th:nth-child(2) { width: 32%; } .strata th:last-child { width: 2.25rem; }
 .strata td:first-child input { font-family: var(--body); padding-inline: .5rem; }
 .flowline { fill: none; stroke: #1b64be; stroke-width: 2.5; }
+.strain { fill: #c22c20; }
+.moved { fill: none; stroke: #7a3db8; stroke-width: 1; pointer-events: none; }
 .sunk { fill: #7a3db8; fill-opacity: .25; stroke: #7a3db8; stroke-width: 2; }
 #panel details { border-top: 1px solid var(--rule); padding-top: .5rem; }
 #panel summary { min-height: 28px; color: var(--accent); font-weight: 500; cursor: pointer; }
@@ -108,10 +110,11 @@
 #panel .add { width: 100%; }
 .wide { width: 100%; } .main:disabled { background: var(--rule); color: var(--muted); cursor: not-allowed; }
 .card caption { text-align: left; font-weight: 600; padding: .375rem 0; } .card .verdict { justify-self: start; margin: 0; }
-/* Too short for one column of tools: two columns, so none is ever out of sight. */
-@container stage (max-height: 690px) {
-  .tools { display: grid; grid-template-columns: repeat(2, 58px); align-content: start; } .tool-set { display: contents; }
-  .tools button { width: auto; min-height: 48px; }
+/* On a short window the tools share the height in one column, smaller but all in view. */
+@container stage (max-height: 720px) {
+  .tools { display: grid; grid-template-rows: repeat(11, minmax(36px, 52px)); } .tool-set { display: contents; }
+  .tools button { width: 66px; min-height: 0; padding: 0; font-size: .75rem; line-height: 1.15; } .tools svg { width: 20px; height: 20px; }
+  .tool-set + .tool-set > :first-child { box-shadow: 0 -1px #4a5058; }
 }
 @media (max-width: 1000px) {
   .studio { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; height: auto; }
@@ -119,6 +122,7 @@
   .sheet-area { grid-row: 3; } .foot-line { grid-row: 4; }
   /* Every tool on show, six to a row. */
   .tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; } .tool-set { display: contents; }
+  .tool-set:last-child button:last-child { grid-column: span 2; }
   .tools button { width: auto; border-left: 0; border-bottom: 3px solid transparent; }
   #panel { overflow: visible; }
 }

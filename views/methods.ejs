@@ -2,7 +2,7 @@
 <article class="prose methods">
   <h1>Methods and sources</h1>
   <p>Every calculator, the published work it follows and how its answers were checked. The formula, assumptions and working are also shown inside each calculator.</p>
-  <p><b>What is not included:</b> partial or load factors from design codes such as IS, Eurocode 7 or AASHTO. Where a standard is listed, it is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.</p>
+  <p><b>What is not included:</b> partial or load factors from design codes, except in the footing check to a design code. Elsewhere, a listed standard is for a test or a soil classification, not for design. The checks were made while building the app, not by an independent reviewer.</p>
   <ul class="pills on-page" aria-label="Jump to a group"><% for (const g of groups) { %><li><a href="#<%= g.id %>"><%= g.title %></a></li><% } %><li><a href="#workspace">Section workspace</a></li></ul>
   <% for (const g of groups) { %>
   <section class="panel" id="<%= g.id %>">

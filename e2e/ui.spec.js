@@ -278,7 +278,7 @@ test('home: jump links, workflows and icon labels', async ({ page }) => {
   await expect(page.locator('.cards li:visible')).toHaveCount(1);
   await page.locator('.pills').getByRole('link', { name: 'Foundations' }).click();
   await expect(page.locator('#foundations')).toBeInViewport();
-  await expect(page.locator('.cards li:visible')).toHaveCount(29);
+  await expect(page.locator('.cards li:visible')).toHaveCount(30);
   await expect(page.locator('.flows')).toBeVisible();
   await page.keyboard.press('Home');
   await page.waitForFunction(() => scrollY === 0);
@@ -307,4 +307,18 @@ test('lab tests: circles, grading curve on a log scale, and drains', async ({ pa
   await page.goto('/calculators/vertical-drains');
   await page.click('#example'); await page.click('#calculate');
   await expect(page.locator('#primary .big')).toContainText('81.12874');
+});
+
+test('the interface turns to Hindi and back, and answers stay the same', async ({ page }) => {
+  await page.goto('/calculators/bearing-capacity');
+  await page.click('#language');
+  await expect(page.locator('h1')).toHaveText('धारण क्षमता');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+  await page.click('#example');
+  await page.click('#calculate');
+  await expect(page.locator('#results-title')).toHaveText('परिणाम');
+  const answer = await page.locator('.big').textContent();
+  await page.click('#language');
+  await expect(page.locator('h1')).toHaveText('Bearing capacity');
+  await expect(page.locator('.big')).toHaveText(answer);
 });
