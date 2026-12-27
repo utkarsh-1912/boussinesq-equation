@@ -164,6 +164,14 @@ test('the privacy page deletes everything the app stored', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 });
 
+test('footer text and links sit on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
+  await page.goto('/');
+  const middles = await page.locator('.foot > p, .foot a').evaluateAll((all) => all.map((n) => { const r = n.getBoundingClientRect(); return r.top + r.height / 2; }));
+  expect(middles).toHaveLength(4);
+  expect(Math.max(...middles) - Math.min(...middles)).toBeLessThan(1);
+});
+
 for (const width of [320, 390, 860, 1100, 1920]) {
   test(`no sideways scrolling at ${width} px`, async ({ page }) => {
     test.slow();
