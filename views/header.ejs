@@ -11,14 +11,17 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/style.css">
+<% if (wide) { %>  <link rel="stylesheet" href="/section.css">
+<% } %>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v9m-4-4 4 4 4-4"/><path d="M2 13h24"/><path d="M8 13c0 9 12 9 12 0M4 13c0 16 20 16 20 0"/></svg>CiviLITE</a>
+  <nav class="topnav" aria-label="Main"><a href="/">Calculators</a><a href="/section"<% if (wide) { %> aria-current="page"<% } %>>Workspace</a></nav>
   <button type="button" class="theme" id="theme" aria-label="Switch between light and dark"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" class="half"/></svg></button>
 </header>
-<div class="layout<%= current ? '' : ' layout-home' %>">
+<div class="layout<%= current ? '' : wide ? ' layout-home layout-wide' : ' layout-home' %>">
 <% if (current) { %>
 <nav class="side" aria-label="Calculators">
   <details id="menu">

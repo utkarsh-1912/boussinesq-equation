@@ -1,0 +1,89 @@
+'use strict';
+const { test, expect } = require('@playwright/test');
+const fs = require('node:fs');
+
+test.beforeEach(async ({ page }) => {
+  page.on('pageerror', (e) => { throw e; });
+  await page.goto('/section');
+});
+const type = async (page, ...lines) => { for (const l of lines) { await page.fill('#command', l); await page.press('#command', 'Enter'); } };
+
+test('draws a section by typing, calculates, undoes and keeps it after a reload', async ({ page }) => {
+  await expect(page.locator('#empty')).toBeVisible();
+  await type(page, 'ground', '20,25', '@10,0', '@20,10', '@20,0', '');
+  await expect(page.locator('.surface-line')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Stability' }).click();
+  await page.locator('#panel .main').click();
+  await expect(page.locator('#panel .alert')).toContainText('Soil 1: enter');
+  await page.getByRole('button', { name: 'Soils', exact: true }).click();
+  for (const [name, v] of [['Unit weight above water', '20'], ['Unit weight below water', '20'], ['Cohesion', '3'], ['Friction angle', '19.6']]) await page.getByLabel(name).fill(v);
+  await page.getByLabel('Friction angle').press('Tab');
+  await page.getByRole('button', { name: 'Stability' }).click();
+  await page.getByLabel('Level of a hard base').fill('20');
+  await page.getByLabel('Level of a hard base').press('Tab');
+  await page.click('#calculate');
+  await expect(page.locator('#panel .big')).toHaveText(/^0\.98\d$/);
+  await expect(page.locator('#panel .verdict')).toHaveText('Below 1.5');
+  await expect(page.locator('.slip')).toHaveCount(1);
+  // An edit removes the old answer, and the very next click still counts.
+  await page.getByLabel('Required factor of safety').fill('0.9');
+  await page.locator('#panel .main').click();
+  await expect(page.locator('#panel .verdict')).toHaveText('Meets 0.9');
+  await page.reload();
+  await expect(page.locator('.surface-line')).toHaveCount(1);
+  await type(page, 'layer', '20,22', '70,22', '', 'undo');
+  await expect(page.locator('.edge')).toHaveCount(0);
+  await type(page, 'redo');
+  await expect(page.locator('.edge')).toHaveCount(1);
+});
+
+test('draws with the mouse, moves a point and deletes a line', async ({ page }) => {
+  await page.click('#draw-ground');
+  const box = await page.locator('#canvas').boundingBox();
+  const at = (x, y) => [box.x + box.width * x, box.y + box.height * y];
+  for (const p of [[0.15, 0.6], [0.4, 0.6], [0.6, 0.35]]) await page.mouse.click(...at(...p));
+  // Doubling back is refused.
+  await page.mouse.click(...at(0.3, 0.3));
+  await expect(page.locator('#say')).toContainText('double back');
+  await page.mouse.dblclick(...at(0.9, 0.35));
+  await expect(page.locator('.node')).toHaveCount(4);
+  const y = page.getByLabel('Point 4 y, m'), before = await y.inputValue();
+  const n = await page.locator('.node').nth(3).boundingBox();
+  await page.mouse.move(n.x + 5, n.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(n.x + 5, n.y - 60, { steps: 4 });
+  await page.mouse.up();
+  expect(Number(await y.inputValue())).toBeGreaterThan(Number(before));
+  await page.click('#undo');
+  await page.locator('#panel .link').first().click();
+  await expect(y).toHaveValue(before);
+  await page.getByRole('button', { name: 'Delete Ground surface' }).click();
+  await expect(page.locator('#empty')).toBeVisible();
+});
+
+test('example, DXF out and back, and bad files', async ({ page }) => {
+  await page.click('#example-2');
+  await page.click('#calculate');
+  await expect(page.locator('#panel .big')).toHaveText(/^\d\.\d{3}$/);
+  const save = async (id) => { const [d] = await Promise.all([page.waitForEvent('download'), page.click(id)]); return { name: d.suggestedFilename(), buffer: fs.readFileSync(await d.path()) }; };
+  const dxf = await save('#save-dxf'), json = await save('#save-file');
+  expect(dxf.name).toBe('Road embankment.dxf');
+  await page.setInputFiles('#file', { ...dxf, mimeType: 'application/dxf' });
+  await expect(page.locator('#say')).toContainText('2 layer lines and the water table');
+  await page.setInputFiles('#file', { ...json, mimeType: 'application/json' });
+  await expect(page.locator('#project')).toHaveValue('Road embankment');
+  await page.setInputFiles('#file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') });
+  await expect(page.locator('#say')).toContainText('not a CiviLITE section file');
+  await expect(page.locator('.surface-line')).toHaveCount(1);
+});
+
+for (const width of [320, 390, 860, 1100, 1920]) {
+  test(`workspace has no sideways scrolling at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.click('#example-2');
+    for (const tab of ['Lines', 'Soils', 'Loads', 'Stability']) {
+      await page.getByRole('button', { name: tab, exact: true }).click();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), tab).toBeLessThanOrEqual(width);
+    }
+  });
+}

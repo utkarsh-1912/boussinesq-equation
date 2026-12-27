@@ -1,0 +1,59 @@
+<%- include('header') %>
+<%
+const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const tools = [
+  ['select', 'Select', 'M5 3l14 8-6 2-2 6z'], ['ground', 'Ground', 'M2 17h6l6-9h8M5 21h16'], ['layer', 'Layer', 'M2 8h20M2 14c6-3 12 3 20 0M2 20h20'],
+  ['water', 'Water', 'M2 14h20M12 3l-4 6h8zM5 18h14M8 21h8'], ['load', 'Load', 'M4 5h16M5 5v12m-2-3 2 3 2-3M12 5v12m-2-3 2 3 2-3M19 5v12m-2-3 2 3 2-3M2 21h20'], ['measure', 'Measure', 'M3 16 16 3l5 5L8 21zM8 11l2 2M11 8l2 2M14 5l2 2'],
+];
+%>
+<h1 class="sr">Section workspace</h1>
+<noscript><p class="alert">The section workspace needs JavaScript.</p></noscript>
+<p id="sheet-title" class="print-only"></p>
+<div class="studio">
+  <div class="bar">
+    <input type="text" id="project" maxlength="60" placeholder="Name this section" aria-label="Section name" autocomplete="off">
+    <button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import DXF</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
+    <button type="button" class="main" id="calculate">Calculate</button>
+    <input type="file" id="file" accept=".json,.dxf" hidden aria-label="Section or DXF file">
+  </div>
+  <section class="stage" aria-label="Drawing">
+    <div class="tools" role="toolbar" aria-label="Drawing tools">
+      <% for (const [id, name, d] of tools) { %><button type="button" data-tool="<%= id %>" aria-pressed="false"><%- icon(d) %><span><%= name %></span></button><% } %>
+    </div>
+    <div class="sheet-area">
+      <div id="canvas"></div>
+      <div id="empty" class="empty"><h2>Draw a ground section</h2><p>Click points along the ground surface, add soil layers and water, then find the most dangerous slip.</p>
+        <button type="button" class="main" id="draw-ground">Draw the ground</button><button type="button" class="outline" id="example-2">Open an example</button></div>
+      <div class="corner"><button type="button" id="finish" class="main" hidden>Finish line</button><button type="button" id="undo" class="outline">Undo</button><button type="button" id="redo" class="outline">Redo</button><button type="button" id="zoom-out" class="outline" aria-label="Zoom out">−</button><button type="button" id="zoom-in" class="outline" aria-label="Zoom in">+</button><button type="button" id="fit" class="outline">Fit</button></div>
+    </div>
+    <div class="foot-line">
+      <label class="prompt"><span>Command</span><input type="text" id="command" placeholder="12,5 or @3,0 or help" autocomplete="off" spellcheck="false"></label>
+      <p id="say" role="status">Choose Ground to start drawing.</p>
+      <span id="where" class="num" aria-hidden="true"></span>
+      <label class="snap">Snap <select id="snap"><option value="0.1">0.1 m</option><option value="0.5" selected>0.5 m</option><option value="1">1 m</option><option value="0">Off</option></select></label>
+    </div>
+  </section>
+  <aside class="inspector" aria-label="Section details">
+    <div class="tabs"><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="check">Stability</button></div>
+    <div id="panel"></div>
+  </aside>
+</div>
+<div id="sheet" class="print-only"></div>
+<dialog id="help" closedby="any" aria-labelledby="help-title">
+  <div class="dialog-top"><h2 id="help-title">How the workspace works</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <h3>Drawing</h3>
+  <ul class="bullets"><li>Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.</li><li>Points snap to the grid and to other points. Hold Shift to keep the next point level.</li><li>Scroll or pinch to zoom, and drag the background with Select to move around.</li><li>A layer line is the top of the soil below it. Lines carry on level beyond their ends.</li></ul>
+  <h3>Command line</h3>
+  <table class="values"><tbody>
+    <tr><th scope="row"><span class="num">12,5</span></th><td>A point at x 12, y 5</td></tr><tr><th scope="row"><span class="num">@3,-1</span></th><td>3 across and 1 down from the last point</td></tr>
+    <tr><th scope="row">Enter, or <span class="num">end</span></th><td>Finish the line</td></tr><tr><th scope="row"><span class="num">ground layer water load measure</span></th><td>Choose a tool</td></tr>
+    <tr><th scope="row"><span class="num">fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
+  <h3>What is calculated</h3>
+  <ul class="bullets"><li>The circle with the lowest Bishop factor of safety, searched in both directions, and the same circle by Spencer and Fellenius.</li><li>Pore pressure is the depth below the water table times the unit weight of water. Standing water above the ground is ignored.</li><li>Only circular slips are searched. A thin weak layer can fail along a flatter path with a lower factor of safety.</li><li>Walls, anchors, soil reinforcement and tension cracks are not included.</li></ul>
+  <h3>How this was checked</h3>
+  <p>For a published three-layer test slope (ACADS, Giam and Donald 1989), this gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. The layout of that slope was entered from memory, not from the original report.</p>
+  <h3>Sources</h3>
+  <p>Bishop (1955); Spencer (1967); Fellenius (1936).</p>
+</dialog>
+<script type="module" src="/js/section/app.mjs"></script>
+<%- include('footer') %>

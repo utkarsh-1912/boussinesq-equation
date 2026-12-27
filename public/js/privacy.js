@@ -1,4 +1,4 @@
-const KEYS = ['theme', 'units', 'decimals', 'report', 'saved'];
+const KEYS = ['theme', 'units', 'decimals', 'report', 'saved', 'section'];
 const button = document.getElementById('forget');
 const done = document.getElementById('forget-done');
 

@@ -66,3 +66,13 @@ curl localhost:2000/api/calculate/point-load -H 'content-type: application/json'
 Add an object with its fields, sources and a `compute` function to a file in `lib/calculators/`, and describe each
 input in `lib/calculators/info.js`. The page, checks,
 units, API, print and CSV follow from it. Add a test that compares it with a published or independent value.
+
+## Section workspace
+
+`/section` is a drawing workspace: ground, soil layers, water and loads drawn to scale, then a search for the slip circle with the lowest factor of safety. It runs in the browser.
+
+- `public/js/section/engine.mjs`: the analysis (Bishop, Spencer, Fellenius) on any layered section. No dependencies, also used by the tests.
+- `public/js/section/model.mjs`: the drawing as data, checks on opened files, DXF import and export (text DXF, metres).
+- `public/js/section/app.mjs`: drawing, command line, side panel, undo, files and printing.
+
+Limits: circular slips only, no walls, anchors or reinforcement, no weight from standing water, metric units only.

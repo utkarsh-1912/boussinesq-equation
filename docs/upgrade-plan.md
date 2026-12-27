@@ -41,3 +41,15 @@ with limits, and live drawings for the footing, retaining wall and slope.
 
 Next: drawings for piles, loads and soil layers; charts that enlarge and download; projects with rename and duplicate;
 recent and favourite calculators; inputs and results as tabs on phones; a title block and logo on reports.
+
+## Section workspace: towards a GEO5-style platform
+
+Built: drawing with snapping and typed coordinates, layers, water, loads, slip circle search, DXF in and out.
+
+Next, in this order:
+1. Non-circular slips, standing water, tension cracks, and anchors or soil nails.
+2. Construction stages: cut, fill and changing water on one drawing.
+3. Walls and footings placed on the same section, using the existing calculators.
+4. Boreholes with AGS import, and sections drawn between them.
+5. Settlement under an embankment from the same layers.
+6. Seepage and finite elements. These need a much larger engine and their own checks.

@@ -1,0 +1,531 @@
+import { el, svg } from '../dom.js';
+import { showLoader, hideLoader } from '../loader.js';
+import { breaks, bandsAt, heightAt } from './engine.mjs';
+import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc } from './model.mjs';
+
+const $ = (id) => document.getElementById(id);
+const canvas = $('canvas');
+const KEY = 'section';
+const GAP = 0.01; // points on a line are at least this far apart across
+
+let m = blank(), result = null, tool = 'select', draft = null, pick = null, cursor = null, measure = null, tab = 'lines';
+const undo = [], redo = [];
+const view = { x: -5, y: 20, k: 20 }; // world position of the top left corner, and pixels in a metre
+const X = (x) => (x - view.x) * view.k, Y = (y) => (view.y - y) * view.k;
+const tidy = (v) => Number(v.toFixed(3));
+const show = (v) => String(tidy(v));
+
+// ---- Changes, undo and saving ----------------------------------------------------
+const snap = () => JSON.stringify(m);
+function store() { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } }
+function commit(before) {
+  if (before === snap()) return;
+  undo.push(before);
+  if (undo.length > 100) undo.shift();
+  redo.length = 0;
+  changed();
+}
+function change(fn) { const before = snap(); fn(); commit(before); }
+function changed() { result = null; job++; hideLoader(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
+
+// Rebuilding the panel while someone moves between its boxes would lose the box they went to, or the click they are
+// making. After an edit in a box it waits until the pointer is up and no box has the focus.
+let typing = false, stale = false, down = false;
+function late() { stale = true; $('panel').querySelector('.result')?.remove(); setTimeout(settle); }
+function settle() { if (stale && !down && !document.activeElement?.matches('#panel input[type="text"]')) panel(); }
+addEventListener('pointerdown', () => { down = true; }, true);
+for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { down = false; setTimeout(settle); }, true);
+document.addEventListener('focusout', () => setTimeout(settle));
+function step(from, to) {
+  if (!from.length) return;
+  to.push(snap());
+  m = JSON.parse(from.pop());
+  pick = null; draft = null;
+  changed();
+}
+function replace(next) { change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
+const say = (text) => { $('say').textContent = text; };
+
+// ---- View --------------------------------------------------------------------
+function fit() {
+  const W = canvas.clientWidth || 800, H = canvas.clientHeight || 500;
+  const pts = m.ground ? [...m.ground, [m.ground[0][0], floorOf(m)], ...m.layers.flatMap((l) => l.points)] : [[0, 0], [40, 20]];
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  view.k = Math.min((W - 90) / Math.max(1, x1 - x0), (H - 110) / Math.max(1, y1 - y0));
+  view.x = (x0 + x1) / 2 - W / 2 / view.k;
+  view.y = (y0 + y1) / 2 + (H - 10) / 2 / view.k;
+}
+function zoom(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2) {
+  const x = view.x + px / view.k, y = view.y - py / view.k;
+  view.k = Math.min(2000, Math.max(0.2, view.k * factor));
+  view.x = x - px / view.k; view.y = y + py / view.k;
+  draw();
+}
+const nice = (raw) => { const p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map((s) => s * p).find((s) => s >= raw); };
+
+// ---- Drawing -------------------------------------------------------------------
+const path = (pts, close = '') => `M${pts.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('L')}${close}`;
+const line = (cls, d, more = {}) => svg('path', { class: cls, d, ...more });
+const lineOf = (p) => (p.kind === 'ground' ? m.ground : p.kind === 'water' ? m.water : m.layers[p.index]?.points);
+
+function draw() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  if (!W) return;
+  const out = [], [xEnd, yEnd] = [view.x + W / view.k, view.y - H / view.k], grid = nice(70 / view.k);
+  for (let i = Math.ceil(view.x / grid); i * grid <= xEnd; i++) out.push(line('gridline', `M${X(i * grid)} 0V${H}`));
+  for (let i = Math.ceil(yEnd / grid); i * grid <= view.y; i++) out.push(line('gridline', `M0 ${Y(i * grid)}H${W}`));
+
+  if (m.ground) {
+    const floor = Math.min(floorOf(m), ...m.layers.flatMap((l) => l.points.map((p) => p[1] - 1))), xs = breaks(m);
+    // Drawn from the same bands the analysis uses, so the picture is what gets calculated.
+    const fills = m.soils.map(() => '');
+    for (let i = 1; i < xs.length; i++) {
+      const [a, b] = [xs[i - 1], xs[i]], e = (b - a) * 1e-6;
+      const mid = bandsAt(m, (a + b) / 2), L = tops(a + e), R = tops(b - e);
+      for (const s of mid) {
+        const top = [L, R].map((t) => t[s.top === mid[0].top ? 'ground' : nearestLine(s.top, (a + b) / 2)]);
+        const under = s.bottom === -Infinity ? [floor, floor] : [L, R].map((t) => t[nearestLine(s.bottom, (a + b) / 2)]);
+        fills[s.soil] += path([[a, top[0]], [b, top[1]], [b, under[1]], [a, under[0]]], 'Z');
+      }
+    }
+    fills.forEach((d, i) => d && out.push(line('fill', d, { fill: m.soils[i].colour, stroke: m.soils[i].colour })));
+    if (m.floor !== null) out.push(line('hard', path([[m.ground[0][0], m.floor], [m.ground.at(-1)[0], m.floor]])));
+  }
+  if (result) {
+    const c = result.circle, a = arc(c), top = m.ground.filter((p) => p[0] > c.xa && p[0] < c.xb);
+    out.push(line('mass', path([...a, [c.xb, c.yb], ...top.reverse(), [c.xa, c.ya]], 'Z')), line('slip', path(a)),
+      line('radius', path([[c.xa, c.ya], [c.cx, c.cy], [c.xb, c.yb]])), svg('circle', { class: 'centre', cx: X(c.cx), cy: Y(c.cy), r: 4 }));
+  }
+  const chosen = (kind, index) => pick?.kind === kind && (index === undefined || pick.index === index);
+  m.layers.forEach((l, i) => out.push(line(chosen('layer', i) ? 'edge on' : 'edge', path(l.points)), line('grab', path(l.points), { 'data-kind': 'layer', 'data-index': i })));
+  if (m.water) {
+    const mid = m.water[Math.floor(m.water.length / 2)];
+    out.push(line(chosen('water') ? 'waterline on' : 'waterline', path(m.water)), line('waterline', `M${X(mid[0]) - 6} ${Y(mid[1]) - 11}h12l-6 9z`), line('grab', path(m.water), { 'data-kind': 'water', 'data-index': 0 }));
+  }
+  if (m.ground) out.push(line(chosen('ground') ? 'surface-line on' : 'surface-line', path(m.ground)), line('grab', path(m.ground), { 'data-kind': 'ground', 'data-index': 0 }));
+  if (m.ground) {
+    for (const l of m.loads) {
+      const n = Math.max(2, Math.round((l.x2 - l.x1) * view.k / 22));
+      const at = Array.from({ length: n + 1 }, (_, i) => l.x1 + (l.x2 - l.x1) * i / n), y = (x) => Y(heightAt(m.ground, x));
+      out.push(line('surcharge', at.map((x) => `M${X(x)} ${y(x) - 24}V${y(x) - 3}m-3-5 3 5 3-5`).join('') + `M${at.map((x) => `${X(x)} ${y(x) - 24}`).join('L')}`));
+      out.push(svg('text', { class: 'mark', x: X((l.x1 + l.x2) / 2), y: y((l.x1 + l.x2) / 2) - 31, 'text-anchor': 'middle' }, `${show(l.q)} kPa`));
+    }
+    const xs = breaks(m), widest = new Map();
+    // Name each soil where its band is thickest.
+    for (let i = 1; i < xs.length; i++) {
+      const x = (xs[i - 1] + xs[i]) / 2;
+      for (const s of bandsAt(m, x)) {
+        const bottom = Math.max(s.bottom, floorOf(m)), size = Math.min((s.top - bottom) * 3, xs[i] - xs[i - 1]);
+        if ((s.top - bottom) * view.k > 18 && size > (widest.get(s.soil)?.size ?? 0)) widest.set(s.soil, { size, x, y: (s.top + bottom) / 2 });
+      }
+    }
+    widest.forEach((p, i) => out.push(svg('text', { class: 'soil-name', x: X(p.x), y: Y(p.y) + 4, 'text-anchor': 'middle' }, m.soils[i].name)));
+  }
+  if (result) out.push(svg('text', { class: 'answer', x: X(result.circle.cx) + 9, y: Math.max(22, Y(result.circle.cy)) - 6 }, `FS = ${result.bishop.toFixed(3)}`));
+  const p = pick && lineOf(pick);
+  if (p) p.forEach(([x, y], i) => out.push(svg('rect', { class: i === pick.vertex ? 'node on' : 'node', x: X(x) - 5, y: Y(y) - 5, width: 10, height: 10, 'data-vertex': i })));
+  if (draft) {
+    const pts = cursor && !draft.typed ? [...draft.pts, cursor] : draft.pts;
+    if (pts.length) out.push(line('draft', draft.kind === 'load' ? path(pts.map(([x]) => [x, m.ground ? heightAt(m.ground, x) : 0])) : path(pts)));
+    draft.pts.forEach(([x, y]) => out.push(svg('circle', { class: 'draft-dot', cx: X(x), cy: Y(y), r: 4 })));
+  }
+  if (measure) out.push(line('draft', path(measure.length === 1 && cursor ? [measure[0], cursor] : measure)));
+  if (cursor && tool !== 'select') out.push(line('cross', `M${X(cursor[0])} 0V${H}M0 ${Y(cursor[1])}H${W}`));
+  // Scales along the edges, on top of everything.
+  out.push(line('ruler', `M0 ${H - 22}H${W}V${H}H0ZM0 0H46V${H}H0Z`));
+  for (let i = Math.ceil((view.x + 60 / view.k) / grid); i * grid <= xEnd; i++) out.push(svg('text', { class: 'tick', x: X(i * grid), y: H - 7, 'text-anchor': 'middle' }, show(i * grid)));
+  for (let i = Math.ceil((yEnd + 34 / view.k) / grid); i * grid <= view.y; i++) out.push(svg('text', { class: 'tick', x: 40, y: Y(i * grid) + 4, 'text-anchor': 'end' }, show(i * grid)));
+  out.push(svg('text', { class: 'tick', x: 40, y: H - 7, 'text-anchor': 'end' }, 'm'));
+  canvas.replaceChildren(svg('svg', { width: W, height: H, 'aria-hidden': 'true' }, ...out));
+  $('empty').hidden = Boolean(m.ground || draft);
+}
+// Heights of every line at x, held under the ground as the analysis does.
+const tops = (x) => { const g = heightAt(m.ground, x); return { ground: g, ...Object.fromEntries(m.layers.map((l, i) => [i, Math.min(g, heightAt(l.points, x))])) }; };
+const nearestLine = (y, x) => { const t = tops(x); return Object.keys(t).reduce((a, k) => (Math.abs(t[k] - y) < Math.abs(t[a] - y) ? k : a)); };
+
+// ---- Pointer -------------------------------------------------------------------
+function place(e, skip) {
+  const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const w = [view.x + px / view.k, view.y - py / view.k];
+  const all = [m.ground, m.water, ...m.layers.map((l) => l.points), draft?.pts].filter(Boolean).flat();
+  let near = null, best = 11;
+  for (const p of all) { if (p === skip) continue; const d = Math.hypot(X(p[0]) - px, Y(p[1]) - py); if (d < best) { best = d; near = p; } }
+  if (near) return [...near];
+  const s = Number($('snap').value);
+  const out = s ? w.map((v) => tidy(Math.round(v / s) * s)) : w.map(tidy);
+  if (e.shiftKey && draft?.pts.length) out[1] = draft.pts.at(-1)[1];
+  return out;
+}
+let drag = null;
+const fingers = new Map();
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button > 1) return;
+  if (document.activeElement?.closest('#panel')) document.activeElement.blur(); // finish that edit first
+  canvas.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size === 2) { drag = { pinch: spread() }; return; }
+  const node = e.target.closest?.('[data-vertex]'), grab = e.target.closest?.('[data-kind]');
+  if (e.button === 1 || tool === 'select') {
+    if (node && e.button === 0) { pick.vertex = Number(node.dataset.vertex); drag = { vertex: pick.vertex, before: snap() }; refresh(); return; }
+    if (grab && e.button === 0) { pick = { kind: grab.dataset.kind, index: Number(grab.dataset.index), vertex: null }; tab = 'lines'; refresh(); return; }
+    drag = { pan: [e.clientX, e.clientY], at: { ...view }, still: true };
+    return;
+  }
+  drag = { click: [e.clientX, e.clientY] };
+});
+const spread = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+canvas.addEventListener('pointermove', (e) => {
+  if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (drag?.pinch && fingers.size === 2) {
+    const s = spread(), r = canvas.getBoundingClientRect();
+    view.x -= (s.x - drag.pinch.x) / view.k; view.y += (s.y - drag.pinch.y) / view.k;
+    zoom(s.d / drag.pinch.d, s.x - r.left, s.y - r.top);
+    drag.pinch = s;
+    return;
+  }
+  if (drag?.pan) {
+    if (Math.hypot(e.clientX - drag.pan[0], e.clientY - drag.pan[1]) > 3) drag.still = false;
+    view.x = drag.at.x - (e.clientX - drag.pan[0]) / view.k; view.y = drag.at.y + (e.clientY - drag.pan[1]) / view.k;
+    draw();
+    return;
+  }
+  const pts = pick && lineOf(pick);
+  if (drag?.vertex !== undefined && pts) {
+    const p = pts[drag.vertex], [x, y] = place(e, p);
+    p[0] = between(pts, drag.vertex, x); p[1] = y;
+    result = null;
+    draw();
+  }
+  cursor = place(e, pts?.[drag?.vertex]);
+  $('where').textContent = `x ${cursor[0].toFixed(2)}  y ${cursor[1].toFixed(2)}`;
+  if (tool !== 'select') draw();
+});
+const between = (pts, i, x) => tidy(Math.min((pts[i + 1]?.[0] ?? Infinity) - GAP, Math.max((pts[i - 1]?.[0] ?? -Infinity) + GAP, x)));
+canvas.addEventListener('pointerup', (e) => {
+  const d = drag, many = fingers.size > 1;
+  fingers.delete(e.pointerId);
+  if (many) return;
+  drag = null;
+  if (d?.vertex !== undefined) commit(d.before);
+  else if (d?.pan && d.still && pick) { pick = null; refresh(); }
+  else if (d?.click && Math.hypot(e.clientX - d.click[0], e.clientY - d.click[1]) < 12) point(place(e));
+});
+canvas.addEventListener('pointercancel', (e) => { fingers.delete(e.pointerId); if (drag?.vertex !== undefined) commit(drag.before); drag = null; });
+canvas.addEventListener('pointerleave', () => { if (!drag) { cursor = null; draw(); } });
+canvas.addEventListener('dblclick', () => { if (draft) finish(); });
+canvas.addEventListener('contextmenu', (e) => { if (draft) { e.preventDefault(); finish(); } });
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect();
+  zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+// ---- Tools ---------------------------------------------------------------------
+const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load' };
+function use(next) {
+  if (next !== 'select' && next !== 'ground' && next !== 'measure' && !m.ground) { say('Draw the ground surface first.'); return; }
+  tool = next; pick = null; measure = next === 'measure' ? [] : null;
+  draft = NAMES[next] ? { kind: next, pts: [] } : null;
+  say(next === 'select' ? 'Select a line to move its points or edit its numbers. Drag the background to move the view.'
+    : next === 'measure' ? 'Click two points to measure between them.'
+      : next === 'load' ? 'Click where the load starts, then where it ends.'
+        : `Click points along the ${NAMES[next]}, from one side to the other. Double-click or press Enter to finish.`);
+  refresh();
+}
+function point(p) {
+  if (tool === 'measure') {
+    if (measure.length === 2) measure = [];
+    measure.push(p);
+    if (measure.length === 2) {
+      const dx = measure[1][0] - measure[0][0], dy = measure[1][1] - measure[0][1];
+      say(`Distance ${Math.hypot(dx, dy).toFixed(3)} m, across ${Math.abs(dx).toFixed(3)} m, up ${dy.toFixed(3)} m, angle ${(Math.atan2(Math.abs(dy), Math.abs(dx)) * 180 / Math.PI).toFixed(2)}°.`);
+    }
+    draw();
+    return;
+  }
+  if (!draft) return;
+  const pts = draft.pts, last = pts.at(-1);
+  if (last && Math.abs(p[0] - last[0]) < GAP) {
+    // The second press of a double-click lands on the same place.
+    if (Math.abs(p[1] - last[1]) > GAP) say('Each point must be further across than the last. For a near-vertical face, move across by at least 0.01 m.');
+    return;
+  }
+  if (pts.length > 1 && Math.sign(p[0] - last[0]) !== Math.sign(last[0] - pts[0][0])) { say('Keep going the same way: a line cannot double back.'); return; }
+  pts.push(p);
+  if (draft.kind === 'load' && pts.length === 2) { finish(); return; }
+  draw();
+}
+function finish() {
+  if (!draft) return;
+  const { kind, pts } = draft;
+  if (pts.length < 2) { say('Add at least two points, or press Esc to stop.'); return; }
+  if (pts[0][0] > pts.at(-1)[0]) pts.reverse();
+  const first = !m.ground;
+  draft = null; tool = 'select';
+  let next = null;
+  change(() => {
+    if (kind === 'ground') { m.ground = pts; next = { kind, index: 0, vertex: null }; }
+    if (kind === 'water') { m.water = pts; next = { kind, index: 0, vertex: null }; }
+    if (kind === 'layer') { m.layers.push({ soil: addSoil(m), points: pts }); next = { kind, index: m.layers.length - 1, vertex: null }; }
+    if (kind === 'load') m.loads.push({ x1: pts[0][0], x2: pts[1][0], q: 10 });
+  });
+  pick = next;
+  tab = kind === 'load' ? 'loads' : 'lines';
+  if (first) fit();
+  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', load: 'Load added at 10 kPa. Change its size under Loads.' }[kind]);
+  refresh();
+}
+function cancel() {
+  if (draft?.pts.length) { draft.pts = []; say('Line cancelled.'); draw(); return; }
+  use('select');
+}
+function erase() {
+  const pts = pick && lineOf(pick);
+  if (!pts) return;
+  const { kind, index, vertex } = pick;
+  if (vertex !== null && pts.length > 2) { change(() => pts.splice(vertex, 1)); pick.vertex = null; refresh(); return; }
+  if (vertex !== null) { say('A line needs at least two points.'); return; }
+  pick = null;
+  change(() => { if (kind === 'ground') m.ground = null; else if (kind === 'water') m.water = null; else m.layers.splice(index, 1); });
+}
+
+// ---- Command line ----------------------------------------------------------------
+const COMMANDS = {
+  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), measure: () => use('measure'), select: () => use('select'),
+  fit: () => { fit(); draw(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
+  help: () => $('help').showModal(),
+};
+$('command').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.target.value = ''; cancel(); return; }
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const text = e.target.value.trim().toLowerCase();
+  e.target.value = '';
+  if (!text) { if (draft) finish(); return; }
+  const xy = /^(@?)\s*([+-]?[\d.]+(?:e[+-]?\d+)?)\s*[,;\s]\s*([+-]?[\d.]+(?:e[+-]?\d+)?)$/.exec(text);
+  if (xy) {
+    if (tool === 'select') { say('Choose what to draw first, for example ground.'); return; }
+    const from = xy[1] ? (draft?.pts ?? measure)?.at(-1) ?? [0, 0] : [0, 0];
+    const p = [tidy(from[0] + Number(xy[2])), tidy(from[1] + Number(xy[3]))];
+    if (!p.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e5)) { say('That is not a usable coordinate.'); return; }
+    point(p);
+    if (draft) say(`${draft.pts.length} point${draft.pts.length === 1 ? '' : 's'}. Press Enter on an empty line to finish.`);
+    return;
+  }
+  const name = Object.keys(COMMANDS).find((k) => k === text) ?? Object.keys(COMMANDS).find((k) => k.startsWith(text));
+  if (name) COMMANDS[name](); else say(`“${text}” is not a command. Type help to see them.`);
+});
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input, select, textarea, dialog')) return;
+  const key = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && key === 'z') { e.preventDefault(); if (e.shiftKey) step(redo, undo); else step(undo, redo); return; }
+  if ((e.ctrlKey || e.metaKey) && key === 'y') { e.preventDefault(); step(redo, undo); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (key === 'escape') cancel();
+  if (key === 'enter' && draft && !e.target.closest('button, a, summary')) finish();
+  if ((key === 'delete' || key === 'backspace') && pick) { e.preventDefault(); erase(); }
+});
+
+// ---- Side panel ------------------------------------------------------------------
+/** A number box that only ever stores a usable value. */
+function field(label, unit, get, set, { min = -1e5, max = 1e5, optional = false, bare = false } = {}) {
+  const input = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': unit ? `${label}, ${unit}` : label, autocomplete: 'off' });
+  const note = el('p', { class: 'error', hidden: true });
+  const value = get();
+  input.value = value === null ? '' : show(value);
+  input.addEventListener('change', () => {
+    const text = input.value.trim(), n = Number(text);
+    const bad = text === '' ? !optional : !Number.isFinite(n) || n < min || n > max;
+    input.setAttribute('aria-invalid', String(bad));
+    note.hidden = !bad;
+    note.textContent = bad ? (min > -1e5 || max < 1e5 ? `Enter a number from ${show(min)} to ${show(max)}.` : 'Enter a number.') : '';
+    if (bad) return;
+    typing = true;
+    try { change(() => set(text === '' ? null : n)); } finally { typing = false; }
+    const now = get();
+    input.value = now === null ? '' : show(now); // it may have been held between its neighbours
+  });
+  const box = el('div', { class: 'box' }, input, unit && !bare && el('span', { class: 'unit' }, unit));
+  return bare ? box : el('div', { class: 'field' }, el('label', {}, el('span', { class: 'name' }, label), box), note);
+}
+const button = (text, onclick, cls = 'quiet', more = {}) => el('button', { type: 'button', class: cls, onclick, ...more }, text);
+function soilPicker(label, get, set) {
+  const s = el('select', { 'aria-label': label, onchange: () => change(() => set(Number(s.value))) }, ...m.soils.map((o, i) => el('option', { value: i }, o.name)));
+  s.value = String(get());
+  return el('div', { class: 'box' }, s);
+}
+function points(pts) {
+  return el('div', {}, el('table', { class: 'points' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Point'), el('th', { scope: 'col' }, 'x (m)'), el('th', { scope: 'col' }, 'y (m)'), el('th', {}, el('span', { class: 'sr' }, 'Remove')))),
+    el('tbody', {}, ...pts.map((p, i) => el('tr', { class: i === pick.vertex ? 'on' : null }, el('th', { scope: 'row' }, String(i + 1)),
+      el('td', {}, field(`Point ${i + 1} x`, 'm', () => p[0], (v) => { p[0] = between(pts, i, v); }, { bare: true })),
+      el('td', {}, field(`Point ${i + 1} y`, 'm', () => p[1], (v) => { p[1] = v; }, { bare: true })),
+      el('td', {}, pts.length > 2 && button('×', () => { pick.vertex = null; change(() => pts.splice(i, 1)); }, 'quiet', { 'aria-label': `Remove point ${i + 1}` })))))),
+  button('Add a point after the last', () => change(() => { const [x, y] = pts.at(-1); pts.push([tidy(x + 5), y]); }), 'add'));
+}
+function lineCard(kind, index, name, extra) {
+  const on = pick?.kind === kind && pick.index === index;
+  return el('div', { class: on ? 'card on' : 'card' },
+    el('div', { class: 'card-top' }, button(name, () => { pick = on ? null : { kind, index, vertex: null }; refresh(); }, 'link', { 'aria-expanded': String(on) }),
+      button('Delete', () => { pick = { kind, index, vertex: null }; erase(); }, 'quiet', { 'aria-label': `Delete ${name}` })),
+    extra, on && points(lineOf(pick)));
+}
+const PANELS = {
+  lines: () => [
+    m.ground ? lineCard('ground', 0, 'Ground surface', el('label', { class: 'inline' }, 'Soil below', soilPicker('Soil below the ground surface', () => m.soil, (v) => { m.soil = v; }))) : el('p', { class: 'hint' }, 'No ground yet. Choose Ground in the toolbar and click points from left to right.'),
+    ...m.layers.map((l, i) => lineCard('layer', i, `Layer line ${i + 1}`, el('label', { class: 'inline' }, 'Soil below', soilPicker(`Soil below layer line ${i + 1}`, () => l.soil, (v) => { l.soil = v; })))),
+    m.water && lineCard('water', 0, 'Water table'),
+  ],
+  soils: () => [...m.soils.map((s, i) => {
+    const preset = el('select', { 'aria-label': `Typical values for ${s.name}`, onchange: () => preset.value && change(() => Object.assign(s, PRESETS[Number(preset.value)][1])) },
+      el('option', { value: '' }, 'Fill with typical values'), ...PRESETS.map(([n], k) => el('option', { value: k }, n)));
+    const name = el('input', { type: 'text', maxlength: 60, 'aria-label': 'Soil name', onchange: () => change(() => { s.name = name.value.trim() || `Soil ${i + 1}`; }) });
+    name.value = s.name;
+    const colour = el('input', { type: 'color', 'aria-label': `Colour of ${s.name}`, onchange: () => change(() => { s.colour = colour.value; }) });
+    colour.value = s.colour;
+    return el('div', { class: 'card' }, el('div', { class: 'card-top' }, colour, el('div', { class: 'box' }, name), m.soils.length > 1 && button('Delete', () => change(() => removeSoil(m, i)), 'quiet', { 'aria-label': `Delete ${s.name}` })),
+      el('div', { class: 'pair' },
+        field('Unit weight above water', 'kN/m³', () => s.g, (v) => { s.g = v; }, { min: 1, max: 40 }), field('Unit weight below water', 'kN/m³', () => s.gsat, (v) => { s.gsat = v; }, { min: 1, max: 40 }),
+        field('Cohesion', 'kPa', () => s.c, (v) => { s.c = v; }, { min: 0, max: 1e4 }), field('Friction angle', '°', () => s.phi, (v) => { s.phi = v; }, { min: 0, max: 60 })),
+      el('div', { class: 'box' }, preset));
+  }), button('Add soil', () => change(() => addSoil(m)), 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
+  loads: () => [...m.loads.map((l, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Load ${i + 1}`), button('Delete', () => change(() => m.loads.splice(i, 1)), 'quiet', { 'aria-label': `Delete load ${i + 1}` })),
+    el('div', { class: 'pair' }, field('From x', 'm', () => l.x1, (v) => { l.x1 = Math.min(v, l.x2 - GAP); }), field('To x', 'm', () => l.x2, (v) => { l.x2 = Math.max(v, l.x1 + GAP); }), field('Pressure', 'kPa', () => l.q, (v) => { l.q = v; }, { min: 0 })))),
+  !m.loads.length && el('p', { class: 'hint' }, 'No loads. Choose Load in the toolbar and click its two ends.'),
+  el('div', { class: 'card' }, el('b', {}, 'Earthquake'), field('Sideways force as a share of weight', '', () => m.kh, (v) => { m.kh = v; }, { min: 0, max: 1 }))],
+  check: () => {
+    const wrong = problems(m);
+    return [el('div', { class: 'card' }, el('div', { class: 'pair' },
+      field('Required factor of safety', '', () => m.target, (v) => { m.target = v; }, { min: 0.5, max: 5 }),
+      field('Ignore slips shallower than', 'm', () => m.minDepth, (v) => { m.minDepth = v; }, { min: 0, max: 1000 }),
+      field('Level of a hard base', 'm', () => m.floor, (v) => { m.floor = v; }, { optional: true }),
+      field('Unit weight of water', 'kN/m³', () => m.gw, (v) => { m.gw = v; }, { min: 9, max: 11 })),
+    el('p', { class: 'hint' }, m.floor === null && m.ground ? `With no hard base, slips go no lower than ${show(floorOf(m))} m.` : '')),
+    wrong.length ? el('div', { class: 'alert' }, ...wrong.map((w) => el('p', {}, w))) : null,
+    button('Calculate', calculate, 'main wide'),
+    result && answer()];
+  },
+};
+function answer() {
+  const ok = result.bishop >= m.target, c = result.circle, edge = (m.ground.at(-1)[0] - m.ground[0][0]) / 500;
+  const row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
+  return el('section', { class: 'card result', 'aria-label': 'Result' }, el('p', {}, 'Lowest factor of safety (Bishop)'), el('p', { class: 'big' }, result.bishop.toFixed(3)),
+    el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`),
+    result.bishop < 1 && el('p', { class: 'alert' }, 'Below 1: the slope would slide.'),
+    (c.xa - m.ground[0][0] < edge || m.ground.at(-1)[0] - c.xb < edge) && el('p', { class: 'alert' }, 'The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.'),
+    m.water && breaks({ ...m, layers: [...m.layers, { points: m.water }] }).some((x) => heightAt(m.water, x) > heightAt(m.ground, x) + 1e-6) && el('p', { class: 'alert' }, 'The water is above the ground in places. The weight of standing water is not included.'),
+    el('table', { class: 'values' }, el('caption', {}, 'The same circle by other methods'), el('tbody', {}, row('Spencer', result.spencer?.toFixed(3) ?? (m.kh ? 'Not used with earthquake' : 'No solution')), row('Fellenius (ordinary)', result.fellenius.toFixed(3)))),
+    el('table', { class: 'values' }, el('caption', {}, 'Slip circle'), el('tbody', {}, row('Centre x', `${c.cx.toFixed(2)} m`), row('Centre y', `${c.cy.toFixed(2)} m`), row('Radius', `${c.R.toFixed(2)} m`), row('Meets the ground at x', `${c.xa.toFixed(2)} and ${c.xb.toFixed(2)} m`), row('Circles tried', result.tried.toLocaleString('en')))));
+}
+function panel() {
+  stale = false;
+  for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
+  // Rebuilding must not lose the place of someone moving through the boxes with Tab.
+  const host = $('panel'), at = [...host.querySelectorAll('input, select, button')].indexOf(document.activeElement);
+  host.replaceChildren(...PANELS[tab]().filter(Boolean));
+  if (at >= 0) host.querySelectorAll('input, select, button')[at]?.focus({ preventScroll: true });
+}
+function refresh() {
+  draw(); panel(); buttons();
+}
+function buttons() {
+  for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
+  $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
+  $('finish').hidden = !draft || draft.kind === 'load';
+  $('project').value = m.name;
+}
+
+// ---- Calculating -----------------------------------------------------------------
+let worker, job = 0;
+function calculate() {
+  tab = 'check';
+  if (problems(m).length) { refresh(); return; }
+  worker?.terminate();
+  worker = new Worker('/js/section/worker.mjs', { type: 'module' });
+  const id = ++job;
+  showLoader('Calculating');
+  worker.onmessage = ({ data }) => {
+    if (data.id !== job) return;
+    hideLoader();
+    result = data.result;
+    say(result ? `Lowest factor of safety ${result.bishop.toFixed(3)}.` : data.error ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip circle was found. Check the hard base and the shallowest slip setting.');
+    refresh();
+  };
+  worker.onerror = () => { hideLoader(); say('The calculation could not start. Reload the page and try again.'); };
+  // Taken as a copy, so later edits cannot mix with this run.
+  worker.postMessage({ id, section: { ...structuredClone(m), floor: floorOf(m) } });
+}
+
+// ---- Files -----------------------------------------------------------------------
+function download(text, type, ending) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el('a', { href: url, download: `${(m.name || 'section').replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'section'}.${ending}` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('save-file').addEventListener('click', () => { download(JSON.stringify(m, null, 1), 'application/json', 'json'); say('Section file saved to your downloads.'); });
+$('save-dxf').addEventListener('click', () => { if (!m.ground) { say('There is nothing to export yet.'); return; } download(toDxf(m, result?.circle), 'application/dxf', 'dxf'); say('DXF saved. It opens in AutoCAD and most CAD programs, in metres.'); });
+$('open-file').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async (e) => {
+  const [file] = e.target.files;
+  e.target.value = '';
+  if (!file) return;
+  if (file.size > 5e6) { say('That file is over 5 MB. Export only the section lines and try again.'); return; }
+  try {
+    const text = await file.text();
+    if (/\.dxf$/i.test(file.name)) {
+      const { model, skipped } = fromDxf(text);
+      replace(model);
+      say(`Imported the ground, ${model.layers.length} layer line${model.layers.length === 1 ? '' : 's'}${model.water ? ' and the water table' : ''}, read as metres.${skipped ? ` ${skipped} other shape${skipped === 1 ? ' was' : 's were'} left out.` : ''} Now enter the soil values.`);
+    } else {
+      let raw;
+      try { raw = JSON.parse(text); } catch { throw new Error('This is not a CiviLITE section file.'); }
+      replace(clean(raw));
+      say(`Opened ${file.name}.`);
+    }
+  } catch (err) { say(err.message); }
+});
+$('new').addEventListener('click', () => { if (m.ground && !confirm('Clear this section? You can still undo it.')) return; replace(blank()); say('Cleared.'); });
+for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { if (m.ground && !confirm('Replace this section with the example? You can still undo it.')) return; replace(example()); tab = 'check'; say('Example loaded. Press Calculate.'); refresh(); });
+$('draw-ground').addEventListener('click', () => use('ground'));
+$('project').addEventListener('change', (e) => change(() => { m.name = e.target.value.trim().slice(0, 60); }));
+$('undo').addEventListener('click', () => step(undo, redo));
+$('redo').addEventListener('click', () => step(redo, undo));
+$('finish').addEventListener('click', finish);
+$('zoom-in').addEventListener('click', () => zoom(1.3));
+$('zoom-out').addEventListener('click', () => zoom(1 / 1.3));
+$('fit').addEventListener('click', () => { fit(); draw(); });
+$('help-open').addEventListener('click', () => $('help').showModal());
+$('help').addEventListener('click', (e) => { const r = $('help').getBoundingClientRect(); if (e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('help').close(); });
+for (const b of document.querySelectorAll('[data-tool]')) b.addEventListener('click', () => use(b.dataset.tool));
+for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { tab = b.dataset.tab; refresh(); });
+$('calculate').addEventListener('click', () => { calculate(); });
+
+// ---- Printing --------------------------------------------------------------------
+$('print').addEventListener('click', () => print());
+let before;
+addEventListener('beforeprint', () => {
+  before = { ...view, theme: document.documentElement.dataset.theme };
+  document.documentElement.dataset.theme = 'light';
+  canvas.style.cssText = 'width:680px;height:400px';
+  fit(); draw();
+  const table = (caption, head, rows) => el('table', { class: 'compare' }, el('caption', {}, caption), el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, ...rows.map((r) => el('tr', {}, ...r.map((c) => el('td', {}, String(c)))))));
+  const line = (pts) => pts.map((p) => `(${show(p[0])}, ${show(p[1])})`).join('; ');
+  $('sheet-title').textContent = m.name || 'Section';
+  $('sheet').replaceChildren(...[
+    result && answer(),
+    table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
+    m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
+    m.loads.length && table('Loads', ['From x (m)', 'To x (m)', 'Pressure (kPa)'], m.loads.map((l) => [show(l.x1), show(l.x2), show(l.q)])),
+    el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.`)].filter(Boolean));
+});
+addEventListener('afterprint', () => {
+  canvas.style.cssText = '';
+  if (before.theme) document.documentElement.dataset.theme = before.theme; else delete document.documentElement.dataset.theme;
+  Object.assign(view, { x: before.x, y: before.y, k: before.k });
+  draw();
+});
+
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) m = clean(saved); } catch { /* start empty */ }
+let size = '';
+new ResizeObserver(() => { const now = `${canvas.clientWidth}x${canvas.clientHeight}`; if (now === size) return; if (!size) fit(); size = now; draw(); }).observe(canvas);
+refresh();

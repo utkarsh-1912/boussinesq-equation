@@ -44,9 +44,11 @@ app.get('/calculators/:id', (req, res, next) => {
   res.render('calculator', { title: calc.title, current: calc.id, calc: describe(calc) });
 });
 
+app.locals.wide = false;
 app.locals.contact = 'https://github.com/utkarsh-1912/boussinesq-equation/issues';
 // Change this date whenever the wording of either page changes.
 app.locals.legalDate = '27 December 2026';
+app.get('/section', (req, res) => res.render('section', { title: 'Section workspace', current: null, wide: true }));
 app.get('/terms', (req, res) => res.render('terms', { title: 'Terms of use', current: null }));
 app.get('/privacy', (req, res) => res.render('privacy', { title: 'Privacy', current: null }));
 
