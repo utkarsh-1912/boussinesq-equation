@@ -17,7 +17,8 @@ export function heightAt(points, x) {
 /** Soil bands at x, from the ground down: [{ top, bottom, soil }]. The last one has no bottom. */
 export function bandsAt(section, x) {
   const ground = heightAt(section.ground, x);
-  const tops = section.layers.map((l, i) => ({ y: Math.min(ground, heightAt(l.points, x)), soil: l.soil, i })).sort((a, b) => b.y - a.y || a.i - b.i);
+  // Ordered by the lines as drawn, so that where the ground is cut below several of them the lowest still decides.
+  const tops = section.layers.map((l, i) => ({ raw: heightAt(l.points, x), soil: l.soil, i })).sort((a, b) => b.raw - a.raw || a.i - b.i).map((t) => ({ ...t, y: Math.min(ground, t.raw) }));
   const bands = [{ top: ground, bottom: -Infinity, soil: section.soil }];
   for (const t of tops) { bands.at(-1).bottom = t.y; bands.push({ top: t.y, bottom: -Infinity, soil: t.soil }); }
   return bands.filter((b) => b.top - b.bottom > 1e-9);
@@ -68,11 +69,9 @@ function strips(section) {
       const flat = (f) => { const l = f(a), k = (f(b) - l) / (b - a); return { y: l, k }; };
       const ground = flat((x) => heightAt(section.ground, x));
       const tops = section.layers.map((l, j) => ({ ...flat((x) => heightAt(l.points, x)), soil: l.soil, j })).map((t) => {
-        const mid = (b - a) / 2;
-        return t.y + t.k * mid > ground.y + ground.k * mid ? { ...ground, soil: t.soil, j: t.j } : t;
-      });
-      const h = (t) => t.y + t.k * (b - a) / 2;
-      tops.sort((p, q) => h(q) - h(p) || p.j - q.j);
+        const raw = t.y + t.k * (b - a) / 2;
+        return raw > ground.y + ground.k * (b - a) / 2 ? { ...ground, soil: t.soil, j: t.j, raw } : { ...t, raw };
+      }).sort((p, q) => q.raw - p.raw || p.j - q.j);
       list.push({ a, b, ground, water: water ? flat((x) => heightAt(water, x)) : null, soils: [{ ...ground, soil: section.soil }, ...tops] });
     }
     prepared.set(section, { marks, list });

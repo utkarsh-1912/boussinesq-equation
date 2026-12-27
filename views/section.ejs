@@ -4,6 +4,7 @@ const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/
 const tools = [
   ['select', 'Select', 'M5 3l14 8-6 2-2 6z'], ['ground', 'Ground', 'M2 17h6l6-9h8M5 21h16'], ['layer', 'Layer', 'M2 8h20M2 14c6-3 12 3 20 0M2 20h20'],
   ['anchor', 'Anchor', 'M3 4v8M3 8l11 8M14 16l6 4M12.5 18l3-4M18.500 22l3-4'],
+  ['cut', 'Cut', 'M2 7h5l3 9h5l3-9h4M12.5 3v8m-3-3 3 3 3-3'], ['fill', 'Fill', 'M2 19h20M5 19l4-7h7l4 7M12.500 10V3m-3 3 3-3 3 3'],
   ['water', 'Water', 'M2 14h20M12 3l-4 6h8zM5 18h14M8 21h8'], ['load', 'Load', 'M4 5h16M5 5v12m-2-3 2 3 2-3M12 5v12m-2-3 2 3 2-3M19 5v12m-2-3 2 3 2-3M2 21h20'], ['measure', 'Measure', 'M3 16 16 3l5 5L8 21zM8 11l2 2M11 8l2 2M14 5l2 2'],
 ];
 %>
@@ -18,6 +19,7 @@ const tools = [
     <input type="file" id="file" accept=".json,.dxf" hidden aria-label="Section or DXF file">
   </div>
   <section class="stage" aria-label="Drawing">
+    <div id="stages" class="stage-bar" role="group" aria-label="Construction stages" hidden></div>
     <div class="tools" role="toolbar" aria-label="Drawing tools">
       <% for (const [id, name, d] of tools) { %><button type="button" data-tool="<%= id %>" aria-pressed="false"><%- icon(d) %><span><%= name %></span></button><% } %>
     </div>
@@ -44,11 +46,13 @@ const tools = [
   <div class="dialog-top"><h2 id="help-title">How the workspace works</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
   <h3>Drawing</h3>
   <ul class="bullets"><li>Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.</li><li>Points snap to the grid and to other points. Hold Shift to keep the next point level.</li><li>Scroll or pinch to zoom, and drag the background with Select to move around.</li><li>A layer line is the top of the soil below it. Lines carry on level beyond their ends.</li></ul>
+  <h3>Construction stages</h3>
+  <ul class="bullets"><li><b>Add stage</b> copies the stage on screen. Change the copy and the earlier stage stays as it was. A dashed line shows the ground of the stage before.</li><li><b>Cut</b> digs down to the line you draw. <b>Fill</b> builds up to it, in a soil named Fill that you can edit.</li><li>Soils and the settings under Stability are shared by every stage. For quick and long-term strengths of one clay, make two soils.</li><li>Each stage is checked on its own. Settling and slow draining between stages are not worked out: draw the water as it would be at each stage.</li></ul>
   <h3>Command line</h3>
   <table class="values"><tbody>
     <tr><th scope="row"><span class="num">12,5</span></th><td>A point at x 12, y 5</td></tr><tr><th scope="row"><span class="num">@3,-1</span></th><td>3 across and 1 down from the last point</td></tr>
-    <tr><th scope="row">Enter, or <span class="num">end</span></th><td>Finish the line</td></tr><tr><th scope="row"><span class="num">ground layer water load anchor measure</span></th><td>Choose a tool</td></tr>
-    <tr><th scope="row"><span class="num">fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
+    <tr><th scope="row">Enter, or <span class="num">end</span></th><td>Finish the line</td></tr><tr><th scope="row"><span class="num">ground layer cut fill water load anchor measure</span></th><td>Choose a tool</td></tr>
+    <tr><th scope="row"><span class="num">stage fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
   <h3>What is calculated</h3>
   <ul class="bullets"><li>The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.</li><li>The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.</li><li>Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.</li><li>An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.</li><li>A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.</li><li>Walls, tension cracks, the strength of the anchor itself and moving groundwater are not checked.</li></ul>
   <h3>How this was checked</h3>

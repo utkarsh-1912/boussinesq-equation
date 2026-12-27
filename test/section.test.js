@@ -101,6 +101,53 @@ test('soil at a point is that of the lowest line above it', async () => {
   assert.deepEqual(breaks(s), [0, 5, 10]);
 });
 
+test('cut, fill and stages', async () => {
+  const { dig, heap, fill, excavate, analyse, blank, addStage, removeStage, removeSoil, sync, show, clean, example, bandsAt, floorOf } = await load();
+  const area = (l) => l.slice(1).reduce((t, p, i) => t + (p[0] - l[i][0]) * (p[1] + l[i][1]) / 2, 0), flat = [[0, 5], [30, 5]];
+  assert.deepEqual(dig(flat, [[10, 6], [12, 2], [16, 2], [18, 6]]), [[0, 5], [10.5, 5], [12, 2], [16, 2], [17.5, 5], [30, 5]]);
+  assert.deepEqual(heap(flat, [[10, 5], [14, 9], [18, 5]]), [[0, 5], [10, 5], [14, 9], [18, 5], [30, 5]]);
+  assert.deepEqual(dig(flat, [[10, 7], [20, 7]]), flat);
+  assert.deepEqual(dig(flat, [[40, 2], [50, 2]]), flat);
+  // An upright face where the line stops short of the ground, and a line past both ends of the drawing.
+  near(area(flat) - area(dig(flat, [[10, 2], [20, 2]])), 30, 0.04);
+  const pit = dig(flat, [[10, 2], [20, 2]]);
+  assert.deepEqual(pit, [[0, 5], [9.99, 5], [10, 2], [20, 2], [20.01, 5], [30, 5]]);
+  assert.deepEqual(dig(pit, [[10, 9], [20, 9]]), pit);
+  assert.deepEqual(dig(pit, [[20, 3], [25, 3]]), [[0, 5], [9.99, 5], [10, 2], [20, 2], [20.01, 3], [25, 3], [25.01, 5], [30, 5]]);
+  assert.deepEqual(dig(flat, [[-5, 3], [50, 3]]), [[0, 3], [30, 3]]);
+
+  // Building the slope in two lifts gives the same answer as drawing it.
+  const strong = { g: 19, gsat: 19, c: 10, phi: 22 }, m = blank();
+  Object.assign(m.soils[0], strong); m.ground = [[20, 25], [70, 25]];
+  addStage(m); fill(m, [[30, 25], [40, 30], [70, 30]]); Object.assign(m.soils[1], strong);
+  addStage(m); fill(m, [[40, 30], [50, 35], [70, 35]]);
+  assert.equal(m.soils.length, 2);
+  const direct = { ground, soil: 0, soils: [strong], layers: [], floor: 20 };
+  near(analyse({ ...m, floor: 20 }).lowest, analyse(direct).lowest, 0.005);
+  sync(m);
+  assert.deepEqual(m.stages[0].ground, [[20, 25], [70, 25]]);
+  assert.deepEqual(m.stages[1].ground.at(-1), [70, 30]);
+
+  // Deleting a soil renumbers every stage, once.
+  const e = example();
+  assert.equal(e.stages.length, 3);
+  removeSoil(e, 1);
+  assert.deepEqual(e.stages.map((s) => s.layers.map((l) => l.soil)), [[0, 1], [0, 1], [0, 1]]);
+  assert.deepEqual(clean(JSON.parse(JSON.stringify(e))), e);
+  removeStage(e, 0); assert.equal(e.stages.length, 2); assert.deepEqual(e.water, e.stages[0].water);
+  // Files from before stages still open.
+  const { stages, at, ...old } = example();
+  assert.equal(clean(old).stages.length, 1); assert.deepEqual(clean(old).ground, old.ground);
+  assert.throws(() => clean({ soils: [{}], stages: [null] }));
+
+  // Cut below two lines drawn lowest first: the lowest still names the soil.
+  const s = { ground: [[0, 1], [10, 1]], soil: 0, layers: [{ soil: 2, points: [[0, 3], [10, 3]] }, { soil: 1, points: [[0, 6], [10, 6]] }] };
+  assert.deepEqual(bandsAt(s, 5).map((b) => b.soil), [2]);
+  const trench = example(), F = (i) => { show(trench, i); return analyse({ ...trench, floor: floorOf(trench) }).lowest; };
+  const built = F(0); show(trench, 2); excavate(trench, [[0, 5], [45, 5]].map(([x]) => [x, 50]));
+  assert.ok(F(2) < built);
+});
+
 test('DXF goes out and comes back, and CAD shapes are read', async () => {
   const { example, toDxf, fromDxf, clean, problems, blank } = await load();
   const m = example();

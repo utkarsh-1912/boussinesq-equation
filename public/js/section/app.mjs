@@ -1,7 +1,7 @@
 import { el, svg } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
-import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc } from './model.mjs';
+import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES } from './model.mjs';
 
 const $ = (id) => document.getElementById(id);
 const canvas = $('canvas');
@@ -16,17 +16,25 @@ const tidy = (v) => Number(v.toFixed(3));
 const show = (v) => String(tidy(v));
 
 // ---- Changes, undo and saving ----------------------------------------------------
-const snap = () => JSON.stringify(m);
+const snap = () => JSON.stringify(sync(m));
+// Answers are kept by what went into them, so a stage keeps its answer until something that matters to it changes.
+const answers = new Map();
+function inputs(i) {
+  const { ground, soil, layers, water, loads, anchors, kh, gw, minDepth, soils } = stageOf(m, i);
+  const used = new Set([soil, ...layers.map((l) => l.soil)]);
+  return { ground, soil, layers, water, loads, anchors, kh, gw, minDepth, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi }, j) => (used.has(j) ? { g, gsat, c, phi } : null)), floor: ground && floorOf(stageOf(m, i)) };
+}
+const answerOf = (i) => answers.get(JSON.stringify(inputs(i)));
 function store() { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } }
 function commit(before) {
-  if (before === snap()) return;
+  if (before === snap()) { result = answerOf(m.at) ?? null; draw(); return; }
   undo.push(before);
   if (undo.length > 100) undo.shift();
   redo.length = 0;
   changed();
 }
 function change(fn) { const before = snap(); fn(); commit(before); }
-function changed() { result = null; job++; hideLoader(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
+function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
 
 // Rebuilding the panel while someone moves between its boxes would lose the box they went to, or the click they are
 // making. After an edit in a box it waits until the pointer is up and no box has the focus.
@@ -43,6 +51,7 @@ function step(from, to) {
   pick = null; draft = null;
   changed();
 }
+function goTo(i) { sync(m); showStage(m, i); pick = null; draft = null; tool = 'select'; measure = null; changed(); say(`${m.stages[i].name}.`); }
 function replace(next) { change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
 const say = (text) => { $('say').textContent = text; };
 
@@ -89,6 +98,8 @@ function draw() {
         fills[s.soil] += path([[a, top[0]], [b, top[1]], [b, under[1]], [a, under[0]]], 'Z');
       }
     }
+    const old = m.at > 0 && m.stages[m.at - 1].ground;
+    if (old && JSON.stringify(old) !== JSON.stringify(m.ground)) out.push(line('ghost', path(old)));
     fills.forEach((d, i) => d && out.push(line('fill', d, { fill: m.soils[i].colour, stroke: m.soils[i].colour })));
     if (m.floor !== null) out.push(line('hard', path([[m.ground[0][0], m.floor], [m.ground.at(-1)[0], m.floor]])));
   }
@@ -240,7 +251,7 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 // ---- Tools ---------------------------------------------------------------------
-const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load', anchor: 'anchor' };
+const NAMES = { ground: 'ground', layer: 'layer line', water: 'water table', load: 'load', anchor: 'anchor', cut: 'bottom of the cut', fill: 'top of the fill' };
 function use(next) {
   if (next !== 'select' && next !== 'ground' && next !== 'measure' && !m.ground) { say('Draw the ground surface first.'); return; }
   tool = next; pick = null; measure = next === 'measure' ? [] : null;
@@ -282,20 +293,23 @@ function finish() {
   if (pts.length < 2) { say('Add at least two points, or press Esc to stop.'); return; }
   if (kind !== 'anchor' && pts[0][0] > pts.at(-1)[0]) pts.reverse();
   if (kind === 'anchor' && pts[1][1] >= heightAt(m.ground, pts[1][0])) { pts.pop(); say('The far end of an anchor must be below the ground. Click it again.'); draw(); return; }
-  const first = !m.ground;
+  const first = !m.ground, count = JSON.stringify(m.ground);
   draft = null; tool = 'select';
   let next = null;
   change(() => {
     if (kind === 'ground') { m.ground = pts; next = { kind, index: 0, vertex: null }; }
+    if (kind === 'cut') excavate(m, pts);
+    if (kind === 'fill') fill(m, pts);
     if (kind === 'water') { m.water = pts; next = { kind, index: 0, vertex: null }; }
     if (kind === 'layer') { m.layers.push({ soil: addSoil(m), points: pts }); next = { kind, index: m.layers.length - 1, vertex: null }; }
     if (kind === 'load') m.loads.push({ x1: pts[0][0], x2: pts[1][0], q: 10 });
     if (kind === 'anchor') m.anchors.push({ x: pts[0][0], x2: pts[1][0], y2: pts[1][1], bond: tidy(Math.min(5, Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) / 2)), T: 100 });
   });
+  if (['cut', 'fill'].includes(kind) && JSON.stringify(m.ground) === count) { say(kind === 'cut' ? 'Nothing was cut: that line is above the ground.' : 'Nothing was filled: that line is below the ground.'); refresh(); return; }
   pick = next;
   tab = ['load', 'anchor'].includes(kind) ? 'loads' : 'lines';
   if (first) fit();
-  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', load: 'Load added at 10 kPa. Change its size under Loads.', anchor: 'Anchor added at 100 kN for each metre along the slope. Change it under Loads.' }[kind]);
+  say({ ground: 'Ground added. Add layer lines, or go to Soils and enter the soil values.', layer: 'Layer added with a new soil below it. Enter its values under Soils.', water: 'Water table added.', cut: 'Ground cut.', fill: 'Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.', load: 'Load added at 10 kPa. Change its size under Loads.', anchor: 'Anchor added at 100 kN for each metre along the slope. Change it under Loads.' }[kind]);
   refresh();
 }
 function cancel() {
@@ -314,7 +328,7 @@ function erase() {
 
 // ---- Command line ----------------------------------------------------------------
 const COMMANDS = {
-  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), measure: () => use('measure'), select: () => use('select'),
+  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), stage: () => newStage(), measure: () => use('measure'), select: () => use('select'),
   fit: () => { fit(); draw(); }, undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
   help: () => $('help').showModal(),
 };
@@ -393,8 +407,37 @@ function lineCard(kind, index, name, extra) {
       button('Delete', () => { pick = { kind, index, vertex: null }; erase(); }, 'quiet', { 'aria-label': `Delete ${name}` })),
     extra, on && points(lineOf(pick)));
 }
+function newStage() {
+  if (!m.ground) { say('Draw the ground surface first.'); return; }
+  if (m.stages.length >= MAX_STAGES) { say(`A section can have up to ${MAX_STAGES} stages.`); return; }
+  change(() => addStage(m));
+  pick = null; tab = 'lines';
+  say(`${m.stages[m.at].name} starts as a copy. Now cut, fill or change the water.`);
+  refresh();
+  $('stage-name')?.select();
+}
+function stageCard() {
+  const name = el('input', { type: 'text', id: 'stage-name', maxlength: 60, 'aria-label': 'Stage name', autocomplete: 'off', onchange: () => change(() => { m.stages[m.at].name = name.value.trim() || `Stage ${m.at + 1}`; }) });
+  name.value = m.stages[m.at].name;
+  return el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('div', { class: 'box' }, name),
+    m.stages.length > 1 && button('Delete stage', () => { change(() => removeStage(m, m.at)); pick = null; say('Stage deleted. You can undo it.'); refresh(); }, 'quiet')));
+}
+function stageBar() {
+  $('stages').hidden = !m.ground;
+  $('stages').replaceChildren(...m.stages.map((s, i) => {
+    const a = answerOf(i);
+    return el('button', { type: 'button', 'aria-pressed': String(i === m.at), onclick: () => { goTo(i); $('stages').children[i]?.focus(); } }, s.name, a && el('span', { class: 'num' }, a.lowest.toFixed(2)));
+  }), el('button', { type: 'button', class: 'plus', onclick: newStage }, 'Add stage'));
+}
+function stageTable() {
+  return el('table', { class: 'values' }, el('caption', {}, 'Every stage'), el('tbody', {}, ...m.stages.map((s, i) => {
+    const a = answerOf(i), ok = a && a.lowest >= m.target;
+    return el('tr', {}, el('th', { scope: 'row' }, s.name), el('td', { class: 'num' }, a ? a.lowest.toFixed(3) : '–'), el('td', {}, a ? el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`) : problems(stageOf(m, i)).length ? 'Not ready' : 'Not calculated'));
+  })));
+}
 const PANELS = {
   lines: () => [
+    m.ground && stageCard(),
     m.ground ? lineCard('ground', 0, 'Ground surface', el('label', { class: 'inline' }, 'Soil below', soilPicker('Soil below the ground surface', () => m.soil, (v) => { m.soil = v; }))) : el('p', { class: 'hint' }, 'No ground yet. Choose Ground in the toolbar and click points from left to right.'),
     ...m.layers.map((l, i) => lineCard('layer', i, `Layer line ${i + 1}`, el('label', { class: 'inline' }, 'Soil below', soilPicker(`Soil below layer line ${i + 1}`, () => l.soil, (v) => { l.soil = v; })))),
     m.water && lineCard('water', 0, 'Water table'),
@@ -428,7 +471,9 @@ const PANELS = {
       field('Unit weight of water', 'kN/m³', () => m.gw, (v) => { m.gw = v; }, { min: 9, max: 11 })),
     el('p', { class: 'hint' }, m.floor === null && m.ground ? `With no hard base, slips go no lower than ${show(floorOf(m))} m.` : '')),
     wrong.length ? el('div', { class: 'alert' }, ...wrong.map((w) => el('p', {}, w))) : null,
-    button('Calculate', calculate, 'main wide'),
+    button('Calculate', () => calculate(), 'main wide'),
+    m.stages.length > 1 && button('Calculate every stage', () => calculate(true), 'outline wide'),
+    m.stages.length > 1 && el('div', { class: 'card' }, stageTable()),
     result && answer()];
   },
 };
@@ -459,6 +504,7 @@ function refresh() {
   draw(); panel(); buttons();
 }
 function buttons() {
+  stageBar();
   for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', String(b.dataset.tool === tool));
   $('undo').disabled = !undo.length; $('redo').disabled = !redo.length;
   $('finish').hidden = !draft || ['load', 'anchor'].includes(draft.kind);
@@ -467,23 +513,35 @@ function buttons() {
 
 // ---- Calculating -----------------------------------------------------------------
 let worker, job = 0;
-function calculate() {
+/** Works out the stage on screen, or with true every stage that has no answer yet. */
+function calculate(every) {
   tab = 'check';
-  if (problems(m).length) { refresh(); return; }
+  const list = (every === true ? m.stages.map((_, i) => i) : [m.at]).filter((i) => !problems(stageOf(m, i)).length);
+  const todo = list.map(inputs).map((section) => ({ section, key: JSON.stringify(section) })).filter((t) => !answers.has(t.key));
+  if (!list.length) { refresh(); return; }
   worker?.terminate();
-  worker = new Worker('/js/section/worker.mjs', { type: 'module' });
-  const id = ++job;
-  showLoader('Calculating');
-  worker.onmessage = ({ data }) => {
-    if (data.id !== job) return;
+  const id = ++job, none = [];
+  const finish = () => {
     hideLoader();
-    result = data.result;
-    say(result ? `Lowest factor of safety ${result.lowest.toFixed(3)}.` : data.error ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip was found. Check the hard base and the shallowest slip setting.');
+    result = answerOf(m.at) ?? null;
+    if (none.length) say(none.includes('error') ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip was found. Check the hard base and the shallowest slip setting.');
+    else if (every === true) {
+      const worst = list.reduce((a, i) => (answerOf(i).lowest < answerOf(a).lowest ? i : a));
+      say(`Worst stage: ${m.stages[worst].name}, ${answerOf(worst).lowest.toFixed(3)}.${list.length < m.stages.length ? ' Some stages are not ready.' : ''}`);
+    } else say(`Lowest factor of safety ${result.lowest.toFixed(3)}.`);
     refresh();
   };
+  if (!todo.length) { finish(); return; }
+  worker = new Worker('/js/section/worker.mjs', { type: 'module' });
+  showLoader('Calculating');
+  let left = todo.length;
+  worker.onmessage = ({ data }) => {
+    if (data.id !== job) return;
+    if (data.result) { if (answers.size > 200) answers.clear(); answers.set(data.key, data.result); } else none.push(data.error ? 'error' : 'none');
+    if (!--left) finish();
+  };
   worker.onerror = () => { hideLoader(); say('The calculation could not start. Reload the page and try again.'); };
-  // Taken as a copy, so later edits cannot mix with this run.
-  worker.postMessage({ id, section: { ...structuredClone(m), floor: floorOf(m) } });
+  for (const t of todo) worker.postMessage({ id, ...t });
 }
 
 // ---- Files -----------------------------------------------------------------------
@@ -540,9 +598,9 @@ addEventListener('beforeprint', () => {
   fit(); draw();
   const table = (caption, head, rows) => el('table', { class: 'compare' }, el('caption', {}, caption), el('thead', {}, el('tr', {}, ...head.map((h) => el('th', { scope: 'col' }, h)))), el('tbody', {}, ...rows.map((r) => el('tr', {}, ...r.map((c) => el('td', {}, String(c)))))));
   const line = (pts) => pts.map((p) => `(${show(p[0])}, ${show(p[1])})`).join('; ');
-  $('sheet-title').textContent = m.name || 'Section';
+  $('sheet-title').textContent = [m.name || 'Section', m.stages.length > 1 && m.stages[m.at].name].filter(Boolean).join(': ');
   $('sheet').replaceChildren(...[
-    result && answer(),
+    result && answer(), m.stages.length > 1 && stageTable(),
     table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
     m.anchors.length && table('Anchors', ['Head x (m)', 'End x, y (m)', 'Bonded length (m)', 'Force (kN/m)'], m.anchors.map((a) => [show(a.x), `${show(a.x2)}, ${show(a.y2)}`, show(a.bond), show(a.T)])),

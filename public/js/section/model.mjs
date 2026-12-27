@@ -10,8 +10,76 @@ export const PRESETS = [
 ];
 const newSoil = (i) => ({ name: `Soil ${i + 1}`, colour: COLOURS[i % COLOURS.length], g: null, gsat: null, c: null, phi: null });
 
-export const blank = () => ({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5 });
-export const example = () => ({
+// A stage is a whole drawing at one moment of the works. Soils and the settings of the check are shared by all stages.
+// The stage on screen lives in the model itself; sync() copies it back to the list.
+const DRAWING = ['ground', 'soil', 'layers', 'water', 'loads', 'anchors', 'kh'];
+const drawing = (o) => Object.fromEntries(DRAWING.map((k) => [k, o[k]]));
+export const MAX_STAGES = 20;
+export function sync(m) { m.stages[m.at] = { name: m.stages[m.at].name, ...drawing(m) }; return m; }
+export function show(m, i) { m.at = i; return Object.assign(m, structuredClone(drawing(m.stages[i]))); }
+export const stageOf = (m, i) => ({ ...m, ...drawing(sync(m).stages[i]) });
+export function addStage(m) {
+  sync(m);
+  const used = new Set(m.stages.map((s) => s.name));
+  let n = m.stages.length + 1;
+  while (used.has(`Stage ${n}`)) n++;
+  m.stages.splice(m.at + 1, 0, { ...structuredClone(m.stages[m.at]), name: `Stage ${n}` });
+  show(m, m.at + 1);
+}
+export function removeStage(m, i) { sync(m); m.stages.splice(i, 1); show(m, Math.min(i, m.stages.length - 1)); }
+
+/** Dig down to a line, or fill up to it, between the ends of the line. */
+export function dig(ground, line) { return reshape(ground, line, Math.min); }
+export function heap(ground, line) { return reshape(ground, line, Math.max); }
+function reshape(ground, line, pickOne) {
+  const step = 0.01, first = ground[0][0], last = ground.at(-1)[0], a = Math.max(first, line[0][0]), b = Math.min(last, line.at(-1)[0]);
+  if (!(b - a > step)) return ground;
+  const g = (x) => heightAt(ground, x), l = (x) => heightAt(line, x), xs = [a, b, ...[...ground, ...line].map((p) => p[0]).filter((x) => x > a && x < b)].sort((p, q) => p - q);
+  for (let i = xs.length - 1; i > 0; i--) { // where the two lines cross
+    const d0 = g(xs[i - 1]) - l(xs[i - 1]), d1 = g(xs[i]) - l(xs[i]);
+    if (d0 * d1 < 0) xs.splice(i, 0, xs[i - 1] + (xs[i] - xs[i - 1]) * d0 / (d0 - d1));
+  }
+  const inside = xs.map((x) => [x, pickOne(g(x), l(x))]);
+  if (inside.every(([x, y]) => Math.abs(y - g(x)) < 1e-6)) return ground;
+  // An end away from the ground makes a face, drawn almost upright.
+  const face = ([x, y], end, dir) => dir * (end - x) > step && Math.abs(y - g(x)) > 1e-6;
+  const left = face(inside[0], first, -1), right = face(inside.at(-1), last, 1), from = left ? a - step : a, to = right ? b + step : b;
+  const all = [...ground.filter((p) => p[0] < from), ...(left ? [[from, g(from)]] : []), ...inside, ...(right ? [[to, g(to)]] : []), ...ground.filter((p) => p[0] > to)];
+  const out = [];
+  for (const [x, y] of all.map((p) => p.map((v) => Number(v.toFixed(3))))) {
+    if (out.length && x - out.at(-1)[0] < 0.006) { if (x === last) out.pop(); else continue; }
+    // Drop points that lie on the straight line between their neighbours.
+    const [p, q] = [out.at(-2), out.at(-1)];
+    if (p && Math.abs(p[1] + (y - p[1]) * (q[0] - p[0]) / (x - p[0]) - q[1]) < 1e-9) out.pop();
+    out.push([x, y]);
+  }
+  return out;
+}
+
+export function excavate(m, line) { m.ground = dig(m.ground, line); }
+/** Fill keeps the old ground as a layer line, so the soil under the fill stays as it was. */
+export function fill(m, line) {
+  const before = m.ground, after = heap(before, line);
+  if (JSON.stringify(after) === JSON.stringify(before)) return;
+  let i = m.soils.findIndex((s) => s.name === 'Fill');
+  if (i < 0) { i = addSoil(m); m.soils[i].name = 'Fill'; }
+  if (m.soil !== i) { m.layers.unshift({ soil: m.soil, points: before }); m.soil = i; }
+  m.ground = after;
+}
+
+export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
+export function example() {
+  const m = embankment();
+  m.stages[0].name = 'Built';
+  addStage(m); m.stages[1].name = 'Flood';
+  m.water = [[0, 8], [18, 8], [45, 7]];
+  addStage(m); m.stages[2].name = 'Trench at the toe';
+  m.water = [[0, 4], [20, 4.5], [45, 6]];
+  excavate(m, [[7, 5], [8.5, 3], [11, 3], [12, 5]]);
+  sync(m);
+  return show(m, 0);
+}
+const embankment = () => ({
   ...blank(), name: 'Road embankment', target: 1.3,
   ground: [[0, 5], [12, 5], [28, 13], [45, 13]],
   soils: [{ name: 'Compacted fill', colour: COLOURS[0], g: 19, gsat: 20.5, c: 5, phi: 30 }, { name: 'Soft silty clay', colour: COLOURS[1], g: 17, gsat: 18, c: 8, phi: 22 }, { name: 'Dense sand', colour: COLOURS[4], g: 18.5, gsat: 21, c: 0, phi: 38 }],
@@ -19,12 +87,14 @@ export const example = () => ({
   water: [[0, 4], [20, 4.5], [45, 6]], loads: [{ x1: 32, x2: 40, q: 15 }],
 });
 
+
 export function addSoil(m) { m.soils.push(newSoil(m.soils.length)); return m.soils.length - 1; }
 export function removeSoil(m, i) {
+  sync(m);
   m.soils.splice(i, 1);
   const move = (s) => (s === i ? 0 : s > i ? s - 1 : s);
-  m.soil = move(m.soil);
-  m.layers.forEach((l) => { l.soil = move(l.soil); });
+  m.stages = m.stages.map((s) => ({ ...s, soil: move(s.soil), layers: s.layers.map((l) => ({ ...l, soil: move(l.soil) })) }));
+  show(m, m.at);
 }
 
 /** Level with height of the ground unless a hard base was given. */
@@ -70,13 +140,24 @@ export function clean(raw) {
     g: num(s?.g, 1, 40, null), gsat: num(s?.gsat, 1, 40, null), c: num(s?.c, 0, 1e5, null), phi: num(s?.phi, 0, 60, null),
   }));
   const soil = (v) => (Number.isInteger(v) && v >= 0 && v < m.soils.length ? v : 0);
-  m.soil = soil(raw.soil);
-  if (raw.ground) { m.ground = line(raw.ground); if (!m.ground) throw new Error('The ground line in this file is damaged.'); }
-  m.layers = (Array.isArray(raw.layers) ? raw.layers : []).slice(0, 40).map((l) => ({ soil: soil(l?.soil), points: line(l?.points) })).filter((l) => l.points);
-  m.water = raw.water ? line(raw.water) : null;
-  m.loads = (Array.isArray(raw.loads) ? raw.loads : []).slice(0, 40).map((l) => ({ x1: num(l?.x1, -1e5, 1e5, null), x2: num(l?.x2, -1e5, 1e5, null), q: num(l?.q, 0, 1e5, 0) })).filter((l) => l.x1 !== null && l.x2 !== null && l.x2 > l.x1);
-  m.anchors = (Array.isArray(raw.anchors) ? raw.anchors : []).slice(0, 60).map((a) => ({ x: num(a?.x, -1e5, 1e5, null), x2: num(a?.x2, -1e5, 1e5, null), y2: num(a?.y2, -1e5, 1e5, null), bond: num(a?.bond, 0.1, 1000, 5), T: num(a?.T, 0, 1e5, 0) })).filter((a) => a.x !== null && a.x2 !== null && a.y2 !== null);
-  m.kh = num(raw.kh, 0, 1, 0); m.gw = num(raw.gw, 9, 11, 9.81); m.floor = num(raw.floor, -1e5, 1e5, null);
+  const read = (r) => {
+    const d = {};
+    d.soil = soil(r.soil);
+    d.ground = null;
+    if (r.ground) { d.ground = line(r.ground); if (!d.ground) throw new Error('The ground line in this file is damaged.'); }
+    d.layers = (Array.isArray(r.layers) ? r.layers : []).slice(0, 40).map((l) => ({ soil: soil(l?.soil), points: line(l?.points) })).filter((l) => l.points);
+    d.water = r.water ? line(r.water) : null;
+    d.loads = (Array.isArray(r.loads) ? r.loads : []).slice(0, 40).map((l) => ({ x1: num(l?.x1, -1e5, 1e5, null), x2: num(l?.x2, -1e5, 1e5, null), q: num(l?.q, 0, 1e5, 0) })).filter((l) => l.x1 !== null && l.x2 !== null && l.x2 > l.x1);
+    d.anchors = (Array.isArray(r.anchors) ? r.anchors : []).slice(0, 60).map((a) => ({ x: num(a?.x, -1e5, 1e5, null), x2: num(a?.x2, -1e5, 1e5, null), y2: num(a?.y2, -1e5, 1e5, null), bond: num(a?.bond, 0.1, 1000, 5), T: num(a?.T, 0, 1e5, 0) })).filter((a) => a.x !== null && a.x2 !== null && a.y2 !== null);
+    d.kh = num(r.kh, 0, 1, 0);
+    return d;
+  };
+  // Files from before stages hold one drawing.
+  const list = Array.isArray(raw.stages) && raw.stages.length ? raw.stages.filter((s) => s && typeof s === 'object').slice(0, MAX_STAGES) : [raw];
+  if (!list.length) throw new Error('This is not a CiviLITE section file.');
+  m.stages = list.map((s, i) => ({ name: text(list[0] === raw ? '' : s.name, `Stage ${i + 1}`), ...read(s) }));
+  show(m, Number.isInteger(raw.at) && raw.at >= 0 && raw.at < m.stages.length ? raw.at : 0);
+  m.gw = num(raw.gw, 9, 11, 9.81); m.floor = num(raw.floor, -1e5, 1e5, null);
   m.minDepth = num(raw.minDepth, 0, 1000, 0.5); m.target = num(raw.target, 0.5, 5, 1.5);
   return m;
 }

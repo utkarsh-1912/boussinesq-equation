@@ -44,11 +44,10 @@ recent and favourite calculators; inputs and results as tabs on phones; a title 
 
 ## Section workspace: towards a GEO5-style platform
 
-Built: drawing with snapping and typed coordinates, layers, water, loads, search for circular and other slips, anchors, standing water, DXF in and out.
+Built: drawing with snapping and typed coordinates, layers, water, loads, search for circular and other slips, anchors, standing water, construction stages with cut and fill, DXF in and out.
 
 Next, in this order:
-1. Construction stages: cut, fill and changing water on one drawing.
-2. Walls and footings placed on the same section, using the existing calculators.
-3. Boreholes with AGS import, and sections drawn between them.
-4. Settlement under an embankment from the same layers.
-5. Tension cracks, seepage and finite elements. These need a much larger engine and their own checks.
+1. Walls and footings placed on the same section, using the existing calculators.
+2. Boreholes with AGS import, and sections drawn between them.
+3. Settlement under an embankment from the same layers.
+4. Tension cracks, seepage and finite elements. These need a much larger engine and their own checks.

@@ -61,6 +61,40 @@ test('draws with the mouse, moves a point and deletes a line', async ({ page }) 
   await expect(page.locator('#empty')).toBeVisible();
 });
 
+test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
+  await page.click('#example-2');
+  const bar = page.locator('#stages button');
+  await expect(bar).toHaveText(['Built', 'Flood', 'Trench at the toe', 'Add stage']);
+  await page.getByRole('button', { name: 'Stability' }).click();
+  await page.getByRole('button', { name: 'Calculate every stage' }).click();
+  await expect(page.locator('#say')).toContainText('Worst stage: Trench at the toe');
+  await expect(page.locator('#stages .num')).toHaveCount(3);
+  const first = await page.locator('#stages .num').first().textContent();
+  await bar.nth(2).click();
+  await expect(page.locator('.ghost')).toHaveCount(1);
+  await bar.nth(3).click();
+  await expect(bar).toHaveCount(5);
+  await type(page, 'cut', '30,12', '40,12', '');
+  await expect(page.locator('#say')).toHaveText('Ground cut.');
+  await type(page, 'cut', '30,40', '40,40', '');
+  await expect(page.locator('#say')).toContainText('Nothing was cut');
+  await type(page, 'fill', '1,5', '4,7', '6,5', '');
+  await page.getByRole('button', { name: 'Soils', exact: true }).click();
+  await expect(page.getByLabel('Soil name').last()).toHaveValue('Fill');
+  // Earlier stages keep their answers; the new one has none until its soil is complete.
+  await expect(page.locator('#stages .num').first()).toHaveText(first);
+  await expect(page.locator('#stages .num')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Stability' }).click();
+  await expect(page.locator('#panel')).toContainText('Not ready');
+  await type(page, 'undo', 'undo', 'undo');
+  await expect(bar).toHaveCount(4);
+  await page.reload();
+  await expect(bar).toHaveCount(4);
+  await page.getByRole('button', { name: 'Lines', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete stage' }).click();
+  await expect(bar).toHaveCount(3);
+});
+
 test('anchor and standing water', async ({ page }) => {
   await page.click('#example-2');
   await page.click('#calculate');
