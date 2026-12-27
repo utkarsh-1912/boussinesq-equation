@@ -2,6 +2,7 @@
 import { projects, saveProjects, savedList, saveList, drawings, saveDrawings, newId, newLayer, openProject } from './saved.js';
 import { catalogue, rework, urlOf } from './linked.js';
 import { soilValues } from './soil.js';
+import { showLoader, hideLoader } from './loader.js';
 import { example } from './section/model.mjs';
 
 const usual = () => { try { return localStorage.getItem('units') === 'us' ? 'us' : 'si'; } catch { return 'si'; } };
@@ -47,6 +48,7 @@ export function startButtons(note) {
   document.getElementById('new').addEventListener('click', () => { try { newProject(); location.assign('/project?new'); } catch (e) { note(e.message); } });
   document.getElementById('example').addEventListener('click', async (e) => {
     e.target.disabled = true;
-    try { await exampleProject(); location.assign('/project'); } catch (err) { note(err.message); e.target.disabled = false; }
+    showLoader('Setting up the example');
+    try { await exampleProject(); location.assign('/project'); } catch (err) { hideLoader(true); note(err.message); e.target.disabled = false; }
   });
 }

@@ -267,7 +267,8 @@ async function run(asked = false) {
   request?.abort();
   const mine = request = new AbortController();
   $('output').setAttribute('aria-busy', 'true');
-  showLoader('Calculating');
+  // Pressing Calculate greys the page. While typing, only the results turn grey.
+  if (asked || $('output').hidden) showLoader('Calculating', () => { mine.abort(); status('Cancelled. Press Calculate to try again.'); }); else hideLoader(true);
   let late = false;
   const limit = setTimeout(() => { late = true; mine.abort(); }, 30_000);
   try {

@@ -5,6 +5,7 @@ import { online } from './online.js';
 import { day } from './cards.js';
 import { column, section } from './thumb.js';
 import { catalogue, calculatorOf, inputsOf, drift, rework } from './linked.js';
+import { showLoader, hideLoader } from './loader.js';
 import { ask } from './ask.js';
 import { openSearch } from './search.js';
 import { blank } from './section/model.mjs';
@@ -47,6 +48,7 @@ const behind = (s) => { const d = moved(s); return d === null || Object.keys(d).
 const short = (r) => el('span', {}, el('span', { class: 'num' }, r.value), r.unit && ` ${r.unit}`);
 async function update(list) {
   let done = 0;
+  showLoader('Updating calculations');
   const wrong = [];
   for (const s of list) {
     const d = moved(s);
@@ -57,6 +59,7 @@ async function update(list) {
       done++;
     } catch (e) { wrong.push(`${s.name}: ${e.message}`); }
   }
+  hideLoader();
   note([done && `${done} calculation${done === 1 ? '' : 's'} worked out again with the project’s ground.`, ...wrong].filter(Boolean).join(' '));
   cloud.later(); show();
 }

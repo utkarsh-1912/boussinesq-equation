@@ -950,6 +950,13 @@ Save to project|Enregistrer dans le projet
 Saved in|Enregistré dans
 To look at, in|En lecture seule, dans
 Take soils from the project|Reprendre les sols du projet
+Finding the failure|Recherche de la rupture
+Working out the movement|Calcul des déplacements
+Setting up the example|Préparation de l’exemple
+Updating calculations|Mise à jour des calculs
+Cancel|Annuler
+Cancelled.|Annulé.
+Cancelled. Press Calculate to try again.|Annulé. Appuyez sur Calculer pour réessayer.
 `;
 export const LANG = 'fr';
 export const SAY = {

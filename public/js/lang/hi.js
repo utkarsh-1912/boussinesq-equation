@@ -950,6 +950,13 @@ Save to project|परियोजना में सहेजें
 Saved in|इसमें सहेजा गया:
 To look at, in|केवल देखने के लिए:
 Take soils from the project|परियोजना से मिट्टी लें
+Finding the failure|विफलता खोजी जा रही है
+Working out the movement|हलचल निकाली जा रही है
+Setting up the example|उदाहरण तैयार हो रहा है
+Updating calculations|गणनाएँ अद्यतन हो रही हैं
+Cancel|रद्द करें
+Cancelled.|रद्द किया गया।
+Cancelled. Press Calculate to try again.|रद्द किया गया। फिर से “गणना करें” दबाएँ।
 `;
 export const LANG = 'hi';
 export const SAY = {

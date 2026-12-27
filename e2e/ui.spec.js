@@ -129,12 +129,24 @@ test('the loader shows for slow answers and page changes only', async ({ page })
   await expect(page.locator('#loader')).toBeHidden();
   const slow = async (route) => { await new Promise((ok) => { setTimeout(ok, 900); }); await route.continue(); };
   await page.route('**/api/calculate/**', slow);
-  await page.fill('#f-Q', '900');
+  await page.click('#calculate');
   await expect(page.locator('#loader')).toContainText('Calculating');
+  // The whole page is grey behind it.
+  const veil = await page.locator('#loader').evaluate((n) => { const r = n.getBoundingClientRect(); return [r.left, r.top, r.width - document.body.getBoundingClientRect().width, r.height - document.documentElement.clientHeight].map(Math.round); });
+  expect(veil).toEqual([0, 0, 0, 0]);
   await expect(page.locator('#loader')).toBeHidden();
+  await page.click('#calculate');
+  await page.locator('#loader').getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.locator('#loader')).toBeHidden();
+  await expect(page.locator('#status')).toContainText('Cancelled');
+  // While typing, only the results turn grey.
+  await page.fill('#f-Q', '900');
+  await expect(page.locator('#output')).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#loader')).toBeHidden();
+  await expect(page.locator('#output')).not.toHaveAttribute('aria-busy', 'true');
   // Clearing the form in the middle of a calculation also puts it away.
   await page.fill('#f-Q', '800');
-  await expect(page.locator('#loader')).toBeVisible();
+  await expect(page.locator('#output')).toHaveAttribute('aria-busy', 'true');
   await page.click('#reset');
   await expect(page.locator('#loader')).toBeHidden();
   await page.route('**/terms', slow);

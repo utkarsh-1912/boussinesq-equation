@@ -6,14 +6,17 @@
   <label class="language"><span class="sr">Language</span><select id="language" autocomplete="off"><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="zh" lang="zh-Hans">中文</option><option value="fr" lang="fr">Français</option></select></label>
   <p>© CiviLITE ISM</p>
 </footer>
-<div class="loader" id="loader" hidden>
+<div class="loader" id="loader" hidden><div class="loader-card">
   <svg viewBox="0 0 72 60" aria-hidden="true">
     <path class="soil" d="M0 40h72v20H0z"/><path class="mast" d="M22 4v36M16 40h12M22 8h16"/>
     <path class="shock" d="M24 46c-4 1-6 4-6 7M48 46c4 1 6 4 6 7"/>
     <path class="pile" d="M32 26h8v26l-4 5-4-5z"/><path class="ram" d="M29 9h14v11H29z"/><path class="surface" d="M0 40h31M41 40h31"/>
   </svg>
   <p role="status" id="loader-text"></p>
-</div>
+  <div class="loader-bar" aria-hidden="true"></div>
+  <p class="loader-time" id="loader-time" aria-hidden="true"></p>
+  <button type="button" class="ghost" id="loader-cancel" hidden>Cancel</button>
+</div></div>
 <dialog id="search" class="search" closedby="any" aria-label="Search everything">
   <input type="text" id="search-text" role="combobox" aria-expanded="true" aria-controls="search-list" aria-label="Search calculators, projects, calculations and drawings" placeholder="Search calculators, projects and drawings" autocomplete="off" spellcheck="false">
   <ul id="search-list" role="listbox" aria-label="Found"></ul>

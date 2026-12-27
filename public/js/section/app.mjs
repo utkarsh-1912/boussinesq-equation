@@ -122,7 +122,7 @@ function dig(what) {
   const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
   const ready = (i) => { const own = inputs(i); return { ...own, floor, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E }) }; };
   const section = ready(m.at), start = from >= 0 ? ready(from) : { ...section, loads: [] };
-  showLoader(FEM[what]);
+  showLoader(FEM[what], () => { drop(); refresh(); say('Cancelled.'); });
   digger = new Worker('/js/section/worker.mjs', { type: 'module' });
   const done = (next) => { drop(); hideLoader(); ground = next; refresh(); appear(...canvas.querySelectorAll('.strain, .moved'), $('panel').querySelector('.result')); };
   digger.onmessage = ({ data }) => done(data.result ? { what, ...data.result } : { wrong: [data.error === 'seepage' ? 'The water flow did not settle to a steady answer. Turn the flow option off and try again.' : 'The calculation failed. Check the lines and soil values.'] });
@@ -825,7 +825,7 @@ function calculate(every) {
   };
   if (!todo.length) { finish(); return; }
   worker = new Worker('/js/section/worker.mjs', { type: 'module' });
-  showLoader('Calculating');
+  showLoader('Calculating', () => { worker.terminate(); job++; refresh(); say('Cancelled.'); });
   let left = todo.length;
   worker.onmessage = ({ data }) => {
     if (data.id !== job) return;

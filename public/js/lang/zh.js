@@ -950,6 +950,13 @@ Save to project|保存到项目
 Saved in|已保存于
 To look at, in|仅供查看：
 Take soils from the project|采用项目的土层
+Finding the failure|正在寻找破坏状态
+Working out the movement|正在计算位移
+Setting up the example|正在准备示例
+Updating calculations|正在更新计算
+Cancel|取消
+Cancelled.|已取消。
+Cancelled. Press Calculate to try again.|已取消。按“计算”重试。
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {
