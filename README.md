@@ -40,6 +40,9 @@ Browser tests: `npx playwright install chromium` once, then `npm run test:ui`. G
 
 `GET /healthz` answers when the app is running.
 
+The terms and privacy pages are `views/terms.ejs` and `views/privacy.ejs`. Update them, and the date in `app.js`, if the
+app starts to store or share anything new.
+
 ## Precision
 
 Inputs are read as exact decimals and calculated with 80 significant digits, so all 30 decimals shown are

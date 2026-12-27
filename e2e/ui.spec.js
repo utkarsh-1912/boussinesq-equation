@@ -119,13 +119,60 @@ test('units convert there and back, and 30 decimals show', async ({ page }) => {
   await expect(page.locator('.big .num')).toHaveText(/\.\d{30}$/);
 });
 
+test('the loader shows for slow answers and page changes only', async ({ page }) => {
+  await solve(page, 'point-load');
+  await expect(page.locator('#loader')).toBeHidden();
+  const slow = async (route) => { await new Promise((ok) => { setTimeout(ok, 900); }); await route.continue(); };
+  await page.route('**/api/calculate/**', slow);
+  await page.fill('#f-Q', '900');
+  await expect(page.locator('#loader')).toContainText('Calculating');
+  await expect(page.locator('#loader')).toBeHidden();
+  // Clearing the form in the middle of a calculation also puts it away.
+  await page.fill('#f-Q', '800');
+  await expect(page.locator('#loader')).toBeVisible();
+  await page.click('#reset');
+  await expect(page.locator('#loader')).toBeHidden();
+  await page.route('**/terms', slow);
+  // The page is replaced as soon as the next one arrives, so it keeps its own record of the loader.
+  await page.evaluate(() => {
+    const text = document.getElementById('loader-text');
+    new MutationObserver(() => { sessionStorage.loader = text.textContent; }).observe(text, { childList: true });
+  });
+  await page.getByRole('link', { name: 'Terms' }).click();
+  await expect(page.getByRole('heading', { name: 'Terms of use' })).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.loader)).toBe('Loading');
+  await page.goBack();
+  await expect(page.locator('#loader')).toBeHidden();
+});
+
+test('the privacy page deletes everything the app stored', async ({ page }) => {
+  await solve(page, 'pile-group');
+  await page.getByRole('radio', { name: 'Imperial' }).check();
+  await page.fill('#decimals', '7');
+  await page.click('#theme');
+  await page.click('#save');
+  await page.locator('#save-form .main').click();
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.click('#print');
+  await page.locator('#report-form .main').click();
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['decimals', 'report', 'saved', 'theme', 'units']);
+  expect(await page.context().cookies()).toEqual([]);
+  await page.goto('/privacy');
+  page.on('dialog', (d) => d.accept());
+  await page.click('#forget');
+  await expect(page.locator('#forget-done')).toContainText('Deleted');
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
 for (const width of [320, 390, 860, 1100, 1920]) {
   test(`no sideways scrolling at ${width} px`, async ({ page }) => {
     test.slow();
     await page.setViewportSize({ width, height: 850 });
     const check = async (where) => expect(await page.evaluate(() => document.documentElement.scrollWidth), where).toBeLessThanOrEqual(width);
-    await page.goto('/');
-    await check('home');
+    for (const path of ['/', '/terms', '/privacy']) {
+      await page.goto(path);
+      await check(path);
+    }
     for (const c of groups.flatMap((g) => g.items)) {
       await solve(page, c.id);
       await page.click('#keep');

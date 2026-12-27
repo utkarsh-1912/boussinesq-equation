@@ -1,5 +1,6 @@
 import { el, symbol, typeset } from './dom.js';
 import { renderCharts } from './charts.js';
+import { showLoader, hideLoader } from './loader.js';
 import { savedList, saveList } from './saved.js';
 
 const { calc, units: UNITS, limits } = JSON.parse(document.getElementById('data').textContent);
@@ -217,6 +218,9 @@ async function run(asked = false) {
   request?.abort();
   const mine = request = new AbortController();
   $('output').setAttribute('aria-busy', 'true');
+  showLoader('Calculating');
+  let late = false;
+  const limit = setTimeout(() => { late = true; mine.abort(); }, 30_000);
   try {
     const response = await fetch(`/api/calculate/${calc.id}`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, signal: mine.signal,
@@ -243,10 +247,12 @@ async function run(asked = false) {
     showErrors();
     if (!response.ok && asked) $('fields').querySelector('[aria-invalid="true"]')?.focus();
   } catch (e) {
+    if (late) { status('The server took too long to answer. Press Calculate to try again.'); return; }
     if (e.name === 'AbortError') return;
     status('Could not reach the server. Check your connection, then change any value to try again.');
   } finally {
-    if (mine === request) $('output').removeAttribute('aria-busy');
+    clearTimeout(limit);
+    if (mine === request) { $('output').removeAttribute('aria-busy'); hideLoader(); }
   }
 }
 function status(message) {

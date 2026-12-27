@@ -1,0 +1,36 @@
+<%- include('header') %>
+<article class="panel prose">
+  <h1>Privacy</h1>
+  <p class="hint">Last updated <%= legalDate %></p>
+  <p>CiviLITE has no accounts, adverts, analytics or cookies. It does not ask who you are.</p>
+
+  <h2>Your calculations</h2>
+  <p>The numbers you enter are sent to the app’s server, which works out the answer and sends it back. The app does not store them on the server.</p>
+
+  <h2>What stays in your browser</h2>
+  <p>These are kept in this browser’s local storage. The app does not send your saved list or report details to the server.</p>
+  <ul class="bullets">
+    <li>Calculations you save, with the names you give them</li>
+    <li>The project and “Prepared by” names last used on a report</li>
+    <li>Your choice of units, decimal places and light or dark mode</li>
+  </ul>
+  <p>Anyone who uses this browser profile can see them. They stay until you delete them.</p>
+  <p><button type="button" class="outline" id="forget">Delete what is stored in this browser</button></p>
+  <p id="forget-done" role="status"></p>
+
+  <h2>Links contain your inputs</h2>
+  <p>After you calculate, the page address holds the values you entered. That is how “Copy link” and saved calculations work. Anyone you send the link to can see those values, and so can your browser history. Opening or reloading the link also sends them to the server as part of the address.</p>
+
+  <h2>Technical data</h2>
+  <p>To stop overuse, the app counts calculations by internet (IP) address. The count is held in memory for about a minute and is not written to a file. If something goes wrong, the app may record a technical error message.</p>
+  <p>The company that hosts the app may keep its own logs, such as IP addresses, times and page addresses, under its own privacy policy.</p>
+
+  <h2>Other websites</h2>
+  <p>Pages load no fonts, scripts or images from other companies. The contact link below goes to GitHub, which has its own privacy policy.</p>
+
+  <h2>Contact</h2>
+  <p>For a privacy question, <a href="<%= contact %>">open an issue on GitHub</a>. Issues are public, so do not include personal details.</p>
+  <p>See also the <a href="/terms">terms of use</a>.</p>
+</article>
+<script type="module" src="/js/privacy.js"></script>
+<%- include('footer') %>

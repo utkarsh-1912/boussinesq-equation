@@ -44,6 +44,12 @@ app.get('/calculators/:id', (req, res, next) => {
   res.render('calculator', { title: calc.title, current: calc.id, calc: describe(calc) });
 });
 
+app.locals.contact = 'https://github.com/utkarsh-1912/boussinesq-equation/issues';
+// Change this date whenever the wording of either page changes.
+app.locals.legalDate = '27 December 2026';
+app.get('/terms', (req, res) => res.render('terms', { title: 'Terms of use', current: null }));
+app.get('/privacy', (req, res) => res.render('privacy', { title: 'Privacy', current: null }));
+
 // Addresses from the first version of the app.
 app.get('/Point', (req, res) => res.redirect(301, '/calculators/point-load'));
 app.get('/Linear', (req, res) => res.redirect(301, '/calculators/line-load'));

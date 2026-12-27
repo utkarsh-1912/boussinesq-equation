@@ -32,6 +32,7 @@ test('serves every page, old addresses and the catalogue', async () => {
   for (const id of byId.keys()) assert.equal((await fetch(`${base}/calculators/${id}`)).status, 200, id);
   const old = await fetch(`${base}/Linear`, { redirect: 'manual' });
   assert.equal(old.headers.get('location'), '/calculators/line-load');
+  for (const page of ['terms', 'privacy']) assert.equal((await fetch(`${base}/${page}`)).status, 200, page);
   assert.equal((await fetch(`${base}/nope`)).status, 404);
   assert.equal((await (await fetch(`${base}/api/calculators`)).json()).groups.length, 5);
 });

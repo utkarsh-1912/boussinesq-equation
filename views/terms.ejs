@@ -1,0 +1,36 @@
+<%- include('header') %>
+<article class="panel prose">
+  <h1>Terms of use</h1>
+  <p class="hint">Last updated <%= legalDate %></p>
+  <p>These terms cover the CiviLITE geotechnical calculators. By using them, you agree to these terms. If you do not agree, please do not use the app.</p>
+
+  <h2>What the app is for</h2>
+  <p>CiviLITE is for study and preliminary checks. It is not a design service, and its results are not professional engineering advice.</p>
+
+  <h2>Your responsibility</h2>
+  <ul class="bullets">
+    <li>Check that each method, its assumptions and your inputs suit your site.</li>
+    <li>Have a qualified engineer confirm any result, using site investigation data and the local design code, before anything is designed, built or changed because of it.</li>
+    <li>Do not rely on a result alone where people or property could be harmed.</li>
+  </ul>
+
+  <h2>About the results</h2>
+  <p>The methods are simplified models of soil. Extra decimal places show exact arithmetic, not how the ground will behave. Typical values are general guides and do not replace testing. Each calculator lists its assumptions, its sources and how it was checked, and mistakes are still possible.</p>
+
+  <h2>Fair use</h2>
+  <p>Do not try to overload, damage or break into the app. The number of calculations each visitor can run in a minute is limited.</p>
+
+  <h2>No warranty</h2>
+  <p>The app is provided free of charge and “as is”. There is no promise that it is accurate, suitable for a particular purpose, or always available.</p>
+
+  <h2>Liability</h2>
+  <p>As far as the law allows, the people who make and run CiviLITE are not liable for loss or damage that comes from using it or relying on its results. Nothing here limits liability that cannot legally be limited.</p>
+
+  <h2>Changes</h2>
+  <p>The app and these terms may change. The date at the top shows when the terms last changed.</p>
+
+  <h2>Contact</h2>
+  <p>To ask a question or report a wrong result, <a href="<%= contact %>">open an issue on GitHub</a>. Issues are public.</p>
+  <p>See also the <a href="/privacy">privacy page</a>.</p>
+</article>
+<%- include('footer') %>
