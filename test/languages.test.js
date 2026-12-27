@@ -2,6 +2,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { groups } = require('../lib/calculators');
+const { calculate } = require('../lib/engine');
 const { INFO } = require('../lib/calculators/info');
 
 const SAME = new Set(['Vesic', 'Hansen', 'Meyerhof', 'Terzaghi', 'AASHTO LRFD']);
@@ -18,6 +19,9 @@ for (const [code, sample] of Object.entries(SAMPLE)) {
       need(g.title);
       for (const c of g.items) {
         need(c.title); need(c.summary);
+        c.assumptions.forEach(need);
+        const out = calculate(c, Object.fromEntries(c.fields.map((f) => [f.id, f.def])), { decimals: 3 });
+        [...out.results, ...out.working].forEach((r) => need(r.label));
         for (const f of c.fields.flatMap((x) => [x, ...(x.columns ?? [])])) { need(f.label); f.options?.forEach((o) => need(o.label)); }
         for (const i of Object.values(INFO[c.id])) { need(i.text); i.typical?.forEach(([name]) => need(name)); }
       }
@@ -26,6 +30,8 @@ for (const [code, sample] of Object.entries(SAMPLE)) {
     assert.equal(say('Combination 2, design load'), sample[0]);
     assert.equal(say('Enter in kPa, more than 0, at most 50'), sample[1]);
     assert.equal(say('Something new'), null);
+    // Joined labels leave no English behind.
+    for (const t of ['Reading 1, earthquake stress ratio', 'Reading 1, clean-sand blow count', 'Test 2, middle of circle', 'Effective stress at the base of layer 3']) assert.doesNotMatch(say(t), /earthquake|clean|middle|Effective stress/);
   });
 }
 test('the languages cover the same texts, and keep the numbers in them', async () => {

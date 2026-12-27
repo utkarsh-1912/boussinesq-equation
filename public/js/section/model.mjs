@@ -113,7 +113,7 @@ export function fill(m, line) {
   m.ground = after;
 }
 
-export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], built: [], holes: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, crack: 0, crackFull: 1, seep: false, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
+export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], built: [], holes: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, crack: 0, crackFull: 1, seep: false, grip: 0.67, tear: false, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
 export function example() {
   const m = embankment();
   m.stages[0].name = 'Built';
@@ -226,7 +226,7 @@ export function clean(raw) {
   show(m, Number.isInteger(raw.at) && raw.at >= 0 && raw.at < m.stages.length ? raw.at : 0);
   m.holes = cleanHoles(raw.holes);
   m.gw = num(raw.gw, 9, 11, 9.81); m.floor = num(raw.floor, -1e5, 1e5, null);
-  m.crack = num(raw.crack, 0, 100, 0); m.crackFull = num(raw.crackFull, 0, 1, 1); m.seep = raw.seep === true;
+  m.crack = num(raw.crack, 0, 100, 0); m.crackFull = num(raw.crackFull, 0, 1, 1); m.seep = raw.seep === true; m.grip = num(raw.grip, 0.3, 1, 0.67); m.tear = raw.tear === true;
   m.minDepth = num(raw.minDepth, 0, 1000, 0.5); m.target = num(raw.target, 0.5, 5, 1.5);
   return m;
 }

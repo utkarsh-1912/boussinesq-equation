@@ -120,7 +120,7 @@ function dig(what) {
   const wrong = femProblems(what);
   if (wrong.length) { ground = { wrong }; refresh(); return; }
   const from = what === 'move' ? startOf(moveFrom) : -1, floor = baseFor(from);
-  const ready = (i) => { const own = inputs(i); return { ...own, floor, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E }) }; };
+  const ready = (i) => { const own = inputs(i); return { ...own, floor, grip: m.grip, tear: m.tear, soils: own.soils.map((s, k) => s && { ...s, E: m.soils[k].E }) }; };
   const section = ready(m.at), start = from >= 0 ? ready(from) : { ...section, loads: [] };
   showLoader(FEM[what], () => { drop(); refresh(); say('Cancelled.'); });
   digger = new Worker('/js/section/worker.mjs', { type: 'module' });
@@ -736,11 +736,16 @@ const PANELS = {
     };
     const pickFrom = el('select', { id: 'move-from', onchange: () => { moveFrom = Number(pickFrom.value); drop(); refresh(); } }, el('option', { value: -1 }, 'This stage, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
     pickFrom.value = String(startOf(moveFrom));
-    return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.')),
+    const pulls = el('input', { type: 'checkbox', onchange: () => change(() => { m.tear = pulls.checked; }) });
+    pulls.checked = m.tear;
+    return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.'),
+      el('label', { class: 'tick-box' }, pulls, 'Let the soil crack where it is pulled'),
+      withBuilt(m).blocks.length > 0 && el('div', { class: 'pair' }, field('Grip between soil and concrete', '', () => m.grip, (v) => { m.grip = v; }, { min: 0.3, max: 1 })),
+      withBuilt(m).blocks.length > 0 && el('p', { class: 'hint' }, 'The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.')),
       button('Find how it fails', () => dig('weaken'), 'main wide'), el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'move-from' }, 'Movement starting from'), el('div', { class: 'box' }, pickFrom))), button('Work out the movement', () => dig('move'), 'outline wide'),
       g?.wrong && el('div', { class: 'alert' }, ...g.wrong.map((w) => el('p', {}, w))),
       g && !g.wrong && el('section', { class: 'card result', 'aria-label': 'Ground movement' }, ...result().filter(Boolean)),
-      el('p', { class: 'hint' }, 'Concrete is taken as fully stuck to the soil, so check walls for sliding in their own calculator too. Anchors pull with a steady force. Tension cracks are left out, and earthquakes count only in “Find how it fails”. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
+      el('p', { class: 'hint' }, 'Soil can slip along concrete, but no gap opens between them, so check walls in their own calculator too. Anchors pull with a steady force. Water does not fill the cracks, and earthquakes count only in “Find how it fails”. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
   },
   check: () => {
     const wrong = problems(m);

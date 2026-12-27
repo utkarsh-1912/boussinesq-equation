@@ -87,7 +87,7 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 
 - `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings.
 
-- `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), between stages, with concrete, anchors, standing water and earthquakes, and a factor of safety by strength reduction. Concrete is fully stuck to the soil, and tension cracks are left out.
+- `public/js/section/fem.mjs`: ground stress and movement by finite elements (plane strain, eight-node elements, Mohr-Coulomb), between stages, with concrete, anchors, standing water and earthquakes, and a factor of safety by strength reduction. Soil can slip along concrete in a thin skin with part of its strength, and can crack where it is pulled.
 
 Limits: metric units only.
 

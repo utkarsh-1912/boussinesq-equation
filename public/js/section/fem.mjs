@@ -1,11 +1,14 @@
 // Stress and movement in a drawn section by finite elements: plane strain, eight-node elements with four sampling
 // points, elastic soil that yields by Mohr-Coulomb without swelling. Yielding is followed by the viscoplastic method of
 // Zienkiewicz and Cormeau, and the factor of safety is found by weakening the soil until no balance is reached
-// (Griffiths and Lane 1999). Concrete stays elastic and is fully stuck to the soil. Anchors are steady forces.
+// (Griffiths and Lane 1999). Concrete stays elastic. Soil can slip along it in a thin skin with `grip` of its strength,
+// and with `tear` it opens in cracks where it is pulled. Anchors are steady forces.
 // Compression is negative inside this file. Units: metres, kN, kPa, degrees.
 import { heightAt, bandsAt, breaks } from './engine.mjs';
 
 const ROUNDS = 800, SAME = 1e-4, NU = 0.3, STEEP = 2.75, CONCRETE = { E: 2.5e7, nu: 0.2 };
+// The skin around concrete is softer, so that slipping settles in a sensible number of rounds.
+const SOFT = 2;
 const G = 1 / Math.sqrt(3), POINTS = [[-G, -G], [G, -G], [G, G], [-G, G]];
 const upright = (p, q) => Math.abs(q[1] - p[1]) > 0.02 && q[0] - p[0] <= Math.max(0.011, 0.02 * Math.abs(q[1] - p[1]));
 
@@ -33,7 +36,10 @@ function mesh(stages, floor) {
   const { ground } = stages[0], from = ground[0][0], to = ground.at(-1)[0], width = to - from;
   const all = (f) => stages.flatMap(f), lands = all((s) => pieces(s.ground)), blocks = all((s) => s.blocks ?? []);
   const faces = all((s) => s.ground.flatMap((p, i) => (i && upright(s.ground[i - 1], p) ? [(p[0] + s.ground[i - 1][0]) / 2] : [])));
-  const strong = [...faces, ...blocks.flatMap((b) => [b.x1, b.x2]), from, to], near = Math.max(width * 2e-3, 0.03);
+  const near = Math.max(width * 2e-3, 0.03), tall = Math.max(...lands.flat().map((p) => p[1])) - floor;
+  // A thin skin of soil around concrete, where slipping against it takes place.
+  const skin = all((s) => (s.blocks?.length && s.grip < 1 ? [1] : [])).length ? Math.max(1.05 * near, 0.012 * tall) : 0;
+  const strong = [...faces, ...blocks.flatMap((b) => [b.x1, b.x2]), ...(skin ? blocks.flatMap((b) => [b.x1 - skin, b.x2 + skin]) : []), from, to];
   const soft = [...all((s) => breaks({ ...s, layers: [...s.layers, ...(s.water ? [{ points: s.water }] : [])] })), ...all((s) => s.loads ?? []).flatMap((l) => [l.x1, l.x2]), ...all((s) => s.anchors ?? []).map((a) => a.x)];
   // Faces and concrete come first. Other corners give way when they are very close to one.
   const marks = [];
@@ -41,15 +47,15 @@ function mesh(stages, floor) {
   marks.sort((a, b) => a - b);
   marks[0] = from; marks[marks.length - 1] = to;
   const roof = (x) => Math.max(...lands.map((l) => level(l, x)));
-  const high = Math.max(...lands.flat().map((p) => p[1])) - floor, wide = Math.max(width / 36, high / 12), xs = [marks[0]];
+  const high = tall, wide = Math.max(width / 36, high / 12), xs = [marks[0]];
   for (let i = 1; i < marks.length; i++) { const n = Math.max(1, Math.round((marks[i] - marks[i - 1]) / wide)); for (let k = 1; k <= n; k++) xs.push(marks[i - 1] + (marks[i] - marks[i - 1]) * k / n); }
-  const seen = new Set(), flats = [...new Set(blocks.flatMap((b) => [b.y1, b.y2]))];
+  const seen = new Set(), flats = [...new Set(blocks.flatMap((b) => [b.y1, b.y2, ...(skin ? [b.y1 - skin, b.y2 + skin] : [])]))];
   const layers = all((s) => s.layers.map((l) => l.points)).filter((p) => { const k = JSON.stringify(p); return seen.has(k) ? false : seen.add(k); });
   const raw = xs.map((x) => { const top = roof(x), clip = (y) => Math.max(floor, Math.min(top, y)); return [top, ...[...lands.map((l) => level(l, x)), ...layers.map((l) => heightAt(l, x)), ...flats].map(clip).sort((a, b) => b - a), floor]; });
   const rows = Array.from({ length: raw[0].length - 1 }, (_, k) => { const most = Math.max(...raw.map((l) => l[k] - l[k + 1])); return most < 1e-3 * high ? 0 : Math.max(1, Math.round(most / high * 11)); });
   const ny = rows.reduce((a, b) => a + b, 0), nx = xs.length - 1;
   const cols = raw.map((l) => {
-    const least = 0.2 * (l[0] - floor) / ny, y = [...l];
+    const least = (skin ? 0.1 : 0.2) * (l[0] - floor) / ny, y = [...l];
     // Where a layer thins out its elements keep a little height, borrowed from the soil beside it.
     for (let k = 1; k < y.length - 1; k++) y[k] = Math.min(y[k], y[k - 1] - least * rows[k - 1]);
     for (let k = y.length - 2; k > 0; k--) y[k] = Math.max(y[k], y[k + 1] + least * rows[k]);
@@ -74,7 +80,7 @@ function mesh(stages, floor) {
     while (r < ny - 1 && y < at(r + 1)) r++;
     return { c, r, e: c * ny + r, a: 2 * t - 1, b: Math.max(-1, Math.min(1, 2 * (y - at(r + 1)) / (at(r) - at(r + 1)) - 1)) };
   };
-  return { nodes, elements, nx, ny, locate, last: id(nx, 0), foot: (i) => { const r = i % step; return r === 2 * ny || r === step - 1; } };
+  return { nodes, elements, nx, ny, locate, skin, last: id(nx, 0), foot: (i) => { const r = i % step; return r === 2 * ny || r === step - 1; } };
 }
 
 const CORNER = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]];
@@ -114,7 +120,9 @@ function build(section, m, stiff, push = 0) {
     if (!active[e]) return;
     const dof = nodesOf.flatMap((i) => [slot[2 * i], slot[2 * i + 1]]);
     const cx = (nodes[nodesOf[0]][0] + nodes[nodesOf[2]][0]) / 2, cy = (nodes[nodesOf[1]][1] + nodes[nodesOf[5]][1]) / 2;
-    const solid = blocks.some((q) => cx > q.x1 && cx < q.x2 && cy > q.y1 && cy < q.y2);
+    const beside = (by) => blocks.some((q) => cx > q.x1 - by && cx < q.x2 + by && cy > q.y1 - by && cy < q.y2 + by), solid = beside(0);
+    // Soil touching concrete holds on to it with part of its strength (thin layer of Desai and others 1984).
+    const grip = !solid && m.skin && beside(m.skin) ? section.grip ?? 1 : 1;
     POINTS.forEach(([a, b], j) => {
       const s = shape(a, b);
       let x = 0, y = 0, xa = 0, xb = 0, ya = 0, yb = 0;
@@ -130,7 +138,7 @@ function build(section, m, stiff, push = 0) {
         if (h >= 0) load[h] += (push * g * s.N[k] + bx[k] * u) * det;
       }
       const hard = solid || plates.has(e);
-      pts.push({ e, key: 4 * e + j, hard, dof, bx: Float64Array.from(bx), by: Float64Array.from(by), det, c: soil.c, tan: Math.tan(soil.phi * Math.PI / 180), E: hard ? CONCRETE.E : stiff ? soil.E : 1e5, nu: hard ? CONCRETE.nu : NU });
+      pts.push({ e, key: 4 * e + j, hard, dof, bx: Float64Array.from(bx), by: Float64Array.from(by), det, c: soil.c * grip, tan: Math.tan(soil.phi * Math.PI / 180) * grip, skin: grip < 1, E: hard ? CONCRETE.E : (stiff ? soil.E : 1e5) / (grip < 1 ? SOFT : 1), nu: hard ? CONCRETE.nu : NU });
     });
   });
   // Pressure on the surface: standing water, then the drawn loads. Upright faces take water only.
@@ -185,7 +193,7 @@ function build(section, m, stiff, push = 0) {
       K[I + j] = i === j ? Math.sqrt(s) : s / K[J + j];
     }
   }
-  return { ...m, pts, load, size, slot, active, tops, K, w };
+  return { ...m, tear: section.tear, pts, load, size, slot, active, tops, K, w };
 }
 
 function solve({ K, w, size }, f) {
@@ -197,10 +205,11 @@ function solve({ K, w, size }, f) {
 
 /** Let the soil yield until forces balance. Returns whether they did, with the movement and the yielding so far. */
 function settleDown(model, factor, start) {
-  const { pts, size, load } = model, n = pts.length, evp = new Float64Array(n * 4), body = new Float64Array(size);
+  const { pts, size, load, tear } = model, n = pts.length, evp = new Float64Array(n * 4), body = new Float64Array(size);
   const strength = pts.map((p) => { const phi = Math.atan(p.tan / factor); return [Math.sin(phi), p.c / factor * Math.cos(phi)]; });
   // Half the usual limit: next to much stiffer concrete a full step can swing for ever.
-  const dt = 0.5 * Math.min(...pts.map((p, i) => (p.hard ? Infinity : 4 * (1 + p.nu) * (1 - 2 * p.nu) / (p.E * (1 - 2 * p.nu + strength[i][0] ** 2)))));
+  const steps = pts.map((p, i) => (p.hard ? Infinity : 0.5 * 4 * (1 + p.nu) * (1 - 2 * p.nu) / (p.E * (1 - 2 * p.nu + strength[i][0] ** 2))));
+  const least = Math.min(...steps.filter((_, i) => !pts[i].skin));
   const spread = (p, i, by) => { // forces that hold the yielded strain in place
     const [x, y, t, z] = by, sx = p.d1 * x + p.d2 * (y + z), sy = p.d1 * y + p.d2 * (x + z), st = p.d3 * t;
     for (let k = 0; k < 8; k++) { const h = p.dof[2 * k], v = p.dof[2 * k + 1]; if (h >= 0) body[h] += (p.bx[k] * sx + p.by[k] * st) * p.det; if (v >= 0) body[v] += (p.by[k] * sy + p.bx[k] * st) * p.det; }
@@ -229,11 +238,14 @@ function settleDown(model, factor, start) {
       const sx = p.d1 * ex + p.d2 * (ey + ez), sy = p.d1 * ey + p.d2 * (ex + ez), sz = p.d1 * ez + p.d2 * (ex + ey), t = p.d3 * et;
       const s = (sx + sy) / 2, r = Math.hypot((sx - sy) / 2, t), hi = Math.max(s + r, sz), lo = Math.min(s - r, sz);
       const F = (hi - lo) / 2 + (hi + lo) / 2 * strength[i][0] - strength[i][1];
-      if (F <= 0) continue;
+      // Soil that cannot be pulled gives way across the pull, as a crack opening.
+      const T = tear ? hi : 0, open = T > 0.05;
+      if (F <= 0 && !open) continue;
       yielding = true;
       // Direction of flow: half the largest less half the smallest principal stress, differentiated.
-      const q = r > 1e-12 ? (sx - sy) / (4 * r) : 0, h = r > 1e-12 ? t / r : 0, a = s + r >= sz ? 1 : 0, b = s - r <= sz ? 1 : 0, k = dt * F / 2;
+      const q = r > 1e-12 ? (sx - sy) / (4 * r) : 0, h = r > 1e-12 ? t / r : 0, a = s + r >= sz ? 1 : 0, b = s - r <= sz ? 1 : 0, k = (p.skin ? steps[i] : least) * Math.max(0, F) / 2;
       const d = [k * (a * (0.5 + q) - b * (0.5 - q)), k * (a * (0.5 - q) - b * (0.5 + q)), k * (a + b) * h, k * ((1 - a) - (1 - b))];
+      if (open) { const v = T / p.d1, f = a ? v : 0; d[0] += f * (0.5 + q); d[1] += f * (0.5 - q); d[2] += f * h; if (!a) d[3] += v; }
       for (let j = 0; j < 4; j++) evp[o + j] += d[j];
       spread(p, i, d);
     }

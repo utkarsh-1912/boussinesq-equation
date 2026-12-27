@@ -337,3 +337,14 @@ test('the interface changes language and back, and answers stay the same', async
   await expect(page.locator('h1')).toHaveText('Bearing capacity');
   await expect(page.locator('.big')).toHaveText(answer);
 });
+
+test('sentences with symbols in them are translated too', async ({ page }) => {
+  await page.goto('/calculators/pile-capacity');
+  await page.evaluate(() => localStorage.setItem('lang', 'fr'));
+  await page.reload();
+  await page.locator('#about-open').click();
+  const said = page.locator('dialog[open] .bullets').first();
+  await expect(said).toContainText('valeur des semelles superficielles');
+  await expect(said).not.toContainText('shallow-footing');
+  await expect(said.locator('sub').first()).toBeVisible();
+});

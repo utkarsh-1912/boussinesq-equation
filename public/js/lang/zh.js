@@ -957,6 +957,232 @@ Updating calculations|正在更新计算
 Cancel|取消
 Cancelled.|已取消。
 Cancelled. Press Calculate to try again.|已取消。按“计算”重试。
+The soil is treated as a uniform, isotropic, linear-elastic half-space with a level surface.|土体视为均匀、各向同性的线弹性半空间，地表水平。
+Westergaard’s solution suits soil with thin, stiff horizontal layers.|韦斯特加德解适用于含有薄而硬水平夹层的土。
+Stresses are positive in compression.|应力以受压为正。
+The line acts at ground level.|线荷载作用于地面。
+The load is flexible: it presses evenly on the soil at ground level.|荷载为柔性：在地面均匀压在土上。
+The strip is much longer than it is wide.|条形荷载的长度远大于宽度。
+The 2:1 estimate is an average over a spreading area, not the stress at your point.|2:1 估算是扩散面积上的平均值，不是计算点处的应力。
+Stresses from separate loads add up, as elasticity allows.|按弹性理论，各荷载引起的应力可以叠加。
+Rectangle sides run along x and y.|矩形的边平行于 x 和 y。
+All loads act at the same level.|所有荷载作用在同一高程。
+Water is still: no upward or downward flow.|水是静止的：没有向上或向下的渗流。
+No suction or capillary rise above the water table.|地下水位以上不计吸力和毛细上升。
+The sample has solids, water and air only.|试样只含固体、水和空气。
+Darcy’s law holds: flow is laminar and the sample is saturated.|达西定律成立：水流为层流，试样饱和。
+Measurements are in centimetres and seconds in both unit systems.|两种单位制下测量值均用厘米和秒。
+Flow is straight up and uniform.|水流竖直向上且均匀。
+The soil has no cohesion.|土没有黏聚力。
+Friction angle, density, strength and stiffness are estimates from correlations with wide scatter. Laboratory or in-situ tests are better.|摩擦角、密实度、强度和刚度由离散性很大的经验关系估算。室内或原位试验更可靠。
+The clay strength uses 4.5 kPa per blow, which suits plastic clay. Low-plasticity clay can be higher.|黏土强度按每击 4.5 kPa 计算，适合塑性黏土。低塑性黏土可能更高。
+Soil type is how the soil behaves, which may differ from its grain size.|土类反映土的力学表现，可能与颗粒级配不同。
+Friction angle applies to clean, uncemented quartz sand.|摩擦角适用于洁净、未胶结的石英砂。
+The undrained strength depends directly on the cone factor, which should be matched to local tests.|不排水强度直接取决于锥头系数，应按当地试验标定。
+Level ground and sand-like soil. Clay is not covered.|适用于水平场地和类砂土。不包括黏土。
+Blow counts are already corrected for energy. The app applies the stress correction.|击数已作能量修正。应力修正由本程序完成。
+No correction for high overburden, so results below about 15 m need specialist review.|未作高上覆压力修正，因此约 15 m 以下的结果需要专家复核。
+Clean-sand blow counts of 30 or more are taken as too dense to liquefy.|净砂击数达到 30 或以上时，视为过密而不会液化。
+One straight line fits the whole stress range. Real envelopes curve, so test near the stresses on site.|整个应力范围用一条直线拟合。实际包线是弯曲的，因此试验应力应接近现场应力。
+With pore pressure left blank, the results are for total stress. That is right for drained tests, and gives the undrained strength for quick (UU) tests.|孔隙水压力留空时，结果为总应力指标。这对排水试验是正确的，对快剪（UU）试验则给出不排水强度。
+Direct shear tests are drained, and sheared slowly enough for water to escape.|直剪试验为排水试验，剪切足够慢，使水能够排出。
+Mineral soil. Peat and organic clay or silt need a different check.|适用于无机土。泥炭、有机黏土或有机粉土需要另外判别。
+Sizes between sieves are read from a straight line on the usual log scale.|筛孔之间的粒径按常用对数坐标上的直线读取。
+The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|液限为 35 至 50% 时，印度分类用符号 I，而统一分类只有 L。
+General shear failure in uniform soil, level ground and a vertical load.|均匀土中的整体剪切破坏，地面水平，荷载竖直。
+Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|太沙基的 Nγ 采用 Coduto 对原图的拟合公式，精度约 10%。
+Settlement often governs instead, especially for wide footings. Check it separately.|沉降往往起控制作用，宽基础尤其如此。请另行验算。
+Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|竖向荷载通过基础中心。荷载包括基础及其上覆土的重量。
+A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|摩擦角为 0 表示黏土快速加载，此时黏聚力应填不排水强度。
+Eurocode 7 uses the recommended partial factors and the bearing formula of EN 1997-1:2004, Annex D. Your National Annex may set other values.|欧洲规范 7 采用推荐分项系数和 EN 1997-1:2004 附录 D 的承载力公式。所在国家的附件可能规定其他值。
+IS 6403 uses unfactored loads and one factor of safety on the net failure pressure, for general shear.|IS 6403 采用未乘系数的荷载，并对净破坏压力取单一安全系数，按整体剪切计算。
+AASHTO uses the Strength I load factors of 1.25 and 1.75, and a resistance factor of 0.45. No extra strength is taken for depth.|AASHTO 采用 Strength I 荷载系数 1.25 和 1.75，抗力系数 0.45。不计深度带来的强度提高。
+Settlement, sliding and the concrete are not checked. The codes ask for those too.|未验算沉降、滑动和混凝土。规范同样要求这些验算。
+One square, rigid footing with a central vertical load.|一个方形刚性基础，承受中心竖向荷载。
+The column load excludes the footing’s own weight, which is taken as replacing the soil dug out.|柱荷载不含基础自重，视为与挖除的土重相抵。
+Settlement is immediate only. Clay also settles slowly: use the consolidation calculators.|仅为瞬时沉降。黏土还会缓慢沉降：请使用固结计算器。
+One constant modulus throughout the soil.|整个土体采用同一个常量模量。
+The footing sits at the surface; the benefit of embedment is ignored.|基础位于地表；不计埋深的有利影响。
+For a rigid rectangle, settlement is taken as 93% of the flexible centre value.|刚性矩形基础的沉降取柔性基础中心值的 93%。
+Strain and drainage are vertical only.|变形和排水仅沿竖向。
+The load is applied at once and stays constant.|荷载一次施加并保持不变。
+Secondary compression is not included.|不包括次固结。
+Each clay layer is split into 10 slices, and each slice uses the stress at its middle.|每层黏土分为 10 个薄层，各取其中点应力。
+The load is what the footing adds beyond the soil dug out.|荷载为基础压力超出挖除土重的部分。
+Settlement of sand is not included.|不包括砂土的沉降。
+Settlement is under the centre of a flexible footing. A rigid one settles less there.|沉降为柔性基础中心处的值。刚性基础该处沉降较小。
+The drains run through the full depth of the clay.|排水体贯穿整个黏土层。
+Water moves freely up the drain. Very long or kinked drains can be slower.|水在排水体中可自由上升。很长或弯折的排水体可能较慢。
+Settlement after the pore pressure has gone (creep) is not included.|不包括孔隙水压力消散后的沉降（蠕变）。
+α follows API RP 2A: ½ψ^−0.5 for ψ ≤ 1 and ½ψ^−0.25 above, at most 1, with ψ = cu/σ′v.|α 按 API RP 2A 取值：ψ ≤ 1 时为 ½ψ^−0.5，大于 1 时为 ½ψ^−0.25，且不大于 1，其中 ψ = cu/σ′v。
+Shaft friction in sand assumes a normally consolidated, bored pile.|砂土中的侧阻按正常固结土和灌注桩考虑。
+Nq is the shallow-footing value, which is cautious. No limiting base pressure is applied, so check long piles in dense sand.|Nq 取浅基础的值，偏于保守。未限制桩端压力，密实砂中的长桩请另行核对。
+Pile weight, group effects and downdrag are not included.|不包括桩身自重、群桩效应和负摩阻力。
+Shaft and base resistance come from “Single pile capacity”, with its assumptions. The loads include the weight of the pile.|侧阻和端阻来自单桩承载力计算器，并沿用其假定。荷载包括桩的自重。
+Eurocode 7 uses the recommended factors for piles in compression designed by calculation. The model factor covers doubt about the method, and your National Annex may set it.|欧洲规范 7 采用按计算设计的受压桩推荐系数。模型系数反映方法的不确定性，可由所在国家的附件规定。
+IS 2911 uses unfactored loads and one factor of safety, 2.5 for static formulas.|IS 2911 采用未乘系数的荷载和单一安全系数，静力公式取 2.5。
+AASHTO uses 1.25 and 1.75 on the loads and separate resistance factors for shaft and base, clay and sand.|AASHTO 对荷载取 1.25 和 1.75，并对侧阻与端阻、黏土与砂土分别取抗力系数。
+Group effects, downdrag, sideways load, settlement and the strength of the pile itself are not checked.|未验算群桩效应、负摩阻力、水平荷载、沉降和桩身强度。
+Round piles, loaded centrally through a stiff cap.|圆桩，通过刚性承台中心受荷。
+In clay, the lower of the two failure loads governs.|黏土中取两种破坏荷载的较小值。
+Driven piles in sand count in full (η = 1). Driving usually packs the sand, but the gain is not relied on.|砂土中的打入桩按全部承载力计入（η = 1）。打桩通常会挤密砂土，但不计这一提高。
+Bored piles in sand lose strength when close: η rises in a straight line from 0.65 at 2.5 diameters to 1 at 6 diameters.|砂土中的灌注桩间距小时承载力降低：η 从 2.5 倍桩径时的 0.65 线性增大到 6 倍桩径时的 1。
+A weak layer below the group is not checked.|未验算桩群以下的软弱层。
+Resistance under the cap is ignored.|不计承台底的阻力。
+One uniform soil and a single pile.|单一均匀土层和单桩。
+This is strength only. Sideways movement often governs and needs a separate p-y analysis.|仅为强度验算。水平位移往往起控制作用，需要另作 p-y 分析。
+Use the submerged unit weight below the water table.|地下水位以下请用浮重度。
+Smooth vertical wall and level backfill.|墙背竖直光滑，填土水平。
+Tension is ignored: only positive active pressure is added up.|不计拉力：只累加正的主动土压力。
+K₀ is for normally consolidated soil (Jaky).|K₀ 适用于正常固结土（Jaky）。
+Dry soil without cohesion.|干燥的无黏性土。
+The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|土沿平面破坏。计算被动土压力时，若 δ 大于约 φ/3，则偏于不安全：会高估抗力。
+The earthquake increment acts at 0.6H above the base (Seed & Whitman).|地震增量作用于墙底以上 0.6H 处（Seed 和 Whitman）。
+Drained backfill: no water pressure behind the wall.|填土排水良好：墙后无水压力。
+Active pressure acts on a vertical plane above the heel (Rankine).|主动土压力作用在墙踵上方的竖直面上（朗肯）。
+Soil in front of the wall and passive resistance are ignored.|不计墙前土和被动抗力。
+The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|各项验算都计入超载对墙的推力，但其作用在墙踵上的重量只计入地基压力。
+Strength of the concrete and overall slope failure are not checked.|未验算混凝土强度和整体边坡破坏。
+Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|结果与常用最小值比较：滑动 1.5，倾覆 2。您采用的规范可能另有要求。
+Drained backfill and ground, level surface behind the wall, and no water pressure.|填土和地基排水良好，墙后地面水平，且无水压力。
+Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|主动土压力作用在墙踵上方的竖直面上（朗肯）。不计墙前土的抗力。
+Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|欧洲规范 7 采用推荐分项系数：倾覆用 EQU，滑动和承载力用 GEO，承载力公式取自附录 D。所在国家的附件可能规定其他值。
+Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|印度标准指：滑动和倾覆用 IS 456:2000 第 20 条，承载力用 IS 6403:1981。
+AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|AASHTO 采用 Strength I，承载力的抗力系数为 0.55，滑动为 1.0，并要求合力位于基底中部三分之二以内，而不比较力矩。
+Overall slope failure, settlement, earthquakes and the strength of the concrete are not checked.|未验算整体边坡破坏、沉降、地震和混凝土强度。
+The slope is long compared with the depth of sliding.|边坡长度远大于滑动深度。
+Water flows parallel to the slope.|水平行于坡面流动。
+One uniform soil, level ground above and below, and no tension crack.|单一均匀土层，坡顶和坡脚地面水平，无张拉裂缝。
+The load behind the crest covers all of the level ground there and is carried by the soil, not by water.|坡顶后方的荷载覆盖全部水平地面，由土承担而非由水承担。
+For layers, a water line, part loads or cracks, use the section workspace.|如有分层、水位线、局部荷载或裂缝，请使用剖面工作区。
+Circles pass through the toe or leave the ground in front of it.|滑弧通过坡脚或在坡脚前方出露。
+If no hard layer is given, circles go no deeper than one slope height below the toe.|未给出硬层时，滑弧最深不超过坡脚以下一倍坡高。
+The result is compared with 1.3, a common minimum. Permanent slopes often need more.|结果与常用最小值 1.3 比较。永久边坡往往要求更高。
+The final circle uses 60 slices. The search finds a low value, but a check with other software is wise for real slopes.|最终滑弧采用 60 个土条。搜索能找到较低的值，但实际边坡最好再用其他软件核对。
+The slip circle is searched again for every set of factors, by Bishop’s method. See “Slip circle stability” for its limits.|对每组系数都用毕肖普法重新搜索滑弧。其限制见滑弧稳定计算器。
+Eurocode 7 divides cohesion and tan φ by 1.25 in Combination 2 and Design Approach 3. Design Approach 2 needs 1.35 × 1.1 on unfactored soil.|欧洲规范 7 在组合 2 和设计方法 3 中将黏聚力和 tan φ 除以 1.25。设计方法 2 对未折减的土要求 1.35 × 1.1。
+For quick loading on clay, with a friction angle of 0, Eurocode 7 divides the strength by 1.4 instead.|黏土快速加载且摩擦角为 0 时，欧洲规范 7 改为将强度除以 1.4。
+AASHTO uses a resistance factor of 0.75, for well-known ground and no structure on the slope. Use 0.65 for others, which needs a factor of safety of 1.54.|AASHTO 对勘察充分且坡上无结构物的情况取抗力系数 0.75。其他情况用 0.65，相当于安全系数 1.54。
+Indian practice uses one factor of safety. 1.5 is common for lasting slopes, but check the standard for your type of work.|印度惯例采用单一安全系数。长期边坡常用 1.5，但请核对适用于您工程类型的标准。
+The slope and its water are taken as they will be in service. No earthquake is included.|边坡和水位按使用阶段考虑。不包括地震。
+Horizontal distance|水平距离
+Straight-line distance|直线距离
+Influence factor|影响系数
+Stress|应力
+Very long line|无限长线荷载
+Near end|近端
+Far end|远端
+Reduction for length|长度折减
+Angle to the near edge from vertical|近边与竖直方向的夹角
+Angle across the strip|条形荷载的张角
+Corner 1|角点 1
+Corner 2|角点 2
+Corner 3|角点 3
+Corner 4|角点 4
+Total influence factor|总影响系数
+Depth ratio|深度比
+Offset ratio|偏移比
+Effective stress at the surface|地表处有效应力
+Effective stress at the water table|地下水位处有效应力
+Saturation|饱和度
+Hydraulic gradient|水力坡降
+Discharge velocity|渗流速度
+Logarithm of the head ratio|水头比的对数
+Stress correction|应力修正
+Corrected cone resistance|修正锥尖阻力
+Friction ratio|摩阻比
+Normalised cone resistance|归一化锥尖阻力
+Stress exponent|应力指数
+Magnitude scaling factor|震级标定系数
+Slope of the line|直线斜率
+Slope of the line through the tops of the circles|莫尔圆顶点连线的斜率
+Where that line starts|该直线的截距
+Size that 10% is finer than|10% 通过的粒径
+Size that 30% is finer than|30% 通过的粒径
+Size that 60% is finer than|60% 通过的粒径
+Effective width|有效宽度
+Effective overburden at founding level|基底处有效上覆压力
+Unit weight used below the footing|基底以下采用的重度
+Cohesion factor|黏聚力系数
+Overburden factor|超载系数
+Self-weight factor|自重系数
+Shape, cohesion|形状，黏聚力
+Shape, overburden|形状，超载
+Shape, self-weight|形状，自重
+Depth, cohesion|深度，黏聚力
+Depth, overburden|深度，超载
+Depth, self-weight|深度，自重
+Cohesion term|黏聚力项
+Overburden term|超载项
+Self-weight term|自重项
+Allowable pressure|容许压力
+Cohesion used|采用的黏聚力
+Tan φ used|采用的 tan φ
+Resistance before its factor|未乘系数的抗力
+Net failure pressure|净破坏压力
+Width needed for strength|强度所需宽度
+Width needed for settlement|沉降所需宽度
+Shape and depth factor, centre|形状和深度系数，中心
+Shape and depth factor, corner|形状和深度系数，角点
+Centre|中心
+Final effective stress|最终有效应力
+Recompression part|再压缩部分
+Virgin compression part|原始压缩部分
+Drainage path|排水路径
+Time factor|时间因数
+Added pressure under the footing|基底附加压力
+Drain diameter, as a round drain|排水体等效直径
+Clay column served by one drain|单根排水体影响的土柱
+Spacing ratio|井径比
+Spacing and smear factor|间距与涂抹系数
+Consolidation from flow to the drains|径向排水固结度
+Effective stress at the tip|桩端处有效应力
+Base pressure|桩端压力
+Shaft before factors|未乘系数的侧阻
+Base before factors|未乘系数的端阻
+One pile|单桩
+Block width|实体宽度
+Block length|实体长度
+Base factor for the block|实体底部系数
+Converse-Labarre efficiency, for comparison|Converse-Labarre 效率（供比较）
+Spacing in diameters|以桩径计的间距
+Soil fails along the whole pile|沿全桩长土体破坏
+Pile bends and yields|桩身弯曲屈服
+Pile slides sideways through the soil|桩在土中平移
+Pile yields at the cap|桩在承台处屈服
+Pile yields at the cap and in the ground|桩在承台处和土中屈服
+Active coefficient|主动土压力系数
+Passive coefficient|被动土压力系数
+At-rest coefficient|静止土压力系数
+Active pressure at the base, soil|底部主动压力，土
+Water pressure at the base|底部水压力
+Depth of tension zone|受拉区深度
+Push from soil and surcharge|土和超载的推力
+Overturning moment|倾覆力矩
+Stem, weight|墙身重量
+Base, weight|底板重量
+Soil on the heel, weight|墙踵上土重
+Total weight|总重量
+Resisting moment|抗倾覆力矩
+Design push|设计推力
+Design sliding resistance|设计抗滑力
+Vertical load in the bearing check|承载力验算的竖向荷载
+Width pressed|受压宽度
+Design bearing pressure|设计基底压力
+Normal stress on the slip surface|滑动面上的法向应力
+Pore pressure|孔隙水压力
+Shear strength|抗剪强度
+Stability number|稳定数
+The wall may slide. A wider base or a key would help.|挡墙可能滑动。加宽底板或增设抗滑键会有帮助。
+The slope does not pass by the chosen code.|按所选规范，边坡不满足要求。
+Let the soil crack where it is pulled|允许土体受拉开裂
+Grip between soil and concrete|土与混凝土的界面强度比
+The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.|沿混凝土面发挥的土体强度比例。常用三分之二。1 表示完全黏结。
+Effective stress at the base|底面处有效应力
+Reading|读数
+Earthquake stress ratio|地震应力比
+Clean-sand blow count|净砂击数
+Middle of circle|莫尔圆圆心
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {

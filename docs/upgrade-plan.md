@@ -32,13 +32,13 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 | Upgrade | Why | Size |
 |---|---|---|
 | Check against worked examples in named books | Many checks are hand calculations or values known from memory. Someone with the books should confirm them | Medium |
-| Slip between concrete and soil, tension cracks and slow drainage in the finite elements | Concrete is fully stuck to the soil today | Large |
+| Slow drainage in the finite elements | Movement is the final amount today, with no time to reach it | Large |
 
 ## Only if there is demand
 
 - Review of the design code checks (footing, wall, slope, pile) by an engineer who uses each code.
 - Turning on accounts and shared projects. They are built, and need a database and an owner for the data.
-- Workspace help, assumptions, methods and legal pages in Hindi, Chinese and French, and other languages. The rest is done and needs review by an engineer who speaks each one.
+- Workspace help, methods and legal pages in Hindi, Chinese and French, and other languages. The rest is done and needs review by an engineer who speaks each one.
 
 ## Rules for every upgrade
 

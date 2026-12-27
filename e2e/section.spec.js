@@ -269,3 +269,14 @@ test('finite elements: how a slope fails, and movement under a load', async ({ p
   await page.getByRole('button', { name: 'Work out the movement' }).click();
   await expect(page.locator('#panel .alert')).toContainText('Add a load first');
 });
+
+test('movement: cracking and grip are kept with the drawing', async ({ page }) => {
+  await page.goto('/section');
+  await page.getByRole('button', { name: 'Example', exact: true }).click();
+  await page.getByRole('button', { name: 'Movement', exact: true }).click();
+  await expect(page.getByLabel('Grip between soil and concrete')).toHaveCount(0);
+  await page.getByLabel('Let the soil crack where it is pulled').check();
+  await page.reload();
+  await page.getByRole('button', { name: 'Movement', exact: true }).click();
+  await expect(page.getByLabel('Let the soil crack where it is pulled')).toBeChecked();
+});

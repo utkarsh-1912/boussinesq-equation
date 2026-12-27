@@ -113,3 +113,13 @@ test('slope and pile checks agree with the plain calculators', () => {
   near(pile({ code: 'is' })['Safe load'], (shaft + base) / 2.5, 1e-6, 'IS');
   near(pile({ code: 'aashto' })['Design resistance'], 0.45 * one['Shaft, layer 1 (clay)'] + 0.55 * one['Shaft, layer 2 (sand)'] + 0.5 * base, 1e-6, 'AASHTO');
 });
+
+test('finite elements: soil that cannot be pulled, and slip along concrete', async () => {
+  const { weaken } = await load();
+  // Drucker (1953): an upright cut in soil without tension stands to 2 c / g.
+  near(weaken(section([[0, 5], [20, 5], [20.01, 0], [40, 0]], soil(50, 0), { tear: true }), -5).F, 1, 0.05, 'cracked cut');
+  // A slab pushed sideways holds on with grip (W tan phi + c B).
+  const slab = (grip, kh, c) => weaken(section([[0, 0], [12, 0], [12.01, 1], [16, 1], [16.01, 0], [28, 0]], soil(c, 30), { grip, kh, blocks: [{ x1: 12, x2: 16, y1: 0, y2: 1 }] }), -6).F;
+  near(slab(0.67, 0.3, 10), 0.67 * (tanOf(30) + 10 / 24) / 0.3, 0.1, 'grip of 0.67');
+  near(slab(0.5, 0.2, 0.01), 0.5 * tanOf(30) / 0.2, 0.1, 'sand');
+});

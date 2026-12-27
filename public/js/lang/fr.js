@@ -957,6 +957,232 @@ Updating calculations|Mise à jour des calculs
 Cancel|Annuler
 Cancelled.|Annulé.
 Cancelled. Press Calculate to try again.|Annulé. Appuyez sur Calculer pour réessayer.
+The soil is treated as a uniform, isotropic, linear-elastic half-space with a level surface.|Le sol est un demi-espace uniforme, isotrope et élastique linéaire, à surface horizontale.
+Westergaard’s solution suits soil with thin, stiff horizontal layers.|La solution de Westergaard convient aux sols à couches horizontales minces et raides.
+Stresses are positive in compression.|Les contraintes sont positives en compression.
+The line acts at ground level.|La ligne de charge agit au niveau du sol.
+The load is flexible: it presses evenly on the soil at ground level.|La charge est souple : elle appuie uniformément sur le sol, au niveau du sol.
+The strip is much longer than it is wide.|La bande est beaucoup plus longue que large.
+The 2:1 estimate is an average over a spreading area, not the stress at your point.|L’estimation 2:1 est une moyenne sur une surface qui s’élargit, pas la contrainte en votre point.
+Stresses from separate loads add up, as elasticity allows.|Les contraintes de charges séparées s’additionnent, comme le permet l’élasticité.
+Rectangle sides run along x and y.|Les côtés des rectangles sont parallèles à x et y.
+All loads act at the same level.|Toutes les charges agissent au même niveau.
+Water is still: no upward or downward flow.|L’eau est immobile : aucun écoulement vers le haut ou le bas.
+No suction or capillary rise above the water table.|Ni succion ni remontée capillaire au-dessus de la nappe.
+The sample has solids, water and air only.|L’échantillon ne contient que des solides, de l’eau et de l’air.
+Darcy’s law holds: flow is laminar and the sample is saturated.|La loi de Darcy s’applique : l’écoulement est laminaire et l’échantillon saturé.
+Measurements are in centimetres and seconds in both unit systems.|Les mesures sont en centimètres et en secondes dans les deux systèmes d’unités.
+Flow is straight up and uniform.|L’écoulement est vertical ascendant et uniforme.
+The soil has no cohesion.|Le sol n’a pas de cohésion.
+Friction angle, density, strength and stiffness are estimates from correlations with wide scatter. Laboratory or in-situ tests are better.|L’angle de frottement, la densité, la résistance et la raideur sont estimés par des corrélations très dispersées. Des essais en laboratoire ou en place sont préférables.
+The clay strength uses 4.5 kPa per blow, which suits plastic clay. Low-plasticity clay can be higher.|La résistance de l’argile prend 4.5 kPa par coup, ce qui convient aux argiles plastiques. Elle peut être plus élevée pour une argile peu plastique.
+Soil type is how the soil behaves, which may differ from its grain size.|Le type de sol décrit son comportement, qui peut différer de sa granulométrie.
+Friction angle applies to clean, uncemented quartz sand.|L’angle de frottement vaut pour un sable quartzeux propre et non cimenté.
+The undrained strength depends directly on the cone factor, which should be matched to local tests.|La résistance non drainée dépend directement du facteur de cône, à caler sur des essais locaux.
+Level ground and sand-like soil. Clay is not covered.|Terrain horizontal et sols de type sable. L’argile n’est pas traitée.
+Blow counts are already corrected for energy. The app applies the stress correction.|Les nombres de coups sont déjà corrigés pour l’énergie. L’application applique la correction de contrainte.
+No correction for high overburden, so results below about 15 m need specialist review.|Aucune correction pour une forte contrainte verticale : au-delà d’environ 15 m, faites vérifier les résultats par un spécialiste.
+Clean-sand blow counts of 30 or more are taken as too dense to liquefy.|Un nombre de coups en sable propre de 30 ou plus est considéré comme trop dense pour se liquéfier.
+One straight line fits the whole stress range. Real envelopes curve, so test near the stresses on site.|Une seule droite représente toute la plage de contraintes. Les enveloppes réelles sont courbes : faites les essais près des contraintes du site.
+With pore pressure left blank, the results are for total stress. That is right for drained tests, and gives the undrained strength for quick (UU) tests.|Si la pression interstitielle est vide, les résultats sont en contraintes totales. C’est juste pour les essais drainés, et donne la résistance non drainée pour les essais rapides (UU).
+Direct shear tests are drained, and sheared slowly enough for water to escape.|Les essais de cisaillement direct sont drainés, et assez lents pour que l’eau s’échappe.
+Mineral soil. Peat and organic clay or silt need a different check.|Sol minéral. La tourbe et les argiles ou limons organiques demandent une autre vérification.
+Sizes between sieves are read from a straight line on the usual log scale.|Les tailles entre tamis sont lues sur une droite, à l’échelle logarithmique habituelle.
+The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|Le symbole indien utilise I pour des limites de liquidité de 35 à 50 %, là où le système unifié n’a que L.
+General shear failure in uniform soil, level ground and a vertical load.|Rupture par cisaillement général dans un sol uniforme, terrain horizontal et charge verticale.
+Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|Le Nγ de Terzaghi suit l’ajustement de Coduto au graphique d’origine, précis à environ 10 %.
+Settlement often governs instead, especially for wide footings. Check it separately.|Le tassement est souvent plus critique, surtout pour les semelles larges. Vérifiez-le séparément.
+Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|Charge verticale au centre de la semelle. Les charges comprennent le poids de la semelle et du sol qu’elle porte.
+A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|Un angle de frottement de 0 signifie un chargement rapide sur argile, avec la résistance non drainée saisie comme cohésion.
+Eurocode 7 uses the recommended partial factors and the bearing formula of EN 1997-1:2004, Annex D. Your National Annex may set other values.|L’Eurocode 7 utilise les facteurs partiels recommandés et la formule de portance de l’EN 1997-1:2004, annexe D. Votre annexe nationale peut fixer d’autres valeurs.
+IS 6403 uses unfactored loads and one factor of safety on the net failure pressure, for general shear.|L’IS 6403 utilise des charges non pondérées et un seul coefficient de sécurité sur la pression nette de rupture, en cisaillement général.
+AASHTO uses the Strength I load factors of 1.25 and 1.75, and a resistance factor of 0.45. No extra strength is taken for depth.|L’AASHTO utilise les facteurs de charge Strength I de 1.25 et 1.75, et un facteur de résistance de 0.45. Aucun gain dû à la profondeur n’est compté.
+Settlement, sliding and the concrete are not checked. The codes ask for those too.|Le tassement, le glissement et le béton ne sont pas vérifiés. Les codes les exigent aussi.
+One square, rigid footing with a central vertical load.|Une semelle carrée rigide avec une charge verticale centrée.
+The column load excludes the footing’s own weight, which is taken as replacing the soil dug out.|La charge du poteau exclut le poids propre de la semelle, supposé remplacer le sol excavé.
+Settlement is immediate only. Clay also settles slowly: use the consolidation calculators.|Tassement immédiat seulement. L’argile tasse aussi lentement : utilisez les calculateurs de consolidation.
+One constant modulus throughout the soil.|Un seul module constant dans tout le sol.
+The footing sits at the surface; the benefit of embedment is ignored.|La semelle est en surface ; l’effet favorable de l’encastrement est ignoré.
+For a rigid rectangle, settlement is taken as 93% of the flexible centre value.|Pour un rectangle rigide, le tassement est pris égal à 93 % de la valeur au centre d’une semelle souple.
+Strain and drainage are vertical only.|La déformation et le drainage sont uniquement verticaux.
+The load is applied at once and stays constant.|La charge est appliquée d’un coup et reste constante.
+Secondary compression is not included.|La compression secondaire n’est pas comprise.
+Each clay layer is split into 10 slices, and each slice uses the stress at its middle.|Chaque couche d’argile est divisée en 10 tranches, avec la contrainte au milieu de chacune.
+The load is what the footing adds beyond the soil dug out.|La charge est ce que la semelle ajoute au-delà du sol excavé.
+Settlement of sand is not included.|Le tassement du sable n’est pas compris.
+Settlement is under the centre of a flexible footing. A rigid one settles less there.|Le tassement est calculé sous le centre d’une semelle souple. Une semelle rigide y tasse moins.
+The drains run through the full depth of the clay.|Les drains traversent toute l’épaisseur de l’argile.
+Water moves freely up the drain. Very long or kinked drains can be slower.|L’eau monte librement dans le drain. Des drains très longs ou pliés peuvent être plus lents.
+Settlement after the pore pressure has gone (creep) is not included.|Le tassement après la dissipation de la pression interstitielle (fluage) n’est pas compris.
+α follows API RP 2A: ½ψ^−0.5 for ψ ≤ 1 and ½ψ^−0.25 above, at most 1, with ψ = cu/σ′v.|α suit l’API RP 2A : ½ψ^−0.5 pour ψ ≤ 1 et ½ψ^−0.25 au-delà, au plus 1, avec ψ = cu/σ′v.
+Shaft friction in sand assumes a normally consolidated, bored pile.|Le frottement latéral dans le sable suppose un pieu foré et un sol normalement consolidé.
+Nq is the shallow-footing value, which is cautious. No limiting base pressure is applied, so check long piles in dense sand.|Nq est la valeur des semelles superficielles, ce qui est prudent. La pression de pointe n’est pas plafonnée : vérifiez les pieux longs dans le sable dense.
+Pile weight, group effects and downdrag are not included.|Le poids du pieu, l’effet de groupe et le frottement négatif ne sont pas compris.
+Shaft and base resistance come from “Single pile capacity”, with its assumptions. The loads include the weight of the pile.|Les résistances latérale et de pointe viennent du calculateur de pieu isolé, avec ses hypothèses. Les charges comprennent le poids du pieu.
+Eurocode 7 uses the recommended factors for piles in compression designed by calculation. The model factor covers doubt about the method, and your National Annex may set it.|L’Eurocode 7 utilise les facteurs recommandés pour les pieux en compression dimensionnés par calcul. Le facteur de modèle couvre l’incertitude de la méthode, et votre annexe nationale peut le fixer.
+IS 2911 uses unfactored loads and one factor of safety, 2.5 for static formulas.|L’IS 2911 utilise des charges non pondérées et un seul coefficient de sécurité, 2.5 pour les formules statiques.
+AASHTO uses 1.25 and 1.75 on the loads and separate resistance factors for shaft and base, clay and sand.|L’AASHTO utilise 1.25 et 1.75 sur les charges et des facteurs de résistance distincts pour le fût et la pointe, l’argile et le sable.
+Group effects, downdrag, sideways load, settlement and the strength of the pile itself are not checked.|L’effet de groupe, le frottement négatif, la charge latérale, le tassement et la résistance du pieu lui-même ne sont pas vérifiés.
+Round piles, loaded centrally through a stiff cap.|Pieux ronds, chargés au centre par une semelle de liaison rigide.
+In clay, the lower of the two failure loads governs.|Dans l’argile, la plus faible des deux charges de rupture est retenue.
+Driven piles in sand count in full (η = 1). Driving usually packs the sand, but the gain is not relied on.|Les pieux battus dans le sable comptent entièrement (η = 1). Le battage serre en général le sable, mais ce gain n’est pas pris en compte.
+Bored piles in sand lose strength when close: η rises in a straight line from 0.65 at 2.5 diameters to 1 at 6 diameters.|Les pieux forés dans le sable perdent de la résistance s’ils sont proches : η croît linéairement de 0.65 à 2.5 diamètres jusqu’à 1 à 6 diamètres.
+A weak layer below the group is not checked.|Une couche faible sous le groupe n’est pas vérifiée.
+Resistance under the cap is ignored.|La résistance sous la semelle de liaison est ignorée.
+One uniform soil and a single pile.|Un sol uniforme et un pieu isolé.
+This is strength only. Sideways movement often governs and needs a separate p-y analysis.|Résistance seulement. Le déplacement latéral est souvent plus critique et demande une analyse p-y séparée.
+Use the submerged unit weight below the water table.|Utilisez le poids volumique déjaugé sous la nappe.
+Smooth vertical wall and level backfill.|Mur vertical lisse et remblai horizontal.
+Tension is ignored: only positive active pressure is added up.|La traction est ignorée : seule la poussée positive est additionnée.
+K₀ is for normally consolidated soil (Jaky).|K₀ vaut pour un sol normalement consolidé (Jaky).
+Dry soil without cohesion.|Sol sec sans cohésion.
+The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|Le sol se rompt selon un plan. Pour la butée avec δ au-delà d’environ φ/3, ce n’est pas sûr : la résistance est surestimée.
+The earthquake increment acts at 0.6H above the base (Seed & Whitman).|Le supplément sismique agit à 0.6H au-dessus de la base (Seed et Whitman).
+Drained backfill: no water pressure behind the wall.|Remblai drainé : aucune pression d’eau derrière le mur.
+Active pressure acts on a vertical plane above the heel (Rankine).|La poussée agit sur un plan vertical au-dessus du talon (Rankine).
+Soil in front of the wall and passive resistance are ignored.|Le sol devant le mur et la butée sont ignorés.
+The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|La surcharge pousse le mur dans chaque vérification, mais son poids sur le talon ne compte que pour la pression au sol.
+Strength of the concrete and overall slope failure are not checked.|La résistance du béton et la rupture générale de la pente ne sont pas vérifiées.
+Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|Les résultats sont comparés aux minimums courants de 1.5 pour le glissement et 2 pour le renversement. Votre code peut en demander d’autres.
+Drained backfill and ground, level surface behind the wall, and no water pressure.|Remblai et terrain drainés, surface horizontale derrière le mur et aucune pression d’eau.
+Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|La poussée agit sur un plan vertical au-dessus du talon (Rankine). La résistance du sol devant le mur est ignorée.
+Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|L’Eurocode 7 utilise les facteurs partiels recommandés : EQU pour le renversement, et GEO pour le glissement et la portance, avec la formule de portance de l’annexe D. Votre annexe nationale peut fixer d’autres valeurs.
+Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|Les normes indiennes désignent l’IS 456:2000, article 20, pour le glissement et le renversement, et l’IS 6403:1981 pour la portance.
+AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|L’AASHTO utilise Strength I, un facteur de résistance de 0.55 pour la portance et de 1.0 pour le glissement, et garde la charge dans les deux tiers centraux de la base au lieu de comparer des moments.
+Overall slope failure, settlement, earthquakes and the strength of the concrete are not checked.|La rupture générale de la pente, le tassement, les séismes et la résistance du béton ne sont pas vérifiés.
+The slope is long compared with the depth of sliding.|La pente est longue par rapport à la profondeur du glissement.
+Water flows parallel to the slope.|L’eau s’écoule parallèlement à la pente.
+One uniform soil, level ground above and below, and no tension crack.|Un sol uniforme, un terrain horizontal en haut et en bas, et aucune fissure de traction.
+The load behind the crest covers all of the level ground there and is carried by the soil, not by water.|La charge derrière la crête couvre tout le terrain horizontal et est portée par le sol, non par l’eau.
+For layers, a water line, part loads or cracks, use the section workspace.|Pour des couches, une ligne d’eau, des charges partielles ou des fissures, utilisez l’atelier de coupe.
+Circles pass through the toe or leave the ground in front of it.|Les cercles passent par le pied ou sortent du sol devant lui.
+If no hard layer is given, circles go no deeper than one slope height below the toe.|Sans couche dure indiquée, les cercles ne descendent pas à plus d’une hauteur de pente sous le pied.
+The result is compared with 1.3, a common minimum. Permanent slopes often need more.|Le résultat est comparé à 1.3, un minimum courant. Les pentes permanentes demandent souvent plus.
+The final circle uses 60 slices. The search finds a low value, but a check with other software is wise for real slopes.|Le cercle final utilise 60 tranches. La recherche trouve une valeur basse, mais une vérification avec un autre logiciel est sage pour de vraies pentes.
+The slip circle is searched again for every set of factors, by Bishop’s method. See “Slip circle stability” for its limits.|Le cercle de glissement est recherché de nouveau pour chaque jeu de facteurs, par la méthode de Bishop. Voir le calculateur de cercle de glissement pour ses limites.
+Eurocode 7 divides cohesion and tan φ by 1.25 in Combination 2 and Design Approach 3. Design Approach 2 needs 1.35 × 1.1 on unfactored soil.|L’Eurocode 7 divise la cohésion et tan φ par 1.25 dans la Combinaison 2 et l’Approche 3. L’Approche 2 demande 1.35 × 1.1 avec un sol non pondéré.
+For quick loading on clay, with a friction angle of 0, Eurocode 7 divides the strength by 1.4 instead.|Pour un chargement rapide sur argile, avec un angle de frottement de 0, l’Eurocode 7 divise plutôt la résistance par 1.4.
+AASHTO uses a resistance factor of 0.75, for well-known ground and no structure on the slope. Use 0.65 for others, which needs a factor of safety of 1.54.|L’AASHTO utilise un facteur de résistance de 0.75, pour un sol bien connu et sans ouvrage sur la pente. Sinon, prenez 0.65, ce qui demande un coefficient de sécurité de 1.54.
+Indian practice uses one factor of safety. 1.5 is common for lasting slopes, but check the standard for your type of work.|La pratique indienne utilise un seul coefficient de sécurité. 1.5 est courant pour les pentes durables, mais vérifiez la norme de votre type d’ouvrage.
+The slope and its water are taken as they will be in service. No earthquake is included.|La pente et son eau sont prises en service. Aucun séisme n’est compris.
+Horizontal distance|Distance horizontale
+Straight-line distance|Distance en ligne droite
+Influence factor|Facteur d’influence
+Stress|Contrainte
+Very long line|Ligne très longue
+Near end|Extrémité proche
+Far end|Extrémité éloignée
+Reduction for length|Réduction due à la longueur
+Angle to the near edge from vertical|Angle du bord proche avec la verticale
+Angle across the strip|Angle sous-tendu par la bande
+Corner 1|Coin 1
+Corner 2|Coin 2
+Corner 3|Coin 3
+Corner 4|Coin 4
+Total influence factor|Facteur d’influence total
+Depth ratio|Rapport de profondeur
+Offset ratio|Rapport d’écartement
+Effective stress at the surface|Contrainte effective en surface
+Effective stress at the water table|Contrainte effective au niveau de la nappe
+Saturation|Saturation
+Hydraulic gradient|Gradient hydraulique
+Discharge velocity|Vitesse de décharge
+Logarithm of the head ratio|Logarithme du rapport de charges
+Stress correction|Correction de contrainte
+Corrected cone resistance|Résistance de cône corrigée
+Friction ratio|Rapport de frottement
+Normalised cone resistance|Résistance de cône normalisée
+Stress exponent|Exposant de contrainte
+Magnitude scaling factor|Facteur d’échelle de magnitude
+Slope of the line|Pente de la droite
+Slope of the line through the tops of the circles|Pente de la droite passant par le sommet des cercles
+Where that line starts|Origine de cette droite
+Size that 10% is finer than|Taille au-dessous de laquelle passent 10 %
+Size that 30% is finer than|Taille au-dessous de laquelle passent 30 %
+Size that 60% is finer than|Taille au-dessous de laquelle passent 60 %
+Effective width|Largeur effective
+Effective overburden at founding level|Contrainte effective au niveau de fondation
+Unit weight used below the footing|Poids volumique pris sous la semelle
+Cohesion factor|Facteur de cohésion
+Overburden factor|Facteur de surcharge
+Self-weight factor|Facteur de poids propre
+Shape, cohesion|Forme, cohésion
+Shape, overburden|Forme, surcharge
+Shape, self-weight|Forme, poids propre
+Depth, cohesion|Profondeur, cohésion
+Depth, overburden|Profondeur, surcharge
+Depth, self-weight|Profondeur, poids propre
+Cohesion term|Terme de cohésion
+Overburden term|Terme de surcharge
+Self-weight term|Terme de poids propre
+Allowable pressure|Pression admissible
+Cohesion used|Cohésion utilisée
+Tan φ used|Tan φ utilisé
+Resistance before its factor|Résistance avant son facteur
+Net failure pressure|Pression nette de rupture
+Width needed for strength|Largeur nécessaire pour la résistance
+Width needed for settlement|Largeur nécessaire pour le tassement
+Shape and depth factor, centre|Facteur de forme et de profondeur, centre
+Shape and depth factor, corner|Facteur de forme et de profondeur, coin
+Centre|Centre
+Final effective stress|Contrainte effective finale
+Recompression part|Part de recompression
+Virgin compression part|Part de compression vierge
+Drainage path|Chemin de drainage
+Time factor|Facteur temps
+Added pressure under the footing|Pression ajoutée sous la semelle
+Drain diameter, as a round drain|Diamètre équivalent du drain
+Clay column served by one drain|Colonne d’argile desservie par un drain
+Spacing ratio|Rapport d’espacement
+Spacing and smear factor|Facteur d’espacement et de remaniement
+Consolidation from flow to the drains|Consolidation due à l’écoulement vers les drains
+Effective stress at the tip|Contrainte effective à la pointe
+Base pressure|Pression de pointe
+Shaft before factors|Fût avant facteurs
+Base before factors|Pointe avant facteurs
+One pile|Un pieu
+Block width|Largeur du bloc
+Block length|Longueur du bloc
+Base factor for the block|Facteur de base du bloc
+Converse-Labarre efficiency, for comparison|Efficacité de Converse-Labarre, pour comparaison
+Spacing in diameters|Espacement en diamètres
+Soil fails along the whole pile|Le sol se rompt sur toute la longueur du pieu
+Pile bends and yields|Le pieu fléchit et plastifie
+Pile slides sideways through the soil|Le pieu se translate dans le sol
+Pile yields at the cap|Le pieu plastifie en tête
+Pile yields at the cap and in the ground|Le pieu plastifie en tête et dans le sol
+Active coefficient|Coefficient de poussée
+Passive coefficient|Coefficient de butée
+At-rest coefficient|Coefficient au repos
+Active pressure at the base, soil|Poussée à la base, sol
+Water pressure at the base|Pression d’eau à la base
+Depth of tension zone|Profondeur de la zone tendue
+Push from soil and surcharge|Poussée du sol et de la surcharge
+Overturning moment|Moment de renversement
+Stem, weight|Voile, poids
+Base, weight|Semelle, poids
+Soil on the heel, weight|Sol sur le talon, poids
+Total weight|Poids total
+Resisting moment|Moment résistant
+Design push|Poussée de calcul
+Design sliding resistance|Résistance de calcul au glissement
+Vertical load in the bearing check|Charge verticale pour la portance
+Width pressed|Largeur comprimée
+Design bearing pressure|Pression de calcul au sol
+Normal stress on the slip surface|Contrainte normale sur la surface de glissement
+Pore pressure|Pression interstitielle
+Shear strength|Résistance au cisaillement
+Stability number|Nombre de stabilité
+The wall may slide. A wider base or a key would help.|Le mur peut glisser. Une base plus large ou une bêche aiderait.
+The slope does not pass by the chosen code.|La pente ne satisfait pas au code choisi.
+Let the soil crack where it is pulled|Laisser le sol se fissurer en traction
+Grip between soil and concrete|Adhérence entre sol et béton
+The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.|Part de la résistance du sol mobilisée le long du béton. Deux tiers est courant. 1 signifie collé.
+Effective stress at the base|Contrainte effective à la base
+Reading|Mesure
+Earthquake stress ratio|Rapport de contrainte sismique
+Clean-sand blow count|Nombre de coups en sable propre
+Middle of circle|Centre du cercle
 `;
 export const LANG = 'fr';
 export const SAY = {

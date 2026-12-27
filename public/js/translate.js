@@ -1,3 +1,5 @@
+import { typeset } from './dom.js';
+
 // Lays another language over the English pages. Whole texts are matched, so numbers, formulas and names stay as they are.
 export function translator({ PAIRS, SAY }) {
   const words = new Map(PAIRS.trim().split('\n').map((l) => l.split('|')));
@@ -9,6 +11,8 @@ export function translator({ PAIRS, SAY }) {
     [/^Options: (.+)\.$/, (_, list) => SAY.options(list.split(', ').map(word))],
     [/^(?:Enter in (.+?)|No unit)((?:, (?:more than|at least|less than|at most) [\d.e+-]+)*)$/, (_, u, limits) => (u ? SAY.enter(SAY[u] ?? u) : SAY.none)
       + limits.replace(/, (more than|at least|less than|at most) ([\d.e+-]+)/g, (__, w, n) => SAY.comma + SAY[w](n))],
+    [/^(Reading|Test) (\d+), (.+)$/, (_, w, n, rest) => `${word(w)} ${n}${SAY.comma}${word(rest)}`],
+    [/^Effective stress at the base of layer (\d+)$/, (_, n) => `${word('Effective stress at the base')}${SAY.comma}${SAY.layer(n)}`],
     [/^Layer (\d+)$/, (_, n) => SAY.layer(n)],
     [/^(Meets|Below) ([\d.e+-]+(?: \S+)?)$/, (_, w, n) => (w === 'Meets' ? SAY.meets(n) : SAY.below(n))],
     [/^(Rename|Duplicate|Delete|Remove|Update|Move up|Move down|Move) (.+)$/, (_, w, what) => SAY.doing(word(w), what.replace(/^layer (\d+)$/, (__, n) => SAY.layer(n)))],
@@ -36,6 +40,7 @@ export function start(language) {
     }
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     for (const a of ATTRIBUTES) { const next = node.hasAttribute(a) && say(node.getAttribute(a)); if (next) node.setAttribute(a, next); }
+    if (node.dataset?.said) { const next = say(node.dataset.said); if (next) { node.textContent = next; typeset(node); } if (next) return; }
     for (const child of node.childNodes) turn(child);
   };
   document.documentElement.lang = language.LANG;

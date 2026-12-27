@@ -43,6 +43,8 @@ export function typeset(node) {
     from = m.index + m[0].length;
   }
   node.replaceChildren(...out, text.slice(from));
+  // The whole sentence is kept, because translation cannot find it in pieces.
+  if (out.length) node.dataset.said = text.trim(); else delete node.dataset.said;
   return node;
 }
 

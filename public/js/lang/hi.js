@@ -957,6 +957,232 @@ Updating calculations|गणनाएँ अद्यतन हो रही ह
 Cancel|रद्द करें
 Cancelled.|रद्द किया गया।
 Cancelled. Press Calculate to try again.|रद्द किया गया। फिर से “गणना करें” दबाएँ।
+The soil is treated as a uniform, isotropic, linear-elastic half-space with a level surface.|मिट्टी को समतल सतह वाला एकसमान, समदैशिक और रैखिक प्रत्यास्थ अर्ध-अनंत माध्यम माना गया है।
+Westergaard’s solution suits soil with thin, stiff horizontal layers.|वेस्टरगार्ड का हल पतली, कड़ी क्षैतिज परतों वाली मिट्टी के लिए ठीक है।
+Stresses are positive in compression.|संपीड़न में प्रतिबल धनात्मक हैं।
+The line acts at ground level.|रेखा भार ज़मीन की सतह पर लगता है।
+The load is flexible: it presses evenly on the soil at ground level.|भार लचीला है: यह ज़मीन की सतह पर मिट्टी को समान रूप से दबाता है।
+The strip is much longer than it is wide.|पट्टी की लंबाई उसकी चौड़ाई से बहुत अधिक है।
+The 2:1 estimate is an average over a spreading area, not the stress at your point.|2:1 का अनुमान फैलते क्षेत्र का औसत है, आपके बिंदु का प्रतिबल नहीं।
+Stresses from separate loads add up, as elasticity allows.|प्रत्यास्थता के अनुसार अलग-अलग भारों के प्रतिबल जुड़ जाते हैं।
+Rectangle sides run along x and y.|आयत की भुजाएँ x और y के समांतर हैं।
+All loads act at the same level.|सभी भार एक ही स्तर पर लगते हैं।
+Water is still: no upward or downward flow.|पानी स्थिर है: ऊपर या नीचे कोई बहाव नहीं।
+No suction or capillary rise above the water table.|जल स्तर के ऊपर चूषण या केशिका चढ़ाव नहीं माना गया।
+The sample has solids, water and air only.|नमूने में केवल ठोस, पानी और हवा हैं।
+Darcy’s law holds: flow is laminar and the sample is saturated.|डार्सी का नियम लागू है: बहाव स्तरीय है और नमूना संतृप्त है।
+Measurements are in centimetres and seconds in both unit systems.|दोनों इकाई प्रणालियों में माप सेंटीमीटर और सेकंड में हैं।
+Flow is straight up and uniform.|बहाव सीधा ऊपर और एकसमान है।
+The soil has no cohesion.|मिट्टी में संसंजन नहीं है।
+Friction angle, density, strength and stiffness are estimates from correlations with wide scatter. Laboratory or in-situ tests are better.|घर्षण कोण, घनत्व, सामर्थ्य और कड़ापन ऐसे सहसंबंधों से आँके गए हैं जिनमें बहुत बिखराव है। प्रयोगशाला या स्थल परीक्षण बेहतर हैं।
+The clay strength uses 4.5 kPa per blow, which suits plastic clay. Low-plasticity clay can be higher.|चिकनी मिट्टी की सामर्थ्य 4.5 kPa प्रति आघात ली गई है, जो सुघट्य मिट्टी के लिए ठीक है। कम सुघट्य मिट्टी में यह अधिक हो सकती है।
+Soil type is how the soil behaves, which may differ from its grain size.|मिट्टी का प्रकार उसके व्यवहार से है, जो कणों के आकार से अलग हो सकता है।
+Friction angle applies to clean, uncemented quartz sand.|घर्षण कोण साफ़, बिना जुड़ी क्वार्ट्ज़ रेत के लिए है।
+The undrained strength depends directly on the cone factor, which should be matched to local tests.|अजलनिकासी सामर्थ्य सीधे शंकु गुणक पर निर्भर है, जिसे स्थानीय परीक्षणों से मिलाना चाहिए।
+Level ground and sand-like soil. Clay is not covered.|समतल ज़मीन और रेत जैसी मिट्टी। चिकनी मिट्टी शामिल नहीं है।
+Blow counts are already corrected for energy. The app applies the stress correction.|आघात संख्या में ऊर्जा का सुधार पहले से है। प्रतिबल का सुधार ऐप करता है।
+No correction for high overburden, so results below about 15 m need specialist review.|अधिक ऊपरी दाब का सुधार नहीं है, इसलिए लगभग 15 m से नीचे के परिणाम विशेषज्ञ से जँचवाएँ।
+Clean-sand blow counts of 30 or more are taken as too dense to liquefy.|साफ़ रेत की आघात संख्या 30 या अधिक हो तो मिट्टी को द्रवित होने के लिए बहुत सघन माना गया है।
+One straight line fits the whole stress range. Real envelopes curve, so test near the stresses on site.|पूरी प्रतिबल सीमा पर एक सीधी रेखा बैठाई गई है। असली आवरण मुड़े होते हैं, इसलिए स्थल के प्रतिबलों के पास परीक्षण करें।
+With pore pressure left blank, the results are for total stress. That is right for drained tests, and gives the undrained strength for quick (UU) tests.|रंध्र दाब खाली हो तो परिणाम कुल प्रतिबल के हैं। यह जलनिकासी वाले परीक्षणों के लिए सही है, और तेज़ (UU) परीक्षणों में अजलनिकासी सामर्थ्य देता है।
+Direct shear tests are drained, and sheared slowly enough for water to escape.|प्रत्यक्ष अपरूपण परीक्षण जलनिकासी वाले हैं, और इतने धीमे कि पानी निकल सके।
+Mineral soil. Peat and organic clay or silt need a different check.|खनिज मिट्टी। पीट और जैविक चिकनी मिट्टी या गाद की अलग जाँच चाहिए।
+Sizes between sieves are read from a straight line on the usual log scale.|छलनियों के बीच के आकार सामान्य लघुगणकीय पैमाने पर सीधी रेखा से पढ़े गए हैं।
+The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|35 से 50% तरल सीमा के लिए भारतीय चिह्न I है, जबकि एकीकृत प्रणाली में केवल L है।
+General shear failure in uniform soil, level ground and a vertical load.|एकसमान मिट्टी में सामान्य अपरूपण विफलता, समतल ज़मीन और ऊर्ध्वाधर भार।
+Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|टर्ज़ागी का Nγ मूल चार्ट पर कोडुटो के सूत्र से है, जो लगभग 10% तक सही है।
+Settlement often governs instead, especially for wide footings. Check it separately.|अक्सर धँसाव निर्णायक होता है, ख़ासकर चौड़ी नींव में। इसे अलग से जाँचें।
+Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|ऊर्ध्वाधर भार नींव के बीच से जाता है। भार में नींव और उस पर की मिट्टी का वज़न शामिल है।
+A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|घर्षण कोण 0 का अर्थ है चिकनी मिट्टी पर तेज़ भार, जहाँ संसंजन में अजलनिकासी सामर्थ्य भरी जाती है।
+Eurocode 7 uses the recommended partial factors and the bearing formula of EN 1997-1:2004, Annex D. Your National Annex may set other values.|यूरोकोड 7 में अनुशंसित आंशिक गुणक और EN 1997-1:2004 के परिशिष्ट D का धारण सूत्र है। आपका राष्ट्रीय परिशिष्ट दूसरे मान दे सकता है।
+IS 6403 uses unfactored loads and one factor of safety on the net failure pressure, for general shear.|IS 6403 में बिना गुणक के भार और शुद्ध विफलता दाब पर एक सुरक्षा गुणक है, सामान्य अपरूपण के लिए।
+AASHTO uses the Strength I load factors of 1.25 and 1.75, and a resistance factor of 0.45. No extra strength is taken for depth.|AASHTO में Strength I के भार गुणक 1.25 और 1.75, और प्रतिरोध गुणक 0.45 है। गहराई से मिलने वाली अतिरिक्त सामर्थ्य नहीं ली गई।
+Settlement, sliding and the concrete are not checked. The codes ask for those too.|धँसाव, फिसलन और कंक्रीट नहीं जाँचे गए। संहिताएँ इनकी भी माँग करती हैं।
+One square, rigid footing with a central vertical load.|एक वर्गाकार, दृढ़ नींव जिस पर बीच में ऊर्ध्वाधर भार है।
+The column load excludes the footing’s own weight, which is taken as replacing the soil dug out.|स्तंभ भार में नींव का अपना वज़न नहीं है, जिसे खोदी गई मिट्टी के बराबर माना गया है।
+Settlement is immediate only. Clay also settles slowly: use the consolidation calculators.|केवल तात्कालिक धँसाव। चिकनी मिट्टी धीरे-धीरे भी धँसती है: संघनन वाले कैलकुलेटर देखें।
+One constant modulus throughout the soil.|पूरी मिट्टी में एक ही स्थिर मापांक।
+The footing sits at the surface; the benefit of embedment is ignored.|नींव सतह पर है; गहराई का लाभ नहीं लिया गया।
+For a rigid rectangle, settlement is taken as 93% of the flexible centre value.|दृढ़ आयत का धँसाव लचीली नींव के केंद्र के मान का 93% लिया गया है।
+Strain and drainage are vertical only.|विकृति और जलनिकासी केवल ऊर्ध्वाधर हैं।
+The load is applied at once and stays constant.|भार एक साथ लगता है और स्थिर रहता है।
+Secondary compression is not included.|द्वितीयक संपीड़न शामिल नहीं है।
+Each clay layer is split into 10 slices, and each slice uses the stress at its middle.|हर चिकनी परत 10 भागों में बाँटी गई है, और हर भाग में उसके मध्य का प्रतिबल लिया गया है।
+The load is what the footing adds beyond the soil dug out.|भार वह है जो नींव खोदी गई मिट्टी के अतिरिक्त डालती है।
+Settlement of sand is not included.|रेत का धँसाव शामिल नहीं है।
+Settlement is under the centre of a flexible footing. A rigid one settles less there.|धँसाव लचीली नींव के केंद्र के नीचे है। दृढ़ नींव वहाँ कम धँसती है।
+The drains run through the full depth of the clay.|नालियाँ चिकनी मिट्टी की पूरी गहराई तक जाती हैं।
+Water moves freely up the drain. Very long or kinked drains can be slower.|पानी नाली में आसानी से ऊपर जाता है। बहुत लंबी या मुड़ी नालियाँ धीमी हो सकती हैं।
+Settlement after the pore pressure has gone (creep) is not included.|रंध्र दाब खत्म होने के बाद का धँसाव (विसर्पण) शामिल नहीं है।
+α follows API RP 2A: ½ψ^−0.5 for ψ ≤ 1 and ½ψ^−0.25 above, at most 1, with ψ = cu/σ′v.|α API RP 2A से है: ψ ≤ 1 पर ½ψ^−0.5 और उससे ऊपर ½ψ^−0.25, अधिकतम 1, जहाँ ψ = cu/σ′v।
+Shaft friction in sand assumes a normally consolidated, bored pile.|रेत में पार्श्व घर्षण सामान्य संघनित मिट्टी और बोर किए पाइल के लिए है।
+Nq is the shallow-footing value, which is cautious. No limiting base pressure is applied, so check long piles in dense sand.|Nq उथली नींव का मान है, जो सुरक्षित पक्ष में है। आधार दाब की कोई सीमा नहीं लगाई गई, इसलिए सघन रेत में लंबे पाइल जाँचें।
+Pile weight, group effects and downdrag are not included.|पाइल का वज़न, समूह प्रभाव और ऋणात्मक घर्षण शामिल नहीं हैं।
+Shaft and base resistance come from “Single pile capacity”, with its assumptions. The loads include the weight of the pile.|पार्श्व और आधार प्रतिरोध एकल पाइल वाले कैलकुलेटर से हैं, उसकी मान्यताओं के साथ। भार में पाइल का वज़न शामिल है।
+Eurocode 7 uses the recommended factors for piles in compression designed by calculation. The model factor covers doubt about the method, and your National Annex may set it.|यूरोकोड 7 में गणना से अभिकल्पित संपीड़न पाइल के अनुशंसित गुणक हैं। मॉडल गुणक विधि की अनिश्चितता के लिए है, और आपका राष्ट्रीय परिशिष्ट इसे तय कर सकता है।
+IS 2911 uses unfactored loads and one factor of safety, 2.5 for static formulas.|IS 2911 में बिना गुणक के भार और एक सुरक्षा गुणक है, स्थैतिक सूत्रों के लिए 2.5।
+AASHTO uses 1.25 and 1.75 on the loads and separate resistance factors for shaft and base, clay and sand.|AASHTO में भारों पर 1.25 और 1.75, और पार्श्व व आधार, चिकनी मिट्टी व रेत के लिए अलग प्रतिरोध गुणक हैं।
+Group effects, downdrag, sideways load, settlement and the strength of the pile itself are not checked.|समूह प्रभाव, ऋणात्मक घर्षण, पार्श्व भार, धँसाव और पाइल की अपनी सामर्थ्य नहीं जाँचे गए।
+Round piles, loaded centrally through a stiff cap.|गोल पाइल, जिन पर दृढ़ कैप से केंद्रीय भार आता है।
+In clay, the lower of the two failure loads governs.|चिकनी मिट्टी में दो विफलता भारों में से छोटा निर्णायक है।
+Driven piles in sand count in full (η = 1). Driving usually packs the sand, but the gain is not relied on.|रेत में ठोके गए पाइल पूरे गिने जाते हैं (η = 1)। ठोकने से रेत अक्सर सघन होती है, पर यह लाभ नहीं लिया गया।
+Bored piles in sand lose strength when close: η rises in a straight line from 0.65 at 2.5 diameters to 1 at 6 diameters.|रेत में बोर किए पाइल पास होने पर सामर्थ्य खोते हैं: η सीधी रेखा में 2.5 व्यास पर 0.65 से 6 व्यास पर 1 तक बढ़ता है।
+A weak layer below the group is not checked.|समूह के नीचे की कमज़ोर परत नहीं जाँची गई।
+Resistance under the cap is ignored.|कैप के नीचे का प्रतिरोध नहीं लिया गया।
+One uniform soil and a single pile.|एक एकसमान मिट्टी और एक पाइल।
+This is strength only. Sideways movement often governs and needs a separate p-y analysis.|यह केवल सामर्थ्य है। अक्सर पार्श्व विस्थापन निर्णायक होता है और उसके लिए अलग p-y विश्लेषण चाहिए।
+Use the submerged unit weight below the water table.|जल स्तर के नीचे निमज्जित इकाई भार लें।
+Smooth vertical wall and level backfill.|चिकनी ऊर्ध्वाधर दीवार और समतल भराव।
+Tension is ignored: only positive active pressure is added up.|तनाव नहीं लिया गया: केवल धनात्मक सक्रिय दाब जोड़ा गया है।
+K₀ is for normally consolidated soil (Jaky).|K₀ सामान्य संघनित मिट्टी के लिए है (Jaky)।
+Dry soil without cohesion.|बिना संसंजन की सूखी मिट्टी।
+The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|मिट्टी एक समतल पर विफल होती है। निष्क्रिय दाब में δ लगभग φ/3 से अधिक हो तो यह असुरक्षित है: प्रतिरोध ज़्यादा आँका जाता है।
+The earthquake increment acts at 0.6H above the base (Seed & Whitman).|भूकंप का अतिरिक्त दाब आधार से 0.6H ऊपर लगता है (Seed और Whitman)।
+Drained backfill: no water pressure behind the wall.|भराव से पानी निकलता है: दीवार के पीछे जल दाब नहीं।
+Active pressure acts on a vertical plane above the heel (Rankine).|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर लगता है (रैंकिन)।
+Soil in front of the wall and passive resistance are ignored.|दीवार के सामने की मिट्टी और निष्क्रिय प्रतिरोध नहीं लिए गए।
+The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|अधिभार हर जाँच में दीवार को धकेलता है, पर एड़ी पर उसका वज़न केवल ज़मीन के दाब में गिना जाता है।
+Strength of the concrete and overall slope failure are not checked.|कंक्रीट की सामर्थ्य और ढाल की समग्र विफलता नहीं जाँची गई।
+Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|परिणाम सामान्य न्यूनतम मानों से मिलाए गए हैं: फिसलन 1.5 और पलटना 2। आपकी संहिता दूसरे मान माँग सकती है।
+Drained backfill and ground, level surface behind the wall, and no water pressure.|भराव और ज़मीन से पानी निकलता है, दीवार के पीछे सतह समतल है और जल दाब नहीं है।
+Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर लगता है (रैंकिन)। सामने की मिट्टी का प्रतिरोध नहीं लिया गया।
+Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|यूरोकोड 7 में अनुशंसित आंशिक गुणक हैं: पलटने के लिए EQU, और फिसलन व धारण के लिए GEO, परिशिष्ट D के धारण सूत्र के साथ। आपका राष्ट्रीय परिशिष्ट दूसरे मान दे सकता है।
+Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|भारतीय मानक का अर्थ है फिसलन और पलटने के लिए IS 456:2000, खंड 20, और धारण के लिए IS 6403:1981।
+AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|AASHTO में Strength I, धारण के लिए प्रतिरोध गुणक 0.55 और फिसलन के लिए 1.0 है, और आघूर्णों की तुलना के बजाय भार को आधार के मध्य दो-तिहाई में रखा जाता है।
+Overall slope failure, settlement, earthquakes and the strength of the concrete are not checked.|ढाल की समग्र विफलता, धँसाव, भूकंप और कंक्रीट की सामर्थ्य नहीं जाँचे गए।
+The slope is long compared with the depth of sliding.|ढाल की लंबाई फिसलन की गहराई से बहुत अधिक है।
+Water flows parallel to the slope.|पानी ढाल के समांतर बहता है।
+One uniform soil, level ground above and below, and no tension crack.|एक एकसमान मिट्टी, ऊपर और नीचे समतल ज़मीन, और कोई तनाव दरार नहीं।
+The load behind the crest covers all of the level ground there and is carried by the soil, not by water.|शीर्ष के पीछे का भार वहाँ की पूरी समतल ज़मीन पर है और उसे मिट्टी उठाती है, पानी नहीं।
+For layers, a water line, part loads or cracks, use the section workspace.|परतों, जल रेखा, आंशिक भार या दरारों के लिए अनुभाग कार्यक्षेत्र का उपयोग करें।
+Circles pass through the toe or leave the ground in front of it.|वृत्त ढाल के पाद से जाते हैं या उसके सामने ज़मीन से निकलते हैं।
+If no hard layer is given, circles go no deeper than one slope height below the toe.|कड़ी परत न दी हो तो वृत्त पाद से एक ढाल ऊँचाई से अधिक नीचे नहीं जाते।
+The result is compared with 1.3, a common minimum. Permanent slopes often need more.|परिणाम की तुलना 1.3 से है, जो सामान्य न्यूनतम है। स्थायी ढालों को अक्सर अधिक चाहिए।
+The final circle uses 60 slices. The search finds a low value, but a check with other software is wise for real slopes.|अंतिम वृत्त में 60 खंड हैं। खोज कम मान ढूँढ लेती है, पर असली ढालों के लिए दूसरे सॉफ़्टवेयर से भी जाँचना समझदारी है।
+The slip circle is searched again for every set of factors, by Bishop’s method. See “Slip circle stability” for its limits.|गुणकों के हर समूह के लिए बिशप विधि से वृत्त फिर खोजा जाता है। सीमाओं के लिए फिसलन वृत्त वाला कैलकुलेटर देखें।
+Eurocode 7 divides cohesion and tan φ by 1.25 in Combination 2 and Design Approach 3. Design Approach 2 needs 1.35 × 1.1 on unfactored soil.|यूरोकोड 7 संयोजन 2 और अभिकल्प विधि 3 में संसंजन और tan φ को 1.25 से भाग देता है। अभिकल्प विधि 2 में बिना गुणक की मिट्टी पर 1.35 × 1.1 चाहिए।
+For quick loading on clay, with a friction angle of 0, Eurocode 7 divides the strength by 1.4 instead.|चिकनी मिट्टी पर तेज़ भार में, जब घर्षण कोण 0 हो, यूरोकोड 7 सामर्थ्य को 1.4 से भाग देता है।
+AASHTO uses a resistance factor of 0.75, for well-known ground and no structure on the slope. Use 0.65 for others, which needs a factor of safety of 1.54.|AASHTO में प्रतिरोध गुणक 0.75 है, जब ज़मीन अच्छी तरह ज्ञात हो और ढाल पर कोई संरचना न हो। बाकी के लिए 0.65 लें, जिसमें 1.54 का सुरक्षा गुणक चाहिए।
+Indian practice uses one factor of safety. 1.5 is common for lasting slopes, but check the standard for your type of work.|भारतीय चलन में एक सुरक्षा गुणक है। स्थायी ढालों के लिए 1.5 सामान्य है, पर अपने काम का मानक देखें।
+The slope and its water are taken as they will be in service. No earthquake is included.|ढाल और उसका पानी उपयोग के समय जैसे लिए गए हैं। भूकंप शामिल नहीं है।
+Horizontal distance|क्षैतिज दूरी
+Straight-line distance|सीधी दूरी
+Influence factor|प्रभाव गुणक
+Stress|प्रतिबल
+Very long line|बहुत लंबी रेखा
+Near end|पास का सिरा
+Far end|दूर का सिरा
+Reduction for length|लंबाई के लिए कमी
+Angle to the near edge from vertical|ऊर्ध्वाधर से पास के किनारे का कोण
+Angle across the strip|पट्टी के आर-पार कोण
+Corner 1|कोना 1
+Corner 2|कोना 2
+Corner 3|कोना 3
+Corner 4|कोना 4
+Total influence factor|कुल प्रभाव गुणक
+Depth ratio|गहराई अनुपात
+Offset ratio|दूरी अनुपात
+Effective stress at the surface|सतह पर प्रभावी प्रतिबल
+Effective stress at the water table|जल स्तर पर प्रभावी प्रतिबल
+Saturation|संतृप्ति
+Hydraulic gradient|द्रवीय प्रवणता
+Discharge velocity|बहाव वेग
+Logarithm of the head ratio|जल शीर्ष अनुपात का लघुगणक
+Stress correction|प्रतिबल सुधार
+Corrected cone resistance|सुधारा शंकु प्रतिरोध
+Friction ratio|घर्षण अनुपात
+Normalised cone resistance|सामान्यीकृत शंकु प्रतिरोध
+Stress exponent|प्रतिबल घातांक
+Magnitude scaling factor|परिमाण मापन गुणक
+Slope of the line|रेखा की ढाल
+Slope of the line through the tops of the circles|वृत्तों के शिखरों से जाती रेखा की ढाल
+Where that line starts|वह रेखा जहाँ से शुरू होती है
+Size that 10% is finer than|वह आकार जिससे 10% महीन है
+Size that 30% is finer than|वह आकार जिससे 30% महीन है
+Size that 60% is finer than|वह आकार जिससे 60% महीन है
+Effective width|प्रभावी चौड़ाई
+Effective overburden at founding level|नींव तल पर प्रभावी ऊपरी दाब
+Unit weight used below the footing|नींव के नीचे लिया इकाई भार
+Cohesion factor|संसंजन गुणक
+Overburden factor|ऊपरी दाब गुणक
+Self-weight factor|स्वभार गुणक
+Shape, cohesion|आकृति, संसंजन
+Shape, overburden|आकृति, ऊपरी दाब
+Shape, self-weight|आकृति, स्वभार
+Depth, cohesion|गहराई, संसंजन
+Depth, overburden|गहराई, ऊपरी दाब
+Depth, self-weight|गहराई, स्वभार
+Cohesion term|संसंजन पद
+Overburden term|ऊपरी दाब पद
+Self-weight term|स्वभार पद
+Allowable pressure|अनुमत दाब
+Cohesion used|लिया गया संसंजन
+Tan φ used|लिया गया tan φ
+Resistance before its factor|गुणक से पहले प्रतिरोध
+Net failure pressure|शुद्ध विफलता दाब
+Width needed for strength|सामर्थ्य के लिए चाहिए चौड़ाई
+Width needed for settlement|धँसाव के लिए चाहिए चौड़ाई
+Shape and depth factor, centre|आकृति व गहराई गुणक, केंद्र
+Shape and depth factor, corner|आकृति व गहराई गुणक, कोना
+Centre|केंद्र
+Final effective stress|अंतिम प्रभावी प्रतिबल
+Recompression part|पुनःसंपीड़न भाग
+Virgin compression part|प्रथम संपीड़न भाग
+Drainage path|जलनिकासी पथ
+Time factor|समय गुणक
+Added pressure under the footing|नींव के नीचे अतिरिक्त दाब
+Drain diameter, as a round drain|नाली का व्यास, गोल नाली के बराबर
+Clay column served by one drain|एक नाली से जुड़ा मिट्टी का स्तंभ
+Spacing ratio|दूरी अनुपात
+Spacing and smear factor|दूरी और लेप गुणक
+Consolidation from flow to the drains|नालियों की ओर बहाव से संघनन
+Effective stress at the tip|सिरे पर प्रभावी प्रतिबल
+Base pressure|आधार दाब
+Shaft before factors|गुणकों से पहले पार्श्व
+Base before factors|गुणकों से पहले आधार
+One pile|एक पाइल
+Block width|खंड की चौड़ाई
+Block length|खंड की लंबाई
+Base factor for the block|खंड का आधार गुणक
+Converse-Labarre efficiency, for comparison|कॉन्वर्स-लाबार दक्षता, तुलना के लिए
+Spacing in diameters|व्यासों में दूरी
+Soil fails along the whole pile|पूरे पाइल के साथ मिट्टी विफल
+Pile bends and yields|पाइल मुड़कर झुक जाता है
+Pile slides sideways through the soil|पाइल मिट्टी में बगल से खिसकता है
+Pile yields at the cap|पाइल कैप पर पराभूत
+Pile yields at the cap and in the ground|पाइल कैप पर और ज़मीन में पराभूत
+Active coefficient|सक्रिय गुणांक
+Passive coefficient|निष्क्रिय गुणांक
+At-rest coefficient|विराम गुणांक
+Active pressure at the base, soil|आधार पर सक्रिय दाब, मिट्टी
+Water pressure at the base|आधार पर जल दाब
+Depth of tension zone|तनाव क्षेत्र की गहराई
+Push from soil and surcharge|मिट्टी और अधिभार का धक्का
+Overturning moment|पलटाने वाला आघूर्ण
+Stem, weight|दीवार का तना, वज़न
+Base, weight|आधार, वज़न
+Soil on the heel, weight|एड़ी पर मिट्टी, वज़न
+Total weight|कुल वज़न
+Resisting moment|प्रतिरोधी आघूर्ण
+Design push|अभिकल्प धक्का
+Design sliding resistance|अभिकल्प फिसलन प्रतिरोध
+Vertical load in the bearing check|धारण जाँच में ऊर्ध्वाधर भार
+Width pressed|दबी हुई चौड़ाई
+Design bearing pressure|अभिकल्प धारण दाब
+Normal stress on the slip surface|फिसलन सतह पर अभिलंब प्रतिबल
+Pore pressure|रंध्र दाब
+Shear strength|अपरूपण सामर्थ्य
+Stability number|स्थिरता संख्या
+The wall may slide. A wider base or a key would help.|दीवार फिसल सकती है। चौड़ा आधार या की मदद करेगी।
+The slope does not pass by the chosen code.|चुनी गई संहिता के अनुसार ढाल पास नहीं है।
+Let the soil crack where it is pulled|खिंचने पर मिट्टी में दरार आने दें
+Grip between soil and concrete|मिट्टी और कंक्रीट के बीच पकड़
+The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.|मिट्टी की सामर्थ्य का वह भाग जो कंक्रीट के साथ काम करता है। दो-तिहाई सामान्य है। 1 का अर्थ है पूरी तरह चिपकी।
+Effective stress at the base|आधार पर प्रभावी प्रतिबल
+Reading|पाठ्यांक
+Earthquake stress ratio|भूकंप प्रतिबल अनुपात
+Clean-sand blow count|साफ़ रेत की आघात संख्या
+Middle of circle|वृत्त का मध्य
 `;
 export const LANG = 'hi';
 export const SAY = {
