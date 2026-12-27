@@ -33,6 +33,9 @@ test('serves every page, old addresses and the catalogue', async () => {
   const old = await fetch(`${base}/Linear`, { redirect: 'manual' });
   assert.equal(old.headers.get('location'), '/calculators/line-load');
   for (const page of ['terms', 'privacy']) assert.equal((await fetch(`${base}/${page}`)).status, 200, page);
+  const icons = [...(await (await fetch(base)).text()).matchAll(/rel="(?:apple-touch-)?icon" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(icons.length, 3);
+  for (const icon of [...icons, '/favicon.ico']) assert.match((await fetch(base + icon)).headers.get('content-type'), /^image\//, icon);
   assert.equal((await fetch(`${base}/nope`)).status, 404);
   assert.equal((await (await fetch(`${base}/api/calculators`)).json()).groups.length, 5);
 });
