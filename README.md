@@ -69,7 +69,7 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 
 ## Section workspace
 
-`/section` is a drawing workspace: ground, soil layers, water and loads drawn to scale, then a search for the slip, circular or not, with the lowest factor of safety. Anchors, walls, footings, standing water and construction stages are included. It runs in the browser.
+`/section` is a drawing workspace: ground, soil layers, water and loads drawn to scale, then a search for the slip, circular or not, with the lowest factor of safety. Anchors, walls, footings, standing water and construction stages are included. Borehole logs can be typed in or imported from AGS 4 and CSV files, and joined into layers. It runs in the browser.
 
 - `public/js/section/engine.mjs`: the analysis (Bishop, Spencer, Fellenius) on any layered section. No dependencies, also used by the tests.
 - `public/js/section/model.mjs`: the drawing as data, checks on opened files, DXF import and export (text DXF, metres).

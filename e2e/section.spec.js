@@ -183,3 +183,29 @@ for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [390, 800]
     await expect(page.getByRole('button', { name: 'Undo' })).toBeEnabled();
   });
 }
+
+test('boreholes: import, build, edit, undo and add by hand', async ({ page }) => {
+  await page.goto('/section');
+  const { CSV_EXAMPLE } = await import('../public/js/section/holes.mjs');
+  await page.setInputFiles('#file', { name: 'site.csv', mimeType: 'text/csv', buffer: Buffer.from(CSV_EXAMPLE) });
+  await expect(page.locator('#say')).toContainText('Imported 3 boreholes');
+  await expect(page.locator('.log')).toHaveCount(8);
+  await expect(page.locator('.edge')).toHaveCount(3);
+  await expect(page.locator('.waterline').first()).toBeVisible();
+  await page.getByLabel('BH2 layer 2 soil').fill('Firm clay');
+  await page.getByLabel('BH2 layer 2 soil').press('Tab');
+  await page.getByRole('button', { name: 'Build the layers again' }).click();
+  await expect(page.locator('.edge')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('.edge')).toHaveCount(3);
+  await page.setInputFiles('#file', { name: 'bad.csv', mimeType: 'text/csv', buffer: Buffer.from('a,b\n1,2') });
+  await expect(page.locator('#say')).toContainText('missing these columns');
+  await expect(page.locator('.log')).toHaveCount(8);
+  await page.reload();
+  await expect(page.locator('.log')).toHaveCount(8);
+  await page.getByRole('button', { name: 'New', exact: true }).click();
+  await page.getByRole('button', { name: 'Boreholes', exact: true }).click();
+  await page.getByRole('button', { name: 'Add borehole' }).click();
+  await page.getByRole('button', { name: 'Build the layers' }).click();
+  await expect(page.locator('.surface-line')).toHaveCount(1);
+});

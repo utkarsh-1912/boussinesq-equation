@@ -1,5 +1,6 @@
 // The drawing as data: starting points, checks on opened files, and DXF exchange with CAD programs.
 import { heightAt, bandsAt } from './engine.mjs';
+import { cleanHoles } from './holes.mjs';
 
 export const COLOURS = ['#d9b98a', '#a9b8a0', '#c79b83', '#9fb0c4', '#cfc58f', '#b3a0b8', '#8fb3ab', '#c9a7a0'];
 export const PRESETS = [
@@ -112,7 +113,7 @@ export function fill(m, line) {
   m.ground = after;
 }
 
-export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], built: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
+export const blank = () => sync({ name: '', ground: null, soil: 0, soils: [newSoil(0)], layers: [], water: null, loads: [], anchors: [], built: [], holes: [], kh: 0, gw: 9.81, floor: null, minDepth: 0.5, target: 1.5, stages: [{ name: 'Stage 1' }], at: 0 });
 export function example() {
   const m = embankment();
   m.stages[0].name = 'Built';
@@ -214,6 +215,7 @@ export function clean(raw) {
   if (!list.length) throw new Error('This is not a CiviLITE section file.');
   m.stages = list.map((s, i) => ({ name: text(list[0] === raw ? '' : s.name, `Stage ${i + 1}`), ...read(s) }));
   show(m, Number.isInteger(raw.at) && raw.at >= 0 && raw.at < m.stages.length ? raw.at : 0);
+  m.holes = cleanHoles(raw.holes);
   m.gw = num(raw.gw, 9, 11, 9.81); m.floor = num(raw.floor, -1e5, 1e5, null);
   m.minDepth = num(raw.minDepth, 0, 1000, 0.5); m.target = num(raw.target, 0.5, 5, 1.5);
   return m;
@@ -232,6 +234,7 @@ export function toDxf(m, slips = {}) {
   if (m.water) add('WATER', 5, m.water);
   m.anchors.forEach((a, i) => { const ends = [[a.x, heightAt(m.ground, a.x)], [a.x2, a.y2]]; add(`ANCHOR_${i + 1}`, 3, ends); });
   m.built.forEach((b, i) => blocksOf(b).forEach((q, j) => add(`${b.kind.toUpperCase()}_${i + 1}_${j + 1}`, 8, [[q.x1, q.y1], [q.x2, q.y1], [q.x2, q.y2], [q.x1, q.y2], [q.x1, q.y1]])));
+  m.holes.forEach((h, i) => add(`BOREHOLE_${i + 1}`, 6, [[h.x, h.level], [h.x, h.level - h.strata.at(-1).base]]));
   if (slips.circle) add('SLIP_CIRCLE', 1, arc(slips.circle));
   if (slips.shape) add('SLIP_SHAPE', 1, slips.shape.pts);
   return [...out, '0', 'ENDSEC', '0', 'EOF', ''].join('\r\n');
@@ -263,7 +266,7 @@ export function fromDxf(source) {
   let skipped = 0;
   for (const s of found) {
     const pts = (s.pts[0][0] > s.pts.at(-1)[0] ? s.pts.reverse() : s.pts).map(([x, y]) => [+x.toFixed(3), +y.toFixed(3)]);
-    const ok = /slip|anchor|^(wall|footing)_/i.test(s.layer) ? null : line(pts);
+    const ok = /slip|anchor|^(wall|footing|borehole)_/i.test(s.layer) ? null : line(pts);
     if (ok) usable.push({ layer: s.layer, pts: ok }); else skipped++;
   }
   const take = (pattern) => { const i = usable.findIndex((s) => pattern.test(s.layer)); return i < 0 ? null : usable.splice(i, 1)[0].pts; };

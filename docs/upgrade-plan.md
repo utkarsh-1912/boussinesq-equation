@@ -15,6 +15,7 @@ The app has 29 calculators. This list shows what the plan covered and what is le
 ## Done since
 
 - Lab tests: shear strength and soil classification. Foundations: vertical drains.
+- Workspace: boreholes from AGS 4 or CSV files, joined into layers.
 - Home page: jump links, common workflows and clearer card text. A page that lists every method, source and check.
 
 ## Next
@@ -48,9 +49,8 @@ recent and favourite calculators; inputs and results as tabs on phones; a title 
 
 ## Section workspace: towards a GEO5-style platform
 
-Built: drawing with snapping and typed coordinates, layers, water, loads, search for circular and other slips, anchors, standing water, construction stages with cut and fill, walls and footings linked to their calculators, DXF in and out.
+Built: drawing with snapping and typed coordinates, layers, water, loads, boreholes, search for circular and other slips, anchors, standing water, construction stages with cut and fill, walls and footings linked to their calculators, DXF in and out.
 
 Next, in this order:
-1. Boreholes with AGS import, and sections drawn between them.
-2. Settlement under an embankment from the same layers.
-3. Tension cracks, seepage and finite elements. These need a much larger engine and their own checks.
+1. Settlement under an embankment from the same layers.
+2. Tension cracks, seepage and finite elements. These need a much larger engine and their own checks.

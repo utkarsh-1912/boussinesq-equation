@@ -1,6 +1,7 @@
 import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
+import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -46,23 +47,25 @@ for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => 
 document.addEventListener('focusout', () => setTimeout(settle));
 function step(from, to) {
   if (!from.length) return;
+  notes = [];
   to.push(snap());
   m = JSON.parse(from.pop());
   pick = null; draft = null;
   changed();
 }
 function goTo(i) { sync(m); showStage(m, i); pick = null; draft = null; tool = 'select'; measure = null; changed(); say(`${m.stages[i].name}.`); }
-function replace(next) { change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
+function replace(next) { notes = []; change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
 const say = (text) => { $('say').textContent = text; };
 
 // ---- View --------------------------------------------------------------------
 function fit() {
   const W = canvas.clientWidth || 800, H = canvas.clientHeight || 500;
-  const pts = m.ground ? [...m.ground, [m.ground[0][0], floorOf(m)], ...m.layers.flatMap((l) => l.points)] : [[0, 0], [40, 20]];
+  const logs = m.holes.flatMap((h) => [[h.x, h.level], [h.x, h.level - h.strata.at(-1).base]]);
+  const pts = m.ground ? [...m.ground, [m.ground[0][0], floorOf(m)], ...m.layers.flatMap((l) => l.points), ...logs] : logs.length ? logs : [[0, 0], [40, 20]];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  view.k = Math.min((W - 90) / Math.max(1, x1 - x0), (H - 180) / Math.max(1, y1 - y0)); // room for load arrows under the buttons
-  view.x = (x0 + x1) / 2 - W / 2 / view.k;
+  view.k = Math.min((W - 120) / Math.max(1, x1 - x0), (H - 180) / Math.max(1, y1 - y0)); // room for load arrows under the buttons
+  view.x = (x0 + x1) / 2 - (W + 46) / 2 / view.k; // clear of the scale on the left
   view.y = (y0 + y1) / 2 + (H + 40) / 2 / view.k;
 }
 function zoom(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2) {
@@ -152,6 +155,7 @@ function draw() {
     if (b.kind === 'footing' && b.V > 0) out.push(line('surcharge thick', `M${X(b.x)} ${Y(tall.y2) - 40}V${Y(tall.y2) - 2}m-5-8 5 8 5-8`));
     out.push(svg('text', { class: 'mark', x: X((tall.x1 + tall.x2) / 2), y: Y(tall.y2) - (b.kind === 'footing' && b.V > 0 ? 46 : 8), 'text-anchor': 'middle' }, `${b.kind === 'wall' ? 'Wall' : 'Footing'} ${k}`));
   });
+  m.holes.forEach((h) => out.push(...stick(h)));
   if (m.ground) {
     for (const l of m.loads) {
       const n = Math.max(2, Math.round((l.x2 - l.x1) * view.k / 22));
@@ -195,7 +199,22 @@ function draw() {
   for (let i = Math.ceil((yEnd + 34 / view.k) / grid); i * grid <= view.y; i++) out.push(svg('text', { class: 'tick', x: 40, y: Y(i * grid) + 4, 'text-anchor': 'end' }, show(i * grid)));
   out.push(svg('text', { class: 'tick', x: 40, y: H - 7, 'text-anchor': 'end' }, 'm'));
   canvas.replaceChildren(svg('svg', { width: W, height: H, 'aria-hidden': 'true' }, ...out));
-  $('empty').hidden = Boolean(m.ground || draft);
+  $('empty').hidden = Boolean(m.ground || draft || m.holes.length);
+}
+/** A borehole as a narrow column of its soils, with its water level and blow counts. */
+function stick(h) {
+  const x = X(h.x), y = (d) => Y(h.level - d), out = [], end = h.strata.at(-1).base;
+  let top = 0;
+  for (const s of h.strata) {
+    const soil = m.soils.find((o) => o.name.toLowerCase() === s.name.toLowerCase());
+    out.push(svg('rect', { class: 'log', x: x - 6, y: y(top), width: 12, height: (s.base - top) * view.k, fill: soil?.colour ?? '#fff' }));
+    top = s.base;
+  }
+  out.push(svg('text', { class: 'mark', x, y: y(0) - 9, 'text-anchor': 'middle' }, h.name));
+  if (h.water !== null) out.push(line('log-water', `M${x - 22} ${y(h.water)}h14M${x - 20} ${y(h.water) - 9}h10l-5 7z`));
+  let last = -Infinity;
+  for (const [d, n] of h.spt) if (d <= end && y(d) - last > 13) { last = y(d); out.push(svg('text', { class: 'blows', x: x + 10, y: last + 4 }, `N ${show(n)}`)); }
+  return out;
 }
 // Heights of every line at x, held under the ground as the analysis does.
 const tops = (x) => { const g = heightAt(m.ground, x); return { ground: g, ...Object.fromEntries(m.layers.map((l, i) => [i, Math.min(g, heightAt(l.points, x))])) }; };
@@ -205,7 +224,7 @@ const nearestLine = (y, x) => { const t = tops(x); return Object.keys(t).reduce(
 function place(e, skip) {
   const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
   const w = [view.x + px / view.k, view.y - py / view.k];
-  const all = [m.ground, m.water, ...m.layers.map((l) => l.points), draft?.pts].filter(Boolean).flat();
+  const all = [m.ground, m.water, ...m.layers.map((l) => l.points), draft?.pts, ...m.holes.map((h) => [[h.x, h.level], ...h.strata.map((s) => [h.x, tidy(h.level - s.base)])])].filter(Boolean).flat();
   let near = null, best = 11;
   for (const p of all) { if (p === skip) continue; const d = Math.hypot(X(p[0]) - px, Y(p[1]) - py); if (d < best) { best = d; near = p; } }
   if (near) return [...near];
@@ -371,7 +390,7 @@ function erase() {
 
 // ---- Command line ----------------------------------------------------------------
 const COMMANDS = {
-  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), wall: () => use('wall'), footing: () => use('footing'), stage: () => newStage(), measure: () => use('measure'), select: () => use('select'),
+  ground: () => use('ground'), layer: () => use('layer'), water: () => use('water'), load: () => use('load'), anchor: () => use('anchor'), cut: () => use('cut'), fill: () => use('fill'), wall: () => use('wall'), footing: () => use('footing'), stage: () => newStage(), borehole: () => { tab = 'holes'; addHole(); refresh(); }, measure: () => use('measure'), select: () => use('select'),
   fit: () => glide(fit), undo: () => step(undo, redo), redo: () => step(redo, undo), end: finish, calculate,
   help: () => $('help').showModal(),
 };
@@ -450,6 +469,25 @@ function lineCard(kind, index, name, extra) {
       button('Delete', () => { pick = { kind, index, vertex: null }; erase(); }, 'quiet', { 'aria-label': `Delete ${name}` })),
     extra, on && points(lineOf(pick)));
 }
+let notes = []; // what to know about the last import or build
+function addHole() {
+  if (m.holes.length >= MAX_HOLES) { say(`A section can have up to ${MAX_HOLES} boreholes.`); return; }
+  const last = m.holes.at(-1), x = last ? tidy(last.x + 20) : m.ground ? m.ground[0][0] : 0;
+  let n = m.holes.length + 1;
+  while (m.holes.some((h) => h.name === `BH${n}`)) n++;
+  change(() => m.holes.push({ name: `BH${n}`, x, level: m.ground ? tidy(heightAt(m.ground, x)) : last?.level ?? 10, water: null, spt: [], strata: last ? structuredClone(last.strata) : [{ name: 'Soil 1', base: 5 }] }));
+  if (!m.ground) { fit(); draw(); }
+  say(`BH${n} added. Enter its distance, level and soils.`);
+}
+function buildLayers() {
+  const first = !m.ground, before = snap();
+  try { notes = build(m); } catch (e) { m = JSON.parse(before); say(e.message); return; }
+  pick = null; draft = null; tool = 'select';
+  commit(before);
+  if (first) fit();
+  say('Layers built from the boreholes. Next, enter the soil values under Soils.');
+  refresh();
+}
 function newStage() {
   if (!m.ground) { say('Draw the ground surface first.'); return; }
   if (m.stages.length >= MAX_STAGES) { say(`A section can have up to ${MAX_STAGES} stages.`); return; }
@@ -517,6 +555,24 @@ const PANELS = {
       el('p', { class: 'hint' }, wall ? 'The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.' : 'The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.'));
   }), !m.built.length && el('p', { class: 'hint' }, 'No walls or footings. Choose Wall or Footing in the toolbar.'),
   m.built.length > 0 && el('p', { class: 'hint' }, 'Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.')],
+  holes: () => [
+    el('div', { class: 'row' }, button('Import AGS or CSV', () => $('file').click(), 'outline'), button('Add borehole', addHole, 'outline'), button('Save a CSV example', () => { download(CSV_EXAMPLE, 'text/csv', 'csv', 'borehole-example'); say('CSV example saved to your downloads.'); }, 'quiet')),
+    !m.holes.length && el('p', { class: 'hint' }, 'Import borehole logs, or add them by hand. Then build the ground and soil layers from them.'),
+    m.holes.length > 0 && button(m.layers.length ? 'Build the layers again' : 'Build the layers', buildLayers, 'main wide'),
+    m.holes.length > 0 && el('p', { class: 'hint' }, `${m.ground ? 'Keeps your ground line and replaces' : 'Draws the ground and'} the soil layers${m.holes.some((h) => h.water !== null) ? ' and water table' : ''}${m.stages.length > 1 ? ` of the stage “${m.stages[m.at].name}”` : ''}. Layers with the same name are joined.`),
+    notes.length > 0 && el('div', { class: 'alert', role: 'group', 'aria-label': 'Notes on the boreholes' }, ...notes.map((n) => el('p', {}, n))),
+    ...m.holes.map((h, i) => {
+      const box = (label, value, set, more = {}) => { const input = el('input', { type: 'text', maxlength: 60, 'aria-label': label, autocomplete: 'off', onchange: () => { typing = true; try { change(() => set(input.value.trim())); } finally { typing = false; } }, ...more }); input.value = value; return el('div', { class: 'box' }, input); };
+      return el('div', { class: 'card' }, el('div', { class: 'card-top' }, box(`Name of borehole ${i + 1}`, h.name, (v) => { h.name = v || `BH${i + 1}`; }), button('Delete', () => change(() => m.holes.splice(i, 1)), 'quiet', { 'aria-label': `Delete ${h.name}` })),
+        el('div', { class: 'pair' }, field('Distance x', 'm', () => h.x, (v) => { h.x = v; }), field('Ground level', 'm', () => h.level, (v) => { h.level = v; }), field('Depth to water', 'm', () => h.water, (v) => { h.water = v; }, { min: 0, max: 1e4, optional: true })),
+        el('table', { class: 'points strata' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Soil'), el('th', { scope: 'col' }, 'Base (m deep)'), el('th', {}, el('span', { class: 'sr' }, 'Remove')))),
+          el('tbody', {}, ...h.strata.map((s, j) => el('tr', {}, el('td', {}, box(`${h.name} layer ${j + 1} soil`, s.name, (v) => { s.name = v || 'Unnamed soil'; }, { list: 'soil-names' })),
+            el('td', {}, field(`${h.name} layer ${j + 1} base depth`, 'm', () => s.base, (v) => { s.base = tidy(Math.max((h.strata[j - 1]?.base ?? 0) + GAP, Math.min(v, (h.strata[j + 1]?.base ?? 1e4) - GAP))); }, { min: 0.01, max: 1e4, bare: true })),
+            el('td', {}, h.strata.length > 1 && button('×', () => change(() => h.strata.splice(j, 1)), 'quiet', { 'aria-label': `Remove ${h.name} layer ${j + 1}` })))))),
+        button('Add a layer below', () => change(() => h.strata.push({ name: `Soil ${h.strata.length + 1}`, base: tidy(h.strata.at(-1).base + 2) })), 'add'));
+    }),
+    el('datalist', { id: 'soil-names' }, ...[...new Set([...m.soils.map((s) => s.name), ...m.holes.flatMap((h) => h.strata.map((s) => s.name))])].map((n) => el('option', { value: n }))),
+  ],
   check: () => {
     const wrong = problems(m);
     return [el('div', { class: 'card' }, el('div', { class: 'pair' },
@@ -604,9 +660,9 @@ function calculate(every) {
 }
 
 // ---- Files -----------------------------------------------------------------------
-function download(text, type, ending) {
+function download(text, type, ending, name = m.name || 'section') {
   const url = URL.createObjectURL(new Blob([text], { type }));
-  el('a', { href: url, download: `${(m.name || 'section').replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'section'}.${ending}` }).click();
+  el('a', { href: url, download: `${name.replace(/[^\p{L}\p{N} _-]+/gu, '').trim() || 'section'}.${ending}` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('save-file').addEventListener('click', () => { download(JSON.stringify(m, null, 1), 'application/json', 'json'); say('Section file saved to your downloads.'); });
@@ -619,7 +675,18 @@ $('file').addEventListener('change', async (e) => {
   if (file.size > 5e6) { say('That file is over 5 MB. Export only the section lines and try again.'); return; }
   try {
     const text = await file.text();
-    if (/\.dxf$/i.test(file.name)) {
+    if (/\.(ags|csv|txt)$/i.test(file.name)) {
+      const read = /\.csv$/i.test(file.name) || !/"(GROUP|\*\*)/.test(text.slice(0, 5000)) ? fromCsv(text) : fromAgs(text), fresh = !m.ground, count = `${read.holes.length} borehole${read.holes.length === 1 ? '' : 's'}`;
+      const first = snap(), had = m.holes.length;
+      m.holes = read.holes;
+      let more = [];
+      if (fresh) more = build(m);
+      pick = null; draft = null; tool = 'select'; tab = 'holes';
+      notes = [...read.notes, ...more];
+      commit(first);
+      fit(); refresh();
+      say(`${had ? `Replaced the boreholes with ${count}` : `Imported ${count}`}. ${fresh ? 'The ground and layers are drawn from them.' : 'Your drawing is unchanged until you build the layers.'}`);
+    } else if (/\.dxf$/i.test(file.name)) {
       const { model, skipped } = fromDxf(text);
       replace(model);
       say(`Imported the ground, ${model.layers.length} layer line${model.layers.length === 1 ? '' : 's'}${model.water ? ' and the water table' : ''}, read as metres.${skipped ? ` ${skipped} other shape${skipped === 1 ? ' was' : 's were'} left out.` : ''} Now enter the soil values.`);
@@ -633,6 +700,7 @@ $('file').addEventListener('change', async (e) => {
 });
 $('new').addEventListener('click', () => { const had = m.ground; replace(blank()); say(had ? 'Cleared. Press Undo to bring it back.' : 'Cleared.'); });
 for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { const had = m.ground; replace(example()); tab = 'check'; say(`Example loaded. Press Calculate.${had ? ' Undo brings your section back.' : ''}`); refresh(); });
+$('import-holes').addEventListener('click', () => $('file').click());
 $('draw-ground').addEventListener('click', () => use('ground'));
 $('project').addEventListener('change', (e) => change(() => { m.name = e.target.value.trim().slice(0, 60); }));
 $('undo').addEventListener('click', () => step(undo, redo));
@@ -664,6 +732,7 @@ addEventListener('beforeprint', () => {
     table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
     m.built.length && table('Walls and footings', ['Kind', 'x (m)', 'Underside (m)', 'Width (m)', 'Other sizes'], m.built.map((b) => [b.kind === 'wall' ? 'Wall' : 'Footing', show(b.x), show(b.base), show(b.B), b.kind === 'wall' ? `height ${show(b.H)}, toe ${show(b.toe)}, stem ${show(b.ts)}, base ${show(b.tb)} m` : `thickness ${show(b.t)} m, load ${show(b.V)} kN/m`])),
+    m.holes.length && table('Boreholes', ['Name', 'x (m)', 'Ground level (m)', 'Water depth (m)', 'Soils, with base depth (m)'], m.holes.map((h) => [h.name, show(h.x), show(h.level), h.water === null ? '' : show(h.water), h.strata.map((q) => `${q.name} ${show(q.base)}`).join('; ')])),
     m.anchors.length && table('Anchors', ['Head x (m)', 'End x, y (m)', 'Bonded length (m)', 'Force (kN/m)'], m.anchors.map((a) => [show(a.x), `${show(a.x2)}, ${show(a.y2)}`, show(a.bond), show(a.T)])),
     m.loads.length && table('Loads', ['From x (m)', 'To x (m)', 'Pressure (kPa)'], m.loads.map((l) => [show(l.x1), show(l.x2), show(l.q)])),
     el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.`)].filter(Boolean));

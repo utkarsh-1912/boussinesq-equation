@@ -16,9 +16,9 @@ const tools = [
 <div class="studio">
   <div class="bar">
     <input type="text" id="project" maxlength="60" placeholder="Name this section" aria-label="Section name" autocomplete="off">
-    <button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import DXF</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
+    <button type="button" class="quiet" id="new">New</button><button type="button" class="quiet" id="open-file">Open or import</button><button type="button" class="quiet" id="save-file">Save file</button><button type="button" class="quiet" id="save-dxf">Export DXF</button><button type="button" class="quiet" id="print">Print</button><button type="button" class="quiet" id="example">Example</button><button type="button" class="quiet" id="help-open">Help</button>
     <button type="button" class="main" id="calculate">Calculate</button>
-    <input type="file" id="file" accept=".json,.dxf" hidden aria-label="Section or DXF file">
+    <input type="file" id="file" accept=".json,.dxf,.ags,.csv" hidden aria-label="Section, DXF, AGS or CSV file">
   </div>
   <section class="stage" aria-label="Drawing">
     <div id="stages" class="stage-bar" role="group" aria-label="Construction stages" hidden></div>
@@ -28,7 +28,7 @@ const tools = [
     <div class="sheet-area">
       <div id="canvas"></div>
       <div id="empty" class="empty"><h2>Draw a ground section</h2><p>Click points along the ground surface, add soil layers and water, then find the critical slip surface.</p>
-        <button type="button" class="main" id="draw-ground">Draw the ground</button><button type="button" class="outline" id="example-2">Open an example</button></div>
+        <button type="button" class="main" id="draw-ground">Draw the ground</button><button type="button" class="outline" id="import-holes">Import boreholes</button><button type="button" class="quiet" id="example-2">Open an example</button></div>
       <div class="corner"><button type="button" id="finish" class="main" hidden>Finish line</button><div class="tray" role="group" aria-label="History"><button type="button" id="undo" class="outline" data-tip aria-label="Undo" data-keys="Ctrl+Z"><%- icon('M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3') %></button><button type="button" id="redo" class="outline" data-tip aria-label="Redo" data-keys="Ctrl+Y"><%- icon('M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3') %></button></div><div class="tray" role="group" aria-label="View"><button type="button" id="zoom-out" class="outline" data-tip aria-label="Zoom out"><%- icon('M5 12h14') %></button><button type="button" id="zoom-in" class="outline" data-tip aria-label="Zoom in"><%- icon('M12 5v14M5 12h14') %></button><button type="button" id="fit" class="outline" data-tip aria-label="Fit the drawing"><%- icon('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5') %></button></div></div>
     </div>
     <div class="foot-line">
@@ -39,7 +39,7 @@ const tools = [
     </div>
   </section>
   <aside class="inspector" aria-label="Section details">
-    <div class="tabs"><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button></div>
+    <div class="tabs"><button type="button" data-tab="holes">Boreholes</button><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button></div>
     <div id="panel"></div>
   </aside>
 </div>
@@ -48,6 +48,8 @@ const tools = [
   <div class="dialog-top"><h2 id="help-title">How the workspace works</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
   <h3>Drawing</h3>
   <ul class="bullets"><li>Click points from one side to the other. Double-click, right-click or press Enter to finish, and Esc to cancel.</li><li>Points snap to the grid and to other points. Hold Shift to keep the next point level.</li><li>Scroll or pinch to zoom, and drag the background with Select to move around.</li><li>A layer line is the top of the soil below it. Lines carry on level beyond their ends.</li></ul>
+  <h3>Boreholes</h3>
+  <ul class="bullets"><li><b>Open or import</b> reads AGS 4 files and CSV tables. You can also type logs in under <b>Boreholes</b>.</li><li>Layers with the same name are joined between boreholes. A layer missing from one log tapers out to nothing there.</li><li>Below the end of a short borehole, layers are assumed from the ones beside it, and a note says so.</li><li>Points you draw also snap to the layer boundaries in each borehole.</li></ul>
   <h3>Walls and footings</h3>
   <ul class="bullets"><li><b>Wall</b> needs two clicks: the foot of its face, then its top. It starts in usual proportions, and any gap behind it is filled.</li><li>Slips pass under or beside concrete, never through it. The strength of the concrete itself is not checked.</li><li>Under <b>Walls</b>, each one links to its own calculator for sliding, tipping and bearing, already filled in.</li></ul>
   <h3>Construction stages</h3>
@@ -56,7 +58,7 @@ const tools = [
   <table class="values"><tbody>
     <tr><th scope="row"><span class="num">12,5</span></th><td>A point at x 12, y 5</td></tr><tr><th scope="row"><span class="num">@3,-1</span></th><td>3 across and 1 down from the last point</td></tr>
     <tr><th scope="row">Enter, or <span class="num">end</span></th><td>Finish the line</td></tr><tr><th scope="row"><span class="num">ground layer cut fill wall footing water load anchor measure</span></th><td>Choose a tool</td></tr>
-    <tr><th scope="row"><span class="num">stage fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
+    <tr><th scope="row"><span class="num">stage borehole fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
   <h3>What is calculated</h3>
   <ul class="bullets"><li>The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.</li><li>The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.</li><li>Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.</li><li>An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.</li><li>A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.</li><li>Tension cracks, the strength of the anchor itself and moving groundwater are not checked.</li></ul>
   <h3>How this was checked</h3>
