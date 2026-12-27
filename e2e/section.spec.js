@@ -162,7 +162,7 @@ for (const width of [320, 390, 860, 1100, 1920]) {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // layout only, so no waiting for fades
     await page.setViewportSize({ width, height: 850 });
     await page.click('#example-2');
-    for (const tab of ['Boreholes', 'Lines', 'Soils', 'Loads', 'Walls', 'Stability']) {
+    for (const tab of ['Boreholes', 'Lines', 'Soils', 'Loads', 'Walls', 'Stability', 'Settlement']) {
       await page.getByRole('button', { name: tab, exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), tab).toBeLessThanOrEqual(width);
     }
@@ -208,4 +208,27 @@ test('boreholes: import, build, edit, undo and add by hand', async ({ page }) =>
   await page.getByRole('button', { name: 'Add borehole' }).click();
   await page.getByRole('button', { name: 'Build the layers' }).click();
   await expect(page.locator('.surface-line')).toHaveCount(1);
+});
+
+test('water flow, tension crack and settlement', async ({ page }) => {
+  await page.goto('/section');
+  await page.getByRole('button', { name: 'Example', exact: true }).click();
+  await page.getByLabel('Work out how water flows').check();
+  await page.getByLabel('Depth of tension crack').fill('1');
+  await page.getByLabel('Depth of tension crack').press('Tab');
+  await expect(page.getByLabel('Share of crack filled')).toBeVisible();
+  await page.click('#calculate');
+  await expect(page.locator('#panel .big')).toHaveText(/^1\.\d{3}$/, { timeout: 20000 });
+  await expect(page.locator('.flowline')).toHaveCount(1);
+  await expect(page.locator('#panel')).toContainText('m³/day per m');
+  await page.getByRole('button', { name: 'Settlement', exact: true }).click();
+  await page.getByRole('button', { name: 'Calculate settlement' }).click();
+  await expect(page.locator('#panel .big')).toHaveText(/^\d+(\.\d)? mm$/);
+  await expect(page.locator('.sunk')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Soils', exact: true }).click();
+  await page.locator('#panel summary', { hasText: 'For settlement' }).nth(1).click();
+  await page.getByLabel('Compression index', { exact: true }).fill('');
+  await page.getByLabel('Compression index', { exact: true }).press('Tab');
+  await page.getByRole('button', { name: 'Settlement', exact: true }).click();
+  await expect(page.locator('#panel .alert')).toContainText('Soft silty clay: enter compression index');
 });

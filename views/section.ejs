@@ -39,7 +39,7 @@ const tools = [
     </div>
   </section>
   <aside class="inspector" aria-label="Section details">
-    <div class="tabs"><button type="button" data-tab="holes">Boreholes</button><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button></div>
+    <div class="tabs"><button type="button" data-tab="holes">Boreholes</button><button type="button" data-tab="lines">Lines</button><button type="button" data-tab="soils">Soils</button><button type="button" data-tab="loads">Loads</button><button type="button" data-tab="built">Walls</button><button type="button" data-tab="check">Stability</button><button type="button" data-tab="settle">Settlement</button></div>
     <div id="panel"></div>
   </aside>
 </div>
@@ -61,10 +61,12 @@ const tools = [
     <tr><th scope="row"><span class="num">stage borehole fit undo redo calculate</span></th><td>Run that action</td></tr></tbody></table>
   <h3>What is calculated</h3>
   <ul class="bullets"><li>The worst circle by Bishop's method, searched in both directions, and the same circle by Spencer and Fellenius.</li><li>The worst slip of any shape by Spencer's method, starting from that circle and from every layer line. The lower of the two is the answer.</li><li>Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.</li><li>An anchor pulls with its full force where the slip crosses it, or with less if too little of its bonded length lies beyond. An anchor cut within 1 m of its head is ignored. The force is not divided by the factor of safety.</li><li>A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.</li><li>Tension cracks, the strength of the anchor itself and moving groundwater are not checked.</li></ul>
+  <h3>Water flow, cracks and settlement</h3>
+  <ul class="bullets"><li>With water flow on, the steady water line and pressures come from finite elements. Only the ends of your water line and standing water are used. Sideways and vertical permeability are the same, rain is ignored, and the base is closed.</li><li>A tension crack ends each slip where it first lies that deep below the ground, coming from the top. Water in the crack pushes the mass out. A slip that never gets that deep is not shortened.</li><li>Settlement spreads new load by Boussinesq as if the ground were level, then shortens each soil vertically. It is the final movement, and leaves out sideways squeezing and creep. Near failure the real movement is larger.</li></ul>
   <h3>How this was checked</h3>
-  <p>For a published three-layer test slope (ACADS, Giam and Donald 1989), the worst circle here gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. For the ACADS slope with a thin weak layer, the worst slip of any shape gives 1.22, just under a range of 1.24 to 1.27, because soil here is allowed to pull a little near the top. That errs on the safe side. The layouts of both slopes and the second range were entered from memory, not from the original report.</p><p>A slope under deep still water gives the same answer as a dry slope at its underwater weight, as it should.</p>
+  <p>For a published three-layer test slope (ACADS, Giam and Donald 1989), the worst circle here gives 1.406 by Bishop and 1.378 by Spencer. Published answers are 1.405 and 1.375. For the ACADS slope with a thin weak layer, the worst slip of any shape gives 1.22, just under a range of 1.24 to 1.27, because soil here is allowed to pull a little near the top. That errs on the safe side. The layouts of both slopes and the second range were entered from memory, not from the original report.</p><p>A slope under deep still water gives the same answer as a dry slope at its underwater weight, as it should.</p><p>Flow through a dam with upright faces is within 5% of the exact answer by Dupuit. A cracked straight slip matches statics by hand. Settlement under wide fill and under a strip load matches hand calculation.</p>
   <h3>Sources</h3>
-  <p>Bishop (1955); Spencer (1967); Fellenius (1936).</p>
+  <p>Terzaghi (1943) and Boussinesq (1885) for settlement; Dupuit (1863); Bishop (1955); Spencer (1967); Fellenius (1936).</p>
 </dialog>
 <script type="module" src="/js/section/app.mjs"></script>
 <%- include('footer') %>

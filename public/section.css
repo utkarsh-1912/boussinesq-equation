@@ -66,6 +66,13 @@
 .blows { font: 500 .75rem var(--mono); fill: #1b1e22; paint-order: stroke; stroke: #fff; stroke-opacity: .7; stroke-width: 3px; }
 .strata { table-layout: fixed; width: 100%; } .strata th:nth-child(2) { width: 32%; } .strata th:last-child { width: 2.25rem; }
 .strata td:first-child input { font-family: var(--body); padding-inline: .5rem; }
+.flowline { fill: none; stroke: #1b64be; stroke-width: 2.5; }
+.sunk { fill: #7a3db8; fill-opacity: .25; stroke: #7a3db8; stroke-width: 2; }
+#panel details { border-top: 1px solid var(--rule); padding-top: .5rem; }
+#panel summary { min-height: 28px; color: var(--accent); font-weight: 500; cursor: pointer; }
+#panel .inner { display: grid; gap: .625rem; padding-top: .5rem; }
+.tick-box { display: flex; align-items: center; gap: .625rem; min-height: 40px; font-weight: 500; }
+.tick-box input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; }
 .solid { fill: #8d949c; stroke: #1b1e22; stroke-width: 1.5; stroke-linejoin: round; }
 .surcharge.thick { stroke-width: 3; }
@@ -80,11 +87,10 @@
 .answer { font-size: 1.125rem; }
 
 .inspector { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
-.tabs { display: grid; grid-template-columns: repeat(6, auto); border-bottom: 1px solid var(--rule); }
-.tabs button { min-height: 44px; padding: 0 .25rem; border: 0; font-size: .9375rem; border-bottom: 3px solid transparent; background: none; font-weight: 500; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule); }
+.tabs button { min-height: 40px; padding: 0 .25rem; border: 0; font-size: .9375rem; border-bottom: 3px solid transparent; background: none; font-weight: 500; }
 .tabs button:hover { background: var(--wash); }
 .tabs button[aria-pressed="true"] { border-color: var(--brand); font-weight: 600; }
-@media (max-width: 380px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
 .tabs :focus-visible { outline-offset: -3px; }
 #panel { display: grid; gap: .625rem; align-content: start; padding: .75rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) var(--sunk); }
 .card { display: grid; gap: .625rem; min-width: 0; padding: .75rem; border: 1px solid var(--rule); border-radius: 4px; }

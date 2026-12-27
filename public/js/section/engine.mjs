@@ -129,6 +129,29 @@ function cutsConcrete(blocks, base) {
 }
 
 /**
+ * A tension crack ends the slip where it first lies `crack` below the ground, coming from the top. Slips that never get
+ * that deep keep their full length.
+ */
+export function crackAt(section, base) {
+  const { crack = 0 } = section;
+  if (!(crack > 0)) return null;
+  const s = base.yb >= base.ya ? 1 : -1, top = s > 0 ? base.xb : base.xa, end = s > 0 ? base.xa : base.xb, deep = (x) => heightAt(section.ground, x) - base.y(x) - crack;
+  for (let i = 1; i <= 60; i++) {
+    let a = top + (end - top) * (i - 1) / 60, b = top + (end - top) * i / 60;
+    if (deep(b) < 0) continue;
+    if (i === 60) return null;
+    for (let k = 0; k < 40; k++) { const m = (a + b) / 2; if (deep(m) < 0) a = m; else b = m; }
+    return { x: b, y: base.y(b), top: heightAt(section.ground, b) };
+  }
+  return null;
+}
+function shorten(base, c) {
+  const s = base.yb >= base.ya ? 1 : -1, cut = { ...base, [s > 0 ? 'xb' : 'xa']: c.x };
+  if (base.pts) cut.pts = s > 0 ? [...base.pts.filter((p) => p[0] < c.x - 1e-6), [c.x, c.y]] : [[c.x, c.y], ...base.pts.filter((p) => p[0] > c.x + 1e-6)];
+  return cut;
+}
+
+/**
  * Cut the sliding mass into about n slices. Returns null when the shape is not a possible slide.
  * Results are turned so that the mass always slides towards -x. For each slice:
  *   x, y   middle of the base          a, dl  angle and length of the base
@@ -137,9 +160,11 @@ function cutsConcrete(blocks, base) {
  *   sx, sm sideways water force on the two sides of the slice, and its moment. Over the whole mass these cancel.
  */
 function slice(section, base, n) {
+  const crack = crackAt(section, base), s = base.yb >= base.ya ? 1 : -1;
+  if (crack) base = shorten(base, crack);
   const { floor = -Infinity, minDepth = 0, loads = [], anchors = [], blocks = [], gc = 24, water, gw = 9.81, kh = 0 } = section;
   if (blocks.length && cutsConcrete(blocks, base)) return null;
-  const { xa, xb } = base, s = base.yb >= base.ya ? 1 : -1, out = [];
+  const { xa, xb } = base, out = [], { pore } = section;
   let deepest = 0;
   const cuts = [xa];
   const { list } = strips(section);
@@ -161,6 +186,7 @@ function slice(section, base, n) {
     let sx = 0, sm = 0;
     if (level > y) {
       for (const side of [1, -1]) {
+        if (crack && side === -s && i === (s > 0 ? cuts.length - 1 : 1)) continue; // the open face of the crack
         const g = side > 0 ? g0 : g1, foot = side > 0 ? y0 : y1, wl = side > 0 ? w0 : w1, top = Math.min(wl, g), z = top - foot;
         if (!(z > 0)) continue;
         const over = gw * (wl - top) * z, tri = gw * z * z / 2;
@@ -196,9 +222,13 @@ function slice(section, base, n) {
       const p = gw * (level - ground), push = s * p * (g1 - g0);
       fx += push; fy -= p * b; moment -= push * h;
     }
-    out.push({ x: s * x, y, b, a, dl: b / Math.cos(a), W, ground, u: Math.max(0, level - y) * gw, c: m.c, tan: Math.tan(m.phi * Math.PI / 180), soil, fx, fy, m: moment, sx, sm });
+    out.push({ x: s * x, y, b, a, dl: b / Math.cos(a), W, ground, u: pore && level <= ground ? pore(x, y) : Math.max(0, level - y) * gw, c: m.c, tan: Math.tan(m.phi * Math.PI / 180), soil, fx, fy, m: moment, sx, sm });
   }
   if (deepest < minDepth) return null;
+  if (crack) { // water standing in the crack pushes the mass out
+    const h = (crack.top - crack.y) * (section.crackFull ?? 1), P = gw * h * h / 2, i = s > 0 ? out.at(-1) : out[0];
+    i.fx -= P; i.m += P * (crack.y + h / 3 - i.y);
+  }
   for (const a of anchors) {
     const hit = anchorAt(section, a, base);
     if (!hit) continue;
@@ -514,6 +544,10 @@ export function analyse(section) {
   if (!out.circle && !out.shape) return null;
   out.governs = out.shape && (!out.circle || out.shape.spencer < out.circle.bishop) ? 'shape' : 'circle';
   out.lowest = out.governs === 'shape' ? out.shape.spencer : out.circle.bishop;
+  // Kept for the drawing: where the crack ends each slip.
+  if (out.circle) out.circle.crack = crackAt(section, roundBase(out.circle));
+  if (out.shape) out.shape.crack = crackAt(section, lineBase(out.shape.pts));
+  if (section.seepage) out.seepage = section.seepage;
   return out;
 }
 

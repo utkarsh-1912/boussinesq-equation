@@ -1,6 +1,7 @@
 import { el, svg, calm } from '../dom.js';
 import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
+import { settlement, missing } from './settle.mjs';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
 
@@ -14,16 +15,16 @@ const undo = [], redo = [];
 const view = { x: -5, y: 20, k: 20 }; // world position of the top left corner, and pixels in a metre
 const X = (x) => (x - view.x) * view.k, Y = (y) => (view.y - y) * view.k;
 const tidy = (v) => Number(v.toFixed(3));
-const show = (v) => String(tidy(v));
+const show = (v) => (v !== 0 && Math.abs(v) < 0.01 ? String(Number(v.toPrecision(6))).replace('e-0', 'e-') : String(tidy(v)));
 
 // ---- Changes, undo and saving ----------------------------------------------------
 const snap = () => JSON.stringify(sync(m));
 // Answers are kept by what went into them, so a stage keeps its answer until something that matters to it changes.
 const answers = new Map();
 function inputs(i) {
-  const { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, soils } = withBuilt(stageOf(m, i));
+  const { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, crack, crackFull, seep, soils } = withBuilt(stageOf(m, i));
   const used = new Set([soil, ...layers.map((l) => l.soil)]);
-  return { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi }, j) => (used.has(j) ? { g, gsat, c, phi } : null)), floor: ground && floorOf(stageOf(m, i)) };
+  return { ground, soil, layers, water, loads, anchors, blocks, kh, gw, minDepth, crack, crackFull, seep, soils: soils.slice(0, Math.max(...used) + 1).map(({ g, gsat, c, phi, k }, j) => (used.has(j) ? { g, gsat, c, phi, ...(seep && { k }) } : null)), floor: ground && floorOf(stageOf(m, i)) };
 }
 const answerOf = (i) => answers.get(JSON.stringify(inputs(i)));
 function store() { try { localStorage.setItem(KEY, snap()); } catch { /* kept for this page only */ } }
@@ -34,8 +35,18 @@ function commit(before) {
   redo.length = 0;
   changed();
 }
+// Settlement is asked for once, then follows every change.
+let settling = false, settleFrom = null, settled = null;
+const mm = (v) => (v * 1000).toFixed(Math.abs(v) < 0.1 ? 1 : 0);
+function sink() {
+  settled = null;
+  if (!settling || !m.ground) return;
+  const own = withBuilt(m), from = settleFrom !== null && settleFrom < m.stages.length && settleFrom !== m.at ? settleFrom : m.at > 0 && settleFrom === null ? 0 : -1;
+  const before = from < 0 ? { ...m, loads: [], blocks: [] } : withBuilt(stageOf(m, from)), floor = floorOf(from < 0 ? m : stageOf(m, from)), wrong = missing(before, own, floor);
+  settled = wrong.length ? { wrong } : { ...settlement(before, own, floor), before, floor, from };
+}
 function change(fn) { const before = snap(); fn(); commit(before); }
-function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
+function changed() { result = answerOf(m.at) ?? null; job++; hideLoader(); sink(); store(); if (typing) { draw(); buttons(); late(); } else refresh(); }
 
 // Rebuilding the panel while someone moves between its boxes would lose the box they went to, or the click they are
 // making. After an edit in a box it waits until the pointer is up and no box has the focus.
@@ -54,7 +65,7 @@ function step(from, to) {
   changed();
 }
 function goTo(i) { sync(m); showStage(m, i); pick = null; draft = null; tool = 'select'; measure = null; changed(); say(`${m.stages[i].name}.`); }
-function replace(next) { notes = []; change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
+function replace(next) { notes = []; settling = false; settleFrom = null; change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
 const say = (text) => { $('say').textContent = text; };
 
 // ---- View --------------------------------------------------------------------
@@ -136,11 +147,22 @@ function draw() {
     }
   }
   if (result) {
-    const c = result.circle, shapes = { circle: c && arc(c), shape: result.shape?.pts }, main = shapes[result.governs], other = shapes[result.governs === 'shape' ? 'circle' : 'shape'];
+    // A tension crack ends the slip and runs straight up from there.
+    const trim = (pts, k) => { if (!k) return pts; const up = heightAt(pts, pts.at(-1)[0]) >= pts[0][1]; return up ? [...pts.filter((p) => p[0] < k.x), [k.x, k.y], [k.x + 1e-6, k.top]] : [[k.x - 1e-6, k.top], [k.x, k.y], ...pts.filter((p) => p[0] > k.x)]; };
+    const c = result.circle, shapes = { circle: c && trim(arc(c), c.crack), shape: result.shape && trim(result.shape.pts, result.shape.crack) }, main = shapes[result.governs], other = shapes[result.governs === 'shape' ? 'circle' : 'shape'];
     const top = withBuilt(m).ground.filter((p) => p[0] > main[0][0] && p[0] < main.at(-1)[0]);
     if (other) out.push(line('slip second', path(other)));
     out.push(line('mass', path([...main, ...top.reverse()], 'Z')), line('slip', path(main)));
     if (result.governs === 'circle') out.push(line('radius', path([[c.xa, c.ya], [c.cx, c.cy], [c.xb, c.yb]])), svg('circle', { class: 'centre', cx: X(c.cx), cy: Y(c.cy), r: 4 }));
+  }
+  if (result?.seepage) {
+    const pts = result.seepage.line.filter(([x, y]) => y < heightAt(m.ground, x) - 1e-3);
+    if (pts.length > 1) out.push(line('flowline', path(pts)));
+  }
+  if (tab === 'settle' && settled && !settled.wrong) { // drawn far larger than life, from the older ground
+    const { points: pts, worst, before } = settled, scale = worst[1] ? 60 / view.k / Math.abs(worst[1]) : 0, base = ([x]) => heightAt(before.ground, x);
+    out.push(line('sunk', path([...pts.map((p) => [p[0], base(p)]), ...pts.map((p) => [p[0], base(p) - p[1] * scale]).reverse()], 'Z')));
+    if (scale) out.push(svg('text', { class: 'answer', x: X(worst[0]), y: Y(base(worst) - worst[1] * scale) + (worst[1] > 0 ? 36 : -14), 'text-anchor': 'middle' }, `${mm(worst[1])} mm`));
   }
   const chosen = (kind, index) => pick?.kind === kind && (index === undefined || pick.index === index);
   m.layers.forEach((l, i) => out.push(line(chosen('layer', i) ? 'edge on' : 'edge', path(l.points)), line('grab', path(l.points), { 'data-kind': 'layer', 'data-index': i })));
@@ -449,6 +471,13 @@ function field(label, unit, get, set, { min = -1e5, max = 1e5, optional = false,
   return bare ? box : el('div', { class: 'field' }, el('label', {}, el('span', { class: 'name' }, label), box), note);
 }
 const button = (text, onclick, cls = 'quiet', more = {}) => el('button', { type: 'button', class: cls, onclick, ...more }, text);
+/** A folded part of a soil card that stays as it was left when the panel is built again. */
+const unfolded = new Set();
+function more(i, key, title, inside) {
+  const id = `${i}.${key}`, d = el('details', { ontoggle: () => { if (d.open) unfolded.add(id); else unfolded.delete(id); } }, el('summary', {}, title), el('div', { class: 'inner' }, ...inside().filter(Boolean)));
+  d.open = unfolded.has(id);
+  return d;
+}
 function soilPicker(label, get, set) {
   const s = el('select', { 'aria-label': label, onchange: () => change(() => set(Number(s.value))) }, ...m.soils.map((o, i) => el('option', { value: i }, o.name)));
   s.value = String(get());
@@ -534,7 +563,16 @@ const PANELS = {
       el('div', { class: 'pair' },
         field('Unit weight above water', 'kN/m³', () => s.g, (v) => { s.g = v; }, { min: 1, max: 40 }), field('Unit weight below water', 'kN/m³', () => s.gsat, (v) => { s.gsat = v; }, { min: 1, max: 40 }),
         field('Cohesion', 'kPa', () => s.c, (v) => { s.c = v; }, { min: 0, max: 1e4 }), field('Friction angle', '°', () => s.phi, (v) => { s.phi = v; }, { min: 0, max: 60 })),
-      el('div', { class: 'box' }, preset));
+      el('div', { class: 'box' }, preset),
+      more(i, 'flow', 'For water flow', () => [field('Permeability', 'm/s', () => s.k, (v) => { s.k = v; }, { min: 1e-14, max: 10, optional: true }), el('p', { class: 'hint' }, 'Rough guide: gravel 1e-2, clean sand 1e-4, silt 1e-7, clay 1e-9.')]),
+      more(i, 'settle', 'For settlement', () => {
+        const law = el('select', { 'aria-label': `How ${s.name} settles`, onchange: () => change(() => { s.law = law.value || null; }) }, el('option', { value: '' }, 'Choose how it settles'), el('option', { value: 'clay' }, 'Clay, by compression index'), el('option', { value: 'stiff' }, 'Sand or rock, by stiffness'), el('option', { value: 'none' }, 'Does not settle'));
+        law.value = s.law ?? '';
+        const f = (label, key, unit, min, max) => field(label, unit, () => s[key], (v) => { s[key] = v; }, { min, max, optional: true });
+        return [el('div', { class: 'box' }, law),
+          s.law === 'clay' && el('div', { class: 'pair' }, f('Void ratio', 'e0', '', 0.05, 20), f('Compression index', 'Cc', '', 1e-4, 20), f('Recompression index', 'Cr', '', 1e-5, 20), f('Overconsolidation ratio', 'ocr', '', 1, 100)),
+          s.law === 'stiff' && f('Stiffness with no sideways movement', 'M', 'kPa', 1, 1e8), s.law === 'stiff' && el('p', { class: 'hint' }, 'The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.')];
+      }));
   }), button('Add soil', () => change(() => addSoil(m)), 'add'), el('p', { class: 'hint' }, 'Typical values are rough guides. Replace them with results from your site.')],
   loads: () => [...m.loads.map((l, i) => el('div', { class: 'card' }, el('div', { class: 'card-top' }, el('b', {}, `Load ${i + 1}`), button('Delete', () => change(() => m.loads.splice(i, 1)), 'quiet', { 'aria-label': `Delete load ${i + 1}` })),
     el('div', { class: 'pair' }, field('From x', 'm', () => l.x1, (v) => { l.x1 = Math.min(v, l.x2 - GAP); }), field('To x', 'm', () => l.x2, (v) => { l.x2 = Math.max(v, l.x1 + GAP); }), field('Pressure', 'kPa', () => l.q, (v) => { l.q = v; }, { min: 0 })))),
@@ -573,13 +611,32 @@ const PANELS = {
     }),
     el('datalist', { id: 'soil-names' }, ...[...new Set([...m.soils.map((s) => s.name), ...m.holes.flatMap((h) => h.strata.map((s) => s.name))])].map((n) => el('option', { value: n }))),
   ],
+  settle: () => {
+    const pickFrom = el('select', { id: 'settle-from', onchange: () => { settleFrom = Number(pickFrom.value); sink(); refresh(); } }, el('option', { value: -1 }, 'The same ground, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
+    pickFrom.value = String(settleFrom !== null && settleFrom !== m.at && settleFrom < m.stages.length ? settleFrom : m.at > 0 && settleFrom === null ? 0 : -1);
+    const s = settled, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
+    return [
+      el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'settle-from' }, 'Starting from'), el('div', { class: 'box' }, pickFrom)),
+        el('p', { class: 'hint' }, `Works out how far the ground moves by the stage on screen${m.stages.length > 1 ? `, “${m.stages[m.at].name}”` : ''}. To check new fill, draw the original ground, choose Add stage, then use Fill.`)),
+      s?.wrong && el('div', { class: 'alert' }, ...s.wrong.map((w) => el('p', {}, w)), el('p', {}, 'Settlement values are under Soils, in “For settlement”.')),
+      !settling && button('Calculate settlement', () => { if (!m.ground) { say('Draw the ground surface first.'); return; } settling = true; sink(); refresh(); appear(...canvas.querySelectorAll('.sunk'), $('panel').querySelector('.result')); }, 'main wide'),
+      s && !s.wrong && el('section', { class: 'card result', 'aria-label': 'Settlement' }, el('p', {}, s.worst[1] < 0 ? 'Largest upward movement' : 'Largest settlement'), el('p', { class: 'big' }, `${mm(Math.abs(s.worst[1]))} mm`),
+        el('p', { class: 'hint' }, `At x ${show(s.worst[0])} m, when the clay has finished draining. The drawing shows it much larger than life.`),
+        el('table', { class: 'values' }, el('caption', {}, 'Along the ground'), el('tbody', {}, ...s.points.filter((_, i) => i % 8 === 0).map(([x, v]) => row(`x ${x.toFixed(1)} m`, `${mm(v)} mm`)))),
+        el('p', { class: 'hint' }, `Counts soil down to ${show(s.floor)} m only. ${m.floor === null ? 'Set the level of a hard base under Stability if compressible soil goes deeper.' : ''} New fill is not counted as settling under its own weight.`),
+        el('p', { class: 'hint' }, 'How long it takes: ', el('a', { href: '/calculators/consolidation' }, 'Consolidation settlement'), ' or ', el('a', { href: '/calculators/vertical-drains' }, 'Vertical drains'), '.'))];
+  },
   check: () => {
     const wrong = problems(m);
     return [el('div', { class: 'card' }, el('div', { class: 'pair' },
       field('Required factor of safety', '', () => m.target, (v) => { m.target = v; }, { min: 0.5, max: 5 }),
       field('Ignore slips shallower than', 'm', () => m.minDepth, (v) => { m.minDepth = v; }, { min: 0, max: 1000 }),
       field('Level of a hard base', 'm', () => m.floor, (v) => { m.floor = v; }, { optional: true }),
-      field('Unit weight of water', 'kN/m³', () => m.gw, (v) => { m.gw = v; }, { min: 9, max: 11 })),
+      field('Unit weight of water', 'kN/m³', () => m.gw, (v) => { m.gw = v; }, { min: 9, max: 11 }),
+      field('Depth of tension crack', 'm', () => m.crack, (v) => { m.crack = v; }, { min: 0, max: 100 }),
+      m.crack > 0 && field('Share of crack filled with water', '', () => m.crackFull, (v) => { m.crackFull = v; }, { min: 0, max: 1 })),
+    el('label', { class: 'tick-box' }, (() => { const c = el('input', { type: 'checkbox', onchange: () => change(() => { m.seep = c.checked; }) }); c.checked = m.seep; return c; })(), 'Work out how water flows through the ground'),
+    m.seep && el('p', { class: 'hint' }, 'Uses only the two ends of your water line, and any water standing on the ground. The line between is worked out from the permeability of each soil.'),
     el('p', { class: 'hint' }, m.floor === null && m.ground ? `With no hard base, slips go no lower than ${show(floorOf(m))} m.` : '')),
     wrong.length ? el('div', { class: 'alert' }, ...wrong.map((w) => el('p', {}, w))) : null,
     button('Calculate', () => calculate(), 'main wide'),
@@ -588,6 +645,7 @@ const PANELS = {
     result && answer()];
   },
 };
+const sci = (v) => (v !== 0 && (Math.abs(v) < 0.001 || Math.abs(v) >= 1e5) ? v.toExponential(2) : String(Number(v.toPrecision(3))));
 function answer() {
   const { circle: c, shape, governs, lowest } = result, ok = lowest >= m.target, ends = governs === 'shape' ? [shape.pts[0][0], shape.pts.at(-1)[0]] : [c.xa, c.xb];
   const edge = (m.ground.at(-1)[0] - m.ground[0][0]) / 500;
@@ -600,6 +658,7 @@ function answer() {
     el('table', { class: 'values' }, el('caption', {}, 'Worst slip of each kind'), el('tbody', {}, row('Any shape, Spencer', or(shape?.spencer)), row('Circle, Bishop', or(c?.bishop)))),
     c && el('table', { class: 'values' }, el('caption', {}, 'The same circle by other methods'), el('tbody', {}, row('Spencer', or(c.spencer)), row('Fellenius (ordinary)', or(c.fellenius)))),
     m.anchors.length > 0 && el('table', { class: 'values' }, el('caption', {}, 'Anchor force used'), el('tbody', {}, ...hits.map((h, i) => row(`Anchor ${i + 1}`, h ? `${(m.anchors[i].T * h.share).toFixed(1)} kN/m` : 'Not crossed')))),
+    result.seepage && el('table', { class: 'values' }, el('caption', {}, 'Water'), el('tbody', {}, row('Flow through the section', `${sci(result.seepage.flow * 86400)} m³/day per m`))),
     el('table', { class: 'values' }, el('caption', {}, 'Position'), el('tbody', {}, row('Meets the ground at x', `${ends[0].toFixed(2)} and ${ends[1].toFixed(2)} m`),
       c && row('Circle centre', `${c.cx.toFixed(2)}, ${c.cy.toFixed(2)} m`), c && row('Circle radius', `${c.R.toFixed(2)} m`), row('Slips tried', result.tried.toLocaleString('en')))));
 }
@@ -638,7 +697,7 @@ function calculate(every) {
   const finish = () => {
     hideLoader();
     result = answerOf(m.at) ?? null;
-    if (none.length) say(none.includes('error') ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip was found. Check the hard base and the shallowest slip setting.');
+    if (none.length) say(none.includes('seepage') ? 'The water flow did not settle to a steady answer. Smooth very steep faces or thin layers, or turn the flow option off.' : none.some((v) => v !== 'none') ? 'The calculation failed. Check the lines and soil values.' : 'No possible slip was found. Check the hard base and the shallowest slip setting.');
     else if (every === true) {
       const worst = list.reduce((a, i) => (answerOf(i).lowest < answerOf(a).lowest ? i : a));
       say(`Worst stage: ${m.stages[worst].name}, ${answerOf(worst).lowest.toFixed(3)}.${list.length < m.stages.length ? ' Some stages are not ready.' : ''}`);
@@ -652,7 +711,7 @@ function calculate(every) {
   let left = todo.length;
   worker.onmessage = ({ data }) => {
     if (data.id !== job) return;
-    if (data.result) { if (answers.size > 200) answers.clear(); answers.set(data.key, data.result); } else none.push(data.error ? 'error' : 'none');
+    if (data.result) { if (answers.size > 200) answers.clear(); answers.set(data.key, data.result); } else none.push(data.error ?? 'none');
     if (!--left) finish();
   };
   worker.onerror = () => { hideLoader(); say('The calculation could not start. Reload the page and try again.'); };
@@ -712,7 +771,7 @@ $('fit').addEventListener('click', () => glide(fit));
 $('help-open').addEventListener('click', () => $('help').showModal());
 $('help').addEventListener('click', (e) => { const r = $('help').getBoundingClientRect(); if (e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('help').close(); });
 for (const b of document.querySelectorAll('[data-tool]')) b.addEventListener('click', () => use(b.dataset.tool));
-for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; refresh(); appear($('panel')); });
+for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; sink(); refresh(); appear($('panel')); });
 $('calculate').addEventListener('click', () => { calculate(); });
 
 // ---- Printing --------------------------------------------------------------------
@@ -729,13 +788,14 @@ addEventListener('beforeprint', () => {
   $('sheet-title').textContent = [m.name || 'Section', m.stages.length > 1 && m.stages[m.at].name].filter(Boolean).join(': ');
   $('sheet').replaceChildren(...[
     result && answer(), m.stages.length > 1 && stageTable(),
-    table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)'], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? ''])),
+    settled && !settled.wrong && table('Settlement', ['x (m)', 'Settlement (mm)'], settled.points.filter((_, i) => i % 8 === 0).map(([x, v]) => [x.toFixed(1), mm(v)])),
+    table('Soils', ['Soil', 'Above water (kN/m³)', 'Below water (kN/m³)', 'Cohesion (kPa)', 'Friction angle (°)', ...(m.seep ? ['Permeability (m/s)'] : []), ...(settling ? ['Settlement'] : [])], m.soils.map((s) => [s.name, s.g ?? '', s.gsat ?? '', s.c ?? '', s.phi ?? '', ...(m.seep ? [s.k ?? ''] : []), ...(settling ? [s.law === 'clay' ? `e₀ ${s.e0}, Cc ${s.Cc}, Cr ${s.Cr}, OCR ${s.ocr}` : s.law === 'stiff' ? `${s.M} kPa` : ''] : [])])),
     m.ground && table('Lines (x, y in metres)', ['Line', 'Points'], [['Ground', line(m.ground)], ...m.layers.map((l, i) => [`Layer line ${i + 1}, ${m.soils[l.soil].name} below`, line(l.points)]), ...(m.water ? [['Water table', line(m.water)]] : [])]),
     m.built.length && table('Walls and footings', ['Kind', 'x (m)', 'Underside (m)', 'Width (m)', 'Other sizes'], m.built.map((b) => [b.kind === 'wall' ? 'Wall' : 'Footing', show(b.x), show(b.base), show(b.B), b.kind === 'wall' ? `height ${show(b.H)}, toe ${show(b.toe)}, stem ${show(b.ts)}, base ${show(b.tb)} m` : `thickness ${show(b.t)} m, load ${show(b.V)} kN/m`])),
     m.holes.length && table('Boreholes', ['Name', 'x (m)', 'Ground level (m)', 'Water depth (m)', 'Soils, with base depth (m)'], m.holes.map((h) => [h.name, show(h.x), show(h.level), h.water === null ? '' : show(h.water), h.strata.map((q) => `${q.name} ${show(q.base)}`).join('; ')])),
     m.anchors.length && table('Anchors', ['Head x (m)', 'End x, y (m)', 'Bonded length (m)', 'Force (kN/m)'], m.anchors.map((a) => [show(a.x), `${show(a.x2)}, ${show(a.y2)}`, show(a.bond), show(a.T)])),
     m.loads.length && table('Loads', ['From x (m)', 'To x (m)', 'Pressure (kPa)'], m.loads.map((l) => [show(l.x1), show(l.x2), show(l.q)])),
-    el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.`)].filter(Boolean));
+    el('p', {}, `Earthquake share of weight ${show(m.kh)}. Shallowest slip ${show(m.minDepth)} m. Lowest level ${m.ground ? show(floorOf(m)) : ''} m. Unit weight of water ${show(m.gw)} kN/m³.${m.crack ? ` Tension crack ${show(m.crack)} m deep, ${show(m.crackFull * 100)}% full of water.` : ''}`)].filter(Boolean));
 });
 addEventListener('afterprint', () => {
   canvas.style.cssText = '';
