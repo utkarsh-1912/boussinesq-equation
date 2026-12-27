@@ -67,7 +67,7 @@ test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
   await expect(bar).toHaveText(['Built', 'Flood', 'Trench at the toe', 'Add stage']);
   await page.getByRole('button', { name: 'Stability' }).click();
   await page.getByRole('button', { name: 'Calculate every stage' }).click();
-  await expect(page.locator('#say')).toContainText('Worst stage: Trench at the toe');
+  await expect(page.locator('#say')).toContainText('Worst stage: Trench at the toe', { timeout: 20000 }); // three full searches, slow on a shared machine
   await expect(page.locator('#stages .num')).toHaveCount(3);
   const first = await page.locator('#stages .num').first().textContent();
   await bar.nth(2).click();
