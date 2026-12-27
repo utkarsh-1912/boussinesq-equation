@@ -1,9 +1,9 @@
-const KEYS = ['theme', 'units', 'decimals', 'report', 'saved', 'section'];
+const KEYS = ['theme', 'units', 'decimals', 'report', 'saved', 'section', 'projects', 'recent', 'starred'];
 const button = document.getElementById('forget');
 const done = document.getElementById('forget-done');
 
 button.addEventListener('click', () => {
-  if (!confirm('Delete your saved calculations, report details and settings from this browser? This cannot be undone.')) return;
+  if (!confirm('Delete your projects, saved calculations, report details and settings from this browser? This cannot be undone.')) return;
   try {
     KEYS.forEach((k) => localStorage.removeItem(k));
     delete document.documentElement.dataset.theme;

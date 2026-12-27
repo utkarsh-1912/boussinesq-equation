@@ -17,7 +17,9 @@ const named = (axis) => (axis.unit ? `${axis.label} (${axis.unit})` : axis.label
 function frame(chart, legend) {
   const plot = el('div', { class: 'plot' });
   const tip = el('div', { class: 'tip', hidden: true });
-  const box = el('section', { class: 'panel chart' }, el('h3', {}, chart.title), el('p', { class: 'hint' }, chart.subtitle || ''), legend, plot);
+  const box = el('section', { class: 'panel chart' }, el('div', { class: 'chart-top' }, el('h3', {}, chart.title),
+    el('div', { class: 'chart-tools' }, !chart.large && el('button', { type: 'button', class: 'quiet', 'aria-label': `Enlarge ${chart.title}`, onclick: () => enlarge(chart) }, 'Enlarge'),
+      el('button', { type: 'button', class: 'quiet', 'aria-label': `Save ${chart.title} as an image`, onclick: () => savePicture(chart, box) }, 'Save image'))), el('p', { class: 'hint' }, chart.subtitle || ''), legend, plot);
   plot.append(tip);
   return { box, plot, tip };
 }
@@ -67,7 +69,7 @@ function xyChart(chart) {
     plot.querySelector('svg')?.remove();
     const W = paper || plot.clientWidth;
     if (!W) return;
-    let H = Math.min(420, Math.max(280, W * 0.78));
+    let H = Math.min(tallest(chart), Math.max(280, W * 0.78));
     let w = W - M.left - M.right, h = H - M.top - M.bottom;
     const all = [...chart.series.flatMap((s) => s.points), ...(chart.marker ? [[chart.marker.x, chart.marker.y]] : [])];
     const range = (i, extra = []) => {
@@ -80,7 +82,7 @@ function xyChart(chart) {
     const [x0, x1] = log ? [Math.floor(lx(Math.min(...xs)) - 1e-9), Math.ceil(lx(Math.max(...xs)) + 1e-9)] : range(0, ref?.x === undefined ? [] : [ref.x]), [y0, y1] = range(1, ref?.y === undefined ? [] : [ref.y]);
     if (chart.equal) {
       // One scale for both directions, so a circle looks like one.
-      const scale = Math.min(w / (x1 - x0), 420 / (y1 - y0));
+      const scale = Math.min(w / (x1 - x0), tallest(chart) / (y1 - y0));
       w = scale * (x1 - x0);
       h = scale * (y1 - y0);
       H = h + M.top + M.bottom;
@@ -156,7 +158,7 @@ function contourChart(chart) {
     const W = paper || plot.clientWidth;
     if (!W) return;
     // One scale for both axes, so the bulb keeps its true shape.
-    const scale = Math.min((W - M.left - M.right) / (xHi - xLo), 400 / yHi);
+    const scale = Math.min((W - M.left - M.right) / (xHi - xLo), (tallest(chart) - 20) / yHi);
     const w = scale * (xHi - xLo), h = scale * yHi;
     const left = M.left + (W - M.left - M.right - w) / 2;
     const H = h + M.top + M.bottom;
@@ -225,7 +227,69 @@ addEventListener('afterprint', () => {
   paper = 0;
   redraw();
 });
-const redraw = () => current.forEach((c) => c.draw());
+const tallest = (chart) => (chart.large ? Math.max(260, innerHeight - 300) : 420);
+let big = null;
+const build = (c) => ({ ...(c.type === 'contour' ? contourChart(c) : xyChart(c)), chart: c });
+const redraw = () => [...current, ...(big ? [big] : [])].forEach((c) => c.draw());
+
+// ---- Enlarging and saving -------------------------------------------------
+const dialog = document.getElementById('chart-box');
+function enlarge(chart) {
+  big = build({ ...chart, large: true });
+  document.getElementById('chart-body').replaceChildren(big.box);
+  dialog.showModal();
+  big.draw();
+}
+dialog.addEventListener('close', () => { big = null; document.getElementById('chart-body').replaceChildren(); });
+addEventListener('resize', () => big?.draw());
+
+const LOOK = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-size', 'font-weight', 'text-anchor'];
+/** The chart, its title and its key as one PNG at twice screen size, always in light colours for reports. */
+async function savePicture(chart, box) {
+  const one = [...current, ...(big ? [big] : [])].find((c) => c.box === box), root = document.documentElement, theme = root.dataset.theme;
+  root.dataset.theme = 'light';
+  one.draw();
+  const shape = box.querySelector('.plot svg'), shade = box.querySelector('.plot canvas'), copy = shape.cloneNode(true), W = shape.clientWidth || Number(shape.getAttribute('width')), H = Number(shape.getAttribute('height'));
+  const from = [...shape.querySelectorAll('*')];
+  [...copy.querySelectorAll('*')].forEach((n, i) => { const css = getComputedStyle(from[i]); n.setAttribute('style', `${LOOK.map((k) => `${k}:${css.getPropertyValue(k)}`).join(';')};font-family:Arial,sans-serif`); });
+  copy.querySelector('.hair')?.remove();
+  copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  const keys = [...box.querySelectorAll('.legend li')].map((li) => { const mark = li.querySelector('i'); return { text: li.textContent, colour: mark && getComputedStyle(mark).backgroundColor }; });
+  const shading = shade && { image: Object.assign(document.createElement('canvas'), { width: shade.width, height: shade.height }), x: parseFloat(shade.style.left), y: parseFloat(shade.style.top), w: parseFloat(shade.style.width), h: parseFloat(shade.style.height) };
+  if (shading) shading.image.getContext('2d').drawImage(shade, 0, 0);
+  if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
+  one.draw();
+
+  const picture = new Image();
+  picture.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
+  await picture.decode();
+  const sheet = document.createElement('canvas'), pen = sheet.getContext('2d'), places = [];
+  pen.font = '13px Arial, sans-serif';
+  let x = 14, row = 0;
+  for (const k of keys) {
+    const w = pen.measureText(k.text).width + (k.colour ? 20 : 0);
+    if (x > 14 && x + w > W - 10) { x = 14; row += 1; }
+    places.push({ ...k, x, row }); x += w + 16;
+  }
+  const head = 34 + (keys.length ? (row + 1) * 20 + 4 : 0);
+  sheet.width = W * 2; sheet.height = (H + head + 8) * 2;
+  pen.scale(2, 2);
+  pen.fillStyle = '#fff'; pen.fillRect(0, 0, W, H + head + 8);
+  pen.fillStyle = '#1b1e22'; pen.font = 'bold 16px Arial, sans-serif'; pen.fillText(chart.title, 14, 24);
+  pen.font = '13px Arial, sans-serif';
+  for (const p of places) {
+    const y = 48 + p.row * 20;
+    if (p.colour) { pen.fillStyle = p.colour; pen.fillRect(p.x, y - 10, 13, 11); }
+    pen.fillStyle = '#1b1e22'; pen.fillText(p.text, p.x + (p.colour ? 20 : 0), y);
+  }
+  if (shading) pen.drawImage(shading.image, shading.x, head + shading.y, shading.w, shading.h);
+  pen.drawImage(picture, 0, head, W, H);
+  sheet.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    el('a', { href: url, download: `${chart.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
 addEventListener('themechange', redraw);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redraw);
 let width = 0;
@@ -237,7 +301,7 @@ const observer = new ResizeObserver(([entry]) => {
 
 export function renderCharts(host, charts) {
   const open = [...host.querySelectorAll('details')].map((d) => d.open);
-  current = charts.map((c) => (c.type === 'contour' ? contourChart(c) : xyChart(c)));
+  current = charts.map(build);
   host.replaceChildren(...current.map((c) => c.box));
   host.querySelectorAll('details').forEach((d, i) => { d.open = Boolean(open[i]); });
   observer.observe(host);

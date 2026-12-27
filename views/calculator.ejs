@@ -4,11 +4,13 @@
     <h1><%= calc.title %></h1>
     <p><%= calc.summary %></p>
     <button type="button" class="ghost" id="about-open">Formula and assumptions</button>
+    <button type="button" class="ghost" id="star" aria-pressed="false"><span aria-hidden="true">☆</span> Favourite</button>
   </div>
   <%- include('sketch', { name: calc.sketch }) %>
 </div>
 <noscript><p class="alert">This page needs JavaScript to calculate. The same results are available from the JSON API at /api/calculate/<%= calc.id %>.</p></noscript>
-<dl id="report-head" class="report-head print-only"></dl>
+<div id="report-head" class="report-head print-only"></div>
+<div class="views" id="views" role="group" aria-label="Show"><button type="button" data-view="inputs" aria-pressed="true">Inputs</button><button type="button" data-view="results" aria-pressed="false">Results</button></div>
 <div class="work start" id="work">
   <form id="form" class="panel inputs" novalidate aria-labelledby="inputs-title">
     <div class="panel-top"><h2 id="inputs-title">Inputs</h2>
@@ -17,6 +19,7 @@
         <label><input type="radio" name="_units" value="us"><span>Imperial</span></label>
       </fieldset>
     </div>
+    <button type="button" class="quiet soil-open" id="soil-open" aria-haspopup="dialog" hidden>Fill soil from a project</button>
     <p id="from" class="hint from" hidden></p>
     <div class="<%= calc.drawing ? 'body drawn' : 'body' %>">
       <% if (calc.drawing) { %><figure class="drawing"><div id="drawing"></div><figcaption class="hint">Drawn to scale. Faint sizes are examples until you enter yours.</figcaption></figure><% } %>
@@ -34,6 +37,7 @@
       <div class="panel-top"><h2 id="results-title" tabindex="-1">Results</h2>
         <label class="dp"><span>Decimal places</span><input type="number" id="decimals" min="0" max="<%= limits.maxDecimals %>" step="1" value="<%= limits.defaultDecimals %>" inputmode="numeric"></label>
       </div>
+      <p id="local" class="hint" hidden>Worked out on this device, because the server could not be reached.</p>
       <div id="primary" class="primary" aria-live="polite" aria-atomic="true"></div>
       <div id="notes"></div>
       <table class="values" id="results"><caption class="sr">All results</caption><tbody></tbody></table>
@@ -82,20 +86,41 @@
   <div class="dialog-top"><h2 id="save-title">Save this calculation</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
   <form method="dialog" id="save-form" class="stack">
     <label for="save-name">Name</label><input type="text" id="save-name" maxlength="80" placeholder="Footing F1, north side" autocomplete="off" autofocus>
-    <p class="hint">Saved in this browser only. Find it again on the home page.</p>
+    <label for="save-project">Project</label><select id="save-project"></select>
+    <p class="hint">Saved in this browser only. Find it again under Projects.</p>
     <p id="save-error" class="alert" role="alert" hidden>This browser would not save it. Use “Copy link” instead.</p>
     <button class="main">Save</button>
+  </form>
+</dialog>
+<dialog id="soil-box" closedby="any" aria-labelledby="soil-title">
+  <div class="dialog-top"><h2 id="soil-title">Fill soil from a project</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <p id="soil-none" hidden>No project has soil layers yet. <a href="/projects">Open Projects</a> to enter a site’s layers once, then use them here.</p>
+  <form method="dialog" id="soil-form" class="stack">
+    <label for="soil-project">Project</label><select id="soil-project"></select>
+    <div id="soil-pick" class="stack"><label for="soil-layer">Layer</label><select id="soil-layer"></select></div>
+    <p class="hint">Only soil and water values are filled in. Blank ones are left as they are. Check that the layer suits this calculation.</p>
+    <button class="main">Fill in</button>
   </form>
 </dialog>
 <dialog id="report" closedby="any" aria-labelledby="report-title">
   <div class="dialog-top"><h2 id="report-title">Print report</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
   <form method="dialog" id="report-form" class="stack">
     <label for="report-project">Project</label><input type="text" id="report-project" maxlength="80" autocomplete="off" autofocus>
-    <label for="report-author">Prepared by</label><input type="text" id="report-author" maxlength="80" autocomplete="name">
+    <label for="report-client">Client</label><input type="text" id="report-client" maxlength="80" autocomplete="off">
+    <div class="two"><div class="stack"><label for="report-number">Calculation number</label><input type="text" id="report-number" maxlength="40" autocomplete="off"></div>
+    <div class="stack"><label for="report-revision">Revision</label><input type="text" id="report-revision" maxlength="12" autocomplete="off"></div>
+    <div class="stack"><label for="report-author">Prepared by</label><input type="text" id="report-author" maxlength="80" autocomplete="name"></div>
+    <div class="stack"><label for="report-checked">Checked by</label><input type="text" id="report-checked" maxlength="80" autocomplete="off"></div></div>
     <label for="report-date">Date</label><input type="date" id="report-date">
+    <label for="report-logo">Logo</label><input type="file" id="report-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+    <p id="logo-now" class="logo-now" hidden><img id="logo-image" alt="Your logo"><button type="button" class="quiet" id="logo-remove">Remove logo</button></p>
     <p class="hint">All optional. To get a PDF, choose “Save as PDF” in the print window.</p>
     <button class="main">Print</button>
   </form>
+</dialog>
+<dialog id="chart-box" class="large" closedby="any" aria-label="Enlarged chart">
+  <div class="dialog-top"><span></span><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
+  <div id="chart-body"></div>
 </dialog>
 <script type="application/json" id="data"><%- json({ calc, units: unitTable, limits, names }) %></script>
 <script type="module" src="/js/calculator.js"></script>

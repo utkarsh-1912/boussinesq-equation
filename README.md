@@ -13,9 +13,16 @@ Geotechnical calculators with working, charts, sources and 0 to 30 decimal place
 For study and preliminary checks. Confirm any design with site data and the local code.
 
 Inputs start empty. The **i** beside each one explains it and lists typical values. Results appear after
-**Calculate** and then follow every change, with safety factors compared with common limits. Bearing capacity, retaining wall
-and slip circle pages have a cross-section that follows the inputs. Results can be saved in the browser, compared with another case, passed to
+**Calculate** and then follow every change, with safety factors compared with common limits. Load, footing, pile,
+wall and slope pages have a drawing that follows the inputs. Results can be saved in the browser, compared with another case, passed to
 a related calculator, exported as CSV or printed as a report.
+
+**Projects** (`/projects`) keep a site's soil layers and saved calculations together in the browser. **Fill soil from a
+project** on a calculator copies them in. Backups are JSON files.
+
+After the first visit the app also works without a connection. `lib/offline.js` turns the calculation engine into a browser
+module and lists the files to keep. The network always comes first, so new versions show up at once. Browsers allow this on
+https and on localhost only.
 
 ## Run
 
@@ -75,4 +82,6 @@ units, API, print and CSV follow from it. Add a test that compares it with a pub
 - `public/js/section/model.mjs`: the drawing as data, checks on opened files, DXF import and export (text DXF, metres).
 - `public/js/section/app.mjs`: drawing, command line, side panel, undo, files and printing.
 
-Limits: no tension cracks or seepage, and metric units only.
+- `public/js/section/seepage.mjs`: steady water flow by finite elements. `settle.mjs`: settlement between two drawings.
+
+Limits: no stress and strain finite elements, so movement near failure is not covered, and metric units only.

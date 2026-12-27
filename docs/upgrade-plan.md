@@ -18,14 +18,18 @@ The app has 29 calculators. This list shows what the plan covered and what is le
 - Workspace: boreholes from AGS 4 or CSV files, joined into layers.
 - Home page: jump links, common workflows and clearer card text. A page that lists every method, source and check.
 
+- One soil profile per project, used to fill any calculator that asks for soil values. Projects with rename, duplicate,
+  search and backup files.
+- Works without internet after the first visit.
+- Pile groups in sand, and a load behind the crest in the slip circle calculator. Layers, a water line and part loads are
+  in the workspace.
+
 ## Next
 
 | Upgrade | Why | Size |
 |---|---|---|
 | Check against worked examples in named books | Many checks are hand calculations or values known from memory. Someone with the books should confirm them | Medium |
-| One soil profile used everywhere | Enter the site's layers once and reuse them | Medium |
-| Works without internet | Needs the engine to run in the browser as well as on the server | Medium |
-| Pile groups in sand, layered slopes, surcharge and water in slip circles | Not covered by the new calculators | Large |
+| Full stress and strain finite elements | For movement close to walls and near failure. The workspace has finite elements for water flow only | Very large |
 
 ## Only if there is demand
 
@@ -42,15 +46,11 @@ The app has 29 calculators. This list shows what the plan covered and what is le
 ## Interface plan
 
 Done: Calculate always in view, inputs under headings, searchable side list, clearer result buttons, results compared
-with limits, and live drawings for the footing, retaining wall and slope.
-
-Next: drawings for piles, loads and soil layers; charts that enlarge and download; projects with rename and duplicate;
-recent and favourite calculators; inputs and results as tabs on phones; a title block and logo on reports.
+with limits, live drawings for loads, soil layers, footings, piles, walls and slopes, charts that enlarge and save as
+images, projects, recent and favourite calculators, inputs and results in turn on phones, and a title block and logo on
+reports.
 
 ## Section workspace: towards a GEO5-style platform
 
 Built: drawing with snapping and typed coordinates, layers, water, loads, boreholes, search for circular and other slips, anchors, standing water, construction stages with cut and fill, walls and footings linked to their calculators, DXF in and out.
-
-Next, in this order:
-1. Settlement under an embankment from the same layers.
-2. Tension cracks, seepage and finite elements. These need a much larger engine and their own checks.
+Also steady water flow, tension cracks, and settlement between two stages.

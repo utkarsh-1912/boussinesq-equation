@@ -2,7 +2,9 @@ import { el, symbol, typeset, arrive } from './dom.js';
 import { renderCharts } from './charts.js';
 import { startDrawing } from './drawing.js';
 import { showLoader, hideLoader } from './loader.js';
-import { savedList, saveList } from './saved.js';
+import { savedList, saveList, projects, noteRecent, starred, star, newId } from './saved.js';
+import { soilPicker } from './soil.js';
+import { ask } from './ask.js';
 
 const { calc, units: UNITS, limits } = JSON.parse(document.getElementById('data').textContent);
 const $ = (id) => document.getElementById(id);
@@ -158,14 +160,25 @@ function buildForm() {
 }
 
 // ---- Drawing beside the inputs ---------------------------------------------
-const drawing = calc.drawing && startDrawing($('drawing'), calc.drawing, (id) => {
-  const f = calc.fields.find((x) => x.id === id);
+// An input is named by its id, or by table, row and column, such as layers.0.h.
+const locate = (path) => {
+  const [id, i, column] = path.split('.'), f = calc.fields.find((x) => x.id === id);
+  if (!column) return { f, value: state.values[id], near: state.values };
+  const row = state.values[id][i];
+  return { f: f?.columns.find((c) => c.id === column), value: row?.[column], near: row };
+};
+const lookUp = (path) => {
+  const { f, value, near } = locate(path);
   const { factor, label } = unit(f.q);
-  const text = String(state.values[id] ?? '').trim(), n = Number(text), si = n * Number(factor);
-  const known = shown(f, state.values) && text !== '' && Number.isFinite(n) && !(si <= f.above) && !(si < f.min) && !(si > f.max) && !(si >= f.below);
+  const text = String(value ?? '').trim(), n = Number(text), si = n * Number(factor);
+  const known = shown(f, near) && text !== '' && Number.isFinite(n) && !(si <= f.above) && !(si < f.min) && !(si > f.max) && !(si >= f.below);
   return { known, v: known ? n : Number(f.def || 0) / Number(factor), text: `${text}${label === '°' ? '' : ' '}${label}` };
-}, (id) => {
-  const input = $(`f-${id}`);
+};
+lookUp.has = (id) => calc.fields.some((f) => f.id === id);
+lookUp.choice = (path) => { const { f, value } = locate(path); return f && (value || f.def); };
+lookUp.count = (id) => state.values[id].length;
+const drawing = calc.drawing && startDrawing($('drawing'), calc.drawing, lookUp, (path) => {
+  const input = path && $(`f-${path.replaceAll('.', '-')}`);
   const fold = input?.closest('details');
   if (fold) fold.open = true;
   input?.focus();
@@ -236,6 +249,14 @@ function schedule() {
   if (state.live) timer = setTimeout(run, 180);
 }
 
+// ---- Inputs and results as two views on a phone ---------------------------
+const narrow = matchMedia('(max-width: 859px)');
+function view(name) {
+  $('work').dataset.view = name;
+  for (const b of $('views').children) b.setAttribute('aria-pressed', String(b.dataset.view === name));
+}
+$('views').addEventListener('click', (e) => { if (e.target.dataset.view) view(e.target.dataset.view); });
+
 /** `asked` is true when the person pressed Calculate, rather than a live update. */
 async function run(asked = false) {
   clearTimeout(timer);
@@ -246,32 +267,32 @@ async function run(asked = false) {
   let late = false;
   const limit = setTimeout(() => { late = true; mine.abort(); }, 30_000);
   try {
-    const response = await fetch(`/api/calculate/${calc.id}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, signal: mine.signal,
-      body: JSON.stringify({ inputs: state.values, units: state.units, decimals: state.decimals }),
-    });
-    const body = await response.json();
+    const { ok, body, local } = await ask(calc.id, { inputs: state.values, units: state.units, decimals: state.decimals }, mine.signal);
+    if (mine !== request || mine.signal.aborted) return;
     state.errors = body.fields || {};
-    if (response.ok) {
+    if (ok) {
       const first = !state.live || $('output').hidden;
       state.live = true;
       state.output = body;
       const appears = $('output').hidden;
       $('work').classList.remove('start');
       $('output').hidden = false;
+      $('local').hidden = !local;
       history.replaceState(null, '', address());
+      noteRecent(calc.id);
+      if (asked || appears) view('results');
       render(body);
       if (appears) arrive($('output'));
       // Wide screens have room for the working beside the charts.
       if (first) $('working-fold').open = matchMedia('(min-width: 1600px)').matches;
-      if (first && asked) {
+      if (asked && (first || narrow.matches)) {
         $('results-title').focus({ preventScroll: true });
-        $('results-title').closest('.panel').scrollIntoView({ block: 'nearest' });
+        (narrow.matches ? $('views') : $('results-title').closest('.panel')).scrollIntoView({ block: narrow.matches ? 'start' : 'nearest' });
       }
     }
-    status(response.ok ? '' : body.error);
+    status(ok ? '' : body.error);
     showErrors();
-    if (!response.ok && asked) $('fields').querySelector('[aria-invalid="true"]')?.focus();
+    if (!ok && asked) $('fields').querySelector('[aria-invalid="true"]')?.focus();
   } catch (e) {
     if (late) { status('The server took too long to answer. Press Calculate to try again.'); return; }
     if (e.name === 'AbortError') return;
@@ -285,6 +306,7 @@ function status(message) {
   $('status').textContent = message;
   $('status').hidden = !message;
   $('output').classList.toggle('stale', Boolean(message));
+  if (message) view('inputs');
   for (const id of ['save', 'keep', 'link', 'csv', 'print']) $(id).disabled = Boolean(message);
 }
 
@@ -419,6 +441,7 @@ $('reset').addEventListener('click', () => {
   kept = null;
   $('output').hidden = true;
   $('work').classList.add('start');
+  view('inputs');
   status('');
   $('from').hidden = true;
   buildForm();
@@ -446,33 +469,56 @@ $('link').addEventListener('click', async () => {
   setTimeout(() => { $('action-note').textContent = ''; }, 2500);
 });
 // Details typed for one report are offered again for the next.
-const REPORT = ['project', 'author', 'date'];
+const REPORT = ['project', 'client', 'number', 'revision', 'author', 'checked', 'date'];
+let logo = '';
+function showLogo(data) { logo = data; $('logo-now').hidden = !data; if (data) $('logo-image').src = data; else $('logo-image').removeAttribute('src'); }
+const picture = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+$('report-logo').addEventListener('change', async (e) => {
+  const [file] = e.target.files;
+  if (!file) return;
+  try {
+    const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+    const from = await picture(data), w = from.naturalWidth || 400, h = from.naturalHeight || 160, k = Math.min(1, 480 / w, 200 / h);
+    // Kept small, so it fits in the browser's storage.
+    const c = el('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k)) });
+    c.getContext('2d').drawImage(from, 0, 0, c.width, c.height);
+    showLogo(c.toDataURL('image/png'));
+    e.target.setCustomValidity('');
+  } catch { e.target.value = ''; e.target.setCustomValidity('That file could not be read as an image.'); e.target.reportValidity(); e.target.setCustomValidity(''); }
+});
+$('logo-remove').addEventListener('click', () => { showLogo(''); $('report-logo').value = ''; $('report-logo').focus(); });
 $('print').addEventListener('click', () => {
   let last = {};
   try { last = JSON.parse(store.get('report')) || {}; } catch { /* start with empty boxes */ }
-  $('report-project').value = last.project || '';
-  $('report-author').value = last.author || '';
+  for (const k of REPORT.slice(0, -1)) $(`report-${k}`).value = last[k] || '';
+  $('report-logo').value = '';
+  showLogo(/^data:image\/png;base64,/.test(last.logo) ? last.logo : '');
   const d = new Date();
   $('report-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   $('report').showModal();
 });
 $('report-form').addEventListener('submit', () => {
   const v = Object.fromEntries(REPORT.map((k) => [k, $(`report-${k}`).value.trim()]));
-  store.set('report', JSON.stringify({ project: v.project, author: v.author }));
+  store.set('report', JSON.stringify({ ...v, date: undefined, ...(logo && { logo }) }));
   const date = v.date && new Date(`${v.date}T12:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-  $('report-head').replaceChildren(...[['Project', v.project], ['Prepared by', v.author], ['Date', date]].filter(([, x]) => x)
-    .map(([k, x]) => el('div', {}, el('dt', {}, k), el('dd', {}, x))));
+  const cells = [['Project', v.project], ['Client', v.client], ['Calculation', v.number], ['Revision', v.revision], ['Prepared by', v.author], ['Checked by', v.checked], ['Date', date]].filter(([, x]) => x);
+  $('report-head').replaceChildren(...[logo && el('img', { src: logo, alt: '' }), cells.length && el('dl', {}, ...cells.map(([k, x]) => el('div', {}, el('dt', {}, k), el('dd', {}, x))))].filter(Boolean));
   // Let the pop-up close before the print window takes over.
   setTimeout(print, 50);
 });
+let lastProject = savedList()[0]?.project;
 $('save').addEventListener('click', () => {
   $('save-error').hidden = true;
   $('save-name').value = '';
+  const p = projects();
+  $('save-project').replaceChildren(el('option', { value: '' }, 'No project'), ...p.map((x) => el('option', { value: x.id }, x.name)));
+  $('save-project').value = p.some((x) => x.id === lastProject) ? lastProject : '';
   $('save-box').showModal();
 });
 $('save-form').addEventListener('submit', (e) => {
   const name = $('save-name').value.trim() || calc.title;
-  const ok = saveList([{ id: Date.now(), name, title: calc.title, url: address(), at: new Date().toISOString() }, ...savedList()]);
+  lastProject = Number($('save-project').value) || undefined;
+  const ok = saveList([{ id: newId(), project: lastProject, name, title: calc.title, url: address(), at: new Date().toISOString() }, ...savedList()]);
   if (!ok) { e.preventDefault(); $('save-error').hidden = false; return; }
   $('save').textContent = 'Saved';
   setTimeout(() => { $('save').textContent = 'Save'; }, 1800);
@@ -493,6 +539,22 @@ $('csv').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
   el('a', { href: url, download: `${calc.id}.csv` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ---- Favourites and soil from a project ------------------------------------
+const showStar = () => {
+  const on = starred().includes(calc.id);
+  $('star').setAttribute('aria-pressed', String(on));
+  $('star').firstElementChild.textContent = on ? '★' : '☆';
+};
+$('star').addEventListener('click', () => { star(calc.id, !starred().includes(calc.id)); showStar(); });
+showStar();
+soilPicker(calc, UNITS, () => state.units, (values, from) => {
+  Object.assign(state.values, values);
+  typed.clear(); touched.clear(); state.errors = {};
+  $('from').textContent = Object.keys(values).length ? `Soil filled in from ${from}.` : `${from} has none of the values this calculator needs.`;
+  $('from').hidden = false;
+  buildForm(); schedule();
 });
 
 document.querySelectorAll('[data-math]').forEach(typeset);

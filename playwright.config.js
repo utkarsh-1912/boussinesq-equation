@@ -7,6 +7,8 @@ module.exports = defineConfig({
   forbidOnly: Boolean(process.env.CI),
   use: {
     baseURL: 'http://localhost:2100',
+    // Kept pages would hide the requests some tests watch. One test turns this back on.
+    serviceWorkers: 'block',
     // Set CHROMIUM to use a browser that is already installed.
     launchOptions: { executablePath: process.env.CHROMIUM || undefined },
   },

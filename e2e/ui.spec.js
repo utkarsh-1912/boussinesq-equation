@@ -160,7 +160,7 @@ test('the privacy page deletes everything the app stored', async ({ page }) => {
   await page.evaluate(() => { window.print = () => {}; });
   await page.click('#print');
   await page.locator('#report-form .main').click();
-  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['decimals', 'report', 'saved', 'theme', 'units']);
+  expect(await page.evaluate(() => Object.keys(localStorage).sort())).toEqual(['decimals', 'recent', 'report', 'saved', 'theme', 'units']);
   expect(await page.context().cookies()).toEqual([]);
   await page.goto('/privacy');
   page.on('dialog', (d) => d.accept());

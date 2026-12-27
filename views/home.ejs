@@ -27,9 +27,14 @@ const flows = [
     <li><h3><%= name %></h3><ol><% for (const [id, text] of steps) { %><li><a href="/calculators/<%= id %>"><%= text %></a></li><% } %></ol></li><% } %>
   </ul>
 </section>
+<section id="quick" class="quick" aria-labelledby="quick-title" hidden>
+  <h2 id="quick-title">Your calculators</h2>
+  <ul class="pills on-page" id="quick-list"></ul>
+</section>
 <section id="saved" class="saved" aria-labelledby="saved-title" hidden>
   <h2 id="saved-title" tabindex="-1">Saved calculations</h2>
   <ul id="saved-list"></ul>
+  <p class="hint"><a href="/projects">All projects and saved work</a></p>
 </section>
 <p id="none" class="none" role="status" hidden>No calculator matches that. Try a shorter word.</p>
 <% for (const g of groups) { %>
