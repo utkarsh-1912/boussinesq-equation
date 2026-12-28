@@ -148,23 +148,40 @@ function step(from, to) {
   m = JSON.parse(from.pop());
   pick = null; draft = null;
   changed();
+  hint();
 }
 function goTo(i) { sync(m); showStage(m, i); pick = null; draft = null; tool = 'select'; measure = null; changed(); say(`${m.stages[i].name}.`); }
 function replace(next) { notes = []; settling = false; settleFrom = null; change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
-const say = (text) => { $('say').textContent = text; };
+let hinting = false;
+const say = (text, hint = false) => { hinting = hint; if ($('say').textContent !== text) $('say').textContent = text; };
+/** What the chosen tool is waiting for. */
+const HINTS = {
+  measure: 'Click two points to measure between them.', load: 'Click where the load starts, then where it ends.',
+  wall: 'Click the ground at the foot of the wall face, then the top of the wall.', footing: 'Click the two bottom corners of the footing.',
+  anchor: 'Click the head of the anchor on the ground surface, then its far end.',
+};
+function hint() {
+  say(tool !== 'select' ? HINTS[tool] ?? `Click points along the ${NAMES[tool]}, from one side to the other. Double-click or press Enter to finish.`
+    : m.ground ? 'Click a line, load, anchor or wall to edit it.'
+      : m.holes.length ? 'Press Build the layers under Boreholes, or choose Ground to draw.' : 'Choose Ground to start drawing.', true);
+}
 
 // ---- View --------------------------------------------------------------------
+/** Until someone moves the view themselves, the whole drawing stays in sight when the window changes. */
+let framed = true;
 function fit() {
   const W = canvas.clientWidth || 800, H = canvas.clientHeight || 500;
   const logs = m.holes.flatMap((h) => [[h.x, h.level], [h.x, h.level - h.strata.at(-1).base]]);
   const pts = m.ground ? [...m.ground, [m.ground[0][0], floorOf(m)], ...m.layers.flatMap((l) => l.points), ...logs] : logs.length ? logs : [[0, 0], [40, 20]];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  view.k = Math.min((W - 120) / Math.max(1, x1 - x0), (H - 180) / Math.max(1, y1 - y0)); // room for load arrows under the buttons
+  view.k = Math.min((W - 110) / Math.max(1, x1 - x0), Math.max(60, H - 146) / Math.max(1, y1 - y0)); // room for load arrows under the buttons
+  framed = true;
   view.x = (x0 + x1) / 2 - (W + 46) / 2 / view.k; // clear of the scale on the left
-  view.y = (y0 + y1) / 2 + (H + 40) / 2 / view.k;
+  view.y = (y0 + y1) / 2 + (H + 54) / 2 / view.k;
 }
 function zoom(factor, px = canvas.clientWidth / 2, py = canvas.clientHeight / 2) {
+  framed = false;
   const x = view.x + px / view.k, y = view.y - py / view.k;
   view.k = Math.min(2000, Math.max(0.2, view.k * factor));
   view.x = x - px / view.k; view.y = y + py / view.k;
@@ -266,7 +283,7 @@ function draw() {
   if (m.ground) out.push(line(chosen('ground') ? 'surface-line on' : 'surface-line', path(m.ground)), line('grab', path(m.ground), { 'data-kind': 'ground', 'data-index': 0 }));
   m.built.forEach((b) => {
     const q = blocksOf(b), k = m.built.filter((o) => o.kind === b.kind).indexOf(b) + 1, tall = q.at(-1);
-    for (const r of q) out.push(svg('rect', { class: 'solid', x: X(r.x1), y: Y(r.y2), width: (r.x2 - r.x1) * view.k, height: (r.y2 - r.y1) * view.k }));
+    for (const r of q) out.push(svg('rect', { class: 'solid', 'data-goto': 'built', x: X(r.x1), y: Y(r.y2), width: (r.x2 - r.x1) * view.k, height: (r.y2 - r.y1) * view.k }));
     if (b.kind === 'footing' && b.V > 0) out.push(line('surcharge thick', `M${X(b.x)} ${Y(tall.y2) - 40}V${Y(tall.y2) - 2}m-5-8 5 8 5-8`));
     out.push(svg('text', { class: 'mark', x: X((tall.x1 + tall.x2) / 2), y: Y(tall.y2) - (b.kind === 'footing' && b.V > 0 ? 46 : 8), 'text-anchor': 'middle' }, `${b.kind === 'wall' ? 'Wall' : 'Footing'} ${k}`));
   });
@@ -275,12 +292,12 @@ function draw() {
     for (const l of m.loads) {
       const n = Math.max(2, Math.round((l.x2 - l.x1) * view.k / 22));
       const at = Array.from({ length: n + 1 }, (_, i) => l.x1 + (l.x2 - l.x1) * i / n), y = (x) => Y(heightAt(m.ground, x));
-      out.push(line('surcharge', at.map((x) => `M${X(x)} ${y(x) - 24}V${y(x) - 3}m-3-5 3 5 3-5`).join('') + `M${at.map((x) => `${X(x)} ${y(x) - 24}`).join('L')}`));
+      out.push(line('surcharge', at.map((x) => `M${X(x)} ${y(x) - 24}V${y(x) - 3}m-3-5 3 5 3-5`).join('') + `M${at.map((x) => `${X(x)} ${y(x) - 24}`).join('L')}`), line('grab', `M${at.map((x) => `${X(x)} ${y(x) - 18}`).join('L')}`, { 'data-goto': 'loads' }));
       out.push(svg('text', { class: 'mark', x: X((l.x1 + l.x2) / 2), y: y((l.x1 + l.x2) / 2) - 31, 'text-anchor': 'middle' }, `${show(l.q)} kPa`));
     }
     m.anchors.forEach((a, i) => {
       const y1 = heightAt(m.ground, a.x), L = Math.hypot(a.x2 - a.x, a.y2 - y1) || 1, t = Math.max(0, 1 - a.bond / L), start = [a.x + (a.x2 - a.x) * t, y1 + (a.y2 - y1) * t];
-      out.push(line('anchor', path([[a.x, y1], [a.x2, a.y2]])), line('bond', path([start, [a.x2, a.y2]])), svg('rect', { class: 'head', x: X(a.x) - 4, y: Y(y1) - 4, width: 8, height: 8 }),
+      out.push(line('anchor', path([[a.x, y1], [a.x2, a.y2]])), line('bond', path([start, [a.x2, a.y2]])), line('grab', path([[a.x, y1], [a.x2, a.y2]]), { 'data-goto': 'loads' }), svg('rect', { class: 'head', x: X(a.x) - 4, y: Y(y1) - 4, width: 8, height: 8 }),
         svg('text', { class: 'mark', x: X(a.x2) + (a.x2 >= a.x ? 7 : -7), y: Y(a.y2) + 4, 'text-anchor': a.x2 >= a.x ? 'start' : 'end' }, `Anchor ${i + 1}`));
     });
     const xs = breaks(m), widest = new Map();
@@ -361,7 +378,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (e.button === 1 || tool === 'select') {
     if (node && e.button === 0) { pick.vertex = Number(node.dataset.vertex); drag = { vertex: pick.vertex, before: snap() }; refresh(); return; }
     if (grab && e.button === 0) { pick = { kind: grab.dataset.kind, index: Number(grab.dataset.index), vertex: null }; tab = 'lines'; refresh(); return; }
-    drag = { pan: [e.clientX, e.clientY], at: { ...view }, still: true };
+    drag = { pan: [e.clientX, e.clientY], at: { ...view }, still: true, goto: e.button === 0 && e.target.closest?.('[data-goto]')?.dataset.goto };
     return;
   }
   drag = { click: [e.clientX, e.clientY] };
@@ -379,6 +396,7 @@ canvas.addEventListener('pointermove', (e) => {
   }
   if (drag?.pan) {
     if (Math.hypot(e.clientX - drag.pan[0], e.clientY - drag.pan[1]) > 3) drag.still = false;
+    if (!drag.still) framed = false;
     view.x = drag.at.x - (e.clientX - drag.pan[0]) / view.k; view.y = drag.at.y + (e.clientY - drag.pan[1]) / view.k;
     draw();
     return;
@@ -401,6 +419,7 @@ canvas.addEventListener('pointerup', (e) => {
   if (many) return;
   drag = null;
   if (d?.vertex !== undefined) commit(d.before);
+  else if (d?.pan && d.still && d.goto) { pick = null; tab = d.goto; refresh(); }
   else if (d?.pan && d.still && pick) { pick = null; refresh(); }
   else if (d?.click && Math.hypot(e.clientX - d.click[0], e.clientY - d.click[1]) < 12) point(place(e));
 });
@@ -422,13 +441,7 @@ function use(next) {
   if (next !== 'select' && next !== 'ground' && next !== 'measure' && !m.ground) { say('Draw the ground surface first.'); return; }
   tool = next; pick = null; measure = next === 'measure' ? [] : null;
   draft = NAMES[next] ? { kind: next, pts: [] } : null;
-  say(next === 'select' ? 'Select a line to move its points or edit its numbers. Drag the background to move the view.'
-    : next === 'measure' ? 'Click two points to measure between them.'
-      : next === 'load' ? 'Click where the load starts, then where it ends.'
-      : next === 'wall' ? 'Click the ground at the foot of the wall face, then the top of the wall.'
-      : next === 'footing' ? 'Click the two bottom corners of the footing.'
-      : next === 'anchor' ? 'Click the head of the anchor on the ground surface, then its far end.'
-        : `Click points along the ${NAMES[next]}, from one side to the other. Double-click or press Enter to finish.`);
+  hint();
   refresh();
 }
 function point(p) {
@@ -563,7 +576,7 @@ function field(label, unit, get, set, { min = -1e5, max = 1e5, optional = false,
   const box = el('div', { class: 'box' }, input, unit && !bare && el('span', { class: 'unit' }, unit));
   return bare ? box : el('div', { class: 'field' }, el('label', {}, el('span', { class: 'name' }, label), box), note);
 }
-const button = (text, onclick, cls = 'quiet', more = {}) => el('button', { type: 'button', class: cls, onclick, ...more }, text);
+const button = (text, onclick, cls = 'quiet', more = {}) => el('button', { type: 'button', class: cls, onclick, ...more }, ...[text].flat());
 /** A folded part of a soil card that stays as it was left when the panel is built again. */
 const unfolded = new Set();
 function more(i, key, title, inside) {
@@ -637,6 +650,15 @@ function stageTable() {
     const a = answerOf(i), ok = a && a.lowest >= m.target;
     return el('tr', {}, el('th', { scope: 'row' }, s.name), el('td', { class: 'num' }, a ? a.lowest.toFixed(3) : '–'), el('td', {}, a ? el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`) : problems(stageOf(m, i)).length ? 'Not ready' : 'Not calculated'));
   })));
+}
+/** The usual engineering name, beside the plain words. */
+const term = (name) => el('small', { class: 'term' }, ` (${name})`);
+let limitsOpen = true;
+function limits(...items) {
+  const box = el('details', { class: 'limits' }, el('summary', {}, 'Assumptions and limits'), el('ul', { class: 'bullets' }, ...items.map((t) => el('li', {}, t))));
+  box.open = limitsOpen;
+  box.addEventListener('toggle', () => { limitsOpen = box.open; });
+  return box;
 }
 const PANELS = {
   lines: () => [
@@ -716,12 +738,13 @@ const PANELS = {
         el('p', { class: 'hint' }, `Works out how far the ground moves by the stage on screen${m.stages.length > 1 ? `, “${m.stages[m.at].name}”` : ''}. To check new fill, draw the original ground, choose Add stage, then use Fill.`),
         el('label', { class: 'tick-box' }, open, 'Water can also drain out below the base')),
       s?.wrong && el('div', { class: 'alert' }, ...s.wrong.map((w) => el('p', {}, w)), el('p', {}, 'Settlement values are under Soils, in “For settlement”.')),
-      !settling && button('Calculate settlement', () => { if (!m.ground) { say('Draw the ground surface first.'); return; } settling = true; sink(); refresh(); appear(...canvas.querySelectorAll('.sunk'), $('panel').querySelector('.result')); }, 'main wide'),
+      !settling && button('Calculate settlement', () => { if (!m.ground) { say('Draw the ground surface first.'); return; } settling = true; sink(); refresh(); appear(...canvas.querySelectorAll('.sunk'), $('panel').querySelector('.result')); }, 'outline wide'),
       s && !s.wrong && el('section', { class: 'card result', 'aria-label': 'Settlement' }, el('p', {}, s.worst[1] < 0 ? 'Largest upward movement' : 'Largest settlement'), el('p', { class: 'big' }, `${mm(Math.abs(s.worst[1]))} mm`),
         el('p', { class: 'hint' }, `At x ${show(s.worst[0])} m, when the clay has finished draining. The drawing shows it much larger than life.`),
         el('table', { class: 'values' }, el('caption', {}, 'Along the ground'), el('tbody', {}, ...s.points.filter((_, i) => i % 8 === 0).map(([x, v]) => row(`x ${x.toFixed(1)} m`, `${mm(v)} mm`)))),
         el('p', { class: 'hint' }, `Counts soil down to ${show(s.floor)} m only. ${m.floor === null ? 'Set the level of a hard base under Stability if compressible soil goes deeper.' : ''} New fill is not counted as settling under its own weight.`),
-        ...overTime(row))];
+        ...overTime(row)),
+      limits('New load spreads through the ground as if its surface were level (Boussinesq).', 'Soil shortens only up and down. Sideways squeezing and creep are left out.', 'Near failure the real settlement is larger.')];
   },
   move: () => {
     const g = ground, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
@@ -749,14 +772,14 @@ const PANELS = {
     const open = el('input', { type: 'checkbox', onchange: () => change(() => { m.openBase = open.checked; }) });
     open.checked = m.openBase;
     return [el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.'),
-      el('label', { class: 'tick-box' }, pulls, 'Let the soil crack where it is pulled'),
-      withBuilt(m).blocks.length > 0 && el('div', { class: 'pair' }, field('Grip between soil and concrete', '', () => m.grip, (v) => { m.grip = v; }, { min: 0.3, max: 1 })),
+      el('label', { class: 'tick-box' }, pulls, el('span', {}, 'Let the soil crack where it is pulled', term('tension cut-off'))),
+      withBuilt(m).blocks.length > 0 && el('div', { class: 'pair' }, field('Grip between soil and concrete (interface factor)', '', () => m.grip, (v) => { m.grip = v; }, { min: 0.3, max: 1 })),
       withBuilt(m).blocks.length > 0 && el('p', { class: 'hint' }, 'The share of the soil’s strength that acts along concrete. Two thirds is common. 1 means fully stuck.')),
-      button('Find how it fails', () => dig('weaken'), 'main wide'), el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'move-from' }, 'Movement starting from'), el('div', { class: 'box' }, pickFrom))), button('Work out the movement', () => dig('move'), 'outline wide'),
-      el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Soft clay moves in two steps: some at once, the rest as water is squeezed out.'), el('label', { class: 'tick-box' }, open, 'Water can also drain out below the base')), button('Follow it over time', () => dig('drain'), 'outline wide'),
+      button(['Find how it fails', term('strength reduction')], () => dig('weaken'), 'outline wide'), el('div', { class: 'card' }, el('div', { class: 'field' }, el('label', { for: 'move-from' }, 'Movement starting from'), el('div', { class: 'box' }, pickFrom))), button(['Work out the movement', term('stress and deformation')], () => dig('move'), 'outline wide'),
+      el('div', { class: 'card' }, el('p', { class: 'hint' }, 'Soft clay moves in two steps: some at once, the rest as water is squeezed out.'), el('label', { class: 'tick-box' }, open, 'Water can also drain out below the base')), button(['Follow it over time', term('coupled consolidation')], () => dig('drain'), 'outline wide'),
       g?.wrong && el('div', { class: 'alert' }, ...g.wrong.map((w) => el('p', {}, w))),
       g && !g.wrong && el('section', { class: 'card result', 'aria-label': 'Ground movement' }, ...result().filter(Boolean)),
-      el('p', { class: 'hint' }, 'Soil can slip along concrete, but no gap opens between them, so check walls in their own calculator too. Anchors pull with a steady force. Water does not fill the cracks, and earthquakes count only in “Find how it fails”. The ends of the drawing are held sideways and the base is held firm, so leave room around the slope or load.')];
+      limits('The base is held firm. The ends are held sideways but can move up and down (rollers), so leave room around the slope or load.', 'Soil can slip along concrete, but no gap opens between them. Check walls in their own calculator too.', 'Water does not fill the cracks.', 'Earthquakes count only in “Find how it fails”.', 'Anchors pull with a steady force.', 'Soil that reaches its strength keeps yielding without changing volume.')];
   },
   check: () => {
     const wrong = problems(m);
@@ -767,14 +790,15 @@ const PANELS = {
       field('Unit weight of water', 'kN/m³', () => m.gw, (v) => { m.gw = v; }, { min: 9, max: 11 }),
       field('Depth of tension crack', 'm', () => m.crack, (v) => { m.crack = v; }, { min: 0, max: 100 }),
       m.crack > 0 && field('Share of crack filled with water', '', () => m.crackFull, (v) => { m.crackFull = v; }, { min: 0, max: 1 })),
-    el('label', { class: 'tick-box' }, (() => { const c = el('input', { type: 'checkbox', onchange: () => change(() => { m.seep = c.checked; }) }); c.checked = m.seep; return c; })(), 'Work out how water flows through the ground'),
+    el('label', { class: 'tick-box' }, (() => { const c = el('input', { type: 'checkbox', onchange: () => change(() => { m.seep = c.checked; }) }); c.checked = m.seep; return c; })(), el('span', {}, 'Work out how water flows through the ground', term('steady seepage'))),
     m.seep && el('p', { class: 'hint' }, 'Uses only the two ends of your water line, and any water standing on the ground. The line between is worked out from the permeability of each soil.'),
     el('p', { class: 'hint' }, m.floor === null && m.ground ? `With no hard base, slips go no lower than ${show(floorOf(m))} m.` : '')),
     wrong.length ? el('div', { class: 'alert' }, ...wrong.map((w) => el('p', {}, w))) : null,
-    button('Calculate', () => calculate(), 'main wide'),
-    m.stages.length > 1 && button('Calculate every stage', () => calculate(true), 'outline wide'),
+    button('Check stability', () => calculate(), 'outline wide'),
+    m.stages.length > 1 && button('Check every stage', () => calculate(true), 'outline wide'),
     m.stages.length > 1 && el('div', { class: 'card' }, stageTable()),
-    result && answer()];
+    result && answer(),
+    limits('Pore pressure is the depth below the water table times the unit weight of water. Water drawn above the ground counts as standing water: its weight and its push on the slope are included.', 'A search can miss the very worst slip. Draw thin weak layers as their own layer, because each layer line is a starting point.', 'The strength of the anchor itself is not checked.')];
   },
 };
 // How long the settlement takes, at the place that moves most.
@@ -824,6 +848,7 @@ function buttons() {
   $('finish').hidden = !draft || ['load', 'anchor', 'wall', 'footing'].includes(draft.kind);
   $('project').value = m.name;
   showPlace();
+  if (hinting) hint();
 }
 
 /** Fade something in that has just been put there. */
@@ -904,7 +929,7 @@ $('file').addEventListener('change', async (e) => {
   } catch (err) { say(err.message); }
 });
 $('new').addEventListener('click', () => { const had = m.ground; replace(blank()); say(had ? 'Cleared. Press Undo to bring it back.' : 'Cleared.'); });
-for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { const had = m.ground; replace(example()); tab = 'check'; say(`Example loaded. Press Calculate.${had ? ' Undo brings your section back.' : ''}`); refresh(); });
+for (const id of ['example', 'example-2']) $(id).addEventListener('click', () => { const had = m.ground; replace(example()); tab = 'check'; say(`Example loaded. Press Check stability.${had ? ' Undo brings your section back.' : ''}`); refresh(); });
 $('import-holes').addEventListener('click', () => $('file').click());
 $('draw-ground').addEventListener('click', () => use('ground'));
 $('project').addEventListener('change', (e) => change(() => { m.name = e.target.value.trim().slice(0, 60); }));
@@ -925,7 +950,7 @@ $('print').addEventListener('click', () => print());
 let before;
 addEventListener('beforeprint', () => {
   stopGliding();
-  before = { ...view, theme: document.documentElement.dataset.theme };
+  before = { ...view, framed, theme: document.documentElement.dataset.theme };
   document.documentElement.dataset.theme = 'light';
   canvas.style.cssText = 'width:680px;height:400px';
   fit(); draw();
@@ -948,6 +973,7 @@ addEventListener('afterprint', () => {
   canvas.style.cssText = '';
   if (before.theme) document.documentElement.dataset.theme = before.theme; else delete document.documentElement.dataset.theme;
   Object.assign(view, { x: before.x, y: before.y, k: before.k });
+  framed = before.framed;
   draw();
 });
 
@@ -956,5 +982,6 @@ if (found) { own = asked; if (found.project && found.project !== activeId()) ope
 try { const saved = found ? found.data : JSON.parse(localStorage.getItem(KEY)); if (saved) m = clean(saved); } catch { /* start empty */ }
 addEventListener('project', refresh);
 let size = '';
-new ResizeObserver(() => { const now = `${canvas.clientWidth}x${canvas.clientHeight}`; if (now === size) return; if (!size) fit(); size = now; draw(); }).observe(canvas);
+new ResizeObserver(() => { const now = `${canvas.clientWidth}x${canvas.clientHeight}`; if (now === size) return; if (!size || framed) { stopGliding(); fit(); } size = now; draw(); }).observe(canvas);
+if (!asked || found) hint();
 refresh();

@@ -1285,6 +1285,41 @@ Straight away|तुरंत
 Highest extra water pressure at the start|शुरुआत में सबसे अधिक अतिरिक्त जल दाब
 Under 1 hour|1 घंटे से कम
 The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|बदलाव एक साथ किया जाता है, और नया भराव खुलकर पानी निकालता माना गया है। ऋण चिह्न का अर्थ ऊपर की ओर है। पारगम्यता आसानी से दस गुना ग़लत हो सकती है, और उसके साथ समय भी।
+Check stability|स्थिरता जाँचें
+Check every stage|हर चरण जाँचें
+Example loaded. Press Check stability.|उदाहरण खुल गया। “स्थिरता जाँचें” दबाएँ।
+Example loaded. Press Check stability. Undo brings your section back.|उदाहरण खुल गया। “स्थिरता जाँचें” दबाएँ। पूर्ववत करने से आपका खंड लौट आएगा।
+Model|मॉडल
+Analysis|विश्लेषण
+Assumptions and limits|मान्यताएँ और सीमाएँ
+Choose Ground to start drawing.|शुरू करने के लिए ज़मीन टूल चुनें।
+Press Build the layers under Boreholes, or choose Ground to draw.|बोरहोल टैब में परतें बनाएँ, या ज़मीन टूल से खुद बनाएँ।
+Click a line, load, anchor or wall to edit it.|बदलने के लिए रेखा, भार, एंकर या दीवार पर क्लिक करें।
+Click two points to measure between them.|दूरी नापने के लिए दो बिंदु क्लिक करें।
+Click where the load starts, then where it ends.|भार की शुरुआत, फिर उसका अंत क्लिक करें।
+Click the ground at the foot of the wall face, then the top of the wall.|दीवार के सामने के निचले सिरे पर ज़मीन, फिर दीवार का ऊपरी सिरा क्लिक करें।
+Click the two bottom corners of the footing.|नींव के दोनों निचले कोने क्लिक करें।
+Click the head of the anchor on the ground surface, then its far end.|ज़मीन की सतह पर एंकर का सिरा, फिर उसका दूर वाला अंत क्लिक करें।
+Click points along the ground, from one side to the other. Double-click or press Enter to finish.|ज़मीन पर एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक या Enter दबाएँ।
+Click points along the layer line, from one side to the other. Double-click or press Enter to finish.|परत रेखा पर एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक या Enter दबाएँ।
+Click points along the water table, from one side to the other. Double-click or press Enter to finish.|जल स्तर पर एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक या Enter दबाएँ।
+Click points along the bottom of the cut, from one side to the other. Double-click or press Enter to finish.|खुदाई के तल पर एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक या Enter दबाएँ।
+Click points along the top of the fill, from one side to the other. Double-click or press Enter to finish.|भराव के ऊपरी तल पर एक ओर से दूसरी ओर बिंदु क्लिक करें। पूरा करने के लिए डबल-क्लिक या Enter दबाएँ।
+Work out how water flows through the ground|ज़मीन में पानी का प्रवाह निकालें
+(steady seepage)|(स्थायी रिसाव)
+(tension cut-off)|(तनाव सीमा)
+(strength reduction)|(सामर्थ्य न्यूनीकरण)
+(stress and deformation)|(प्रतिबल और विरूपण)
+(coupled consolidation)|(युग्मित संघनन)
+Grip between soil and concrete (interface factor)|मिट्टी और कंक्रीट की पकड़ (अंतरापृष्ठ गुणक)
+New load spreads through the ground as if its surface were level (Boussinesq).|नया भार ऐसे फैलता है मानो ज़मीन की सतह समतल हो (बूसिनेस्क)।
+Soil shortens only up and down. Sideways squeezing and creep are left out.|मिट्टी केवल ऊपर-नीचे दबती है। बगल में दबना और विसर्पण शामिल नहीं हैं।
+Near failure the real settlement is larger.|विफलता के पास असली धँसाव अधिक होता है।
+The base is held firm. The ends are held sideways but can move up and down (rollers), so leave room around the slope or load.|आधार स्थिर है। सिरे बगल में नहीं हिलते पर ऊपर-नीचे हिल सकते हैं (रोलर), इसलिए ढाल या भार के आसपास जगह छोड़ें।
+Soil can slip along concrete, but no gap opens between them. Check walls in their own calculator too.|मिट्टी कंक्रीट के साथ फिसल सकती है, पर उनके बीच खाली जगह नहीं बनती। दीवारें उनके अपने कैलकुलेटर में भी जाँचें।
+Water does not fill the cracks.|दरारों में पानी नहीं भरता।
+Earthquakes count only in “Find how it fails”.|भूकंप केवल विफलता खोजने वाले बटन में गिना जाता है।
+Anchors pull with a steady force.|एंकर एकसमान बल से खींचते हैं।
 `;
 export const LANG = 'hi';
 export const SAY = {

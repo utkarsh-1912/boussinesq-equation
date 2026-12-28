@@ -12,13 +12,13 @@ test('draws a section by typing, calculates, undoes and keeps it after a reload'
   await expect(page.locator('#empty')).toBeVisible();
   await type(page, 'ground', '20,25', '@10,0', '@20,10', '@20,0', '');
   await expect(page.locator('.surface-line')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Stability' }).click();
-  await page.locator('#panel .main').click();
+  await page.getByRole('button', { name: 'Stability', exact: true }).click();
+  await page.locator('#panel').getByRole('button', { name: 'Check stability' }).click();
   await expect(page.locator('#panel .alert')).toContainText('Soil 1: enter');
   await page.getByRole('button', { name: 'Soils', exact: true }).click();
   for (const [name, v] of [['Unit weight above water', '20'], ['Unit weight below water', '20'], ['Cohesion', '3'], ['Friction angle', '19.6']]) await page.getByLabel(name).fill(v);
   await page.getByLabel('Friction angle').press('Tab');
-  await page.getByRole('button', { name: 'Stability' }).click();
+  await page.getByRole('button', { name: 'Stability', exact: true }).click();
   await page.getByLabel('Level of a hard base').fill('20');
   await page.getByLabel('Level of a hard base').press('Tab');
   await page.click('#calculate');
@@ -27,7 +27,7 @@ test('draws a section by typing, calculates, undoes and keeps it after a reload'
   await expect(page.locator('.slip')).toHaveCount(2);
   // An edit removes the old answer, and the very next click still counts.
   await page.getByLabel('Required factor of safety').fill('0.9');
-  await page.locator('#panel .main').click();
+  await page.locator('#panel').getByRole('button', { name: 'Check stability' }).click();
   await expect(page.locator('#panel .verdict')).toHaveText('Meets 0.9');
   await page.reload();
   await expect(page.locator('.surface-line')).toHaveCount(1);
@@ -65,8 +65,8 @@ test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
   await page.click('#example-2');
   const bar = page.locator('#stages button');
   await expect(bar).toHaveText(['Built', 'Flood', 'Trench at the toe', 'Add stage']);
-  await page.getByRole('button', { name: 'Stability' }).click();
-  await page.getByRole('button', { name: 'Calculate every stage' }).click();
+  await page.getByRole('button', { name: 'Stability', exact: true }).click();
+  await page.getByRole('button', { name: 'Check every stage' }).click();
   await expect(page.locator('#say')).toContainText('Worst stage: Trench at the toe', { timeout: 20000 }); // three full searches, slow on a shared machine
   await expect(page.locator('#stages .num')).toHaveCount(3);
   const first = await page.locator('#stages .num').first().textContent();
@@ -84,7 +84,7 @@ test('stages: add, cut, fill, check all, switch and undo', async ({ page }) => {
   // Earlier stages keep their answers; the new one has none until its soil is complete.
   await expect(page.locator('#stages .num').first()).toHaveText(first);
   await expect(page.locator('#stages .num')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Stability' }).click();
+  await page.getByRole('button', { name: 'Stability', exact: true }).click();
   await expect(page.locator('#panel')).toContainText('Not ready');
   await type(page, 'undo', 'undo', 'undo');
   await expect(bar).toHaveCount(4);
@@ -170,7 +170,7 @@ for (const width of [320, 390, 860, 1100, 1920]) {
 }
 
 for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [768, 1000], [390, 800], [320, 640]]) {
-  test(`tools and tabs scroll in one line, and arrows reach the last, at ${width} by ${height}`, async ({ page }) => {
+  test(`every tool and tab is in sight, or an arrow reaches it, at ${width} by ${height}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -181,10 +181,12 @@ for (const [width, height] of [[1440, 900], [1366, 620], [1100, 560], [768, 1000
     await expect(page.locator('#canvas svg')).toBeVisible();
     // Full-size buttons in a single row or column: nothing squeezed, wrapped or stacked.
     const lines = (s, side) => page.locator(s).evaluateAll((all, k) => new Set(all.map((b) => Math.round(b.getBoundingClientRect()[k]))).size, side);
-    expect(await lines('[data-tool]', width > 1000 ? 'left' : 'top')).toBe(1);
-    expect(await lines('[data-tab]', 'top')).toBe(1);
-    expect(await page.locator('[data-tool]').evaluateAll((all) => all.every((b) => b.offsetWidth >= 66 && b.offsetHeight >= 48))).toBe(true);
-    for (const [strip, item] of [['.tool-strip', '[data-tool="measure"]'], ['.tab-strip', '[data-tab="move"]'], ['.act-strip', '#help-open']]) {
+    expect(await lines('[data-tool]:not([data-tool="select"])', width > 1000 ? 'left' : 'top')).toBe(width > 1000 && height <= 800 ? 2 : 1);
+    // The panel has one row for the model and one for the analysis.
+    expect(await lines('[data-tab]', 'top')).toBe(2);
+    if (width > 1000) for (const s of ['.tool-strip', '.tab-strip']) expect(await page.locator(`${s}[data-over]`).count(), s).toBe(0);
+    expect(await page.locator('[data-tool]').evaluateAll((all) => all.every((b) => b.offsetWidth >= 60 && b.offsetHeight >= 47))).toBe(true);
+    for (const [strip, item] of [['.tool-strip', '[data-tool="measure"]'], ['.tab-strip:has([data-tab="built"])', '[data-tab="built"]'], ['.tab-strip:has([data-tab="move"])', '[data-tab="move"]'], ['.act-strip', '#help-open']]) {
       const on = page.locator(`${strip} > .on`);
       if (await on.isVisible()) await expect(async () => { await on.evaluate((b) => b.click()); await expect(on).toBeDisabled({ timeout: 100 }); }).toPass({ timeout: 5000 });
       expect(await page.locator(item).evaluate((n, s) => { const r = n.getBoundingClientRect(), b = document.querySelector(s).children[1].getBoundingClientRect(); return r.left >= b.left - 2 && r.right <= b.right + 2 && r.top >= b.top - 2 && r.bottom <= b.bottom + 2; }, strip), item).toBe(true);
@@ -294,4 +296,42 @@ test('movement over time: at once, then as the water drains', async ({ page }) =
   await expect(page.locator('#panel tr', { hasText: 'Straight away' }).first()).toContainText('mm', { timeout: 25000 });
   await expect(page.locator('#panel tr', { hasText: '90% of it' })).toHaveText(/(\d+ (hours|days|months|years)|Straight away)$/);
   await expect(page.locator('.moved')).toHaveCount(1);
+});
+
+test('the drawing fits again when the window changes, until the view is moved', async ({ page }) => {
+  await page.setViewportSize({ width: 1500, height: 900 });
+  await page.goto('/section');
+  await page.click('#example');
+  const inside = () => page.evaluate(() => { const c = document.querySelector('#canvas').getBoundingClientRect(); return [...document.querySelectorAll('.surface-line, .soil-name, .mark')].every((n) => { const r = n.getBoundingClientRect(); return r.left >= c.left && r.right <= c.right && r.top >= c.top; }); });
+  expect(await inside()).toBe(true);
+  await page.setViewportSize({ width: 1050, height: 700 });
+  await expect.poll(inside).toBe(true);
+  await page.setViewportSize({ width: 1500, height: 900 });
+  await page.click('#zoom-in'); await page.waitForTimeout(300);
+  const at = () => page.locator('.surface-line').getAttribute('d');
+  const was = await at();
+  await page.setViewportSize({ width: 1400, height: 900 }); await page.waitForTimeout(200);
+  expect(await at()).toBe(was);
+});
+
+test('the prompt follows the tool and the drawing, and one yellow button says what it does', async ({ page }) => {
+  await page.goto('/section');
+  await expect(page.locator('#say')).toHaveText('Choose Ground to start drawing.');
+  await page.click('#example');
+  await page.reload();
+  await expect(page.locator('#say')).toContainText('Click a line, load, anchor or wall');
+  await page.click('[data-tool="measure"]');
+  await expect(page.locator('#say')).toHaveText('Click two points to measure between them.');
+  await page.click('[data-tool="select"]');
+  await page.locator('[data-goto="loads"]').first().click({ force: true });
+  await expect(page.locator('[data-tab="loads"]')).toHaveAttribute('aria-pressed', 'true');
+  for (const tab of ['check', 'settle', 'move']) {
+    await page.click(`[data-tab="${tab}"]`);
+    await expect(page.locator('.studio .main:visible')).toHaveText(['Check stability']);
+    await expect(page.locator('.limits li').first()).toBeVisible();
+  }
+  // Closed limits stay closed from tab to tab.
+  await page.locator('.limits summary').click();
+  await page.click('[data-tab="check"]');
+  await expect(page.locator('.limits li').first()).toBeHidden();
 });

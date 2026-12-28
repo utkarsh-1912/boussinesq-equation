@@ -1285,6 +1285,41 @@ Straight away|立即
 Highest extra water pressure at the start|初始最大超孔隙水压力
 Under 1 hour|不到 1 小时
 The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|变化一次完成，新填土视为自由排水。负号表示向上。渗透系数很容易相差十倍，时间也随之相差十倍。
+Check stability|验算稳定性
+Check every stage|验算所有阶段
+Example loaded. Press Check stability.|示例已载入。请按“验算稳定性”。
+Example loaded. Press Check stability. Undo brings your section back.|示例已载入。请按“验算稳定性”。撤销可恢复您的剖面。
+Model|模型
+Analysis|分析
+Assumptions and limits|假定与限制
+Choose Ground to start drawing.|请选择“地面”开始绘制。
+Press Build the layers under Boreholes, or choose Ground to draw.|请在“钻孔”中生成土层，或选择“地面”自行绘制。
+Click a line, load, anchor or wall to edit it.|点击线条、荷载、锚杆或挡墙进行编辑。
+Click two points to measure between them.|点击两点测量其间距离。
+Click where the load starts, then where it ends.|先点击荷载起点，再点击终点。
+Click the ground at the foot of the wall face, then the top of the wall.|先点击墙面底部的地面，再点击墙顶。
+Click the two bottom corners of the footing.|点击基础底面的两个角点。
+Click the head of the anchor on the ground surface, then its far end.|先点击地面上的锚头，再点击锚杆末端。
+Click points along the ground, from one side to the other. Double-click or press Enter to finish.|沿地面从一侧到另一侧点击各点。双击或按 Enter 结束。
+Click points along the layer line, from one side to the other. Double-click or press Enter to finish.|沿分层线从一侧到另一侧点击各点。双击或按 Enter 结束。
+Click points along the water table, from one side to the other. Double-click or press Enter to finish.|沿地下水位从一侧到另一侧点击各点。双击或按 Enter 结束。
+Click points along the bottom of the cut, from one side to the other. Double-click or press Enter to finish.|沿开挖底面从一侧到另一侧点击各点。双击或按 Enter 结束。
+Click points along the top of the fill, from one side to the other. Double-click or press Enter to finish.|沿填土顶面从一侧到另一侧点击各点。双击或按 Enter 结束。
+Work out how water flows through the ground|计算水在土中的渗流
+(steady seepage)|（稳态渗流）
+(tension cut-off)|（拉应力截断）
+(strength reduction)|（强度折减法）
+(stress and deformation)|（应力变形分析）
+(coupled consolidation)|（耦合固结）
+Grip between soil and concrete (interface factor)|土与混凝土的黏着程度（界面系数）
+New load spreads through the ground as if its surface were level (Boussinesq).|新增荷载按地面水平的情况扩散（布辛内斯克）。
+Soil shortens only up and down. Sideways squeezing and creep are left out.|土层只作竖向压缩，不计侧向挤出和蠕变。
+Near failure the real settlement is larger.|接近破坏时，实际沉降更大。
+The base is held firm. The ends are held sideways but can move up and down (rollers), so leave room around the slope or load.|底部固定。两端限制水平位移，可上下移动（滚轴支座），因此请在边坡或荷载周围留出空间。
+Soil can slip along concrete, but no gap opens between them. Check walls in their own calculator too.|土可沿混凝土滑动，但两者之间不会张开。挡墙还应在专用计算器中验算。
+Water does not fill the cracks.|不考虑裂缝充水。
+Earthquakes count only in “Find how it fails”.|地震作用仅在强度折减分析中考虑。
+Anchors pull with a steady force.|锚杆以恒定的力拉拔。
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {

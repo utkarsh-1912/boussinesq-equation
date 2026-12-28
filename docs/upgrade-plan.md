@@ -37,7 +37,7 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 
 - Review of the design code checks (footing, wall, slope, pile) by an engineer who uses each code.
 - Turning on accounts and shared projects. They are built, and need a database and an owner for the data.
-- Legal pages in Hindi, Chinese and French (these need a lawyer), and other languages. The rest is done and needs review by an engineer who speaks each one.
+- Legal pages in Hindi, Chinese and French (these need a lawyer), and other languages. A few longer notes in the workspace panels are also still in English. The rest is done and needs review by an engineer who speaks each one.
 
 ## Rules for every upgrade
 

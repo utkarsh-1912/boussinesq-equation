@@ -1285,6 +1285,41 @@ Straight away|Tout de suite
 Highest extra water pressure at the start|Plus forte surpression d’eau au départ
 Under 1 hour|Moins d’une heure
 The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.|Le changement est fait d’un seul coup, et le remblai neuf est supposé drainer librement. Un signe moins signifie vers le haut. La perméabilité peut facilement être fausse d’un facteur dix, et la durée avec elle.
+Check stability|Vérifier la stabilité
+Check every stage|Vérifier toutes les phases
+Example loaded. Press Check stability.|Exemple chargé. Appuyez sur Vérifier la stabilité.
+Example loaded. Press Check stability. Undo brings your section back.|Exemple chargé. Appuyez sur Vérifier la stabilité. Annuler rétablit votre coupe.
+Model|Modèle
+Analysis|Analyse
+Assumptions and limits|Hypothèses et limites
+Choose Ground to start drawing.|Choisissez Terrain pour commencer.
+Press Build the layers under Boreholes, or choose Ground to draw.|Créez les couches sous Sondages, ou choisissez Terrain pour dessiner.
+Click a line, load, anchor or wall to edit it.|Cliquez une ligne, une charge, un ancrage ou un mur pour le modifier.
+Click two points to measure between them.|Cliquez deux points pour mesurer entre eux.
+Click where the load starts, then where it ends.|Cliquez le début de la charge, puis sa fin.
+Click the ground at the foot of the wall face, then the top of the wall.|Cliquez le sol au pied de la face du mur, puis le sommet du mur.
+Click the two bottom corners of the footing.|Cliquez les deux coins inférieurs de la semelle.
+Click the head of the anchor on the ground surface, then its far end.|Cliquez la tête de l’ancrage à la surface du sol, puis son extrémité.
+Click points along the ground, from one side to the other. Double-click or press Enter to finish.|Cliquez des points le long du terrain, d’un côté à l’autre. Double-clic ou Entrée pour terminer.
+Click points along the layer line, from one side to the other. Double-click or press Enter to finish.|Cliquez des points le long de la ligne de couche, d’un côté à l’autre. Double-clic ou Entrée pour terminer.
+Click points along the water table, from one side to the other. Double-click or press Enter to finish.|Cliquez des points le long de la nappe, d’un côté à l’autre. Double-clic ou Entrée pour terminer.
+Click points along the bottom of the cut, from one side to the other. Double-click or press Enter to finish.|Cliquez des points le long du fond de fouille, d’un côté à l’autre. Double-clic ou Entrée pour terminer.
+Click points along the top of the fill, from one side to the other. Double-click or press Enter to finish.|Cliquez des points le long du sommet du remblai, d’un côté à l’autre. Double-clic ou Entrée pour terminer.
+Work out how water flows through the ground|Calculer l’écoulement de l’eau dans le sol
+(steady seepage)|(écoulement permanent)
+(tension cut-off)|(résistance à la traction nulle)
+(strength reduction)|(réduction de résistance)
+(stress and deformation)|(contraintes et déformations)
+(coupled consolidation)|(consolidation couplée)
+Grip between soil and concrete (interface factor)|Adhérence entre sol et béton (coefficient d’interface)
+New load spreads through the ground as if its surface were level (Boussinesq).|La charge nouvelle se diffuse comme si la surface du sol était horizontale (Boussinesq).
+Soil shortens only up and down. Sideways squeezing and creep are left out.|Le sol ne se raccourcit que verticalement. Le déplacement latéral et le fluage sont exclus.
+Near failure the real settlement is larger.|Près de la rupture, le tassement réel est plus grand.
+The base is held firm. The ends are held sideways but can move up and down (rollers), so leave room around the slope or load.|La base est fixe. Les extrémités sont bloquées latéralement mais libres verticalement (appuis à rouleaux) : laissez de la place autour de la pente ou de la charge.
+Soil can slip along concrete, but no gap opens between them. Check walls in their own calculator too.|Le sol peut glisser le long du béton, mais aucun vide ne s’ouvre entre eux. Vérifiez aussi les murs dans leur propre calculateur.
+Water does not fill the cracks.|L’eau ne remplit pas les fissures.
+Earthquakes count only in “Find how it fails”.|Le séisme ne compte que dans « Trouver le mode de rupture ».
+Anchors pull with a steady force.|Les ancrages tirent avec une force constante.
 `;
 export const LANG = 'fr';
 export const SAY = {
