@@ -365,7 +365,7 @@ Capacity of a rectangular pile group in clay or sand, including block failure in
 Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|समान चिकनी मिट्टी या रेत में बगल से धकेले गए एक पाइल की क्षमता, Broms विधि से।
 Pressure on a smooth, upright wall with level backfill, including water and surcharge.|चिकनी, सीधी दीवार पर समतल भराव का दाब, पानी और अधिभार सहित।
 Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|खुरदरी या झुकी दीवार, ढालू भराव या भूकंप में दाब।
-Sliding, overturning and ground pressure for a cantilever wall with level backfill.|समतल भराव वाली कैंटिलीवर दीवार की फिसलन, पलटाव और भू-दाब।
+Sliding, overturning and ground pressure for a cantilever wall.|कैंटिलीवर दीवार की फिसलन, पलटाव और भू-दाब।
 Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|Eurocode 7, भारतीय मानक या AASHTO LRFD के गुणांकों से कैंटिलीवर दीवार की फिसलन, पलटाव और धारण जाँच।
 Safety of a long, even slope against shallow sliding, with seepage.|लंबी, एकसमान ढलान की उथली फिसलन से सुरक्षा, रिसाव सहित।
 Safety of a slope of limited height, with a search for the critical slip circle.|सीमित ऊँचाई की ढलान की सुरक्षा, क्रांतिक सर्पण वृत्त की खोज के साथ।
@@ -1038,13 +1038,13 @@ Dry soil without cohesion.|बिना संसंजन की सूखी �
 The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|मिट्टी एक समतल पर विफल होती है। निष्क्रिय दाब में δ लगभग φ/3 से अधिक हो तो यह असुरक्षित है: प्रतिरोध ज़्यादा आँका जाता है।
 The earthquake increment acts at 0.6H above the base (Seed & Whitman).|भूकंप का अतिरिक्त दाब आधार से 0.6H ऊपर लगता है (Seed और Whitman)।
 Drained backfill: no water pressure behind the wall.|भराव से पानी निकलता है: दीवार के पीछे जल दाब नहीं।
-Active pressure acts on a vertical plane above the heel (Rankine).|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर लगता है (रैंकिन)।
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill.|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर, भराव की सतह के समांतर लगता है (रैंकिन)।
 Soil in front of the wall and passive resistance are ignored.|दीवार के सामने की मिट्टी और निष्क्रिय प्रतिरोध नहीं लिए गए।
 The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|अधिभार हर जाँच में दीवार को धकेलता है, पर एड़ी पर उसका वज़न केवल ज़मीन के दाब में गिना जाता है।
 Strength of the concrete and overall slope failure are not checked.|कंक्रीट की सामर्थ्य और ढाल की समग्र विफलता नहीं जाँची गई।
 Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|परिणाम सामान्य न्यूनतम मानों से मिलाए गए हैं: फिसलन 1.5 और पलटना 2। आपकी संहिता दूसरे मान माँग सकती है।
-Drained backfill and ground, level surface behind the wall, and no water pressure.|भराव और ज़मीन से पानी निकलता है, दीवार के पीछे सतह समतल है और जल दाब नहीं है।
-Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर लगता है (रैंकिन)। सामने की मिट्टी का प्रतिरोध नहीं लिया गया।
+Drained backfill and ground, and no water pressure.|भराव और ज़मीन से पानी निकलता है और जल दाब नहीं है।
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill. Resistance of the soil in front is ignored.|सक्रिय दाब एड़ी के ऊपर के ऊर्ध्वाधर तल पर, भराव की सतह के समांतर लगता है (रैंकिन)। सामने की मिट्टी का प्रतिरोध नहीं लिया गया।
 Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|यूरोकोड 7 में अनुशंसित आंशिक गुणक हैं: पलटने के लिए EQU, और फिसलन व धारण के लिए GEO, परिशिष्ट D के धारण सूत्र के साथ। आपका राष्ट्रीय परिशिष्ट दूसरे मान दे सकता है।
 Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|भारतीय मानक का अर्थ है फिसलन और पलटने के लिए IS 456:2000, खंड 20, और धारण के लिए IS 6403:1981।
 AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|AASHTO में Strength I, धारण के लिए प्रतिरोध गुणक 0.55 और फिसलन के लिए 1.0 है, और आघूर्णों की तुलना के बजाय भार को आधार के मध्य दो-तिहाई में रखा जाता है।
@@ -1207,15 +1207,15 @@ Tests made up from a known cohesion and friction angle give both back.|ज्ञ
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|दोनों प्रणालियों का हर समूह, एक-एक बनाई हुई मिट्टी से, और हाथ से पढ़े गए आकार।
 The size found is put back into the bearing and settlement calculators.|मिला हुआ आकार धारण और धँसाव कैलकुलेटरों में वापस डालकर जाँचा गया।
 Numerical integration of displacement below a point load.|बिंदु भार के नीचे विस्थापन का संख्यात्मक समाकलन।
-Published time factors of 0.197 at 50% and 0.848 at 90%.|प्रकाशित समय गुणक: 50% पर 0.197 और 90% पर 0.848।
-Separate recalculation with fine slices.|महीन परतों से अलग पुनर्गणना।
+Example 7-3 in FHWA NHI-06-088 (2006): settlement and time for 90%. Also the published time factors of 0.197 at 50% and 0.848 at 90%.|FHWA NHI-06-088 (2006) का उदाहरण 7-3: धँसाव और 90% का समय। साथ ही प्रकाशित समय गुणक: 50% पर 0.197 और 90% पर 0.848।
+Separate recalculation with fine slices. In Example 8-3 of FHWA NHI-06-089 (2006), a rough average of the pressure gives 28 mm; this gives 34 mm, because it uses the higher pressure under the centre.|महीन परतों से अलग पुनर्गणना। FHWA NHI-06-089 (2006) के उदाहरण 8-3 में दाब का मोटा औसत 28 mm देता है; यहाँ 34 mm आता है, क्योंकि केंद्र के नीचे का अधिक दाब लिया जाता है।
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|बिना लेप की नालियों के लिए बैरन का सटीक गुणक, और 90% का समय वापस डालकर जाँचा गया।
 Hand calculation in uniform clay.|एकसमान चिकनी मिट्टी में हाथ से गणना।
 Hand calculation, in clay and in sand.|चिकनी मिट्टी और रेत में हाथ से गणना।
 Force and moment balance checked for each failure mode.|हर विफलता प्रकार के लिए बल और आघूर्ण संतुलन जाँचा गया।
 Hand calculation, dry and with water.|सूखी और पानी सहित स्थिति में हाथ से गणना।
 Dry sand gives tan φ / tan β.|सूखी रेत tan φ / tan β देती है।
-Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|दो मानक परीक्षण ढालें: लगभग 1.00 (ACADS 1a) और 1.38 (Bishop और Morgenstern)।
+Three published slopes: about 1.00 (ACADS 1a), 1.38 (Bishop & Morgenstern) and 1.96 (Example 6-1 in FHWA NHI-06-088).|तीन प्रकाशित ढालें: लगभग 1.00 (ACADS 1a), 1.38 (Bishop और Morgenstern) और 1.96 (FHWA NHI-06-088 का उदाहरण 6-1)।
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|हाथ से गुणक लगाई मिट्टी पर चलाए गए फिसलन वृत्त कैलकुलेटर से मेल खाता है। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|वृत्तों के लिए Bishop (1955), किसी भी आकार की फिसलन के लिए Spencer (1967), और तुलना के लिए Fellenius (1936)। प्रकाशित परीक्षण ढालों (ACADS, Giam और Donald 1989) से जाँचा गया, जिनकी ज्यामिति याददाश्त से भरी गई।
 Open the workspace|कार्यक्षेत्र खोलें
@@ -1423,7 +1423,7 @@ Middle at x|मध्य x पर
 Turn to face the other way|दूसरी ओर मुख करें
 Check sliding, tipping and ground pressure|फिसलन, पलटना और ज़मीन का दाब जाँचें
 Check bearing capacity|धारण क्षमता जाँचें
-The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|लिंक माप और एड़ी के ऊपर की मिट्टी भर देता है, आधार के नीचे दो तिहाई घर्षण कोण के साथ। वह जाँच दीवार के पीछे समतल, जलनिकासी वाली मिट्टी मानती है।
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. It takes the average rise of the ground over one wall height behind the stem, and assumes that the soil drains.|लिंक माप और एड़ी के ऊपर की मिट्टी भर देता है, आधार के नीचे दो तिहाई घर्षण कोण के साथ। वह दीवार के पीछे एक दीवार-ऊँचाई तक ज़मीन की औसत चढ़ाई लेता है और मानता है कि मिट्टी से पानी निकलता है।
 The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|लिंक समतल ज़मीन पर लंबी नींव के माप और मिट्टियाँ भर देता है। ढाल के पास असली क्षमता कम होती है।
 No walls or footings. Choose Wall or Footing in the toolbar.|कोई दीवार या नींव नहीं। टूलबार में दीवार या नींव चुनें।
 Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|स्थिरता जाँच कंक्रीट (24 kN/m³) के नीचे या बगल से जाने वाली फिसलनें खोजती है। वे उसे कभी नहीं काटतीं।
@@ -1629,11 +1629,20 @@ sand|रेत
 Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|टर्ज़ागी का Nγ कुंभोजकर की सारणी (1993) से है, जिसे दास ने भी अपनाया है। अन्य प्रकाशित सारणियाँ लगभग 30% तक अलग हैं।
 Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|1 से थोड़ा ही ऊपर के गुणक को संदिग्ध मानें। पिछले भूकंपों में द्रवित हुए 114 स्थलों में से 9 का गुणक 1.0 और 1.4 के बीच आता है।
 Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|टर्ज़ागी, हैनसन और मेयरहॉफ़ विधियों के हल किए उदाहरण, बोल्स और दास पर आधारित विश्वविद्यालय नोट्स से, 1% के भीतर।
-Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|यूरोकोड 7: बॉन्ड और हैरिस की “Decoding Eurocode 7” का उदाहरण 10.1, तीनों डिज़ाइन पद्धतियों से। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The AASHTO factors for shape, water and bearing agree with FHWA NHI-06-089 (2006). The IS factors were entered from memory, so compare them with your copy of the code.|यूरोकोड 7: बॉन्ड और हैरिस की “Decoding Eurocode 7” का उदाहरण 10.1, तीनों डिज़ाइन पद्धतियों से। आकार, पानी और धारण के AASHTO गुणक FHWA NHI-06-089 (2006) से मेल खाते हैं। IS के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|यूरोकोड 7: JRC रिपोर्ट EUR 26227 (2013) का चिकनी मिट्टी में ठोका गया पाइल, तीनों डिज़ाइन पद्धतियों से। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
-Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए फिसलन, पलटने और धारण क्षमता की अलग से पुनर्गणना। फिसलन और धारण के यूरोकोड 7 गुणक डिज़ाइन पद्धति 1 और 2 के लिए JRC रिपोर्ट EUR 26227 (2013) से मेल खाते हैं। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Separate recalculation of sliding, overturning and bearing for each code. Eurocode 7: the wall with sloping fill in JRC report EUR 26227 (2013), by Design Approach 1, within 3%. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए फिसलन, पलटने और धारण क्षमता की अलग से पुनर्गणना। यूरोकोड 7: JRC रिपोर्ट EUR 26227 (2013) की ढलान वाले भराव की दीवार, डिज़ाइन पद्धति 1 से, 3% के भीतर। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|सभी कोणों के साथ सबसे ख़राब विफलता फान की सीधी खोज, और JRC रिपोर्ट EUR 26227 (2013) की ढालू भराव वाली दीवार।
 Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|भूकंप झेल चुके 226 स्थलों के क्षेत्रीय अभिलेख (इदरिस और बूलैंजर, 2010)। द्रवित हुए 114 में से 105 का गुणक 1 से कम आता है।
+The downward part of the push from sloping fill is counted as holding the wall.|ढलान वाले भराव के धक्के का नीचे की ओर का भाग दीवार को थामने वाला माना गया है।
+The downward part of the push from sloping fill is counted as holding the wall, with the same factor as the rest of the push.|ढलान वाले भराव के धक्के का नीचे की ओर का भाग दीवार को थामने वाला माना गया है, बाकी धक्के जैसे ही गुणक के साथ।
+Water counts down to 1.5 widths below the footing by AASHTO, and down to one width by the other codes.|AASHTO में पानी फ़ुटिंग के नीचे 1.5 चौड़ाई तक गिना जाता है, और अन्य संहिताओं में एक चौड़ाई तक।
+The fill is too steep for this friction angle once the code has reduced it.|संहिता से घटने के बाद इस घर्षण कोण के लिए भराव बहुत खड़ा है।
+Example 10-3 in FHWA NHI-06-089 (2006), a wall with sloping fill, within 1%.|FHWA NHI-06-089 (2006) का उदाहरण 10-3, ढलान वाले भराव की दीवार, 1% के भीतर।
+Height of soil that pushes|धक्का देने वाली मिट्टी की ऊँचाई
+Horizontal part of the push|धक्के का क्षैतिज भाग
+Downward part of the push|धक्के का नीचे की ओर का भाग
+Total weight and downward push|कुल वज़न और नीचे का धक्का
 `;
 export const LANG = 'hi';
 export const SAY = {

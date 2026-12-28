@@ -706,7 +706,7 @@ const PANELS = {
         : [place('Middle at x', 'x'), place('Underside level', 'base'), size('Width', 'B'), size('Thickness', 't'), size('Load', 'V', 0, 'kN/m')])),
       wall && button('Turn to face the other way', () => change(() => { b.side = -b.side; }), 'quiet'),
       el('a', { href: checkLink(m, b) }, wall ? 'Check sliding, tipping and ground pressure' : 'Check bearing capacity'),
-      el('p', { class: 'hint' }, wall ? 'The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.' : 'The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.'));
+      el('p', { class: 'hint' }, wall ? 'The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. It takes the average rise of the ground over one wall height behind the stem, and assumes that the soil drains.' : 'The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.'));
   }), !m.built.length && el('p', { class: 'hint' }, 'No walls or footings. Choose Wall or Footing in the toolbar.'),
   m.built.length > 0 && el('p', { class: 'hint' }, 'Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.')],
   holes: () => [

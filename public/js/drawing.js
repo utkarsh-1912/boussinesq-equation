@@ -53,17 +53,18 @@ function footing(host, get) {
 }
 
 function wall(host, get) {
-  const [H, B, toe, ts, tb, q0] = ['H', 'B', 'toe', 'ts', 'tb', 'q0'].map(get);
-  const h = H.v, right = Math.max(B.v, toe.v + ts.v) + 0.4 * h, left = -0.2 * h, face = toe.v + ts.v;
-  const d = sheet(host, left, right, 0, h);
-  d.root.append(poly(d, 'soil', [[face, h], [right, h], [right, 0], [B.v, 0], [B.v, tb.v], [face, tb.v]], 'g phi'),
+  const [H, B, toe, ts, tb, beta, q0] = ['H', 'B', 'toe', 'ts', 'tb', 'beta', 'q0'].map(get);
+  const h = H.v, right = Math.max(B.v, toe.v + ts.v) + 0.4 * h, left = -0.2 * h, face = toe.v + ts.v, up = Math.tan((beta.known ? Math.min(45, Math.max(0, beta.v)) : 0) * Math.PI / 180), top = h + (right - face) * up;
+  const d = sheet(host, left, right, 0, top);
+  d.root.append(poly(d, 'soil', [[face, h], [right, top], [right, 0], [B.v, 0], [B.v, tb.v], [face, tb.v]], 'g phi'),
     poly(d, 'soil', [[left, tb.v], [0, tb.v], [0, 0], [left, 0]]),
     poly(d, 'concrete', [[0, 0], [B.v, 0], [B.v, tb.v], [face, tb.v], [face, h], [toe.v, h], [toe.v, tb.v], [0, tb.v]], 'gc'),
     svg('path', { class: 'base', 'data-for': 'db qa', d: `M${d.X(0)} ${d.Y(0)}H${d.X(B.v)}` }),
-    svg('path', { class: 'ground', d: `M${d.X(left)} ${d.Y(tb.v)}H${d.X(0)}M${d.X(face)} ${d.Y(h)}H${d.X(right)}` }));
+    svg('path', { class: 'ground', d: `M${d.X(left)} ${d.Y(tb.v)}H${d.X(0)}M${d.X(face)} ${d.Y(h)}L${d.X(right)} ${d.Y(top)}` }));
+  if (up > 0) d.root.append(svg('path', { class: 'aid', d: `M${d.X(face)} ${d.Y(h)}H${d.X(right)}` }), svg('g', { class: 'dim', 'data-for': 'beta' }, label(d.X(face) + 0.55 * (d.X(right) - d.X(face)), d.Y(h) + 16, 'beta', ['β'], beta, 'middle')));
   if (q0.known && q0.v > 0) {
     const from = d.X(face) + 34, n = Math.max(2, Math.floor((d.X(right) - from) / 18));
-    for (let i = 0; i <= n; i++) d.root.append(svg('path', { class: 'load', 'data-for': 'q0', d: `M${from + (d.X(right) - from) * i / n} ${d.Y(h) - 16}v13m-3-4 3 4 3-4` }));
+    for (let i = 0; i <= n; i++) d.root.append(svg('path', { class: 'load', 'data-for': 'q0', d: `M${from + (d.X(right) - from) * i / n} ${d.Y(h) - 16 - (from - d.X(face) + (d.X(right) - from) * i / n) * up}v13m-3-4 3 4 3-4` }));
   }
   d.root.append(upright('H', d.X(right) + 8, d.Y(h), d.Y(0), ['H'], H, 'right'),
     across('B', d.X(0), d.X(B.v), d.Y(0) + 12, ['B'], B, true),

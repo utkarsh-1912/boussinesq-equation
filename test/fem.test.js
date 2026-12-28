@@ -48,7 +48,7 @@ test('footing check: Eurocode 7, IS 6403 and AASHTO recalculated', () => {
   const n = Nq(t), root = Math.tan(Math.PI / 4 + 14 * Math.PI / 180), Ng = 2 * (n + 1) * t;
   const net = 5 * (n - 1) / t * (1 + 0.2 * k) * (1 + 0.2 * 0.6 * root) + (q * (n - 1) * (1 + 0.2 * k) + 0.5 * below * B * Ng * (1 - 0.4 * k)) * (1 + 0.1 * 0.6 * root);
   near(run({ code: 'is' })['Safe load'], (net / 3 + q) * A, 1e-6, 'IS');
-  const lrfd = 5 * (n - 1) / t * (1 + k * n / ((n - 1) / t)) + q * n * (1 + k * t) + 0.5 * below * B * Ng * (1 - 0.4 * k);
+  const lrfd = 5 * (n - 1) / t * (1 + k * n / ((n - 1) / t)) + q * n * (1 + k * t) + 0.5 * (20 - 9.81 + 2.8 / 3 * (18 - (20 - 9.81))) * B * Ng * (1 - 0.4 * k); // water counts to 1.5 B
   near(run({ code: 'aashto' })['Design resistance'], 0.45 * lrfd * A, 1e-6, 'AASHTO');
 });
 

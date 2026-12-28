@@ -91,7 +91,8 @@ export function checkLink(m, b) {
   if (b.kind === 'wall') {
     const heel = b.x + b.side * (b.B - b.toe), back = soilAt(heel, b.base + b.H / 2), under = soilAt(b.x, b.base);
     const reach = [b.x, b.x + b.side * b.H].sort((p, q) => p - q);
-    put({ H: b.H, B: b.B, toe: b.toe, ts: b.ts, tb: b.tb, g: back.g, phi: back.phi, db: under.phi === null ? null : under.phi * 2 / 3, gc: 24, q0: Math.max(0, ...m.loads.filter((l) => l.x1 < reach[1] && l.x2 > reach[0]).map((l) => l.q)) });
+    put({ H: b.H, B: b.B, toe: b.toe, ts: b.ts, tb: b.tb, g: back.g, phi: back.phi, db: under.phi === null ? null : under.phi * 2 / 3, gc: 24,
+      beta: Math.min(45, Math.max(0, Math.atan((heightAt(m.ground, b.x + b.side * (b.ts + b.H)) - b.base - b.H) / b.H) * 180 / Math.PI)), q0: Math.max(0, ...m.loads.filter((l) => l.x1 < reach[1] && l.x2 > reach[0]).map((l) => l.q)) });
   } else {
     const s = soilAt(b.x, b.base), g = Math.min(heightAt(m.ground, b.x - b.B / 2), heightAt(m.ground, b.x + b.B / 2));
     url.set('shape', 'strip');

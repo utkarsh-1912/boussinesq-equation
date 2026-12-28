@@ -67,3 +67,45 @@ test('field records of liquefaction', () => {
   assert.ok(apart.filter((a) => a < 0.1).length > 0.95 * apart.length, `${apart.filter((a) => a < 0.1).length} of ${apart.length}`);
   assert.deepEqual(tally, { yes: 114, missed: 9, no: 112, clear: 89 });
 });
+
+// FHWA NHI-06-088 and NHI-06-089, Soils and Foundations (2006), in feet and pounds.
+const ft = 0.3048, psf = 0.04788026, pcf = 0.15708746, plf = 0.0145939, si = (v, unit) => (v * unit).toFixed(9);
+
+test('FHWA Examples 7-3 and 8-3: consolidation settlement and time', () => {
+  const fill = run('consolidation', { H: si(10, ft), e0: '1', Cc: '0.5', Cr: '0.05', s0: si(600, psf), sp: si(600, psf), ds: si(2400, psf), cv: si(0.2 * ft * 365.25, ft), drain: 'single', t: '1' });
+  within(fill('S') / 1000 / ft, 1.75, 0.003, 'feet'); within(fill('t₉₀') * 365.25, 424, 0.001, 'days');
+  const pad = run('consolidation', { H: si(10, ft), e0: '0.75', Cc: '0.4', Cr: '0.05', s0: si(2145, psf), sp: si(2145, psf), ds: si(208, psf) });
+  within(pad('S') / 25.4, 1.1, 0.01, 'inches');
+});
+
+test('FHWA Example 6-1: slope of 30 ft at 30 degrees', () => {
+  within(run('slip-circle', { H: si(30, ft), beta: '30', c: si(500, psf), phi: '20', g: si(120, pcf), hard: '' })('FS'), 1.96, 0.005);
+});
+
+test('FHWA Example 8-1: strip footing, dry and with water at the base', () => {
+  for (const [dw, weight] of [['100', 2025], [si(5, ft), 1014]]) {
+    const o = bearing({ method: 'vesic', shape: 'strip', B: si(6, ft), D: si(5, ft), c: si(500, psf), phi: '20', g: si(125, pcf), gsat: si(125, pcf), gw: si(62.4, pcf), dw });
+    // They leave out the depth factors, and round Ng to 5.4.
+    within(o('Cohesion term') / o('dc') / psf, 7400, 0.003); within(o('Overburden term') / o('dq') / psf, 4000, 0.001); within(o('Self-weight term') / psf, weight, 0.003, dw);
+  }
+});
+
+test('FHWA Examples 10-1 and 10-3: sloping fill, and a cantilever wall that holds it', () => {
+  within(run('coulomb-seismic-pressure', { H: '5', g: '18', phi: '30', delta: '0', theta: '0', beta: '10', kh: '0', kv: '0' })('Ka'), 0.374, 0.002);
+  // Their stem tapers. Ours is upright, so its wedge of 945 lb/ft at 2.77 ft is taken out of their totals.
+  const V = 28112.6 + 1660.8 - 945, M = 211881.1 - 2617.7 + 1660.8 * 13.1, push = 9418.9, e = 13.1 / 2 - (M - push * 7.27) / V;
+  const o = run('retaining-wall', { H: si(20.3, ft), B: si(13.1, ft), toe: si(3, ft), ts: si(1.6, ft), tb: si(2.3, ft), g: si(115, pcf), phi: '30', db: '28.5', qa: '500', beta: '10', q0: '0', gc: si(150, pcf) });
+  within(o('Ph'), push * plf, 0.002); within(o('V'), V * plf, 0.001);
+  within(o('FSs'), V * Math.tan(28.5 * Math.PI / 180) / push, 0.002); within(o('FSo'), M / (push * 7.27), 0.003);
+  within(o('qmax') / psf, V / 13.1 * (1 + 6 * e / 13.1), 0.003); within(o('qmin') / psf, V / 13.1 * (1 - 6 * e / 13.1), 0.005);
+});
+
+test('JRC report EUR 26227 (2013): wall with sloping fill by Eurocode 7, Design Approach 1', () => {
+  // They do not weaken the friction under the base, so the angle given here is one that comes down to their 30 degrees.
+  const db = String(Math.atan(1.25 * Math.tan(Math.PI / 6)) * 180 / Math.PI);
+  const o = run('wall-code', { code: 'ec7-1', H: '6.8', B: '3.9', toe: '0.95', ts: '0.7', tb: '0.8', g: '19', phi: '32.5', gf: '19', cf: '0', phif: '32.5', db, D: '0.8', beta: '20', q0: '5', gc: '25' });
+  within(o('Combination 1, design push'), 274.6, 0.001); within(o('Combination 2, design push'), 274.7, 0.001);
+  within(o('Combination 2, design sliding resistance'), 321.6, 0.001); within(o('Combination 2, vertical load in the bearing check'), 557, 0.001);
+  within(o('Combination 2, design bearing pressure'), 92, 0.01); within(o('Bearing, share of resistance used'), 230, 0.03);
+  assert.equal(Math.round(o('Sliding, share of resistance used')), 85);
+});

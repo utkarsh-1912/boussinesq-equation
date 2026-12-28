@@ -203,6 +203,8 @@ test('walls and footings: weight, no slip through concrete, and links', async ()
     assert.equal(url.pathname, '/calculators/retaining-wall');
     assert.deepEqual(['H', 'phi', 'g'].map((k) => Number(url.searchParams.get(k))), [w.H, 28, 18]); // the heel reaches past the narrow fill into natural soil
     near(Number(url.searchParams.get('db')), 28 * 2 / 3, 1e-3);
+    const beta = Number(url.searchParams.get('beta')), up = heightAt(m.ground, x + flip * (w.ts + w.H)) - 9;
+    near(beta, Math.max(0, Math.atan(up / w.H) * 180 / Math.PI), 1e-3);
     sync(m);
     assert.deepEqual(clean(JSON.parse(JSON.stringify(m))), m);
     const back = fromDxf(toDxf(m));

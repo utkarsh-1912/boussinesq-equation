@@ -421,7 +421,7 @@ Capacity of a rectangular pile group in clay or sand, including block failure in
 Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|Capacité latérale d’un pieu dans une argile ou un sable uniforme, par la méthode de Broms.
 Pressure on a smooth, upright wall with level backfill, including water and surcharge.|Pression sur un mur lisse et vertical à remblai horizontal, avec eau et surcharge.
 Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|Pression sur un mur rugueux ou incliné, un remblai en pente ou lors d’un séisme.
-Sliding, overturning and ground pressure for a cantilever wall with level backfill.|Glissement, renversement et pression au sol d’un mur cantilever à remblai horizontal.
+Sliding, overturning and ground pressure for a cantilever wall.|Glissement, renversement et pression au sol d’un mur cantilever.
 Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|Glissement, renversement et portance d’un mur cantilever avec les coefficients de l’Eurocode 7, des normes indiennes ou AASHTO LRFD.
 Safety of a long, even slope against shallow sliding, with seepage.|Sécurité d’un talus long et régulier contre le glissement superficiel, avec écoulement.
 Safety of a slope of limited height, with a search for the critical slip circle.|Sécurité d’un talus de hauteur limitée, avec recherche du cercle critique.
@@ -1038,13 +1038,13 @@ Dry soil without cohesion.|Sol sec sans cohésion.
 The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|Le sol se rompt selon un plan. Pour la butée avec δ au-delà d’environ φ/3, ce n’est pas sûr : la résistance est surestimée.
 The earthquake increment acts at 0.6H above the base (Seed & Whitman).|Le supplément sismique agit à 0.6H au-dessus de la base (Seed et Whitman).
 Drained backfill: no water pressure behind the wall.|Remblai drainé : aucune pression d’eau derrière le mur.
-Active pressure acts on a vertical plane above the heel (Rankine).|La poussée agit sur un plan vertical au-dessus du talon (Rankine).
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill.|La poussée agit sur un plan vertical au-dessus du talon (Rankine), parallèlement à la surface du remblai.
 Soil in front of the wall and passive resistance are ignored.|Le sol devant le mur et la butée sont ignorés.
 The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|La surcharge pousse le mur dans chaque vérification, mais son poids sur le talon ne compte que pour la pression au sol.
 Strength of the concrete and overall slope failure are not checked.|La résistance du béton et la rupture générale de la pente ne sont pas vérifiées.
 Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|Les résultats sont comparés aux minimums courants de 1.5 pour le glissement et 2 pour le renversement. Votre code peut en demander d’autres.
-Drained backfill and ground, level surface behind the wall, and no water pressure.|Remblai et terrain drainés, surface horizontale derrière le mur et aucune pression d’eau.
-Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|La poussée agit sur un plan vertical au-dessus du talon (Rankine). La résistance du sol devant le mur est ignorée.
+Drained backfill and ground, and no water pressure.|Remblai et terrain drainés, sans pression d’eau.
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill. Resistance of the soil in front is ignored.|La poussée agit sur un plan vertical au-dessus du talon (Rankine), parallèlement à la surface du remblai. La résistance du sol devant le mur est ignorée.
 Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|L’Eurocode 7 utilise les facteurs partiels recommandés : EQU pour le renversement, et GEO pour le glissement et la portance, avec la formule de portance de l’annexe D. Votre annexe nationale peut fixer d’autres valeurs.
 Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|Les normes indiennes désignent l’IS 456:2000, article 20, pour le glissement et le renversement, et l’IS 6403:1981 pour la portance.
 AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|L’AASHTO utilise Strength I, un facteur de résistance de 0.55 pour la portance et de 1.0 pour le glissement, et garde la charge dans les deux tiers centraux de la base au lieu de comparer des moments.
@@ -1207,15 +1207,15 @@ Tests made up from a known cohesion and friction angle give both back.|Des essai
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|Chaque groupe des deux systèmes, un sol fictif à la fois, et des tailles lues à la main.
 The size found is put back into the bearing and settlement calculators.|La taille trouvée est réintroduite dans les calculateurs de portance et de tassement.
 Numerical integration of displacement below a point load.|Intégration numérique du déplacement sous une charge ponctuelle.
-Published time factors of 0.197 at 50% and 0.848 at 90%.|Facteurs temps publiés de 0.197 à 50 % et 0.848 à 90 %.
-Separate recalculation with fine slices.|Recalcul séparé avec des tranches fines.
+Example 7-3 in FHWA NHI-06-088 (2006): settlement and time for 90%. Also the published time factors of 0.197 at 50% and 0.848 at 90%.|Exemple 7-3 de FHWA NHI-06-088 (2006) : tassement et temps pour 90 %. Aussi les facteurs temps publiés de 0.197 à 50 % et 0.848 à 90 %.
+Separate recalculation with fine slices. In Example 8-3 of FHWA NHI-06-089 (2006), a rough average of the pressure gives 28 mm; this gives 34 mm, because it uses the higher pressure under the centre.|Recalcul séparé avec des tranches fines. Dans l’exemple 8-3 de FHWA NHI-06-089 (2006), une moyenne approchée de la pression donne 28 mm ; ici on obtient 34 mm, car la pression sous le centre, plus forte, est utilisée.
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|Facteur exact de Barron pour des drains sans remaniement, et temps à 90 % réintroduit.
 Hand calculation in uniform clay.|Calcul à la main dans une argile uniforme.
 Hand calculation, in clay and in sand.|Calcul à la main, dans l’argile et dans le sable.
 Force and moment balance checked for each failure mode.|Équilibre des forces et des moments vérifié pour chaque mode de rupture.
 Hand calculation, dry and with water.|Calcul à la main, à sec et avec de l’eau.
 Dry sand gives tan φ / tan β.|Un sable sec donne tan φ / tan β.
-Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|Deux pentes d’essai classiques : environ 1.00 (ACADS 1a) et 1.38 (Bishop et Morgenstern).
+Three published slopes: about 1.00 (ACADS 1a), 1.38 (Bishop & Morgenstern) and 1.96 (Example 6-1 in FHWA NHI-06-088).|Trois pentes publiées : environ 1.00 (ACADS 1a), 1.38 (Bishop et Morgenstern) et 1.96 (exemple 6-1 de FHWA NHI-06-088).
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|Concorde avec le calculateur de cercle de glissement appliqué à un sol pondéré à la main. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|Bishop (1955) pour les cercles, Spencer (1967) pour les glissements de forme quelconque, et Fellenius (1936) pour comparaison. Vérifié sur des pentes d’essai publiées (ACADS, Giam et Donald 1989), dont la géométrie a été saisie de mémoire.
 Open the workspace|Ouvrez l’atelier
@@ -1423,7 +1423,7 @@ Middle at x|Milieu à x
 Turn to face the other way|Retourner dans l’autre sens
 Check sliding, tipping and ground pressure|Vérifier le glissement, le renversement et la pression au sol
 Check bearing capacity|Vérifier la capacité portante
-The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|Le lien remplit les dimensions et le sol au-dessus du talon, avec les deux tiers de l’angle de frottement sous la base. Cette vérification suppose un sol horizontal et drainé derrière le mur.
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. It takes the average rise of the ground over one wall height behind the stem, and assumes that the soil drains.|Le lien remplit les dimensions et le sol au-dessus du talon, avec les deux tiers de l’angle de frottement sous la base. Il prend la pente moyenne du terrain sur une hauteur de mur derrière le voile et suppose un sol drainé.
 The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|Le lien remplit les dimensions et les sols pour une semelle longue sur terrain horizontal. Près d’une pente, la capacité réelle est plus faible.
 No walls or footings. Choose Wall or Footing in the toolbar.|Aucun mur ni semelle. Choisissez Mur ou Semelle dans la barre d’outils.
 Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|Stabilité cherche les glissements qui passent sous le béton ou à côté, à 24 kN/m³. Ils ne le traversent jamais.
@@ -1629,11 +1629,20 @@ sand|sable
 Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|Le Nγ de Terzaghi vient de la table de Kumbhojkar (1993), reprise par Das. D’autres tables publiées diffèrent de 30 % environ au plus.
 Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|Un coefficient à peine supérieur à 1 reste douteux : 9 des 114 sites liquéfiés lors de séismes passés donnent entre 1.0 et 1.4.
 Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|Exemples résolus selon Terzaghi, Hansen et Meyerhof, tirés d’un cours universitaire d’après Bowles et Das, à 1 % près.
-Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Eurocode 7 : exemple 10.1 de Bond & Harris, « Decoding Eurocode 7 », selon les trois approches de calcul. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The AASHTO factors for shape, water and bearing agree with FHWA NHI-06-089 (2006). The IS factors were entered from memory, so compare them with your copy of the code.|Eurocode 7 : exemple 10.1 de Bond & Harris, « Decoding Eurocode 7 », selon les trois approches de calcul. Les coefficients AASHTO de forme, d’eau et de portance concordent avec FHWA NHI-06-089 (2006). Les coefficients IS ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Eurocode 7 : le pieu battu dans l’argile du rapport JRC EUR 26227 (2013), selon les trois approches de calcul. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
-Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé du glissement, du renversement et de la portance pour chaque code. Les coefficients de l’Eurocode 7 pour le glissement et la portance concordent avec le rapport JRC EUR 26227 (2013) pour les approches 1 et 2. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Separate recalculation of sliding, overturning and bearing for each code. Eurocode 7: the wall with sloping fill in JRC report EUR 26227 (2013), by Design Approach 1, within 3%. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé du glissement, du renversement et de la portance pour chaque code. Eurocode 7 : le mur à remblai incliné du rapport JRC EUR 26227 (2013), selon l’approche 1, à 3 % près. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|Recherche directe du coin de rupture le plus défavorable, tous angles présents, et mur à remblai incliné du rapport JRC EUR 26227 (2013).
 Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|Relevés de terrain de 226 sites secoués par des séismes (Idriss & Boulanger, 2010). Sur les 114 qui se sont liquéfiés, 105 donnent moins de 1.
+The downward part of the push from sloping fill is counted as holding the wall.|La composante vers le bas de la poussée d’un remblai incliné est comptée comme retenant le mur.
+The downward part of the push from sloping fill is counted as holding the wall, with the same factor as the rest of the push.|La composante vers le bas de la poussée d’un remblai incliné est comptée comme retenant le mur, avec le même coefficient que le reste de la poussée.
+Water counts down to 1.5 widths below the footing by AASHTO, and down to one width by the other codes.|L’eau compte jusqu’à 1.5 largeur sous la semelle selon l’AASHTO, et jusqu’à une largeur selon les autres codes.
+The fill is too steep for this friction angle once the code has reduced it.|Le remblai est trop raide pour cet angle de frottement une fois réduit par le code.
+Example 10-3 in FHWA NHI-06-089 (2006), a wall with sloping fill, within 1%.|Exemple 10-3 de FHWA NHI-06-089 (2006), un mur à remblai incliné, à 1 % près.
+Height of soil that pushes|Hauteur de sol qui pousse
+Horizontal part of the push|Composante horizontale de la poussée
+Downward part of the push|Composante vers le bas de la poussée
+Total weight and downward push|Poids total et poussée vers le bas
 `;
 export const LANG = 'fr';
 export const SAY = {

@@ -421,7 +421,7 @@ Capacity of a rectangular pile group in clay or sand, including block failure in
 Lateral load capacity of one pile pushed sideways, in uniform clay or sand, by Broms’ method.|均质黏土或砂土中单桩的水平承载力，采用 Broms 法。
 Pressure on a smooth, upright wall with level backfill, including water and surcharge.|光滑直立墙、水平填土的土压力，含水压力和超载。
 Pressure on a rough or leaning wall, sloping backfill, or in an earthquake.|粗糙或倾斜墙背、倾斜填土或地震时的土压力。
-Sliding, overturning and ground pressure for a cantilever wall with level backfill.|水平填土悬臂式挡土墙的抗滑、抗倾覆和地基压力。
+Sliding, overturning and ground pressure for a cantilever wall.|悬臂式挡土墙的抗滑、抗倾覆和地基压力。
 Sliding, overturning and bearing of a cantilever wall with the factors of Eurocode 7, Indian Standards or AASHTO LRFD.|按 Eurocode 7、印度标准或 AASHTO LRFD 的系数校核悬臂式挡土墙的抗滑、抗倾覆和承载力。
 Safety of a long, even slope against shallow sliding, with seepage.|均匀长边坡浅层滑动的安全性，含渗流。
 Safety of a slope of limited height, with a search for the critical slip circle.|有限高度边坡的安全性，自动搜索临界滑弧。
@@ -1038,13 +1038,13 @@ Dry soil without cohesion.|干燥的无黏性土。
 The soil fails along a plane. For passive pressure with δ above about φ/3 this is unsafe: it overestimates resistance.|土沿平面破坏。计算被动土压力时，若 δ 大于约 φ/3，则偏于不安全：会高估抗力。
 The earthquake increment acts at 0.6H above the base (Seed & Whitman).|地震增量作用于墙底以上 0.6H 处（Seed 和 Whitman）。
 Drained backfill: no water pressure behind the wall.|填土排水良好：墙后无水压力。
-Active pressure acts on a vertical plane above the heel (Rankine).|主动土压力作用在墙踵上方的竖直面上（朗肯）。
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill.|主动土压力作用在墙踵上方的竖直面上，方向平行于填土表面（朗肯）。
 Soil in front of the wall and passive resistance are ignored.|不计墙前土和被动抗力。
 The surcharge pushes the wall in every check, but its weight on the heel counts only towards ground pressure.|各项验算都计入超载对墙的推力，但其作用在墙踵上的重量只计入地基压力。
 Strength of the concrete and overall slope failure are not checked.|未验算混凝土强度和整体边坡破坏。
 Results are compared with common minimums of 1.5 for sliding and 2 for overturning. Your design code may ask for others.|结果与常用最小值比较：滑动 1.5，倾覆 2。您采用的规范可能另有要求。
-Drained backfill and ground, level surface behind the wall, and no water pressure.|填土和地基排水良好，墙后地面水平，且无水压力。
-Active pressure acts on a vertical plane above the heel (Rankine). Resistance of the soil in front is ignored.|主动土压力作用在墙踵上方的竖直面上（朗肯）。不计墙前土的抗力。
+Drained backfill and ground, and no water pressure.|填土和地基排水良好，且无水压力。
+Active pressure acts on a vertical plane above the heel (Rankine), parallel to the surface of the fill. Resistance of the soil in front is ignored.|主动土压力作用在墙踵上方的竖直面上，方向平行于填土表面（朗肯）。不计墙前土的抗力。
 Eurocode 7 uses the recommended partial factors: EQU for overturning, and GEO for sliding and bearing, with the bearing formula of Annex D. Your National Annex may set other values.|欧洲规范 7 采用推荐分项系数：倾覆用 EQU，滑动和承载力用 GEO，承载力公式取自附录 D。所在国家的附件可能规定其他值。
 Indian Standards means IS 456:2000, clause 20, for sliding and overturning, and IS 6403:1981 for bearing.|印度标准指：滑动和倾覆用 IS 456:2000 第 20 条，承载力用 IS 6403:1981。
 AASHTO uses Strength I, a resistance factor of 0.55 for bearing and 1.0 for sliding, and keeps the load within the middle two thirds of the base instead of comparing moments.|AASHTO 采用 Strength I，承载力的抗力系数为 0.55，滑动为 1.0，并要求合力位于基底中部三分之二以内，而不比较力矩。
@@ -1207,15 +1207,15 @@ Tests made up from a known cohesion and friction angle give both back.|由已知
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|两种分类中的每个组别，各用一种虚构土样核对，粒径由手工读取。
 The size found is put back into the bearing and settlement calculators.|将求得的尺寸代回承载力和沉降计算器核对。
 Numerical integration of displacement below a point load.|对点荷载下方的位移作数值积分。
-Published time factors of 0.197 at 50% and 0.848 at 90%.|公布的时间因数：50% 时 0.197，90% 时 0.848。
-Separate recalculation with fine slices.|用细分薄层另行重算。
+Example 7-3 in FHWA NHI-06-088 (2006): settlement and time for 90%. Also the published time factors of 0.197 at 50% and 0.848 at 90%.|FHWA NHI-06-088（2006）算例 7-3：沉降量和达到 90% 的时间。另有公布的时间因数：50% 时 0.197，90% 时 0.848。
+Separate recalculation with fine slices. In Example 8-3 of FHWA NHI-06-089 (2006), a rough average of the pressure gives 28 mm; this gives 34 mm, because it uses the higher pressure under the centre.|用细分薄层另行重算。FHWA NHI-06-089（2006）算例 8-3 用压力的粗略平均值得 28 mm；此处采用中心下方较大的压力，得 34 mm。
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|Barron 无涂抹排水体的精确系数，并将 90% 所需时间代回核对。
 Hand calculation in uniform clay.|均匀黏土中的手算。
 Hand calculation, in clay and in sand.|在黏土和砂土中分别手算。
 Force and moment balance checked for each failure mode.|对每种破坏模式核对力和力矩平衡。
 Hand calculation, dry and with water.|无水和有水条件下的手算。
 Dry sand gives tan φ / tan β.|干砂得到 tan φ / tan β。
-Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|两个标准算例边坡：约 1.00（ACADS 1a）和 1.38（Bishop 和 Morgenstern）。
+Three published slopes: about 1.00 (ACADS 1a), 1.38 (Bishop & Morgenstern) and 1.96 (Example 6-1 in FHWA NHI-06-088).|三个已发表的边坡：约 1.00（ACADS 1a）、1.38（Bishop 和 Morgenstern）和 1.96（FHWA NHI-06-088 算例 6-1）。
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|与手工折减土体参数后运行滑弧稳定计算器的结果一致。系数凭记忆录入，请与您手中的规范核对。
 Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|圆弧用 Bishop (1955)，任意形状滑面用 Spencer (1967)，并以 Fellenius (1936) 作比较。已与公布的算例边坡（ACADS，Giam 和 Donald 1989）核对，其几何尺寸凭记忆录入。
 Open the workspace|打开工作区
@@ -1423,7 +1423,7 @@ Middle at x|中心 x
 Turn to face the other way|反转朝向
 Check sliding, tipping and ground pressure|验算滑动、倾覆和地基压力
 Check bearing capacity|验算承载力
-The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|链接会填入尺寸和墙踵上方的土，基底取三分之二的内摩擦角。该验算假定墙后土面水平且已排水。
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. It takes the average rise of the ground over one wall height behind the stem, and assumes that the soil drains.|链接会填入尺寸和墙踵上方的土，基底取三分之二的内摩擦角。它取墙后一倍墙高范围内地面的平均坡度，并假定土体排水良好。
 The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|链接会按水平地面上的条形基础填入尺寸和土层。靠近边坡时实际承载力更低。
 No walls or footings. Choose Wall or Footing in the toolbar.|没有挡墙或基础。请在工具栏选择“挡墙”或“基础”。
 Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|稳定性分析搜索从混凝土（24 kN/m³）下方或旁边通过的滑面，滑面不会切穿混凝土。
@@ -1629,11 +1629,20 @@ sand|砂土
 Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|太沙基的 Nγ 取自 Kumbhojkar 表（1993），Das 教材亦采用。其他已发表的表格相差可达约 30%。
 Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|略高于 1 的系数仍应视为存疑：历次地震中 114 个已液化场地里，有 9 个的计算结果在 1.0 到 1.4 之间。
 Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|太沙基、Hansen 和 Meyerhof 方法的算例，取自依据 Bowles 与 Das 编写的大学讲义，误差在 1% 以内。
-Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：Bond 与 Harris《Decoding Eurocode 7》算例 10.1，三种设计方法均已核对。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The AASHTO factors for shape, water and bearing agree with FHWA NHI-06-089 (2006). The IS factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：Bond 与 Harris《Decoding Eurocode 7》算例 10.1，三种设计方法均已核对。AASHTO 的形状、地下水和承载力系数与 FHWA NHI-06-089（2006）一致。IS 的系数凭记忆录入，请与您手中的规范核对。
 Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：JRC 报告 EUR 26227（2013）中的黏土打入桩，三种设计方法均已核对。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
-Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑移、倾覆和承载力另行重算。欧洲规范 7 设计方法 1 和 2 的滑移与承载力系数与 JRC 报告 EUR 26227（2013）一致。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Separate recalculation of sliding, overturning and bearing for each code. Eurocode 7: the wall with sloping fill in JRC report EUR 26227 (2013), by Design Approach 1, within 3%. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑移、倾覆和承载力另行重算。欧洲规范 7：JRC 报告 EUR 26227（2013）中填土倾斜的挡土墙，按设计方法 1，误差在 3% 以内。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
 Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|在所有角度均参与的情况下直接搜索最不利破坏楔体，并核对 JRC 报告 EUR 26227（2013）中的斜坡填土挡墙。
 Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|226 个受震场地的现场记录（Idriss 与 Boulanger，2010）。已液化的 114 个场地中，105 个的计算结果小于 1。
+The downward part of the push from sloping fill is counted as holding the wall.|倾斜填土推力的向下分量按对墙有利计入。
+The downward part of the push from sloping fill is counted as holding the wall, with the same factor as the rest of the push.|倾斜填土推力的向下分量按对墙有利计入，系数与推力其余部分相同。
+Water counts down to 1.5 widths below the footing by AASHTO, and down to one width by the other codes.|地下水的影响深度：AASHTO 计到基础下 1.5 倍宽度，其他规范计到一倍宽度。
+The fill is too steep for this friction angle once the code has reduced it.|经规范折减后，填土坡度对该内摩擦角来说过陡。
+Example 10-3 in FHWA NHI-06-089 (2006), a wall with sloping fill, within 1%.|FHWA NHI-06-089（2006）算例 10-3，填土倾斜的挡土墙，误差在 1% 以内。
+Height of soil that pushes|产生推力的土高
+Horizontal part of the push|推力的水平分量
+Downward part of the push|推力的向下分量
+Total weight and downward push|总重量与向下推力
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {
