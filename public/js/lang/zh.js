@@ -990,7 +990,6 @@ Mineral soil. Peat and organic clay or silt need a different check.|适用于无
 Sizes between sieves are read from a straight line on the usual log scale.|筛孔之间的粒径按常用对数坐标上的直线读取。
 The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|液限为 35 至 50% 时，印度分类用符号 I，而统一分类只有 L。
 General shear failure in uniform soil, level ground and a vertical load.|均匀土中的整体剪切破坏，地面水平，荷载竖直。
-Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|太沙基的 Nγ 采用 Coduto 对原图的拟合公式，精度约 10%。
 Settlement often governs instead, especially for wide footings. Check it separately.|沉降往往起控制作用，宽基础尤其如此。请另行验算。
 Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|竖向荷载通过基础中心。荷载包括基础及其上覆土的重量。
 A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|摩擦角为 0 表示黏土快速加载，此时黏聚力应填不排水强度。
@@ -1204,23 +1203,17 @@ Hand calculation.|手算。
 Hand calculation at full saturation.|完全饱和条件下的手算。
 Hand calculation. The correlations themselves are approximate.|手算。经验关系本身是近似的。
 Hand calculation of the soil index. The correlations themselves are approximate.|对土类指数手算。经验关系本身是近似的。
-Separate recalculation of the published equations.|对已发表公式另行重算。
 Tests made up from a known cohesion and friction angle give both back.|由已知黏聚力和摩擦角构造的试验，可还原这两个值。
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|两种分类中的每个组别，各用一种虚构土样核对，粒径由手工读取。
-Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|30° 和 0° 时的常用承载力系数表值，以及方形基础手算。
-Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|对每种规范另行重算。系数凭记忆录入，请与您手中的规范核对。
 The size found is put back into the bearing and settlement calculators.|将求得的尺寸代回承载力和沉降计算器核对。
 Numerical integration of displacement below a point load.|对点荷载下方的位移作数值积分。
 Published time factors of 0.197 at 50% and 0.848 at 90%.|公布的时间因数：50% 时 0.197，90% 时 0.848。
 Separate recalculation with fine slices.|用细分薄层另行重算。
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|Barron 无涂抹排水体的精确系数，并将 90% 所需时间代回核对。
 Hand calculation in uniform clay.|均匀黏土中的手算。
-Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|由单桩承载力计算器的侧阻和端阻另行重算。系数凭记忆录入，请与您手中的规范核对。
 Hand calculation, in clay and in sand.|在黏土和砂土中分别手算。
 Force and moment balance checked for each failure mode.|对每种破坏模式核对力和力矩平衡。
 Hand calculation, dry and with water.|无水和有水条件下的手算。
-Direct search for the worst failure wedge, with every angle in play.|在所有角度均参与的情况下，直接搜索最不利破坏楔体。
-Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑动、倾覆和承载力另行重算。系数凭记忆录入，请与您手中的规范核对。
 Dry sand gives tan φ / tan β.|干砂得到 tan φ / tan β。
 Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|两个标准算例边坡：约 1.00（ACADS 1a）和 1.38（Bishop 和 Morgenstern）。
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|与手工折减土体参数后运行滑弧稳定计算器的结果一致。系数凭记忆录入，请与您手中的规范核对。
@@ -1633,6 +1626,14 @@ Click points along the ground surface, add soil layers and water, then find the 
 Shaft, layer {1} ({w2})|桩侧，第 {1} 层（{w2}）
 clay|黏土
 sand|砂土
+Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|太沙基的 Nγ 取自 Kumbhojkar 表（1993），Das 教材亦采用。其他已发表的表格相差可达约 30%。
+Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|略高于 1 的系数仍应视为存疑：历次地震中 114 个已液化场地里，有 9 个的计算结果在 1.0 到 1.4 之间。
+Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|太沙基、Hansen 和 Meyerhof 方法的算例，取自依据 Bowles 与 Das 编写的大学讲义，误差在 1% 以内。
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：Bond 与 Harris《Decoding Eurocode 7》算例 10.1，三种设计方法均已核对。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：JRC 报告 EUR 26227（2013）中的黏土打入桩，三种设计方法均已核对。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑移、倾覆和承载力另行重算。欧洲规范 7 设计方法 1 和 2 的滑移与承载力系数与 JRC 报告 EUR 26227（2013）一致。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|在所有角度均参与的情况下直接搜索最不利破坏楔体，并核对 JRC 报告 EUR 26227（2013）中的斜坡填土挡墙。
+Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|226 个受震场地的现场记录（Idriss 与 Boulanger，2010）。已液化的 114 个场地中，105 个的计算结果小于 1。
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {

@@ -126,7 +126,7 @@ test('bearing factors match published tables at 30 degrees and 0 degrees', () =>
   const f = factors(B(30));
   near(f.vesic.Nc, '30.14', '0.005'); near(f.vesic.Nq, '18.40', '0.005'); near(f.vesic.Ng, '22.40', '0.005');
   near(f.hansen.Ng, '15.07', '0.005'); near(f.meyerhof.Ng, '15.67', '0.005');
-  near(f.terzaghi.Nc, '37.16', '0.01'); near(f.terzaghi.Nq, '22.46', '0.005'); near(f.terzaghi.Ng, '20.1', '0.05');
+  near(f.terzaghi.Nc, '37.16', '0.01'); near(f.terzaghi.Nq, '22.46', '0.005'); near(f.terzaghi.Ng, '19.13', '1e-12');
   const z = factors(B(0));
   near(z.vesic.Nc, '5.14', '0.005'); near(z.terzaghi.Nc, '5.71', '0.005');
   // No jump as phi approaches zero.

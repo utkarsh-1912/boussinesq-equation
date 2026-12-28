@@ -990,7 +990,6 @@ Mineral soil. Peat and organic clay or silt need a different check.|खनिज
 Sizes between sieves are read from a straight line on the usual log scale.|छलनियों के बीच के आकार सामान्य लघुगणकीय पैमाने पर सीधी रेखा से पढ़े गए हैं।
 The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|35 से 50% तरल सीमा के लिए भारतीय चिह्न I है, जबकि एकीकृत प्रणाली में केवल L है।
 General shear failure in uniform soil, level ground and a vertical load.|एकसमान मिट्टी में सामान्य अपरूपण विफलता, समतल ज़मीन और ऊर्ध्वाधर भार।
-Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|टर्ज़ागी का Nγ मूल चार्ट पर कोडुटो के सूत्र से है, जो लगभग 10% तक सही है।
 Settlement often governs instead, especially for wide footings. Check it separately.|अक्सर धँसाव निर्णायक होता है, ख़ासकर चौड़ी नींव में। इसे अलग से जाँचें।
 Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|ऊर्ध्वाधर भार नींव के बीच से जाता है। भार में नींव और उस पर की मिट्टी का वज़न शामिल है।
 A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|घर्षण कोण 0 का अर्थ है चिकनी मिट्टी पर तेज़ भार, जहाँ संसंजन में अजलनिकासी सामर्थ्य भरी जाती है।
@@ -1204,23 +1203,17 @@ Hand calculation.|हाथ से गणना।
 Hand calculation at full saturation.|पूर्ण संतृप्ति पर हाथ से गणना।
 Hand calculation. The correlations themselves are approximate.|हाथ से गणना। सहसंबंध स्वयं अनुमानित हैं।
 Hand calculation of the soil index. The correlations themselves are approximate.|मिट्टी सूचकांक की हाथ से गणना। सहसंबंध स्वयं अनुमानित हैं।
-Separate recalculation of the published equations.|प्रकाशित समीकरणों की अलग से पुनर्गणना।
 Tests made up from a known cohesion and friction angle give both back.|ज्ञात संसंजन और घर्षण कोण से बनाए परीक्षण दोनों मान वापस देते हैं।
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|दोनों प्रणालियों का हर समूह, एक-एक बनाई हुई मिट्टी से, और हाथ से पढ़े गए आकार।
-Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|30° और 0° पर सारणी के मानक धारण गुणक, और एक वर्गाकार नींव की हाथ से गणना।
-Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए अलग से पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 The size found is put back into the bearing and settlement calculators.|मिला हुआ आकार धारण और धँसाव कैलकुलेटरों में वापस डालकर जाँचा गया।
 Numerical integration of displacement below a point load.|बिंदु भार के नीचे विस्थापन का संख्यात्मक समाकलन।
 Published time factors of 0.197 at 50% and 0.848 at 90%.|प्रकाशित समय गुणक: 50% पर 0.197 और 90% पर 0.848।
 Separate recalculation with fine slices.|महीन परतों से अलग पुनर्गणना।
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|बिना लेप की नालियों के लिए बैरन का सटीक गुणक, और 90% का समय वापस डालकर जाँचा गया।
 Hand calculation in uniform clay.|एकसमान चिकनी मिट्टी में हाथ से गणना।
-Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|एकल पाइल कैलकुलेटर के पार्श्व और आधार से अलग पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 Hand calculation, in clay and in sand.|चिकनी मिट्टी और रेत में हाथ से गणना।
 Force and moment balance checked for each failure mode.|हर विफलता प्रकार के लिए बल और आघूर्ण संतुलन जाँचा गया।
 Hand calculation, dry and with water.|सूखी और पानी सहित स्थिति में हाथ से गणना।
-Direct search for the worst failure wedge, with every angle in play.|सभी कोणों के साथ सबसे ख़राब विफलता फान की सीधी खोज।
-Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए फिसलन, पलटने और धारण की अलग पुनर्गणना। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
 Dry sand gives tan φ / tan β.|सूखी रेत tan φ / tan β देती है।
 Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|दो मानक परीक्षण ढालें: लगभग 1.00 (ACADS 1a) और 1.38 (Bishop और Morgenstern)।
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|हाथ से गुणक लगाई मिट्टी पर चलाए गए फिसलन वृत्त कैलकुलेटर से मेल खाता है। गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
@@ -1633,6 +1626,14 @@ Click points along the ground surface, add soil layers and water, then find the 
 Shaft, layer {1} ({w2})|पार्श्व, परत {1} ({w2})
 clay|चिकनी मिट्टी
 sand|रेत
+Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|टर्ज़ागी का Nγ कुंभोजकर की सारणी (1993) से है, जिसे दास ने भी अपनाया है। अन्य प्रकाशित सारणियाँ लगभग 30% तक अलग हैं।
+Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|1 से थोड़ा ही ऊपर के गुणक को संदिग्ध मानें। पिछले भूकंपों में द्रवित हुए 114 स्थलों में से 9 का गुणक 1.0 और 1.4 के बीच आता है।
+Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|टर्ज़ागी, हैनसन और मेयरहॉफ़ विधियों के हल किए उदाहरण, बोल्स और दास पर आधारित विश्वविद्यालय नोट्स से, 1% के भीतर।
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|यूरोकोड 7: बॉन्ड और हैरिस की “Decoding Eurocode 7” का उदाहरण 10.1, तीनों डिज़ाइन पद्धतियों से। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|यूरोकोड 7: JRC रिपोर्ट EUR 26227 (2013) का चिकनी मिट्टी में ठोका गया पाइल, तीनों डिज़ाइन पद्धतियों से। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|हर संहिता के लिए फिसलन, पलटने और धारण क्षमता की अलग से पुनर्गणना। फिसलन और धारण के यूरोकोड 7 गुणक डिज़ाइन पद्धति 1 और 2 के लिए JRC रिपोर्ट EUR 26227 (2013) से मेल खाते हैं। IS और AASHTO के गुणक याददाश्त से भरे गए हैं, इसलिए उन्हें अपनी संहिता की प्रति से मिलाएँ।
+Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|सभी कोणों के साथ सबसे ख़राब विफलता फान की सीधी खोज, और JRC रिपोर्ट EUR 26227 (2013) की ढालू भराव वाली दीवार।
+Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|भूकंप झेल चुके 226 स्थलों के क्षेत्रीय अभिलेख (इदरिस और बूलैंजर, 2010)। द्रवित हुए 114 में से 105 का गुणक 1 से कम आता है।
 `;
 export const LANG = 'hi';
 export const SAY = {

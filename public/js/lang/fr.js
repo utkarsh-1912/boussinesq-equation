@@ -990,7 +990,6 @@ Mineral soil. Peat and organic clay or silt need a different check.|Sol minéral
 Sizes between sieves are read from a straight line on the usual log scale.|Les tailles entre tamis sont lues sur une droite, à l’échelle logarithmique habituelle.
 The Indian symbol uses I for liquid limits from 35 to 50%, where the Unified system has only L.|Le symbole indien utilise I pour des limites de liquidité de 35 à 50 %, là où le système unifié n’a que L.
 General shear failure in uniform soil, level ground and a vertical load.|Rupture par cisaillement général dans un sol uniforme, terrain horizontal et charge verticale.
-Terzaghi’s Nγ uses Coduto’s fit to the original chart, accurate to about 10%.|Le Nγ de Terzaghi suit l’ajustement de Coduto au graphique d’origine, précis à environ 10 %.
 Settlement often governs instead, especially for wide footings. Check it separately.|Le tassement est souvent plus critique, surtout pour les semelles larges. Vérifiez-le séparément.
 Vertical load through the middle of the footing. The loads include the weight of the footing and the soil on it.|Charge verticale au centre de la semelle. Les charges comprennent le poids de la semelle et du sol qu’elle porte.
 A friction angle of 0 means quick loading on clay, with the undrained strength entered as cohesion.|Un angle de frottement de 0 signifie un chargement rapide sur argile, avec la résistance non drainée saisie comme cohésion.
@@ -1204,23 +1203,17 @@ Hand calculation.|Calcul à la main.
 Hand calculation at full saturation.|Calcul à la main à saturation complète.
 Hand calculation. The correlations themselves are approximate.|Calcul à la main. Les corrélations elles-mêmes sont approximatives.
 Hand calculation of the soil index. The correlations themselves are approximate.|Calcul à la main de l’indice de sol. Les corrélations elles-mêmes sont approximatives.
-Separate recalculation of the published equations.|Recalcul séparé des équations publiées.
 Tests made up from a known cohesion and friction angle give both back.|Des essais fictifs créés à partir d’une cohésion et d’un angle connus redonnent les deux.
 Every group in both systems, one made-up soil at a time, and sizes read by hand.|Chaque groupe des deux systèmes, un sol fictif à la fois, et des tailles lues à la main.
-Standard tabulated bearing factors at 30° and 0°, and a hand calculation of a square footing.|Facteurs de portance usuels des tables à 30° et 0°, et calcul à la main d’une semelle carrée.
-Separate recalculation for every code. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé pour chaque code. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 The size found is put back into the bearing and settlement calculators.|La taille trouvée est réintroduite dans les calculateurs de portance et de tassement.
 Numerical integration of displacement below a point load.|Intégration numérique du déplacement sous une charge ponctuelle.
 Published time factors of 0.197 at 50% and 0.848 at 90%.|Facteurs temps publiés de 0.197 à 50 % et 0.848 à 90 %.
 Separate recalculation with fine slices.|Recalcul séparé avec des tranches fines.
 Barron’s exact factor for drains without smear, and the time to 90% put back in.|Facteur exact de Barron pour des drains sans remaniement, et temps à 90 % réintroduit.
 Hand calculation in uniform clay.|Calcul à la main dans une argile uniforme.
-Separate recalculation from the shaft and base of “Single pile capacity”. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé à partir du fût et de la pointe du calculateur de pieu isolé. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 Hand calculation, in clay and in sand.|Calcul à la main, dans l’argile et dans le sable.
 Force and moment balance checked for each failure mode.|Équilibre des forces et des moments vérifié pour chaque mode de rupture.
 Hand calculation, dry and with water.|Calcul à la main, à sec et avec de l’eau.
-Direct search for the worst failure wedge, with every angle in play.|Recherche directe du coin de rupture le plus défavorable, tous angles présents.
-Separate recalculation of sliding, overturning and bearing for each code. The factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé du glissement, du renversement et de la portance pour chaque code. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
 Dry sand gives tan φ / tan β.|Un sable sec donne tan φ / tan β.
 Two standard test slopes: about 1.00 (ACADS 1a) and 1.38 (Bishop & Morgenstern).|Deux pentes d’essai classiques : environ 1.00 (ACADS 1a) et 1.38 (Bishop et Morgenstern).
 Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|Concorde avec le calculateur de cercle de glissement appliqué à un sol pondéré à la main. Les facteurs ont été saisis de mémoire : comparez-les à votre exemplaire du code.
@@ -1633,6 +1626,14 @@ Click points along the ground surface, add soil layers and water, then find the 
 Shaft, layer {1} ({w2})|Fût, couche {1} ({w2})
 clay|argile
 sand|sable
+Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|Le Nγ de Terzaghi vient de la table de Kumbhojkar (1993), reprise par Das. D’autres tables publiées diffèrent de 30 % environ au plus.
+Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|Un coefficient à peine supérieur à 1 reste douteux : 9 des 114 sites liquéfiés lors de séismes passés donnent entre 1.0 et 1.4.
+Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|Exemples résolus selon Terzaghi, Hansen et Meyerhof, tirés d’un cours universitaire d’après Bowles et Das, à 1 % près.
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Eurocode 7 : exemple 10.1 de Bond & Harris, « Decoding Eurocode 7 », selon les trois approches de calcul. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Eurocode 7 : le pieu battu dans l’argile du rapport JRC EUR 26227 (2013), selon les trois approches de calcul. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Separate recalculation of sliding, overturning and bearing for each code. The Eurocode 7 factors for sliding and bearing agree with JRC report EUR 26227 (2013) for Design Approaches 1 and 2. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|Recalcul séparé du glissement, du renversement et de la portance pour chaque code. Les coefficients de l’Eurocode 7 pour le glissement et la portance concordent avec le rapport JRC EUR 26227 (2013) pour les approches 1 et 2. Les coefficients IS et AASHTO ont été saisis de mémoire : comparez-les à votre exemplaire du code.
+Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|Recherche directe du coin de rupture le plus défavorable, tous angles présents, et mur à remblai incliné du rapport JRC EUR 26227 (2013).
+Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|Relevés de terrain de 226 sites secoués par des séismes (Idriss & Boulanger, 2010). Sur les 114 qui se sont liquéfiés, 105 donnent moins de 1.
 `;
 export const LANG = 'fr';
 export const SAY = {
