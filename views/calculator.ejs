@@ -107,16 +107,16 @@
 <dialog id="report" closedby="any" aria-labelledby="report-title">
   <div class="dialog-top"><h2 id="report-title">Print report</h2><form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></form></div>
   <form method="dialog" id="report-form" class="stack">
-    <label for="report-project">Project</label><input type="text" id="report-project" maxlength="80" autocomplete="off" autofocus>
-    <label for="report-client">Client</label><input type="text" id="report-client" maxlength="80" autocomplete="off">
-    <div class="two"><div class="stack"><label for="report-number">Calculation number</label><input type="text" id="report-number" maxlength="40" autocomplete="off"></div>
+    <div class="two"><div class="stack"><label for="report-project">Project</label><input type="text" id="report-project" maxlength="80" autocomplete="off"></div>
+    <div class="stack"><label for="report-client">Client</label><input type="text" id="report-client" maxlength="80" autocomplete="off"></div>
+    <div class="stack"><label for="report-number">Calculation number</label><input type="text" id="report-number" maxlength="40" autocomplete="off"></div>
     <div class="stack"><label for="report-revision">Revision</label><input type="text" id="report-revision" maxlength="12" autocomplete="off"></div>
     <div class="stack"><label for="report-author">Prepared by</label><input type="text" id="report-author" maxlength="80" autocomplete="name"></div>
-    <div class="stack"><label for="report-checked">Checked by</label><input type="text" id="report-checked" maxlength="80" autocomplete="off"></div></div>
-    <label for="report-date">Date</label><input type="date" id="report-date">
-    <label for="report-logo">Logo</label><input type="file" id="report-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp">
-    <p id="logo-now" class="logo-now" hidden><img id="logo-image" alt="Your logo"><button type="button" class="quiet" id="logo-remove">Remove logo</button></p>
-    <p class="hint">All optional. To get a PDF, choose “Save as PDF” in the print window.</p>
+    <div class="stack"><label for="report-checked">Checked by</label><input type="text" id="report-checked" maxlength="80" autocomplete="off"></div>
+    <div class="stack"><label for="report-date">Date</label><input type="date" id="report-date"></div>
+    <div class="stack"><label for="report-logo">Your own logo</label><input type="file" id="report-logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div></div>
+    <p class="logo-now"><img id="logo-image" src="/logo.svg" alt="Logo on the report"><button type="button" class="quiet" id="logo-remove">Remove logo</button><button type="button" class="quiet" id="logo-ours" hidden>Use the CiviLITE logo</button></p>
+    <p class="hint">Filled in from your project and your last report. Change or clear anything. To get a PDF, choose “Save as PDF” in the print window.</p>
     <button class="main">Print</button>
   </form>
 </dialog>

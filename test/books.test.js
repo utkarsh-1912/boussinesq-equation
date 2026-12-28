@@ -109,3 +109,39 @@ test('JRC report EUR 26227 (2013): wall with sloping fill by Eurocode 7, Design 
   within(o('Combination 2, design bearing pressure'), 92, 0.01); within(o('Bearing, share of resistance used'), 230, 0.03);
   assert.equal(Math.round(o('Sliding, share of resistance used')), 85);
 });
+
+test('IS 6403:1981, Table 1 and clause 5.1.2: footing by the standard’s own numbers', () => {
+  // [friction, Nc, Nq, Ng] as printed in Table 1.
+  for (const [phi, Nc, Nq, Ng] of [[20, 14.83, 6.4, 5.39], [30, 30.14, 18.4, 22.4], [40, 75.31, 64.2, 109.41]]) {
+    const [B, L, D, c, g, FS] = [2, 3, 1.2, 10, 18, 3], root = Math.tan((45 + phi / 2) * Math.PI / 180), q = g * D;
+    const net = c * Nc * (1 + 0.2 * B / L) * (1 + 0.2 * D / B * root) + (q * (Nq - 1) * (1 + 0.2 * B / L) + 0.5 * g * B * Ng * (1 - 0.4 * B / L)) * (1 + 0.1 * D / B * root);
+    const o = run('footing-code', { ...dry, code: 'is', G: '1000', Qv: '500', B: '2', L: '3', D: '1.2', c: '10', phi: String(phi), g: '18', gsat: '20', FS: '3' });
+    within(o('Λ') / 100, 1500 / ((net / FS + q) * B * L), 0.003, `friction ${phi}`);
+  }
+});
+
+test('Wisconsin DOT Bridge Manual, Example E14-1: AASHTO wall by their steps and factors', () => {
+  // Their stem tapers and has pavement and wall friction. Ours is upright, so their factored sums are repeated on our shape.
+  const [H, B, toe, ts, tb, g, gc, q0, D] = [6.1, 3.05, 1.07, 0.5, 0.61, 18.85, 23.56, 11.5, 1.22], heel = B - toe - ts, t = (a) => Math.tan(a * Math.PI / 180), K = 1 / 3;
+  const DC = [ts * (H - tb) * gc, B * tb * gc], EV = heel * (H - tb) * g, LS = q0 * heel, back = B - heel / 2;
+  const Hu = 1.5 * K * g * H * H / 2 + 1.75 * K * q0 * H, Mo = 1.5 * K * g * H ** 3 / 6 + 1.75 * K * q0 * H * H / 2;
+  const sum = (c, s, l) => { const V = c * (DC[0] + DC[1]) + s * EV + l * LS, M = c * (DC[0] * (toe + ts / 2) + DC[1] * B / 2) + (s * EV + l * LS) * back; return { V, e: B / 2 - (M - Mo) / V }; };
+  const o = run('wall-code', { code: 'aashto', H: '6.1', B: '3.05', toe: '1.07', ts: '0.5', tb: '0.61', g: '18.85', phi: '30', gf: '18.85', cf: '0', phif: '34', db: '34', D: '1.22', beta: '0', q0: '11.5', gc: '23.56' });
+  const Ia = sum(0.9, 1, 0), Ib = sum(1.25, 1.35, 1.75);
+  within(o('Sliding, share of resistance used') / 100, Hu / (Ia.V * t(34)), 0.001);
+  within(o('Overturning, share of resistance used') / 100, Ia.e / (B / 3), 0.001);
+  const bears = (V, wide, Hf, unit, cover, L) => { const n = (2 + wide / L) / (1 + wide / L), lean = 1 - Hf / V; return unit * cover * 29.4 * (1 + wide / L * t(34)) * lean ** n + 0.5 * unit * wide * 41.1 * (1 - 0.4 * wide / L) * lean ** (n + 1); };
+  within(bears(29.3, 8.5, 11.7, 0.12, 4, 90), 10.25, 0.01); // their own numbers, in kips and feet
+  // They count the surcharge as weight on the heel. We also try it only behind the wall, and keep the worse answer.
+  const used = [Ib, sum(1.25, 1.35, 0)].map(({ V, e }) => V / (B - 2 * e) / (0.55 * bears(V, B - 2 * e, Hu, g, D, 1e9)));
+  within(o('Bearing, share of resistance used') / 100, Math.max(...used), 0.003);
+});
+
+test('AASHTO pile factors as in the Caltrans amendments, Tables 10.5.5.2.3-1 and 10.5.5.2.4-1', () => {
+  for (const [made, soil, shaft, base] of [['driven', 'clay', 0.35, 0.35], ['driven', 'sand', 0.45, 0.45], ['bored', 'clay', 0.45, 0.4], ['bored', 'sand', 0.55, 0.5]]) {
+    const layers = [{ soil, h: '12', g: '18', gsat: '20', cu: soil === 'clay' ? '60' : '', phi: soil === 'sand' ? '32' : '' }];
+    const o = run('pile-code', { section: 'round', D: '0.5', L: '10', layers, dw: '50', code: 'aashto', made, G: '400', Qv: '150' });
+    assert.ok(o('Rs') > 0 && o('Rb') > 0);
+    within(o('Λ') / 100, (1.25 * 400 + 1.75 * 150) / (shaft * o('Rs') + base * o('Rb')), 0.001, `${made} ${soil}`);
+  }
+});

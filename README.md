@@ -94,7 +94,7 @@ Limits: metric units only.
 
 ## Design codes and languages
 
-- `lib/calculators/codes.js`: footing, wall, slope and pile checks to Eurocode 7, Indian Standards and AASHTO LRFD. The Eurocode 7 footing, wall and pile checks reproduce published examples (`test/books.test.js`). The AASHTO footing factors agree with FHWA NHI-06-089. The IS factors, the other AASHTO factors and those for slopes were entered from memory, so compare them with the code itself before relying on them.
+- `lib/calculators/codes.js`: footing, wall, slope and pile checks to Eurocode 7, Indian Standards and AASHTO LRFD. The Eurocode 7 footing, wall and pile checks reproduce published examples (`test/books.test.js`). The AASHTO footing factors agree with FHWA NHI-06-089. The IS factors agree with IS 6403:1981, IS 456:2000 and IS 2911 (Part 1/Sec 2): 2010, and the AASHTO wall, slope and pile factors with the Wisconsin DOT Bridge Manual and the Caltrans amendments. Codes change, so compare them with your own edition before relying on a result.
 - `public/js/lang/`: Hindi, Chinese and French wording, one `English|own` pair to a line and the same keys in each file. Text without a pair stays in English. None of it has been reviewed by an engineer who speaks the language.
 
 ## Accounts and shared projects

@@ -103,6 +103,29 @@ test('compares two cases', async ({ page }) => {
   await expect(page.locator('#kept')).toBeHidden();
 });
 
+test('the print form fills itself in and uses our logo until another is chosen', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => { window.printed = (window.printed || 0) + 1; }; });
+  const open = async (id) => { await page.goto(`/calculators/${id}`); await page.click('#example'); await page.locator('#calculate, #form button.main').first().click(); await page.click('#print'); }, value = (k) => page.inputValue(`#report-${k}`);
+  await page.setViewportSize({ width: 1500, height: 690 });
+  await open('circular-load');
+  expect([await value('project'), await value('number'), await value('revision')]).toEqual(['Circular load', 'C-001', 'A']);
+  expect(await page.locator('#report').evaluate((d) => d.scrollHeight - d.clientHeight)).toBeLessThanOrEqual(0);
+  expect(await page.locator('#logo-image').evaluate((i) => i.naturalWidth > 0 && i.getAttribute('src'))).toBe('/logo.svg');
+  await page.fill('#report-author', 'R. Rao'); await page.fill('#report-checked', 'S. Iyer');
+  await page.locator('#report-form .main').click();
+  await expect.poll(() => page.evaluate(() => window.printed)).toBe(1);
+  await expect(page.locator('#report-head img')).toHaveAttribute('src', '/logo.svg');
+  await page.click('#print');
+  expect([await value('number'), await value('checked')]).toEqual(['C-001', 'S. Iyer']);
+  await page.click('#logo-remove'); await page.locator('#report-form .main').click();
+  // Another calculation takes the next number, and has not been checked by anyone yet.
+  await open('strip-load');
+  expect([await value('project'), await value('number'), await value('author'), await value('checked')]).toEqual(['Strip load', 'C-002', 'R. Rao', '']);
+  await expect(page.locator('#logo-image')).toBeHidden();
+  await page.click('#logo-ours');
+  await expect(page.locator('#logo-image')).toBeVisible();
+});
+
 test('prints with the report details', async ({ page }) => {
   await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
   await solve(page, 'slip-circle');

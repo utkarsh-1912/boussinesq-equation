@@ -357,8 +357,9 @@ dialog .stack .hint { margin-top: .5rem; }
 .stack select { min-height: 44px; width: 100%; padding: .375rem .75rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--sunk); color: inherit; font: inherit; }
 .stack input[type="file"] { padding: .5rem; font-size: .875rem; width: 100%; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0 .75rem; }
-.logo-now { display: flex; align-items: center; gap: .75rem; }
-.logo-now[hidden] { display: none; }
+.logo-now { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-top: .75rem; }
+#report { width: min(42rem, calc(100vw - 2rem)); }
+.paper-logo { display: block; max-width: 170px; max-height: 60px; margin-bottom: 1rem; object-fit: contain; }
 .logo-now img { max-height: 48px; max-width: 160px; background: #fff; padding: 4px; border: 1px solid var(--rule); }
 
 /* Inputs and results take turns on a narrow screen. */
@@ -667,7 +668,7 @@ dialog.large .chart { border: 0; padding: 0; }
   .report-head dl div { flex: 1; padding: 4px 8px; border: solid #777; border-width: 0 0 .5px .5px; }
   .report-head dt { font-size: .6875rem; color: #444; } .report-head dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
   .soil-open, .views, #star, #local { display: none !important; }
-  .hub, .hub.flip { display: block; } .paper { max-width: none; padding: 0; border: 0; } .paper h3, .paper h4 { break-after: avoid; } .paper tr, .paper figure { break-inside: avoid; } body:has(.paper) .topbar, body:has(.paper) .foot { display: none; }
+  .hub, .hub.flip { display: block; } .paper { max-width: none; padding: 0; border: 0; } .paper h3, .paper h4 { break-after: avoid; } .paper tr, .paper figure { break-inside: avoid; } body:has(.paper, #sheet-logo, .report-head:not(:empty)) .topbar, body:has(.paper) .foot { display: none; }
   .band { background: none; color: #000; --ink: #000; --muted: #444; --accent: #000; padding: 0; }
   .topbar { background: none; color: #000; --ink: #000; --accent: #000; }
   .layout, .layout:not(.layout-home) { display: block; padding: 1rem 0 0; }

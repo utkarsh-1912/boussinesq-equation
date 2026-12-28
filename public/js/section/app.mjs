@@ -3,6 +3,7 @@ import { showLoader, hideLoader } from '../loader.js';
 import { breaks, bandsAt, heightAt, anchorAt } from './engine.mjs';
 import { settlement, missing, drainage, read, DAY, YEAR } from './settle.mjs';
 import { unsuited } from './fem.mjs';
+import { reportLogo } from '../logo.js';
 import { projects, writable, activeProject, activeId, openProject, drawings, saveDrawings, newId } from '../saved.js';
 import { MAX_HOLES, CSV_EXAMPLE, fromAgs, fromCsv, build } from './holes.mjs';
 import { PRESETS, COLOURS, blank, example, addSoil, removeSoil, floorOf, problems, clean, toDxf, fromDxf, arc, sync, show as showStage, stageOf, addStage, removeStage, excavate, fill, MAX_STAGES, blocksOf, withBuilt, addWall, checkLink } from './model.mjs';
@@ -946,6 +947,7 @@ for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('cli
 $('calculate').addEventListener('click', () => { calculate(); });
 
 // ---- Printing --------------------------------------------------------------------
+if (reportLogo()) $('sheet-logo').src = reportLogo(); else $('sheet-logo').remove();
 $('print').addEventListener('click', () => print());
 let before;
 addEventListener('beforeprint', () => {

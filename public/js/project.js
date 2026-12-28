@@ -7,6 +7,7 @@ import { column, section } from './thumb.js';
 import { catalogue, calculatorOf, inputsOf, drift, rework } from './linked.js';
 import { showLoader, hideLoader } from './loader.js';
 import { ask } from './ask.js';
+import { reportLogo } from './logo.js';
 import { openSearch } from './search.js';
 import { blank } from './section/model.mjs';
 
@@ -227,7 +228,7 @@ async function compose(paper) {
   });
   const old = list.filter(behind);
   paper.replaceChildren(...[
-    el('header', {}, el('h2', { 'data-own': '' }, p.name), el('p', {}, 'Geotechnical report'), el('dl', { class: 'title-block' }, ...[cell('Client', p.info.client), cell('Project number', p.info.number), cell('Prepared by', p.info.author), cell('Date', day(new Date()))].filter(Boolean)), p.info.notes && el('p', { 'data-own': '', class: 'notes' }, p.info.notes)),
+    el('header', {}, reportLogo() && el('img', { class: 'paper-logo', src: reportLogo(), alt: '' }), el('h2', { 'data-own': '' }, p.name), el('p', {}, 'Geotechnical report'), el('dl', { class: 'title-block' }, ...[cell('Client', p.info.client), cell('Project number', p.info.number), cell('Prepared by', p.info.author), cell('Date', day(new Date()))].filter(Boolean)), p.info.notes && el('p', { 'data-own': '', class: 'notes' }, p.info.notes)),
     old.length > 0 && el('p', { class: 'alert' }, el('span', {}, 'The ground has changed since this was worked out.'), ' ', el('span', { 'data-own': '' }, old.map((s) => s.name).join(', '))),
     !left.has('ground') && p.layers.some((l) => l.h !== '') && part('Ground', el('div', { class: 'with-column' }, column(p, UNITS.length[p.units].label, { height: 260 }), el('p', {}, el('span', {}, 'Depth to water table'), `: ${p.dw === '' ? '–' : `${p.dw} ${unit('length', p.units)}`}`)),
       ...wide.map((cols) => table(['Layer', ...cols.map(([, label, q]) => `${label}${unit(q, p.units) ? ` (${unit(q, p.units)})` : ''}`)], p.layers.map((l, i) => [el('span', l.name ? { 'data-own': '' } : {}, `${i + 1}. ${l.name || (l.soil === 'clay' ? 'Clay' : 'Sand')}`), ...cols.map(([k]) => l[k] || '–')])))),

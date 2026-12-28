@@ -98,6 +98,10 @@ Checked by|校核
 Date|日期
 Logo|徽标
 Remove logo|移除徽标
+Your own logo|您自己的标志
+Logo on the report|报告上的标志
+Use the CiviLITE logo|使用 CiviLITE 标志
+Filled in from your project and your last report. Change or clear anything. To get a PDF, choose “Save as PDF” in the print window.|已根据您的项目和上一份报告填写。可以随意修改或清空。要得到 PDF，请在打印窗口中选择“另存为 PDF”。
 Save this calculation|保存此计算
 No project|无项目
 Layer|土层
@@ -1061,7 +1065,7 @@ The final circle uses 60 slices. The search finds a low value, but a check with 
 The slip circle is searched again for every set of factors, by Bishop’s method. See “Slip circle stability” for its limits.|对每组系数都用毕肖普法重新搜索滑弧。其限制见滑弧稳定计算器。
 Eurocode 7 divides cohesion and tan φ by 1.25 in Combination 2 and Design Approach 3. Design Approach 2 needs 1.35 × 1.1 on unfactored soil.|欧洲规范 7 在组合 2 和设计方法 3 中将黏聚力和 tan φ 除以 1.25。设计方法 2 对未折减的土要求 1.35 × 1.1。
 For quick loading on clay, with a friction angle of 0, Eurocode 7 divides the strength by 1.4 instead.|黏土快速加载且摩擦角为 0 时，欧洲规范 7 改为将强度除以 1.4。
-AASHTO uses a resistance factor of 0.75, for well-known ground and no structure on the slope. Use 0.65 for others, which needs a factor of safety of 1.54.|AASHTO 对勘察充分且坡上无结构物的情况取抗力系数 0.75。其他情况用 0.65，相当于安全系数 1.54。
+AASHTO is checked at Service I, with a resistance factor of 0.75, for well-known ground and no structure on the slope. Use 0.65 for others, which needs a factor of safety of 1.54. Newer rules use Strength I, with a larger factor on traffic and other live loads, which this does not add.|AASHTO 按 Service I 校核，抗力系数取 0.75，适用于地层情况清楚且坡上没有结构物的情况。其他情况用 0.65，需要 1.54 的安全系数。较新的规定采用 Strength I，对交通等活荷载取更大的系数，这里没有计入。
 Indian practice uses one factor of safety. 1.5 is common for lasting slopes, but check the standard for your type of work.|印度惯例采用单一安全系数。长期边坡常用 1.5，但请核对适用于您工程类型的标准。
 The slope and its water are taken as they will be in service. No earthquake is included.|边坡和水位按使用阶段考虑。不包括地震。
 Horizontal distance|水平距离
@@ -1216,7 +1220,7 @@ Force and moment balance checked for each failure mode.|对每种破坏模式核
 Hand calculation, dry and with water.|无水和有水条件下的手算。
 Dry sand gives tan φ / tan β.|干砂得到 tan φ / tan β。
 Three published slopes: about 1.00 (ACADS 1a), 1.38 (Bishop & Morgenstern) and 1.96 (Example 6-1 in FHWA NHI-06-088).|三个已发表的边坡：约 1.00（ACADS 1a）、1.38（Bishop 和 Morgenstern）和 1.96（FHWA NHI-06-088 算例 6-1）。
-Agrees with “Slip circle stability” run on soil factored by hand. The factors were entered from memory, so compare them with your copy of the code.|与手工折减土体参数后运行滑弧稳定计算器的结果一致。系数凭记忆录入，请与您手中的规范核对。
+Agrees with “Slip circle stability” run on soil factored by hand. The Eurocode 7 factors agree with JRC report EUR 26227 (2013), and the AASHTO ones with the Wisconsin DOT Bridge Manual.|与对手工折减后的土运行“圆弧滑动稳定”的结果一致。欧洲规范 7 系数与 JRC 报告 EUR 26227（2013）一致，AASHTO 系数与威斯康星州交通厅《桥梁手册》一致。
 Bishop (1955) for circles, Spencer (1967) for slips of any shape, and Fellenius (1936) for comparison. Checked against published test slopes (ACADS, Giam and Donald 1989), whose layouts were entered from memory.|圆弧用 Bishop (1955)，任意形状滑面用 Spencer (1967)，并以 Fellenius (1936) 作比较。已与公布的算例边坡（ACADS，Giam 和 Donald 1989）核对，其几何尺寸凭记忆录入。
 Open the workspace|打开工作区
 and choose Help for the results.|并选择“帮助”查看结果。
@@ -1629,9 +1633,9 @@ sand|砂土
 Terzaghi’s Nγ comes from Kumbhojkar’s table (1993), as used by Das. Other published tables differ by up to about 30%.|太沙基的 Nγ 取自 Kumbhojkar 表（1993），Das 教材亦采用。其他已发表的表格相差可达约 30%。
 Treat a factor just above 1 as doubtful. Nine of 114 sites that liquefied in past earthquakes come out between 1.0 and 1.4.|略高于 1 的系数仍应视为存疑：历次地震中 114 个已液化场地里，有 9 个的计算结果在 1.0 到 1.4 之间。
 Worked examples by the methods of Terzaghi, Hansen and Meyerhof, from university notes that follow Bowles and Das, within 1%.|太沙基、Hansen 和 Meyerhof 方法的算例，取自依据 Bowles 与 Das 编写的大学讲义，误差在 1% 以内。
-Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The AASHTO factors for shape, water and bearing agree with FHWA NHI-06-089 (2006). The IS factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：Bond 与 Harris《Decoding Eurocode 7》算例 10.1，三种设计方法均已核对。AASHTO 的形状、地下水和承载力系数与 FHWA NHI-06-089（2006）一致。IS 的系数凭记忆录入，请与您手中的规范核对。
-Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|欧洲规范 7：JRC 报告 EUR 26227（2013）中的黏土打入桩，三种设计方法均已核对。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
-Separate recalculation of sliding, overturning and bearing for each code. Eurocode 7: the wall with sloping fill in JRC report EUR 26227 (2013), by Design Approach 1, within 3%. The IS and AASHTO factors were entered from memory, so compare them with your copy of the code.|对每种规范的滑移、倾覆和承载力另行重算。欧洲规范 7：JRC 报告 EUR 26227（2013）中填土倾斜的挡土墙，按设计方法 1，误差在 3% 以内。IS 和 AASHTO 的系数凭记忆录入，请与您手中的规范核对。
+Eurocode 7: Example 10.1 in Bond & Harris, “Decoding Eurocode 7”, by all three design approaches. The AASHTO factors for shape, water and bearing agree with FHWA NHI-06-089 (2006). The IS factors and formulas agree with IS 6403:1981.|欧洲规范 7：Bond 与 Harris《Decoding Eurocode 7》算例 10.1，三种设计方法均已核对。AASHTO 的形状、地下水和承载力系数与 FHWA NHI-06-089（2006）一致。IS 系数和公式与 IS 6403:1981 一致。
+Eurocode 7: the driven pile in clay in JRC report EUR 26227 (2013), by all three design approaches. The AASHTO factors agree with the tables in the Caltrans amendments (2026), and the IS factor of safety with IS 2911 (Part 1/Sec 2): 2010.|欧洲规范 7：JRC 报告 EUR 26227（2013）中的黏土打入桩，采用全部三种设计方法。AASHTO 系数与 Caltrans 修订（2026）的表格一致，IS 安全系数与 IS 2911 (Part 1/Sec 2): 2010 一致。
+Separate recalculation of sliding, overturning and bearing for each code. Eurocode 7: the wall with sloping fill in JRC report EUR 26227 (2013), by Design Approach 1, within 3%. The AASHTO factors agree with Example E14-1 of the Wisconsin DOT Bridge Manual, and the IS factors with IS 456:2000 and IS 6403:1981.|对每种规范分别重新计算滑移、倾覆和承载力。欧洲规范 7：JRC 报告 EUR 26227（2013）中带倾斜填土的挡墙，采用设计方法 1，误差在 3% 以内。AASHTO 系数与威斯康星州交通厅《桥梁手册》例 E14-1 一致，IS 系数与 IS 456:2000 和 IS 6403:1981 一致。
 Direct search for the worst failure wedge, with every angle in play, and the wall with sloping fill in JRC report EUR 26227 (2013).|在所有角度均参与的情况下直接搜索最不利破坏楔体，并核对 JRC 报告 EUR 26227（2013）中的斜坡填土挡墙。
 Field records of 226 sites shaken by earthquakes (Idriss & Boulanger, 2010). Of the 114 that liquefied, 105 come out below 1.|226 个受震场地的现场记录（Idriss 与 Boulanger，2010）。已液化的 114 个场地中，105 个的计算结果小于 1。
 The downward part of the push from sloping fill is counted as holding the wall.|倾斜填土推力的向下分量按对墙有利计入。

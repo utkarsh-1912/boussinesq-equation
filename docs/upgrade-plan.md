@@ -31,7 +31,7 @@ The app has 33 calculators. This list shows what the plan covered and what is le
 
 | Upgrade | Why | Size |
 |---|---|---|
-| More worked examples from named books | `test/books.test.js` holds published examples for bearing capacity, consolidation, slopes, earth pressure, retaining walls, liquefaction, and Eurocode 7 footings, walls and piles. The IS checks, the AASHTO wall and pile checks, and the slope checks to a code still need one each | Medium |
+| More worked examples from named books | `test/books.test.js` holds published examples for bearing capacity, consolidation, slopes, earth pressure, retaining walls, liquefaction, and Eurocode 7 footings, walls and piles. The IS, AASHTO wall and AASHTO pile checks are tested against the printed factors and formulas; a complete worked example of each, and of a slope checked to a code, is still wanted | Medium |
 
 ## Only if there is demand
 

@@ -6,6 +6,7 @@ import { savedList, saveList, projects, writable, activeId, openProject, noteRec
 import { summarise } from './linked.js';
 import { soilPicker } from './soil.js';
 import { ask } from './ask.js';
+import { OURS, reportLogo } from './logo.js';
 
 const { calc, units: UNITS, limits } = JSON.parse(document.getElementById('data').textContent);
 const $ = (id) => document.getElementById(id);
@@ -475,10 +476,14 @@ $('link').addEventListener('click', async () => {
   $('action-note').textContent = 'Link copied';
   setTimeout(() => { $('action-note').textContent = ''; }, 2500);
 });
-// Details typed for one report are offered again for the next.
 const REPORT = ['project', 'client', 'number', 'revision', 'author', 'checked', 'date'];
 let logo = '';
-function showLogo(data) { logo = data; $('logo-now').hidden = !data; if (data) $('logo-image').src = data; else $('logo-image').removeAttribute('src'); }
+function showLogo(data) {
+  logo = data;
+  $('logo-image').hidden = $('logo-remove').hidden = !data;
+  $('logo-ours').hidden = data === OURS;
+  if (data) $('logo-image').src = data;
+}
 const picture = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
 $('report-logo').addEventListener('change', async (e) => {
   const [file] = e.target.files;
@@ -493,22 +498,30 @@ $('report-logo').addEventListener('change', async (e) => {
     e.target.setCustomValidity('');
   } catch { e.target.value = ''; e.target.setCustomValidity('That file could not be read as an image.'); e.target.reportValidity(); e.target.setCustomValidity(''); }
 });
-$('logo-remove').addEventListener('click', () => { showLogo(''); $('report-logo').value = ''; $('report-logo').focus(); });
-$('print').addEventListener('click', () => {
+$('logo-remove').addEventListener('click', () => { showLogo(''); $('report-logo').value = ''; $('logo-ours').focus(); });
+$('logo-ours').addEventListener('click', () => { showLogo(OURS); $('report-logo').value = ''; $('logo-remove').focus(); });
+/** What the boxes start with: the open project first, then the last report. The checker is not carried over, because each calculation needs its own check. */
+function reportStart() {
   let last = {};
-  try { last = JSON.parse(store.get('report')) || {}; } catch { /* start with empty boxes */ }
-  for (const k of REPORT.slice(0, -1)) $(`report-${k}`).value = last[k] || '';
-  const at = projects().find((x) => x.id === (opened?.project ?? activeId()));
-  if (at) { $('report-project').value = at.name; if (at.info.client) $('report-client').value = at.info.client; if (at.info.author) $('report-author').value = at.info.author; }
+  try { last = JSON.parse(store.get('report')) || {}; } catch { /* nothing kept */ }
+  const at = projects().find((x) => x.id === (opened?.project ?? activeId())), of = `${at?.id ?? 0}/${opened?.id ?? calc.id}`, again = last.of === of, alike = again || (!at && !last.at) || (at && last.project === at.name);
+  const before = at ? savedList().filter((x) => x.project === at.id).map((x) => x.id).sort((a, b) => a - b) : [], place = before.includes(opened?.id) ? before.indexOf(opened.id) + 1 : before.length + 1;
+  const next = at ? `${at.info.number ? `${at.info.number}-` : ''}C-${String(place).padStart(3, '0')}` : last.number?.replace(/\d+$/, (n) => String(Number(n) + 1).padStart(n.length, '0')) || 'C-001';
+  return { of, at: at?.id, project: at?.name || (alike && last.project) || calc.title, client: at?.info.client || (alike && last.client) || '', number: again ? last.number : next, revision: again ? last.revision : 'A', author: at?.info.author || last.author || '', checked: again ? last.checked : '' };
+}
+let started = {};
+$('print').addEventListener('click', () => {
+  started = reportStart();
+  for (const k of REPORT.slice(0, -1)) $(`report-${k}`).value = started[k] || '';
   $('report-logo').value = '';
-  showLogo(/^data:image\/png;base64,/.test(last.logo) ? last.logo : '');
+  showLogo(reportLogo());
   const d = new Date();
   $('report-date').value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   $('report').showModal();
 });
 $('report-form').addEventListener('submit', () => {
   const v = Object.fromEntries(REPORT.map((k) => [k, $(`report-${k}`).value.trim()]));
-  store.set('report', JSON.stringify({ ...v, date: undefined, ...(logo && { logo }) }));
+  store.set('report', JSON.stringify({ ...v, date: undefined, project: v.project === calc.title ? undefined : v.project, of: started.of, at: started.at, ...(logo !== OURS && { logo: logo || 'none' }) }));
   const date = v.date && new Date(`${v.date}T12:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
   const cells = [['Project', v.project], ['Client', v.client], ['Calculation', v.number], ['Revision', v.revision], ['Prepared by', v.author], ['Checked by', v.checked], ['Date', date]].filter(([, x]) => x);
   $('report-head').replaceChildren(...[logo && el('img', { src: logo, alt: '' }), cells.length && el('dl', {}, ...cells.map(([k, x]) => el('div', {}, el('dt', {}, k), el('dd', {}, x))))].filter(Boolean));
