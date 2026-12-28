@@ -1320,6 +1320,319 @@ Soil can slip along concrete, but no gap opens between them. Check walls in thei
 Water does not fill the cracks.|不考虑裂缝充水。
 Earthquakes count only in “Find how it fails”.|地震作用仅在强度折减分析中考虑。
 Anchors pull with a steady force.|锚杆以恒定的力拉拔。
+This browser would not save the drawing. Use Save file to keep it.|此浏览器无法保存图形。请用“保存文件”保留。
+This project is shared with you to look at, so nothing can be added to it.|此项目仅供您查看，无法添加内容。
+Saved in {1}. Every change is saved there from now on.|已保存到 {1}。此后的每次更改都会保存在那里。
+Soils added from {1}: {2}, updated: {3}.|从 {1} 添加的土层：{2}，更新：{3}。
+Following the water as it drains|正在计算排水过程
+Draw the ground surface first.|请先绘制地面线。
+Add a load first, or start from another stage. This works out how the ground moves from one to the other.|请先添加荷载，或从另一阶段开始。此处计算两者之间的地层位移。
+{1}: enter the stiffness, under Soils in “For ground movement”.|{1}：请在“土层参数”的位移部分填写刚度。
+{1}: enter the permeability, under Soils in “For water flow”.|{1}：请在“土层参数”的渗流部分填写渗透系数。
+The water flow did not settle to a steady answer. Turn the flow option off and try again.|渗流未收敛到稳定解。请关闭渗流选项后重试。
+The calculation failed. Check the lines and soil values.|计算失败。请检查线条和土层参数。
+The calculation could not start. Reload the page and try again.|计算无法启动。请重新加载页面后重试。
+Distance {1} m, across {2} m, up {3} m, angle {4}°.|距离 {1} m，水平 {2} m，竖向 {3} m，角度 {4}°。
+Each point must be further across than the last. For a near-vertical face, move across by at least 0.01 m.|每个点必须比上一点更靠前。近竖直面至少水平移动 0.01 m。
+Keep going the same way: a line cannot double back.|请保持同一方向：线条不能折返。
+Add at least two points, or press Esc to stop.|请至少添加两个点，或按 Esc 停止。
+The top must be at least 0.5 m above the foot. Click it again.|墙顶须高出墙脚至少 0.5 m。请重新点击。
+A footing must be at least 0.2 m wide, with its underside in the ground. Click the second corner again.|基础宽度至少 0.2 m，且底面须在土中。请重新点击第二个角点。
+The far end of an anchor must be below the ground. Click it again.|锚杆末端须在地面以下。请重新点击。
+Nothing was cut: that line is above the ground.|未开挖：该线在地面以上。
+Nothing was filled: that line is below the ground.|未填筑：该线在地面以下。
+Ground added. Add layer lines, or go to Soils and enter the soil values.|已添加地面。请添加分层线，或到“土层参数”填写数值。
+Layer added with a new soil below it. Enter its values under Soils.|已添加分层，其下为新土层。请在“土层参数”填写数值。
+Water table added.|已添加地下水位。
+Ground cut.|已开挖。
+Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.|已填筑。原地面现为分层线。请在“土层参数”填写名为 Fill 的土的数值。
+Load added at 10 kPa. Change its size under Loads.|已添加 10 kPa 荷载。可在“荷载”中修改。
+Anchor added at 100 kN for each metre along the slope. Change it under Loads.|已添加锚杆，沿坡每米 100 kN。可在“荷载”中修改。
+Wall added in usual proportions. Change its sizes under Walls.|已按常用比例添加挡墙。可在“结构”中修改尺寸。
+Wall added in usual proportions. The gap behind it is filled with the soil named Fill. Change its sizes under Walls.|已按常用比例添加挡墙。墙后空隙以名为 Fill 的土填满。可在“结构”中修改尺寸。
+Footing added with 100 kN for each metre of length. Change it under Walls.|已添加基础，每米长度 100 kN。可在“结构”中修改。
+Line cancelled.|已取消画线。
+A line needs at least two points.|线条至少需要两个点。
+Choose what to draw first, for example ground.|请先选择要绘制的内容，例如 ground。
+That is not a usable coordinate.|该坐标无效。
+Points so far: {1}. Press Enter on an empty line to finish.|已有点数：{1}。在空行按 Enter 结束。
+“{1}” is not a command. Type help to see them.|“{1}”不是命令。输入 help 查看命令。
+Enter a number from {1} to {2}.|请输入 {1} 到 {2} 之间的数。
+Enter a number.|请输入数字。
+Point {1} x|点 {1} 的 x
+Point {1} y|点 {1} 的 y
+Remove point {1}|删除点 {1}
+Add a point after the last|在末尾添加点
+A section can have up to {1} boreholes.|一个剖面最多可有 {1} 个钻孔。
+A section can have up to {1} stages.|一个剖面最多可有 {1} 个阶段。
+BH{1} added. Enter its distance, level and soils.|已添加 BH{1}。请填写距离、标高和土层。
+Layers built from the boreholes. Next, enter the soil values under Soils.|已由钻孔生成土层。接下来请在“土层参数”填写数值。
+{1} starts as a copy. Now cut, fill or change the water.|{1} 以副本开始。现在可开挖、填筑或改变水位。
+Stage name|阶段名称
+Delete stage|删除阶段
+Stage deleted. You can undo it.|阶段已删除。可以撤销。
+Every stage|所有阶段
+Not ready|未就绪
+Not calculated|未计算
+Ground surface|地面线
+Delete ground surface|删除地面线
+Soil below|下方土层
+Soil below the ground surface|地面以下的土层
+No ground yet. Choose Ground in the toolbar and click points from left to right.|尚无地面。请在工具栏选择“地面”，从左到右点击各点。
+Layer line {1}|分层线 {1}
+Delete layer line {1}|删除分层线 {1}
+Soil below layer line {1}|分层线 {1} 下方的土层
+Water table|地下水位
+Delete water table|删除地下水位
+Typical values for {1}|{1} 的典型值
+Fill with typical values|填入典型值
+Compacted fill|压实填土
+Soft clay, quick loading|软黏土，快速加载
+Stiff clay, quick loading|硬黏土，快速加载
+Stiff clay, long term|硬黏土，长期
+Soil name|土层名称
+Colour of {1}|{1} 的颜色
+For water flow|用于渗流
+Rough guide: gravel 1e-2, clean sand 1e-4, silt 1e-7, clay 1e-9.|参考值：砾石 1e-2，纯净砂 1e-4，粉土 1e-7，黏土 1e-9。
+For settlement|用于沉降
+How {1} settles|{1} 的沉降方式
+Choose how it settles|选择沉降方式
+Clay, by compression index|黏土，按压缩指数
+Sand or rock, by stiffness|砂或岩石，按刚度
+Does not settle|不沉降
+Stiffness with no sideways movement|侧限刚度
+The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.|侧限模量。参考值：松砂 15000，密砂 60000。
+For ground movement|用于位移
+Young’s modulus. Rough guide: soft clay 5000, stiff clay 25000, loose sand 15000, dense sand 50000.|杨氏模量。参考值：软黏土 5000，硬黏土 25000，松砂 15000，密砂 50000。
+Load {1}|荷载 {1}
+Delete load {1}|删除荷载 {1}
+From x|起点 x
+To x|终点 x
+Pressure|压力
+Anchor {1}|锚杆 {1}
+Delete anchor {1}|删除锚杆 {1}
+No loads or anchors. Choose Load or Anchor in the toolbar and click its two ends.|没有荷载或锚杆。请在工具栏选择“荷载”或“锚杆”，并点击两端。
+Head at x|锚头 x
+Force|锚固力
+End x|末端 x
+End y|末端 y
+Bonded length|锚固段长度
+Force for each metre along the slope: the design force of one anchor divided by the spacing. For a soil nail, make the whole length bonded.|沿坡每米的力：单根锚杆设计力除以间距。土钉请将全长设为锚固段。
+Sideways force as a share of weight|水平力与重量之比
+Wall {1}|挡墙 {1}
+Footing {1}|基础 {1}
+Delete Wall {1}|删除挡墙 {1}
+Delete Footing {1}|删除基础 {1}
+Front of stem at x|墙身前缘 x
+Underside level|底面标高
+Total height|总高度
+Middle at x|中心 x
+Turn to face the other way|反转朝向
+Check sliding, tipping and ground pressure|验算滑动、倾覆和地基压力
+Check bearing capacity|验算承载力
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|链接会填入尺寸和墙踵上方的土，基底取三分之二的内摩擦角。该验算假定墙后土面水平且已排水。
+The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|链接会按水平地面上的条形基础填入尺寸和土层。靠近边坡时实际承载力更低。
+No walls or footings. Choose Wall or Footing in the toolbar.|没有挡墙或基础。请在工具栏选择“挡墙”或“基础”。
+Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|稳定性分析搜索从混凝土（24 kN/m³）下方或旁边通过的滑面，滑面不会切穿混凝土。
+Import AGS or CSV|导入 AGS 或 CSV
+Add borehole|添加钻孔
+Save a CSV example|保存 CSV 示例
+CSV example saved to your downloads.|CSV 示例已保存到下载文件夹。
+Import borehole logs, or add them by hand. Then build the ground and soil layers from them.|导入钻孔记录或手工添加，然后据此生成地面和土层。
+Build the layers again|重新生成土层
+Build the layers|生成土层
+Keeps your ground line and replaces the soil layers.|保留您的地面线，并替换土层。
+Draws the ground and the soil layers.|绘制地面和土层。
+The water table is drawn too.|同时绘制地下水位。
+Only the stage “{1}” changes.|仅更改阶段“{1}”。
+Layers with the same name are joined.|名称相同的土层会相连。
+Notes on the boreholes|钻孔说明
+Name of borehole {1}|钻孔 {1} 的名称
+Distance x|距离 x
+Ground level|地面标高
+Depth to water|水位深度
+Base (m deep)|底部（深度 m）
+{1} layer {2} soil|{1} 第 {2} 层的土
+{1} layer {2} base depth|{1} 第 {2} 层的底部深度
+Remove {1} layer {2}|删除 {1} 第 {2} 层
+Add a layer below|在下方添加土层
+Unnamed soil|未命名土层
+The same ground, without its loads|同一地面，不含荷载
+Starting from|起始阶段
+Works out how far the ground moves by the stage on screen, “{1}”.|计算到屏幕上的阶段“{1}”为止的地层位移。
+Works out how far the ground moves by the stage on screen.|计算到屏幕上的阶段为止的地层位移。
+To check new fill, draw the original ground, choose Add stage, then use Fill.|要检查新填土，请先画原地面，添加阶段，再使用“填筑”。
+Settlement values are under Soils, in “For settlement”.|沉降参数在“土层参数”的沉降部分。
+Largest upward movement|最大隆起
+Largest settlement|最大沉降
+At x {1} m, when the clay has finished draining.|位于 x {1} m 处，黏土排水完成后。
+At x {1} m.|位于 x {1} m 处。
+The drawing shows it much larger than life.|图中按放大比例显示。
+Along the ground|沿地面
+Counts soil down to {1} m only.|仅计入 {1} m 以上的土。
+Set the level of a hard base under Stability if compressible soil goes deeper.|若可压缩土更深，请在“稳定性”中设置硬底标高。
+New fill is not counted as settling under its own weight.|不计新填土在自重下的沉降。
+Factor of safety by weakening the soil|强度折减法安全系数
+Over 8|大于 8
+Under 0.1|小于 0.1
+The red area shows where the soil shears as it fails. No slip shape was assumed.|红色区域表示破坏时土体剪切的位置。未预设滑面形状。
+Compare it with the answer under Stability. Expect this one to be a few percent lower.|请与“稳定性”的结果比较。此值通常低百分之几。
+No soil here holds water back. Draw the water table above some of the soil, or use “Work out the movement”.|此处没有土层滞水。请将水位画在部分土层之上，或直接计算位移。
+The ground fails as soon as the change is made, before the water has time to drain. Building in smaller steps, with time between them, may be needed.|变化一发生土体即破坏，水来不及排出。可能需要分小步施工，并在各步之间留出时间。
+The ground fails about {w1} after the change, while the water is still moving.|变化后约 {w1}，水仍在流动时土体破坏。
+The ground does not stand up even at the start, so there is no movement to work out.|土体在起始时即不稳定，因此无法计算位移。
+The ground fails on the way to this stage. Use “Find how it fails” to see where.|土体在到达本阶段之前破坏。请用强度折减分析查看位置。
+Largest settlement of the ground|地面最大沉降
+Other movement|其他位移
+Largest sideways|最大水平位移
+{1} mm at x {2}, y {3}|{1} mm，位于 x {2}、y {3}
+Largest heave|最大隆起量
+{1} mm at x {2}|{1} mm，位于 x {2}
+Over time, at x {1} m|随时间变化，x {1} m 处
+Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.|有限元法计算整个地层的应力和位移，无需预设滑面形状。最长可能需要一分钟。
+Ground movement|地层位移
+Ignore slips shallower than|忽略浅于此深度的滑面
+Share of crack filled with water|裂缝充水比例
+Uses only the two ends of your water line, and any water standing on the ground. The line between is worked out from the permeability of each soil.|仅使用水位线的两端和地面上的静水。中间的水位线由各土层的渗透系数求得。
+With no hard base, slips go no lower than {1} m.|未设硬底时，滑面不低于 {1} m。
+{1} hours|{1} 小时
+{1} days|{1} 天
+{1} months|{1} 个月
+{1} years|{1} 年
+To see how long it takes, enter the permeability of {1} under Soils, in “For water flow”.|要查看所需时间，请在“土层参数”的渗流部分填写 {1} 的渗透系数。
+At the place that moves most, with all of the load put on at once and water draining straight up or down. Permeability can easily be ten times out, and the time with it. A buried sand layer is not taken as an open drain, so the real time can be shorter.|在位移最大处，荷载一次施加，水竖向排出。渗透系数很容易相差十倍，时间也随之相差十倍。埋藏砂层未视为自由排水层，因此实际时间可能更短。
+To speed it up, see|如需加快，请参见
+No solution|无解
+Below 1: the slope would slide.|小于 1：边坡会滑动。
+The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.|滑面到达图形边缘。请向该侧延长地面，因为更宽的滑面可能更不利。
+Worst slip of each kind|各类最不利滑面
+Any shape, Spencer|任意形状，斯宾塞法
+Circle, Bishop|圆弧，毕肖普法
+The same circle by other methods|同一圆弧的其他方法
+Spencer|斯宾塞法
+Fellenius (ordinary)|瑞典条分法
+Anchor force used|发挥的锚固力
+Not crossed|未穿过
+Flow through the section|通过剖面的流量
+{1} m³/day per m|每米 {1} m³/天
+Position|位置
+Meets the ground at x|与地面相交于 x
+{1} and {2} m|{1} 和 {2} m
+Circle centre|圆心
+Slips tried|已试算滑面数
+The water flow did not settle to a steady answer. Smooth very steep faces or thin layers, or turn the flow option off.|渗流未收敛到稳定解。请简化过陡的坡面或薄层，或关闭渗流选项。
+No possible slip was found. Check the hard base and the shallowest slip setting.|未找到可能的滑面。请检查硬底和最小深度设置。
+Worst stage: {1}, {2}.|最不利阶段：{1}，{2}。
+Some stages are not ready.|部分阶段未就绪。
+Lowest factor of safety {1}.|最小安全系数 {1}。
+Section file saved to your downloads.|剖面文件已保存到下载文件夹。
+There is nothing to export yet.|尚无可导出的内容。
+DXF saved. It opens in AutoCAD and most CAD programs, in metres.|DXF 已保存。可在 AutoCAD 和大多数 CAD 软件中打开，单位为米。
+That file is over 5 MB. Export only the section lines and try again.|文件超过 5 MB。请只导出剖面线后重试。
+Imported {1} boreholes.|已导入 {1} 个钻孔。
+Imported {1} borehole.|已导入 1 个钻孔（{1}）。
+Replaced the boreholes with {1} boreholes.|已替换为 {1} 个钻孔。
+Replaced the boreholes with {1} borehole.|已替换钻孔，现有 {1} 个。
+The ground and layers are drawn from them.|已据此绘制地面和土层。
+Your drawing is unchanged until you build the layers.|在生成土层之前，图形保持不变。
+Imported the ground and {1} layer lines, read as metres.|已导入地面和 {1} 条分层线，按米读取。
+Imported the ground and {1} layer line, read as metres.|已导入地面和分层线（{1} 条），按米读取。
+The water table was imported too.|地下水位也已导入。
+Other shapes left out: {1}.|忽略的其他图形：{1}。
+Now enter the soil values.|现在请填写土层参数。
+This is not a CiviLITE section file.|这不是 CiviLITE 剖面文件。
+Opened {1}.|已打开 {1}。
+Cleared. Press Undo to bring it back.|已清空。按“撤销”可恢复。
+Cleared.|已清空。
+That drawing is not in this browser. This is the last one drawn here.|该图形不在此浏览器中。这是此处最近绘制的图形。
+How long the settlement takes|沉降所需时间
+Lines (x, y in metres)|线条（x、y，单位米）
+Line|线条
+Points|点坐标
+Layer line {1}, {2} below|分层线 {1}，下方为 {2}
+Kind|类型
+Other sizes|其他尺寸
+height {1}, toe {2}, stem {3}, base {4} m|高 {1}，墙趾 {2}，墙身 {3}，底板 {4} m
+thickness {1} m, load {2} kN/m|厚 {1} m，荷载 {2} kN/m
+Anchors|锚杆列表
+Underside|底面
+Head x|锚头位置 x
+End x, y|末端 x、y
+Water depth|水深
+Soils, with base depth (m)|土层及底部深度 (m)
+Earthquake share of weight {1}.|地震水平力与重量之比 {1}。
+Shallowest slip {1} m.|最浅滑面 {1} m。
+Lowest level {1} m.|最低标高 {1} m。
+Unit weight of water {1} kN/m³.|水的重度 {1} kN/m³。
+Tension crack {1} m deep, {2}% full of water.|张拉裂缝深 {1} m，充水 {2}%。
+The ground is flat, so there is no slope to check.|地面平坦，没有可验算的边坡。
+{1}: enter {w2}.|{1}：请填写{w2}。
+unit weight above water|水上重度
+unit weight below water|水下重度
+cohesion|黏聚力
+friction angle|内摩擦角
+how it settles|沉降方式
+void ratio|孔隙比
+compression index|压缩指数
+recompression index|再压缩指数
+overconsolidation ratio|超固结比
+stiffness|刚度
+{1} has no strength. Enter a cohesion or a friction angle.|{1} 没有强度。请填写黏聚力或内摩擦角。
+{1}: the unit weight below water must be more than {2}.|{1}：水下重度必须大于 {2}。
+{1}: the recompression index cannot be more than the compression index.|{1}：再压缩指数不能大于压缩指数。
+To work out the flow of water, draw a water line first. Its ends set the water levels.|要计算渗流，请先画水位线。其两端决定水位。
+{1}: enter the permeability.|{1}：请填写渗透系数。
+Anchor {1} must end below the ground.|锚杆 {1} 的末端须在地面以下。
+{w1}: the toe and stem together are wider than the base.|{w1}：墙趾与墙身之和大于底板宽度。
+{w1}: the base is thicker than the whole wall is high.|{w1}：底板厚度大于墙的总高度。
+{w1} is outside the drawing.|{w1} 在图形之外。
+{w1}: part of its underside is above the ground.|{w1}：部分底面高于地面。
+The hard base must be below the lowest ground.|硬底必须低于地面最低点。
+The ground line in this file is damaged.|此文件中的地面线已损坏。
+This DXF has no drawing in it, or it is a binary DXF. Save it as a text (ASCII) DXF.|此 DXF 没有图形，或为二进制 DXF。请另存为文本 (ASCII) DXF。
+No usable lines were found. Lines must run from left to right without doubling back.|未找到可用线条。线条须从左到右且不折返。
+The ground has a face steeper than 70° that is not upright. This method needs it either flatter or straight up.|地面有陡于 70° 但不竖直的坡面。此方法要求更缓或完全竖直。
+Anchor {1} ends outside the ground that is worked out. Set a lower hard base or widen the drawing.|锚杆 {1} 的末端超出计算范围。请降低硬底或加宽图形。
+Up to 60 boreholes can be on one section. Export only the ones near your line.|一个剖面最多 60 个钻孔。请只导出靠近剖面线的钻孔。
+{1} has no ground level.|{1} 没有地面标高。
+{1} has a gap in its log from {2} to {3} m.|{1} 的记录在 {2} 至 {3} m 之间有缺失。
+{1} has two soils at the same depth, near {2} m.|{1} 在 {2} m 附近同一深度有两种土。
+{1} has a layer with no thickness at {2} m.|{1} 在 {2} m 处有厚度为零的土层。
+{1} has no soil layers.|{1} 没有土层。
+{1} has a layer without its depths.|{1} 有一层缺少深度。
+The file gives no positions for every borehole, so they are set 20 m apart. Enter the real distances.|文件未给出所有钻孔的位置，因此按 20 m 间距布置。请填写实际距离。
+The section follows the best straight line through the boreholes.|剖面沿穿过各钻孔的最佳直线布置。
+{1} is furthest from it, {2} m to one side.|{1} 离该线最远，偏离 {2} m。
+This is an older AGS 3 file. Ask for AGS 4, or put the logs in a CSV file.|这是旧版 AGS 3 文件。请索取 AGS 4，或将记录放入 CSV 文件。
+No boreholes were found. The file needs AGS 4 data with a LOCA group.|未找到钻孔。文件须为含 LOCA 组的 AGS 4 数据。
+This file has no soil descriptions (GEOL group), so there are no layers to read.|此文件没有土层描述（GEOL 组），因此没有可读取的土层。
+No borehole could be used.|没有可用的钻孔。
+Some boreholes were left out.|部分钻孔未导入。
+Others left out: {1}.|另有未导入：{1}。
+Soils are named by the geology codes in the file.|土层以文件中的地质代码命名。
+Soils are named from their descriptions. Give two layers the same name to join them.|土层按其描述命名。给两层相同名称即可相连。
+Water is the shallowest level noted while drilling. Use standpipe readings instead if you have them.|水位取钻探时记录的最浅水位。如有测压管读数，请改用读数。
+This CSV is missing these columns: {1}. Save the CSV example to see the layout.|此 CSV 缺少以下列：{1}。请保存 CSV 示例查看格式。
+Row {1} has no borehole name.|第 {1} 行没有钻孔名称。
+Row {1} has a {w2} that is not a number.|第 {1} 行的以下值不是数字：{w2}。
+Row {1} has no soil name.|第 {1} 行没有土层名称。
+depth|深度
+distance|距离
+ground level|地面标高
+water depth|水位深度
+This CSV has no rows under its headings.|此 CSV 标题下没有数据行。
+Add a borehole first.|请先添加钻孔。
+{1} and {2} are at the same distance. Move one of them.|{1} 和 {2} 位于同一距离。请移动其中一个。
+The ground runs straight between the boreholes. Add the real shape of the slope.|钻孔之间的地面为直线。请补充边坡的实际形状。
+With one borehole the ground and layers are level. Draw the real ground.|只有一个钻孔时，地面和土层为水平。请绘制实际地面。
+Your ground line is more than 0.25 m from the ground level of {1}. Your line was kept.|您的地面线与 {1} 的地面标高相差超过 0.25 m。已保留您的线。
+Beyond the ends of your ground line: {1}.|超出地面线两端：{1}。
+Assumed, not drilled: layers below the end of {1}, from the boreholes beside them.|推定而非钻得：{1} 底部以下的土层，依据相邻钻孔。
+Between boreholes the layers are straight lines. Real ground can differ, so check them against the geology.|钻孔之间的土层为直线。实际地层可能不同，请结合地质资料核对。
+Click points along the ground surface, add soil layers and water, then find the critical slip surface.|沿地面点击各点，添加土层和水位，然后求临界滑动面。
+Shaft, layer {1} ({w2})|桩侧，第 {1} 层（{w2}）
+clay|黏土
+sand|砂土
 `;
 export const LANG = 'zh-Hans';
 export const SAY = {

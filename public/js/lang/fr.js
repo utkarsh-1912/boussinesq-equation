@@ -1320,6 +1320,319 @@ Soil can slip along concrete, but no gap opens between them. Check walls in thei
 Water does not fill the cracks.|L’eau ne remplit pas les fissures.
 Earthquakes count only in “Find how it fails”.|Le séisme ne compte que dans « Trouver le mode de rupture ».
 Anchors pull with a steady force.|Les ancrages tirent avec une force constante.
+This browser would not save the drawing. Use Save file to keep it.|Ce navigateur n’a pas pu enregistrer le dessin. Utilisez Enregistrer pour le garder.
+This project is shared with you to look at, so nothing can be added to it.|Ce projet est partagé avec vous en lecture seule : rien ne peut y être ajouté.
+Saved in {1}. Every change is saved there from now on.|Enregistré dans {1}. Chaque modification y est désormais enregistrée.
+Soils added from {1}: {2}, updated: {3}.|Sols ajoutés depuis {1} : {2}, mis à jour : {3}.
+Following the water as it drains|Suivi du drainage de l’eau
+Draw the ground surface first.|Dessinez d’abord la surface du sol.
+Add a load first, or start from another stage. This works out how the ground moves from one to the other.|Ajoutez d’abord une charge, ou partez d’une autre phase. Ce calcul donne le mouvement du sol de l’une à l’autre.
+{1}: enter the stiffness, under Soils in “For ground movement”.|{1} : saisissez la rigidité, sous Sols, dans la partie déplacement.
+{1}: enter the permeability, under Soils in “For water flow”.|{1} : saisissez la perméabilité, sous Sols, dans la partie écoulement.
+The water flow did not settle to a steady answer. Turn the flow option off and try again.|L’écoulement n’a pas atteint un état stable. Désactivez l’écoulement et réessayez.
+The calculation failed. Check the lines and soil values.|Le calcul a échoué. Vérifiez les lignes et les valeurs des sols.
+The calculation could not start. Reload the page and try again.|Le calcul n’a pas pu démarrer. Rechargez la page et réessayez.
+Distance {1} m, across {2} m, up {3} m, angle {4}°.|Distance {1} m, horizontal {2} m, vertical {3} m, angle {4}°.
+Each point must be further across than the last. For a near-vertical face, move across by at least 0.01 m.|Chaque point doit être plus loin que le précédent. Pour une face presque verticale, avancez d’au moins 0.01 m.
+Keep going the same way: a line cannot double back.|Continuez dans le même sens : une ligne ne peut pas revenir en arrière.
+Add at least two points, or press Esc to stop.|Ajoutez au moins deux points, ou appuyez sur Échap pour arrêter.
+The top must be at least 0.5 m above the foot. Click it again.|Le sommet doit être à au moins 0.5 m au-dessus du pied. Cliquez à nouveau.
+A footing must be at least 0.2 m wide, with its underside in the ground. Click the second corner again.|Une semelle doit avoir au moins 0.2 m de large et sa sous-face dans le sol. Cliquez à nouveau le second coin.
+The far end of an anchor must be below the ground. Click it again.|L’extrémité d’un ancrage doit être sous le sol. Cliquez à nouveau.
+Nothing was cut: that line is above the ground.|Rien n’a été creusé : cette ligne est au-dessus du sol.
+Nothing was filled: that line is below the ground.|Rien n’a été remblayé : cette ligne est sous le sol.
+Ground added. Add layer lines, or go to Soils and enter the soil values.|Terrain ajouté. Ajoutez des lignes de couche, ou saisissez les valeurs sous Sols.
+Layer added with a new soil below it. Enter its values under Soils.|Couche ajoutée avec un nouveau sol dessous. Saisissez ses valeurs sous Sols.
+Water table added.|Nappe ajoutée.
+Ground cut.|Terrain creusé.
+Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.|Remblayé. L’ancien terrain est maintenant une ligne de couche. Saisissez les valeurs du sol nommé Fill sous Sols.
+Load added at 10 kPa. Change its size under Loads.|Charge de 10 kPa ajoutée. Modifiez-la sous Charges.
+Anchor added at 100 kN for each metre along the slope. Change it under Loads.|Ancrage de 100 kN par mètre de pente ajouté. Modifiez-le sous Charges.
+Wall added in usual proportions. Change its sizes under Walls.|Mur ajouté avec des proportions usuelles. Modifiez ses dimensions sous Murs.
+Wall added in usual proportions. The gap behind it is filled with the soil named Fill. Change its sizes under Walls.|Mur ajouté avec des proportions usuelles. Le vide derrière est comblé avec le sol nommé Fill. Modifiez ses dimensions sous Murs.
+Footing added with 100 kN for each metre of length. Change it under Walls.|Semelle ajoutée avec 100 kN par mètre de longueur. Modifiez-la sous Murs.
+Line cancelled.|Ligne annulée.
+A line needs at least two points.|Une ligne a besoin d’au moins deux points.
+Choose what to draw first, for example ground.|Choisissez d’abord quoi dessiner, par exemple ground.
+That is not a usable coordinate.|Cette coordonnée n’est pas utilisable.
+Points so far: {1}. Press Enter on an empty line to finish.|Points saisis : {1}. Appuyez sur Entrée sur une ligne vide pour terminer.
+“{1}” is not a command. Type help to see them.|« {1} » n’est pas une commande. Tapez help pour les voir.
+Enter a number from {1} to {2}.|Saisissez un nombre de {1} à {2}.
+Enter a number.|Saisissez un nombre.
+Point {1} x|Point {1}, x
+Point {1} y|Point {1}, y
+Remove point {1}|Supprimer le point {1}
+Add a point after the last|Ajouter un point après le dernier
+A section can have up to {1} boreholes.|Une coupe peut avoir jusqu’à {1} sondages.
+A section can have up to {1} stages.|Une coupe peut avoir jusqu’à {1} phases.
+BH{1} added. Enter its distance, level and soils.|BH{1} ajouté. Saisissez sa distance, son niveau et ses sols.
+Layers built from the boreholes. Next, enter the soil values under Soils.|Couches créées à partir des sondages. Saisissez ensuite les valeurs sous Sols.
+{1} starts as a copy. Now cut, fill or change the water.|{1} commence comme une copie. Creusez, remblayez ou modifiez l’eau.
+Stage name|Nom de la phase
+Delete stage|Supprimer la phase
+Stage deleted. You can undo it.|Phase supprimée. Vous pouvez annuler.
+Every stage|Toutes les phases
+Not ready|Pas prêt
+Not calculated|Non calculé
+Ground surface|Surface du sol
+Delete ground surface|Supprimer la surface du sol
+Soil below|Sol dessous
+Soil below the ground surface|Sol sous la surface
+No ground yet. Choose Ground in the toolbar and click points from left to right.|Pas encore de terrain. Choisissez Terrain dans la barre d’outils et cliquez des points de gauche à droite.
+Layer line {1}|Ligne de couche {1}
+Delete layer line {1}|Supprimer la ligne de couche {1}
+Soil below layer line {1}|Sol sous la ligne de couche {1}
+Water table|Nappe
+Delete water table|Supprimer la nappe
+Typical values for {1}|Valeurs usuelles pour {1}
+Fill with typical values|Remplir avec des valeurs usuelles
+Compacted fill|Remblai compacté
+Soft clay, quick loading|Argile molle, chargement rapide
+Stiff clay, quick loading|Argile raide, chargement rapide
+Stiff clay, long term|Argile raide, long terme
+Soil name|Nom du sol
+Colour of {1}|Couleur de {1}
+For water flow|Pour l’écoulement
+Rough guide: gravel 1e-2, clean sand 1e-4, silt 1e-7, clay 1e-9.|Repères : gravier 1e-2, sable propre 1e-4, limon 1e-7, argile 1e-9.
+For settlement|Pour le tassement
+How {1} settles|Tassement de {1}
+Choose how it settles|Choisir le mode de tassement
+Clay, by compression index|Argile, par indice de compression
+Sand or rock, by stiffness|Sable ou roche, par rigidité
+Does not settle|Ne tasse pas
+Stiffness with no sideways movement|Rigidité sans déplacement latéral
+The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.|Module œdométrique. Repères : sable lâche 15000, sable dense 60000.
+For ground movement|Pour le déplacement
+Young’s modulus. Rough guide: soft clay 5000, stiff clay 25000, loose sand 15000, dense sand 50000.|Module d’Young. Repères : argile molle 5000, argile raide 25000, sable lâche 15000, sable dense 50000.
+Load {1}|Charge {1}
+Delete load {1}|Supprimer la charge {1}
+From x|De x
+To x|À x
+Pressure|Pression
+Anchor {1}|Ancrage {1}
+Delete anchor {1}|Supprimer l’ancrage {1}
+No loads or anchors. Choose Load or Anchor in the toolbar and click its two ends.|Aucune charge ni ancrage. Choisissez Charge ou Ancrage dans la barre d’outils et cliquez ses deux extrémités.
+Head at x|Tête à x
+Force|Force
+End x|Extrémité x
+End y|Extrémité y
+Bonded length|Longueur scellée
+Force for each metre along the slope: the design force of one anchor divided by the spacing. For a soil nail, make the whole length bonded.|Force par mètre de pente : la force de calcul d’un ancrage divisée par l’espacement. Pour un clou, scellez toute la longueur.
+Sideways force as a share of weight|Force latérale en part du poids
+Wall {1}|Mur {1}
+Footing {1}|Semelle {1}
+Delete Wall {1}|Supprimer le mur {1}
+Delete Footing {1}|Supprimer la semelle {1}
+Front of stem at x|Face avant du voile à x
+Underside level|Niveau de la sous-face
+Total height|Hauteur totale
+Middle at x|Milieu à x
+Turn to face the other way|Retourner dans l’autre sens
+Check sliding, tipping and ground pressure|Vérifier le glissement, le renversement et la pression au sol
+Check bearing capacity|Vérifier la capacité portante
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|Le lien remplit les dimensions et le sol au-dessus du talon, avec les deux tiers de l’angle de frottement sous la base. Cette vérification suppose un sol horizontal et drainé derrière le mur.
+The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|Le lien remplit les dimensions et les sols pour une semelle longue sur terrain horizontal. Près d’une pente, la capacité réelle est plus faible.
+No walls or footings. Choose Wall or Footing in the toolbar.|Aucun mur ni semelle. Choisissez Mur ou Semelle dans la barre d’outils.
+Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|Stabilité cherche les glissements qui passent sous le béton ou à côté, à 24 kN/m³. Ils ne le traversent jamais.
+Import AGS or CSV|Importer AGS ou CSV
+Add borehole|Ajouter un sondage
+Save a CSV example|Enregistrer un exemple CSV
+CSV example saved to your downloads.|Exemple CSV enregistré dans vos téléchargements.
+Import borehole logs, or add them by hand. Then build the ground and soil layers from them.|Importez des sondages, ou ajoutez-les à la main. Créez ensuite le terrain et les couches.
+Build the layers again|Recréer les couches
+Build the layers|Créer les couches
+Keeps your ground line and replaces the soil layers.|Garde votre ligne de terrain et remplace les couches.
+Draws the ground and the soil layers.|Dessine le terrain et les couches.
+The water table is drawn too.|La nappe est dessinée aussi.
+Only the stage “{1}” changes.|Seule la phase « {1} » change.
+Layers with the same name are joined.|Les couches de même nom sont reliées.
+Notes on the boreholes|Notes sur les sondages
+Name of borehole {1}|Nom du sondage {1}
+Distance x|Distance x
+Ground level|Niveau du sol
+Depth to water|Profondeur de l’eau
+Base (m deep)|Base (m de profondeur)
+{1} layer {2} soil|{1}, couche {2}, sol
+{1} layer {2} base depth|{1}, couche {2}, profondeur de la base
+Remove {1} layer {2}|Supprimer la couche {2} de {1}
+Add a layer below|Ajouter une couche dessous
+Unnamed soil|Sol sans nom
+The same ground, without its loads|Le même terrain, sans ses charges
+Starting from|À partir de
+Works out how far the ground moves by the stage on screen, “{1}”.|Calcule le mouvement du sol jusqu’à la phase à l’écran, « {1} ».
+Works out how far the ground moves by the stage on screen.|Calcule le mouvement du sol jusqu’à la phase à l’écran.
+To check new fill, draw the original ground, choose Add stage, then use Fill.|Pour vérifier un remblai neuf, dessinez le terrain d’origine, ajoutez une phase, puis utilisez Remblai.
+Settlement values are under Soils, in “For settlement”.|Les valeurs de tassement sont sous Sols, dans la partie tassement.
+Largest upward movement|Plus grand soulèvement
+Largest settlement|Plus grand tassement
+At x {1} m, when the clay has finished draining.|À x {1} m, une fois l’argile drainée.
+At x {1} m.|À x {1} m.
+The drawing shows it much larger than life.|Le dessin l’exagère fortement.
+Along the ground|Le long du terrain
+Counts soil down to {1} m only.|Compte le sol jusqu’à {1} m seulement.
+Set the level of a hard base under Stability if compressible soil goes deeper.|Fixez le niveau d’une base dure sous Stabilité si le sol compressible va plus bas.
+New fill is not counted as settling under its own weight.|Le tassement propre du remblai neuf n’est pas compté.
+Factor of safety by weakening the soil|Coefficient de sécurité par réduction de résistance
+Over 8|Plus de 8
+Under 0.1|Moins de 0.1
+The red area shows where the soil shears as it fails. No slip shape was assumed.|La zone rouge montre où le sol se cisaille à la rupture. Aucune forme de glissement n’a été supposée.
+Compare it with the answer under Stability. Expect this one to be a few percent lower.|Comparez avec la réponse sous Stabilité. Celle-ci est en général plus basse de quelques pour cent.
+No soil here holds water back. Draw the water table above some of the soil, or use “Work out the movement”.|Aucun sol ici ne retient l’eau. Dessinez la nappe au-dessus d’une partie du sol, ou utilisez le calcul de déplacement simple.
+The ground fails as soon as the change is made, before the water has time to drain. Building in smaller steps, with time between them, may be needed.|Le terrain se rompt dès le changement, avant que l’eau ait le temps de s’écouler. Il faudra peut-être construire par étapes plus petites, avec du temps entre elles.
+The ground fails about {w1} after the change, while the water is still moving.|Le terrain se rompt environ {w1} après le changement, pendant que l’eau s’écoule encore.
+The ground does not stand up even at the start, so there is no movement to work out.|Le terrain ne tient pas même au départ : il n’y a pas de mouvement à calculer.
+The ground fails on the way to this stage. Use “Find how it fails” to see where.|Le terrain se rompt avant d’atteindre cette phase. Utilisez « Trouver le mode de rupture » pour voir où.
+Largest settlement of the ground|Plus grand tassement du terrain
+Other movement|Autres mouvements
+Largest sideways|Plus grand déplacement latéral
+{1} mm at x {2}, y {3}|{1} mm à x {2}, y {3}
+Largest heave|Plus grand soulèvement du sol
+{1} mm at x {2}|{1} mm à x {2}
+Over time, at x {1} m|Dans le temps, à x {1} m
+Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.|Les éléments finis suivent les contraintes et le mouvement de tout le terrain, sans choisir d’abord une forme de glissement. Cela peut prendre une minute.
+Ground movement|Mouvement du terrain
+Ignore slips shallower than|Ignorer les glissements moins profonds que
+Share of crack filled with water|Part de la fissure remplie d’eau
+Uses only the two ends of your water line, and any water standing on the ground. The line between is worked out from the permeability of each soil.|N’utilise que les deux extrémités de votre ligne d’eau et l’eau libre. La ligne entre les deux est calculée d’après la perméabilité de chaque sol.
+With no hard base, slips go no lower than {1} m.|Sans base dure, les glissements ne descendent pas sous {1} m.
+{1} hours|{1} heures
+{1} days|{1} jours
+{1} months|{1} mois
+{1} years|{1} ans
+To see how long it takes, enter the permeability of {1} under Soils, in “For water flow”.|Pour voir la durée, saisissez la perméabilité de {1} sous Sols, dans la partie écoulement.
+At the place that moves most, with all of the load put on at once and water draining straight up or down. Permeability can easily be ten times out, and the time with it. A buried sand layer is not taken as an open drain, so the real time can be shorter.|À l’endroit qui bouge le plus, avec toute la charge appliquée d’un coup et un drainage vertical. La perméabilité peut facilement être fausse d’un facteur dix, et la durée avec elle. Une couche de sable enfouie n’est pas prise comme drain libre : la durée réelle peut être plus courte.
+To speed it up, see|Pour accélérer, voir
+No solution|Pas de solution
+Below 1: the slope would slide.|Moins de 1 : la pente glisserait.
+The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.|Le glissement atteint le bord du dessin. Prolongez le terrain de ce côté, car un glissement plus large peut être pire.
+Worst slip of each kind|Pire glissement de chaque type
+Any shape, Spencer|Forme quelconque, Spencer
+Circle, Bishop|Cercle, Bishop
+The same circle by other methods|Le même cercle par d’autres méthodes
+Spencer|Spencer
+Fellenius (ordinary)|Fellenius (ordinaire)
+Anchor force used|Force d’ancrage utilisée
+Not crossed|Non coupé
+Flow through the section|Débit à travers la coupe
+{1} m³/day per m|{1} m³/jour par m
+Position|Position
+Meets the ground at x|Coupe le terrain à x
+{1} and {2} m|{1} et {2} m
+Circle centre|Centre du cercle
+Slips tried|Glissements essayés
+The water flow did not settle to a steady answer. Smooth very steep faces or thin layers, or turn the flow option off.|L’écoulement n’a pas atteint un état stable. Adoucissez les faces très raides ou les couches minces, ou désactivez l’écoulement.
+No possible slip was found. Check the hard base and the shallowest slip setting.|Aucun glissement possible trouvé. Vérifiez la base dure et la profondeur minimale.
+Worst stage: {1}, {2}.|Pire phase : {1}, {2}.
+Some stages are not ready.|Certaines phases ne sont pas prêtes.
+Lowest factor of safety {1}.|Plus petit coefficient de sécurité {1}.
+Section file saved to your downloads.|Fichier de coupe enregistré dans vos téléchargements.
+There is nothing to export yet.|Il n’y a encore rien à exporter.
+DXF saved. It opens in AutoCAD and most CAD programs, in metres.|DXF enregistré. Il s’ouvre dans AutoCAD et la plupart des logiciels de CAO, en mètres.
+That file is over 5 MB. Export only the section lines and try again.|Ce fichier dépasse 5 Mo. Exportez seulement les lignes de la coupe et réessayez.
+Imported {1} boreholes.|{1} sondages importés.
+Imported {1} borehole.|{1} sondage importé.
+Replaced the boreholes with {1} boreholes.|Sondages remplacés par {1} sondages.
+Replaced the boreholes with {1} borehole.|Sondages remplacés par {1} sondage.
+The ground and layers are drawn from them.|Le terrain et les couches sont dessinés à partir d’eux.
+Your drawing is unchanged until you build the layers.|Votre dessin reste inchangé jusqu’à la création des couches.
+Imported the ground and {1} layer lines, read as metres.|Terrain et {1} lignes de couche importés, lus en mètres.
+Imported the ground and {1} layer line, read as metres.|Terrain et {1} ligne de couche importés, lus en mètres.
+The water table was imported too.|La nappe a été importée aussi.
+Other shapes left out: {1}.|Autres formes ignorées : {1}.
+Now enter the soil values.|Saisissez maintenant les valeurs des sols.
+This is not a CiviLITE section file.|Ce n’est pas un fichier de coupe CiviLITE.
+Opened {1}.|{1} ouvert.
+Cleared. Press Undo to bring it back.|Effacé. Appuyez sur Annuler pour le rétablir.
+Cleared.|Effacé.
+That drawing is not in this browser. This is the last one drawn here.|Ce dessin n’est pas dans ce navigateur. Voici le dernier dessiné ici.
+How long the settlement takes|Durée du tassement
+Lines (x, y in metres)|Lignes (x, y en mètres)
+Line|Ligne
+Points|Points
+Layer line {1}, {2} below|Ligne de couche {1}, {2} dessous
+Kind|Type
+Other sizes|Autres dimensions
+height {1}, toe {2}, stem {3}, base {4} m|hauteur {1}, patin {2}, voile {3}, base {4} m
+thickness {1} m, load {2} kN/m|épaisseur {1} m, charge {2} kN/m
+Anchors|Ancrages
+Underside|Sous-face
+Head x|Tête x
+End x, y|Extrémité x, y
+Water depth|Profondeur d’eau
+Soils, with base depth (m)|Sols, avec profondeur de base (m)
+Earthquake share of weight {1}.|Séisme, part du poids {1}.
+Shallowest slip {1} m.|Glissement le moins profond {1} m.
+Lowest level {1} m.|Niveau le plus bas {1} m.
+Unit weight of water {1} kN/m³.|Poids volumique de l’eau {1} kN/m³.
+Tension crack {1} m deep, {2}% full of water.|Fissure de traction de {1} m, remplie d’eau à {2}%.
+The ground is flat, so there is no slope to check.|Le terrain est plat : il n’y a pas de pente à vérifier.
+{1}: enter {w2}.|{1} : saisissez {w2}.
+unit weight above water|poids volumique hors d’eau
+unit weight below water|poids volumique sous l’eau
+cohesion|cohésion
+friction angle|angle de frottement
+how it settles|mode de tassement
+void ratio|indice des vides
+compression index|indice de compression
+recompression index|indice de recompression
+overconsolidation ratio|rapport de surconsolidation
+stiffness|rigidité
+{1} has no strength. Enter a cohesion or a friction angle.|{1} n’a pas de résistance. Saisissez une cohésion ou un angle de frottement.
+{1}: the unit weight below water must be more than {2}.|{1} : le poids volumique sous l’eau doit dépasser {2}.
+{1}: the recompression index cannot be more than the compression index.|{1} : l’indice de recompression ne peut pas dépasser l’indice de compression.
+To work out the flow of water, draw a water line first. Its ends set the water levels.|Pour calculer l’écoulement, dessinez d’abord une ligne d’eau. Ses extrémités fixent les niveaux d’eau.
+{1}: enter the permeability.|{1} : saisissez la perméabilité.
+Anchor {1} must end below the ground.|L’ancrage {1} doit se terminer sous le sol.
+{w1}: the toe and stem together are wider than the base.|{w1} : le patin et le voile ensemble dépassent la largeur de la base.
+{w1}: the base is thicker than the whole wall is high.|{w1} : la base est plus épaisse que la hauteur totale du mur.
+{w1} is outside the drawing.|{w1} est hors du dessin.
+{w1}: part of its underside is above the ground.|{w1} : une partie de la sous-face est au-dessus du sol.
+The hard base must be below the lowest ground.|La base dure doit être sous le point le plus bas du terrain.
+The ground line in this file is damaged.|La ligne de terrain de ce fichier est endommagée.
+This DXF has no drawing in it, or it is a binary DXF. Save it as a text (ASCII) DXF.|Ce DXF ne contient pas de dessin, ou il est binaire. Enregistrez-le en DXF texte (ASCII).
+No usable lines were found. Lines must run from left to right without doubling back.|Aucune ligne utilisable trouvée. Les lignes doivent aller de gauche à droite sans revenir en arrière.
+The ground has a face steeper than 70° that is not upright. This method needs it either flatter or straight up.|Le terrain a une face de plus de 70° qui n’est pas verticale. Cette méthode la veut plus douce ou verticale.
+Anchor {1} ends outside the ground that is worked out. Set a lower hard base or widen the drawing.|L’ancrage {1} se termine hors du terrain calculé. Abaissez la base dure ou élargissez le dessin.
+Up to 60 boreholes can be on one section. Export only the ones near your line.|Une coupe accepte jusqu’à 60 sondages. Exportez seulement ceux proches de votre ligne.
+{1} has no ground level.|{1} n’a pas de niveau du sol.
+{1} has a gap in its log from {2} to {3} m.|{1} a un vide entre {2} et {3} m.
+{1} has two soils at the same depth, near {2} m.|{1} a deux sols à la même profondeur, vers {2} m.
+{1} has a layer with no thickness at {2} m.|{1} a une couche sans épaisseur à {2} m.
+{1} has no soil layers.|{1} n’a pas de couches de sol.
+{1} has a layer without its depths.|{1} a une couche sans profondeurs.
+The file gives no positions for every borehole, so they are set 20 m apart. Enter the real distances.|Le fichier ne donne pas la position de tous les sondages : ils sont espacés de 20 m. Saisissez les vraies distances.
+The section follows the best straight line through the boreholes.|La coupe suit la meilleure droite passant par les sondages.
+{1} is furthest from it, {2} m to one side.|{1} en est le plus éloigné, à {2} m sur le côté.
+This is an older AGS 3 file. Ask for AGS 4, or put the logs in a CSV file.|C’est un ancien fichier AGS 3. Demandez de l’AGS 4, ou mettez les sondages dans un CSV.
+No boreholes were found. The file needs AGS 4 data with a LOCA group.|Aucun sondage trouvé. Le fichier doit contenir des données AGS 4 avec un groupe LOCA.
+This file has no soil descriptions (GEOL group), so there are no layers to read.|Ce fichier n’a pas de descriptions de sol (groupe GEOL) : il n’y a pas de couches à lire.
+No borehole could be used.|Aucun sondage n’a pu être utilisé.
+Some boreholes were left out.|Certains sondages ont été ignorés.
+Others left out: {1}.|Autres ignorés : {1}.
+Soils are named by the geology codes in the file.|Les sols portent les codes géologiques du fichier.
+Soils are named from their descriptions. Give two layers the same name to join them.|Les sols sont nommés d’après leur description. Donnez le même nom à deux couches pour les relier.
+Water is the shallowest level noted while drilling. Use standpipe readings instead if you have them.|L’eau est le niveau le moins profond noté pendant le forage. Utilisez plutôt des relevés de piézomètre si vous en avez.
+This CSV is missing these columns: {1}. Save the CSV example to see the layout.|Il manque ces colonnes dans le CSV : {1}. Enregistrez l’exemple CSV pour voir la disposition.
+Row {1} has no borehole name.|La ligne {1} n’a pas de nom de sondage.
+Row {1} has a {w2} that is not a number.|Ligne {1}, valeur non numérique : {w2}.
+Row {1} has no soil name.|La ligne {1} n’a pas de nom de sol.
+depth|profondeur
+distance|distance
+ground level|niveau du sol
+water depth|profondeur d’eau
+This CSV has no rows under its headings.|Ce CSV n’a aucune ligne sous ses en-têtes.
+Add a borehole first.|Ajoutez d’abord un sondage.
+{1} and {2} are at the same distance. Move one of them.|{1} et {2} sont à la même distance. Déplacez l’un d’eux.
+The ground runs straight between the boreholes. Add the real shape of the slope.|Le terrain est droit entre les sondages. Ajoutez la vraie forme de la pente.
+With one borehole the ground and layers are level. Draw the real ground.|Avec un seul sondage, le terrain et les couches sont horizontaux. Dessinez le vrai terrain.
+Your ground line is more than 0.25 m from the ground level of {1}. Your line was kept.|Votre ligne de terrain est à plus de 0.25 m du niveau du sol de {1}. Elle a été conservée.
+Beyond the ends of your ground line: {1}.|Au-delà des extrémités de votre ligne de terrain : {1}.
+Assumed, not drilled: layers below the end of {1}, from the boreholes beside them.|Supposé, non foré : les couches sous la fin de {1}, d’après les sondages voisins.
+Between boreholes the layers are straight lines. Real ground can differ, so check them against the geology.|Entre les sondages, les couches sont des droites. Le terrain réel peut différer : comparez avec la géologie.
+Click points along the ground surface, add soil layers and water, then find the critical slip surface.|Cliquez des points le long du sol, ajoutez les couches et l’eau, puis trouvez la surface de glissement critique.
+Shaft, layer {1} ({w2})|Fût, couche {1} ({w2})
+clay|argile
+sand|sable
 `;
 export const LANG = 'fr';
 export const SAY = {

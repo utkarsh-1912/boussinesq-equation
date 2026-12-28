@@ -72,7 +72,7 @@ function takeSoils() {
     put(s, { g: n(l.g, 'unitWeight', 1, 40), gsat: n(l.gsat, 'unitWeight', 1, 40), c: n(l.c, 'stress', 0, 1e5), phi: n(l.phi, '', 0, 60), E: n(l.E, 'modulus', 1, 1e8), e0: n(l.e0, '', 0.05, 20), Cc: n(l.Cc, '', 1e-4, 20), Cr: n(l.Cr, '', 1e-5, 20), ocr: n(l.ocr, '', 1, 100) });
     if (s.Cc !== null && s.e0 !== null) { s.law ??= 'clay'; s.Cr ??= s.Cc / 5; s.ocr ??= 1; }
   }));
-  say(`${added} soil${added === 1 ? '' : 's'} added and ${updated} updated from ${p.name}.`);
+  say(`Soils added from ${p.name}: ${added}, updated: ${updated}.`);
 }
 function commit(before) {
   if (before === snap()) { result = answerOf(m.at) ?? null; draw(); return; }
@@ -152,8 +152,8 @@ function step(from, to) {
 }
 function goTo(i) { sync(m); showStage(m, i); pick = null; draft = null; tool = 'select'; measure = null; changed(); say(`${m.stages[i].name}.`); }
 function replace(next) { notes = []; settling = false; settleFrom = null; change(() => { m = next; }); pick = null; draft = null; fit(); refresh(); }
-let hinting = false;
-const say = (text, hint = false) => { hinting = hint; if ($('say').textContent !== text) $('say').textContent = text; };
+let hinting = false, said = '';
+const say = (text, hint = false) => { const same = hinting && hint && said === text; hinting = hint; said = text; if (!same) $('say').textContent = text; };
 /** What the chosen tool is waiting for. */
 const HINTS = {
   measure: 'Click two points to measure between them.', load: 'Click where the load starts, then where it ends.',
@@ -537,7 +537,7 @@ $('command').addEventListener('keydown', (e) => {
     if (!p.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e5)) { say('That is not a usable coordinate.'); return; }
     const count = draft?.pts.length;
     point(p);
-    if (draft && draft.pts.length > count) say(`${draft.pts.length} point${draft.pts.length === 1 ? '' : 's'}. Press Enter on an empty line to finish.`);
+    if (draft && draft.pts.length > count) say(`Points so far: ${draft.pts.length}. Press Enter on an empty line to finish.`);
     return;
   }
   const name = Object.keys(COMMANDS).find((k) => k === text) ?? Object.keys(COMMANDS).find((k) => k.startsWith(text));
@@ -585,7 +585,7 @@ function more(i, key, title, inside) {
   return d;
 }
 function soilPicker(label, get, set) {
-  const s = el('select', { 'aria-label': label, onchange: () => change(() => set(Number(s.value))) }, ...m.soils.map((o, i) => el('option', { value: i }, o.name)));
+  const s = el('select', { 'aria-label': label, onchange: () => change(() => set(Number(s.value))) }, ...m.soils.map((o, i) => el('option', { value: i, 'data-own': '' }, o.name)));
   s.value = String(get());
   return el('div', { class: 'box' }, s);
 }
@@ -642,13 +642,13 @@ function stageBar() {
   $('stages').hidden = !m.ground;
   $('stages').replaceChildren(...m.stages.map((s, i) => {
     const a = answerOf(i);
-    return el('button', { type: 'button', 'aria-pressed': String(i === m.at), onclick: () => { goTo(i); $('stages').children[i]?.focus(); } }, s.name, a && el('span', { class: 'num' }, a.lowest.toFixed(2)));
+    return el('button', { type: 'button', 'aria-pressed': String(i === m.at), onclick: () => { goTo(i); $('stages').children[i]?.focus(); } }, el('span', { 'data-own': '' }, s.name), a && el('span', { class: 'num' }, a.lowest.toFixed(2)));
   }), el('button', { type: 'button', class: 'plus', onclick: newStage }, 'Add stage'));
 }
 function stageTable() {
   return el('table', { class: 'values' }, el('caption', {}, 'Every stage'), el('tbody', {}, ...m.stages.map((s, i) => {
     const a = answerOf(i), ok = a && a.lowest >= m.target;
-    return el('tr', {}, el('th', { scope: 'row' }, s.name), el('td', { class: 'num' }, a ? a.lowest.toFixed(3) : '–'), el('td', {}, a ? el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`) : problems(stageOf(m, i)).length ? 'Not ready' : 'Not calculated'));
+    return el('tr', {}, el('th', { scope: 'row', 'data-own': '' }, s.name), el('td', { class: 'num' }, a ? a.lowest.toFixed(3) : '–'), el('td', {}, a ? el('span', { class: ok ? 'verdict ok' : 'verdict low' }, `${ok ? 'Meets' : 'Below'} ${show(m.target)}`) : problems(stageOf(m, i)).length ? 'Not ready' : 'Not calculated'));
   })));
 }
 /** The usual engineering name, beside the plain words. */
@@ -713,7 +713,7 @@ const PANELS = {
     el('div', { class: 'row' }, button('Import AGS or CSV', () => $('file').click(), 'outline'), button('Add borehole', addHole, 'outline'), button('Save a CSV example', () => { download(CSV_EXAMPLE, 'text/csv', 'csv', 'borehole-example'); say('CSV example saved to your downloads.'); }, 'quiet')),
     !m.holes.length && el('p', { class: 'hint' }, 'Import borehole logs, or add them by hand. Then build the ground and soil layers from them.'),
     m.holes.length > 0 && button(m.layers.length ? 'Build the layers again' : 'Build the layers', buildLayers, 'main wide'),
-    m.holes.length > 0 && el('p', { class: 'hint' }, `${m.ground ? 'Keeps your ground line and replaces' : 'Draws the ground and'} the soil layers${m.holes.some((h) => h.water !== null) ? ' and water table' : ''}${m.stages.length > 1 ? ` of the stage “${m.stages[m.at].name}”` : ''}. Layers with the same name are joined.`),
+    m.holes.length > 0 && el('p', { class: 'hint' }, `${m.ground ? 'Keeps your ground line and replaces the soil layers.' : 'Draws the ground and the soil layers.'}${m.holes.some((h) => h.water !== null) ? ' The water table is drawn too.' : ''}${m.stages.length > 1 ? ` Only the stage “${m.stages[m.at].name}” changes.` : ''} Layers with the same name are joined.`),
     notes.length > 0 && el('div', { class: 'alert', role: 'group', 'aria-label': 'Notes on the boreholes' }, ...notes.map((n) => el('p', {}, n))),
     ...m.holes.map((h, i) => {
       const box = (label, value, set, more = {}) => { const input = el('input', { type: 'text', maxlength: 60, 'aria-label': label, autocomplete: 'off', onchange: () => { typing = true; try { change(() => set(input.value.trim())); } finally { typing = false; } }, ...more }); input.value = value; return el('div', { class: 'box' }, input); };
@@ -728,7 +728,7 @@ const PANELS = {
     el('datalist', { id: 'soil-names' }, ...[...new Set([...m.soils.map((s) => s.name), ...m.holes.flatMap((h) => h.strata.map((s) => s.name))])].map((n) => el('option', { value: n }))),
   ],
   settle: () => {
-    const pickFrom = el('select', { id: 'settle-from', onchange: () => { settleFrom = Number(pickFrom.value); sink(); refresh(); } }, el('option', { value: -1 }, 'The same ground, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
+    const pickFrom = el('select', { id: 'settle-from', onchange: () => { settleFrom = Number(pickFrom.value); sink(); refresh(); } }, el('option', { value: -1 }, 'The same ground, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i, 'data-own': '' }, s.name)).filter(Boolean));
     pickFrom.value = String(settleFrom !== null && settleFrom !== m.at && settleFrom < m.stages.length ? settleFrom : m.at > 0 && settleFrom === null ? 0 : -1);
     const s = settled, row = (a, b) => el('tr', {}, el('th', { scope: 'row' }, a), el('td', { class: 'num' }, b));
     const open = el('input', { type: 'checkbox', onchange: () => change(() => { m.openBase = open.checked; }) });
@@ -765,7 +765,7 @@ const PANELS = {
         ...(time ? [el('table', { class: 'values' }, el('caption', {}, `Over time, at x ${g.spot[0].toFixed(1)} m`), el('tbody', {}, row('Straight away', `${mm(g.curve[0][1])} mm`), ...SPANS.map(([name, at]) => row(name, `${mm(t.by(at))} mm`)), row('Half of it', t.when(0.5) <= g.curve[0][0] ? 'Straight away' : lasts(t.when(0.5))), row('90% of it', t.when(0.9) <= g.curve[0][0] ? 'Straight away' : lasts(t.when(0.9))), row('Highest extra water pressure at the start', `${g.first.toFixed(1)} kPa`))),
           el('p', { class: 'hint' }, 'The change is made all at once, and new fill is taken to drain freely. A minus sign means upwards. Permeability can easily be ten times out, and the time with it.')] : [])];
     };
-    const pickFrom = el('select', { id: 'move-from', onchange: () => { moveFrom = Number(pickFrom.value); drop(); refresh(); } }, el('option', { value: -1 }, 'This stage, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i }, s.name)).filter(Boolean));
+    const pickFrom = el('select', { id: 'move-from', onchange: () => { moveFrom = Number(pickFrom.value); drop(); refresh(); } }, el('option', { value: -1 }, 'This stage, without its loads'), ...m.stages.map((s, i) => i !== m.at && el('option', { value: i, 'data-own': '' }, s.name)).filter(Boolean));
     pickFrom.value = String(startOf(moveFrom));
     const pulls = el('input', { type: 'checkbox', onchange: () => change(() => { m.tear = pulls.checked; }) });
     pulls.checked = m.tear;
@@ -919,7 +919,7 @@ $('file').addEventListener('change', async (e) => {
     } else if (/\.dxf$/i.test(file.name)) {
       const { model, skipped } = fromDxf(text);
       replace(model);
-      say(`Imported the ground, ${model.layers.length} layer line${model.layers.length === 1 ? '' : 's'}${model.water ? ' and the water table' : ''}, read as metres.${skipped ? ` ${skipped} other shape${skipped === 1 ? ' was' : 's were'} left out.` : ''} Now enter the soil values.`);
+      say(`Imported the ground and ${model.layers.length} layer line${model.layers.length === 1 ? '' : 's'}, read as metres.${model.water ? ' The water table was imported too.' : ''}${skipped ? ` Other shapes left out: ${skipped}.` : ''} Now enter the soil values.`);
     } else {
       let raw;
       try { raw = JSON.parse(text); } catch { throw new Error('This is not a CiviLITE section file.'); }

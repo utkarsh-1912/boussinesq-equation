@@ -1320,6 +1320,319 @@ Soil can slip along concrete, but no gap opens between them. Check walls in thei
 Water does not fill the cracks.|दरारों में पानी नहीं भरता।
 Earthquakes count only in “Find how it fails”.|भूकंप केवल विफलता खोजने वाले बटन में गिना जाता है।
 Anchors pull with a steady force.|एंकर एकसमान बल से खींचते हैं।
+This browser would not save the drawing. Use Save file to keep it.|यह ब्राउज़र ड्रॉइंग सहेज नहीं पाया। इसे रखने के लिए फ़ाइल सहेजें।
+This project is shared with you to look at, so nothing can be added to it.|यह परियोजना आपके साथ केवल देखने के लिए साझा है, इसलिए इसमें कुछ जोड़ा नहीं जा सकता।
+Saved in {1}. Every change is saved there from now on.|{1} में सहेजा गया। अब हर बदलाव वहीं सहेजा जाएगा।
+Soils added from {1}: {2}, updated: {3}.|{1} से जोड़ी गई मिट्टियाँ: {2}, अद्यतन: {3}।
+Following the water as it drains|निकलते पानी की गणना हो रही है
+Draw the ground surface first.|पहले ज़मीन की सतह बनाएँ।
+Add a load first, or start from another stage. This works out how the ground moves from one to the other.|पहले भार जोड़ें, या दूसरे चरण से शुरू करें। इससे पता चलता है कि एक से दूसरे तक ज़मीन कितनी हिलती है।
+{1}: enter the stiffness, under Soils in “For ground movement”.|{1}: मृदाएँ टैब के विस्थापन भाग में दृढ़ता भरें।
+{1}: enter the permeability, under Soils in “For water flow”.|{1}: मृदाएँ टैब के जल प्रवाह भाग में पारगम्यता भरें।
+The water flow did not settle to a steady answer. Turn the flow option off and try again.|जल प्रवाह का स्थिर उत्तर नहीं मिला। प्रवाह विकल्प बंद करके फिर कोशिश करें।
+The calculation failed. Check the lines and soil values.|गणना विफल रही। रेखाएँ और मिट्टी के मान जाँचें।
+The calculation could not start. Reload the page and try again.|गणना शुरू नहीं हो सकी। पेज दोबारा खोलकर कोशिश करें।
+Distance {1} m, across {2} m, up {3} m, angle {4}°.|दूरी {1} m, क्षैतिज {2} m, ऊर्ध्वाधर {3} m, कोण {4}°।
+Each point must be further across than the last. For a near-vertical face, move across by at least 0.01 m.|हर बिंदु पिछले से आगे होना चाहिए। लगभग सीधे मुख के लिए कम से कम 0.01 m आगे बढ़ें।
+Keep going the same way: a line cannot double back.|उसी दिशा में चलें: रेखा वापस नहीं मुड़ सकती।
+Add at least two points, or press Esc to stop.|कम से कम दो बिंदु जोड़ें, या रोकने के लिए Esc दबाएँ।
+The top must be at least 0.5 m above the foot. Click it again.|ऊपरी सिरा निचले सिरे से कम से कम 0.5 m ऊपर होना चाहिए। फिर से क्लिक करें।
+A footing must be at least 0.2 m wide, with its underside in the ground. Click the second corner again.|नींव कम से कम 0.2 m चौड़ी हो और उसका तल ज़मीन में हो। दूसरा कोना फिर से क्लिक करें।
+The far end of an anchor must be below the ground. Click it again.|एंकर का दूर वाला सिरा ज़मीन के नीचे होना चाहिए। फिर से क्लिक करें।
+Nothing was cut: that line is above the ground.|कुछ नहीं खुदा: वह रेखा ज़मीन के ऊपर है।
+Nothing was filled: that line is below the ground.|कुछ नहीं भरा: वह रेखा ज़मीन के नीचे है।
+Ground added. Add layer lines, or go to Soils and enter the soil values.|ज़मीन जुड़ गई। परत रेखाएँ जोड़ें, या मृदाएँ टैब में मान भरें।
+Layer added with a new soil below it. Enter its values under Soils.|नीचे नई मिट्टी के साथ परत जुड़ गई। मृदाएँ टैब में उसके मान भरें।
+Water table added.|जल स्तर जुड़ गया।
+Ground cut.|ज़मीन खोदी गई।
+Filled. The old ground is now a layer line. Enter the values of the soil named Fill under Soils.|भराव हो गया। पुरानी ज़मीन अब एक परत रेखा है। मृदाएँ टैब में Fill नाम की मिट्टी के मान भरें।
+Load added at 10 kPa. Change its size under Loads.|10 kPa का भार जुड़ गया। भार टैब में बदलें।
+Anchor added at 100 kN for each metre along the slope. Change it under Loads.|ढाल के प्रति मीटर 100 kN का एंकर जुड़ गया। भार टैब में बदलें।
+Wall added in usual proportions. Change its sizes under Walls.|सामान्य अनुपात की दीवार जुड़ गई। दीवारें टैब में माप बदलें।
+Wall added in usual proportions. The gap behind it is filled with the soil named Fill. Change its sizes under Walls.|सामान्य अनुपात की दीवार जुड़ गई। पीछे की जगह Fill नाम की मिट्टी से भरी है। दीवारें टैब में माप बदलें।
+Footing added with 100 kN for each metre of length. Change it under Walls.|प्रति मीटर 100 kN की नींव जुड़ गई। दीवारें टैब में बदलें।
+Line cancelled.|रेखा रद्द की गई।
+A line needs at least two points.|रेखा के लिए कम से कम दो बिंदु चाहिए।
+Choose what to draw first, for example ground.|पहले चुनें कि क्या बनाना है, जैसे ground।
+That is not a usable coordinate.|यह निर्देशांक मान्य नहीं है।
+Points so far: {1}. Press Enter on an empty line to finish.|अब तक बिंदु: {1}। पूरा करने के लिए खाली पंक्ति पर Enter दबाएँ।
+“{1}” is not a command. Type help to see them.|“{1}” कोई कमांड नहीं है। सूची के लिए help लिखें।
+Enter a number from {1} to {2}.|{1} से {2} तक की संख्या भरें।
+Enter a number.|संख्या भरें।
+Point {1} x|बिंदु {1}, x
+Point {1} y|बिंदु {1}, y
+Remove point {1}|बिंदु {1} हटाएँ
+Add a point after the last|आख़िरी के बाद बिंदु जोड़ें
+A section can have up to {1} boreholes.|एक खंड में अधिकतम {1} बोरहोल हो सकते हैं।
+A section can have up to {1} stages.|एक खंड में अधिकतम {1} चरण हो सकते हैं।
+BH{1} added. Enter its distance, level and soils.|BH{1} जुड़ गया। उसकी दूरी, तल और मिट्टियाँ भरें।
+Layers built from the boreholes. Next, enter the soil values under Soils.|बोरहोल से परतें बन गईं। अब मृदाएँ टैब में मान भरें।
+{1} starts as a copy. Now cut, fill or change the water.|{1} एक प्रति के रूप में शुरू होता है। अब खोदें, भरें या पानी बदलें।
+Stage name|चरण का नाम
+Delete stage|चरण हटाएँ
+Stage deleted. You can undo it.|चरण हटा दिया गया। आप इसे वापस ला सकते हैं।
+Every stage|हर चरण
+Not ready|तैयार नहीं
+Not calculated|गणना नहीं हुई
+Ground surface|ज़मीन की सतह
+Delete ground surface|ज़मीन की सतह हटाएँ
+Soil below|नीचे की मिट्टी
+Soil below the ground surface|सतह के नीचे की मिट्टी
+No ground yet. Choose Ground in the toolbar and click points from left to right.|अभी ज़मीन नहीं है। टूलबार में ज़मीन चुनें और बाएँ से दाएँ बिंदु क्लिक करें।
+Layer line {1}|परत रेखा {1}
+Delete layer line {1}|परत रेखा {1} हटाएँ
+Soil below layer line {1}|परत रेखा {1} के नीचे की मिट्टी
+Water table|जल स्तर
+Delete water table|जल स्तर हटाएँ
+Typical values for {1}|{1} के सामान्य मान
+Fill with typical values|सामान्य मान भरें
+Compacted fill|संहत भराव
+Soft clay, quick loading|नरम चिकनी मिट्टी, तेज़ भार
+Stiff clay, quick loading|कड़ी चिकनी मिट्टी, तेज़ भार
+Stiff clay, long term|कड़ी चिकनी मिट्टी, दीर्घकाल
+Soil name|मिट्टी का नाम
+Colour of {1}|{1} का रंग
+For water flow|जल प्रवाह के लिए
+Rough guide: gravel 1e-2, clean sand 1e-4, silt 1e-7, clay 1e-9.|मोटा अनुमान: बजरी 1e-2, साफ़ रेत 1e-4, गाद 1e-7, चिकनी मिट्टी 1e-9।
+For settlement|धँसाव के लिए
+How {1} settles|{1} कैसे धँसती है
+Choose how it settles|धँसने का तरीका चुनें
+Clay, by compression index|चिकनी मिट्टी, संपीडन सूचकांक से
+Sand or rock, by stiffness|रेत या चट्टान, दृढ़ता से
+Does not settle|नहीं धँसती
+Stiffness with no sideways movement|बिना पार्श्व विस्थापन की दृढ़ता
+The constrained modulus. Rough guide: loose sand 15000, dense sand 60000.|परिरुद्ध मापांक। मोटा अनुमान: ढीली रेत 15000, सघन रेत 60000।
+For ground movement|विस्थापन के लिए
+Young’s modulus. Rough guide: soft clay 5000, stiff clay 25000, loose sand 15000, dense sand 50000.|यंग मापांक। मोटा अनुमान: नरम चिकनी मिट्टी 5000, कड़ी चिकनी मिट्टी 25000, ढीली रेत 15000, सघन रेत 50000।
+Load {1}|भार {1}
+Delete load {1}|भार {1} हटाएँ
+From x|x से
+To x|x तक
+Pressure|दाब
+Anchor {1}|एंकर {1}
+Delete anchor {1}|एंकर {1} हटाएँ
+No loads or anchors. Choose Load or Anchor in the toolbar and click its two ends.|कोई भार या एंकर नहीं। टूलबार में भार या एंकर चुनें और उसके दोनों सिरे क्लिक करें।
+Head at x|सिरा x पर
+Force|बल
+End x|अंत x
+End y|अंत y
+Bonded length|बंधी लंबाई
+Force for each metre along the slope: the design force of one anchor divided by the spacing. For a soil nail, make the whole length bonded.|ढाल के प्रति मीटर बल: एक एंकर का डिज़ाइन बल भाग अंतराल। सॉइल नेल के लिए पूरी लंबाई बंधी रखें।
+Sideways force as a share of weight|भार के अंश के रूप में पार्श्व बल
+Wall {1}|दीवार {1}
+Footing {1}|नींव {1}
+Delete Wall {1}|दीवार {1} हटाएँ
+Delete Footing {1}|नींव {1} हटाएँ
+Front of stem at x|दीवार का अगला मुख x पर
+Underside level|तल का स्तर
+Total height|कुल ऊँचाई
+Middle at x|मध्य x पर
+Turn to face the other way|दूसरी ओर मुख करें
+Check sliding, tipping and ground pressure|फिसलन, पलटना और ज़मीन का दाब जाँचें
+Check bearing capacity|धारण क्षमता जाँचें
+The link fills in sizes and the soil above the heel, with two thirds of the friction angle under the base. That check assumes level, drained soil behind the wall.|लिंक माप और एड़ी के ऊपर की मिट्टी भर देता है, आधार के नीचे दो तिहाई घर्षण कोण के साथ। वह जाँच दीवार के पीछे समतल, जलनिकासी वाली मिट्टी मानती है।
+The link fills in sizes and soils for a long footing on level ground. Near a slope the real capacity is lower.|लिंक समतल ज़मीन पर लंबी नींव के माप और मिट्टियाँ भर देता है। ढाल के पास असली क्षमता कम होती है।
+No walls or footings. Choose Wall or Footing in the toolbar.|कोई दीवार या नींव नहीं। टूलबार में दीवार या नींव चुनें।
+Stability looks for slips that pass under or beside the concrete, at 24 kN/m³. Slips never cut through it.|स्थिरता जाँच कंक्रीट (24 kN/m³) के नीचे या बगल से जाने वाली फिसलनें खोजती है। वे उसे कभी नहीं काटतीं।
+Import AGS or CSV|AGS या CSV आयात करें
+Add borehole|बोरहोल जोड़ें
+Save a CSV example|CSV उदाहरण सहेजें
+CSV example saved to your downloads.|CSV उदाहरण आपके डाउनलोड में सहेजा गया।
+Import borehole logs, or add them by hand. Then build the ground and soil layers from them.|बोरहोल लॉग आयात करें, या हाथ से जोड़ें। फिर उनसे ज़मीन और परतें बनाएँ।
+Build the layers again|परतें फिर से बनाएँ
+Build the layers|परतें बनाएँ
+Keeps your ground line and replaces the soil layers.|आपकी ज़मीन रेखा रखता है और परतें बदल देता है।
+Draws the ground and the soil layers.|ज़मीन और परतें बनाता है।
+The water table is drawn too.|जल स्तर भी बनता है।
+Only the stage “{1}” changes.|केवल “{1}” चरण बदलता है।
+Layers with the same name are joined.|एक ही नाम की परतें जोड़ी जाती हैं।
+Notes on the boreholes|बोरहोल पर टिप्पणियाँ
+Name of borehole {1}|बोरहोल {1} का नाम
+Distance x|दूरी x
+Ground level|ज़मीन का तल
+Depth to water|पानी तक गहराई
+Base (m deep)|आधार (m गहरा)
+{1} layer {2} soil|{1}, परत {2}, मिट्टी
+{1} layer {2} base depth|{1}, परत {2}, आधार की गहराई
+Remove {1} layer {2}|{1} की परत {2} हटाएँ
+Add a layer below|नीचे परत जोड़ें
+Unnamed soil|बिना नाम की मिट्टी
+The same ground, without its loads|वही ज़मीन, बिना भार के
+Starting from|कहाँ से शुरू
+Works out how far the ground moves by the stage on screen, “{1}”.|स्क्रीन वाले चरण “{1}” तक ज़मीन कितनी हिलती है, यह निकालता है।
+Works out how far the ground moves by the stage on screen.|स्क्रीन वाले चरण तक ज़मीन कितनी हिलती है, यह निकालता है।
+To check new fill, draw the original ground, choose Add stage, then use Fill.|नए भराव की जाँच के लिए मूल ज़मीन बनाएँ, चरण जोड़ें, फिर भराव टूल इस्तेमाल करें।
+Settlement values are under Soils, in “For settlement”.|धँसाव के मान मृदाएँ टैब के धँसाव भाग में हैं।
+Largest upward movement|सबसे अधिक ऊपर की ओर विस्थापन
+Largest settlement|सबसे अधिक धँसाव
+At x {1} m, when the clay has finished draining.|x {1} m पर, जब चिकनी मिट्टी का पानी निकल चुका हो।
+At x {1} m.|x {1} m पर।
+The drawing shows it much larger than life.|ड्रॉइंग में यह बहुत बड़ा करके दिखाया गया है।
+Along the ground|ज़मीन के साथ-साथ
+Counts soil down to {1} m only.|केवल {1} m तक की मिट्टी गिनता है।
+Set the level of a hard base under Stability if compressible soil goes deeper.|यदि दबने वाली मिट्टी और गहरी है तो स्थिरता टैब में कठोर आधार का तल भरें।
+New fill is not counted as settling under its own weight.|नए भराव का अपने वज़न से धँसना नहीं गिना जाता।
+Factor of safety by weakening the soil|मिट्टी कमज़ोर करके सुरक्षा गुणक
+Over 8|8 से अधिक
+Under 0.1|0.1 से कम
+The red area shows where the soil shears as it fails. No slip shape was assumed.|लाल क्षेत्र दिखाता है कि विफलता में मिट्टी कहाँ अपरूपित होती है। फिसलन का कोई आकार पहले से नहीं माना गया।
+Compare it with the answer under Stability. Expect this one to be a few percent lower.|इसे स्थिरता टैब के उत्तर से मिलाएँ। यह कुछ प्रतिशत कम होना चाहिए।
+No soil here holds water back. Draw the water table above some of the soil, or use “Work out the movement”.|यहाँ कोई मिट्टी पानी नहीं रोकती। जल स्तर कुछ मिट्टी के ऊपर बनाएँ, या सीधे विस्थापन की गणना करें।
+The ground fails as soon as the change is made, before the water has time to drain. Building in smaller steps, with time between them, may be needed.|बदलाव होते ही, पानी निकलने से पहले, ज़मीन विफल हो जाती है। छोटे चरणों में, बीच में समय देकर निर्माण करना पड़ सकता है।
+The ground fails about {w1} after the change, while the water is still moving.|बदलाव के लगभग {w1} बाद, जब पानी अभी निकल रहा है, ज़मीन विफल हो जाती है।
+The ground does not stand up even at the start, so there is no movement to work out.|ज़मीन शुरू में ही नहीं टिकती, इसलिए विस्थापन की गणना नहीं हो सकती।
+The ground fails on the way to this stage. Use “Find how it fails” to see where.|इस चरण तक पहुँचते हुए ज़मीन विफल हो जाती है। कहाँ, यह देखने के लिए विफलता खोजें।
+Largest settlement of the ground|ज़मीन का सबसे अधिक धँसाव
+Other movement|अन्य विस्थापन
+Largest sideways|सबसे अधिक पार्श्व
+{1} mm at x {2}, y {3}|{1} mm, x {2}, y {3} पर
+Largest heave|सबसे अधिक उभार
+{1} mm at x {2}|{1} mm, x {2} पर
+Over time, at x {1} m|समय के साथ, x {1} m पर
+Finite elements follow the stress and movement of the whole ground, with no slip shape chosen first. It can take up to a minute.|परिमित अवयव विधि पूरी ज़मीन के प्रतिबल और विस्थापन निकालती है, फिसलन का आकार पहले चुने बिना। इसमें एक मिनट तक लग सकता है।
+Ground movement|ज़मीन का विस्थापन
+Ignore slips shallower than|इससे उथली फिसलन छोड़ें
+Share of crack filled with water|दरार का पानी भरा भाग
+Uses only the two ends of your water line, and any water standing on the ground. The line between is worked out from the permeability of each soil.|आपकी जल रेखा के केवल दोनों सिरे और ज़मीन पर खड़ा पानी लेता है। बीच की रेखा हर मिट्टी की पारगम्यता से निकाली जाती है।
+With no hard base, slips go no lower than {1} m.|कठोर आधार न हो तो फिसलन {1} m से नीचे नहीं जाती।
+{1} hours|{1} घंटे
+{1} days|{1} दिन
+{1} months|{1} महीने
+{1} years|{1} वर्ष
+To see how long it takes, enter the permeability of {1} under Soils, in “For water flow”.|समय देखने के लिए मृदाएँ टैब के जल प्रवाह भाग में {1} की पारगम्यता भरें।
+At the place that moves most, with all of the load put on at once and water draining straight up or down. Permeability can easily be ten times out, and the time with it. A buried sand layer is not taken as an open drain, so the real time can be shorter.|सबसे अधिक हिलने वाली जगह पर, सारा भार एक साथ और पानी सीधे ऊपर या नीचे निकलता हुआ। पारगम्यता आसानी से दस गुना ग़लत हो सकती है, और उसके साथ समय भी। दबी रेत की परत को खुली नाली नहीं माना गया, इसलिए असली समय कम हो सकता है।
+To speed it up, see|इसे तेज़ करने के लिए देखें
+No solution|कोई हल नहीं
+Below 1: the slope would slide.|1 से कम: ढाल फिसल जाएगी।
+The slip reaches the end of the drawing. Extend the ground on that side, because a wider slip may be worse.|फिसलन ड्रॉइंग के सिरे तक पहुँचती है। उस ओर ज़मीन बढ़ाएँ, क्योंकि चौड़ी फिसलन और ख़राब हो सकती है।
+Worst slip of each kind|हर प्रकार की सबसे ख़राब फिसलन
+Any shape, Spencer|कोई भी आकार, स्पेंसर
+Circle, Bishop|वृत्त, बिशप
+The same circle by other methods|वही वृत्त दूसरी विधियों से
+Spencer|स्पेंसर
+Fellenius (ordinary)|फेलेनियस (साधारण)
+Anchor force used|काम में आया एंकर बल
+Not crossed|नहीं कटा
+Flow through the section|खंड से प्रवाह
+{1} m³/day per m|{1} m³/दिन प्रति m
+Position|स्थिति
+Meets the ground at x|ज़मीन से मिलती है, x
+{1} and {2} m|{1} और {2} m
+Circle centre|वृत्त का केंद्र
+Slips tried|आज़माई गई फिसलनें
+The water flow did not settle to a steady answer. Smooth very steep faces or thin layers, or turn the flow option off.|जल प्रवाह का स्थिर उत्तर नहीं मिला। बहुत खड़े मुख या पतली परतें सरल करें, या प्रवाह विकल्प बंद करें।
+No possible slip was found. Check the hard base and the shallowest slip setting.|कोई संभव फिसलन नहीं मिली। कठोर आधार और न्यूनतम गहराई की सेटिंग जाँचें।
+Worst stage: {1}, {2}.|सबसे ख़राब चरण: {1}, {2}।
+Some stages are not ready.|कुछ चरण तैयार नहीं हैं।
+Lowest factor of safety {1}.|सबसे छोटा सुरक्षा गुणक {1}।
+Section file saved to your downloads.|खंड फ़ाइल आपके डाउनलोड में सहेजी गई।
+There is nothing to export yet.|अभी निर्यात के लिए कुछ नहीं है।
+DXF saved. It opens in AutoCAD and most CAD programs, in metres.|DXF सहेजी गई। यह AutoCAD और अधिकतर CAD प्रोग्रामों में मीटर में खुलती है।
+That file is over 5 MB. Export only the section lines and try again.|वह फ़ाइल 5 MB से बड़ी है। केवल खंड की रेखाएँ निर्यात करके फिर कोशिश करें।
+Imported {1} boreholes.|{1} बोरहोल आयात हुए।
+Imported {1} borehole.|{1} बोरहोल आयात हुआ।
+Replaced the boreholes with {1} boreholes.|पुराने बोरहोल की जगह {1} बोरहोल आए।
+Replaced the boreholes with {1} borehole.|पुराने बोरहोल की जगह {1} बोरहोल आया।
+The ground and layers are drawn from them.|ज़मीन और परतें उन्हीं से बनाई गई हैं।
+Your drawing is unchanged until you build the layers.|परतें बनाने तक आपकी ड्रॉइंग नहीं बदलती।
+Imported the ground and {1} layer lines, read as metres.|ज़मीन और {1} परत रेखाएँ आयात हुईं, मीटर में पढ़ी गईं।
+Imported the ground and {1} layer line, read as metres.|ज़मीन और {1} परत रेखा आयात हुई, मीटर में पढ़ी गई।
+The water table was imported too.|जल स्तर भी आयात हुआ।
+Other shapes left out: {1}.|छोड़ी गई अन्य आकृतियाँ: {1}।
+Now enter the soil values.|अब मिट्टी के मान भरें।
+This is not a CiviLITE section file.|यह CiviLITE खंड फ़ाइल नहीं है।
+Opened {1}.|{1} खोली गई।
+Cleared. Press Undo to bring it back.|साफ़ किया गया। वापस लाने के लिए पूर्ववत करें।
+Cleared.|साफ़ किया गया।
+That drawing is not in this browser. This is the last one drawn here.|वह ड्रॉइंग इस ब्राउज़र में नहीं है। यह यहाँ बनाई गई पिछली ड्रॉइंग है।
+How long the settlement takes|धँसाव में कितना समय लगता है
+Lines (x, y in metres)|रेखाएँ (x, y मीटर में)
+Line|रेखा
+Points|बिंदु सूची
+Layer line {1}, {2} below|परत रेखा {1}, नीचे {2}
+Kind|प्रकार
+Other sizes|अन्य माप
+height {1}, toe {2}, stem {3}, base {4} m|ऊँचाई {1}, पंजा {2}, तना {3}, आधार {4} m
+thickness {1} m, load {2} kN/m|मोटाई {1} m, भार {2} kN/m
+Anchors|एंकर सूची
+Underside|तल
+Head x|सिरे का x
+End x, y|अंत x, y
+Water depth|पानी की गहराई
+Soils, with base depth (m)|मिट्टियाँ, आधार गहराई सहित (m)
+Earthquake share of weight {1}.|भूकंप, भार का अंश {1}।
+Shallowest slip {1} m.|सबसे उथली फिसलन {1} m।
+Lowest level {1} m.|सबसे निचला तल {1} m।
+Unit weight of water {1} kN/m³.|पानी का इकाई भार {1} kN/m³।
+Tension crack {1} m deep, {2}% full of water.|तनाव दरार {1} m गहरी, {2}% पानी से भरी।
+The ground is flat, so there is no slope to check.|ज़मीन समतल है, इसलिए जाँचने के लिए ढाल नहीं है।
+{1}: enter {w2}.|{1}: भरें {w2}।
+unit weight above water|पानी के ऊपर इकाई भार
+unit weight below water|पानी के नीचे इकाई भार
+cohesion|संसंजन
+friction angle|घर्षण कोण
+how it settles|धँसने का तरीका
+void ratio|रिक्ति अनुपात
+compression index|संपीडन सूचकांक
+recompression index|पुनःसंपीडन सूचकांक
+overconsolidation ratio|अतिसंघनन अनुपात
+stiffness|दृढ़ता
+{1} has no strength. Enter a cohesion or a friction angle.|{1} में कोई सामर्थ्य नहीं है। संसंजन या घर्षण कोण भरें।
+{1}: the unit weight below water must be more than {2}.|{1}: पानी के नीचे इकाई भार {2} से अधिक होना चाहिए।
+{1}: the recompression index cannot be more than the compression index.|{1}: पुनःसंपीडन सूचकांक संपीडन सूचकांक से अधिक नहीं हो सकता।
+To work out the flow of water, draw a water line first. Its ends set the water levels.|जल प्रवाह निकालने के लिए पहले जल रेखा बनाएँ। उसके सिरे जल स्तर तय करते हैं।
+{1}: enter the permeability.|{1}: पारगम्यता भरें।
+Anchor {1} must end below the ground.|एंकर {1} ज़मीन के नीचे ख़त्म होना चाहिए।
+{w1}: the toe and stem together are wider than the base.|{w1}: पंजा और तना मिलकर आधार से चौड़े हैं।
+{w1}: the base is thicker than the whole wall is high.|{w1}: आधार की मोटाई दीवार की कुल ऊँचाई से अधिक है।
+{w1} is outside the drawing.|{w1} ड्रॉइंग के बाहर है।
+{w1}: part of its underside is above the ground.|{w1}: इसके तल का कुछ भाग ज़मीन के ऊपर है।
+The hard base must be below the lowest ground.|कठोर आधार सबसे निचली ज़मीन के नीचे होना चाहिए।
+The ground line in this file is damaged.|इस फ़ाइल की ज़मीन रेखा ख़राब है।
+This DXF has no drawing in it, or it is a binary DXF. Save it as a text (ASCII) DXF.|इस DXF में ड्रॉइंग नहीं है, या यह बाइनरी DXF है। इसे टेक्स्ट (ASCII) DXF के रूप में सहेजें।
+No usable lines were found. Lines must run from left to right without doubling back.|कोई उपयोगी रेखा नहीं मिली। रेखाएँ बिना मुड़े बाएँ से दाएँ जानी चाहिए।
+The ground has a face steeper than 70° that is not upright. This method needs it either flatter or straight up.|ज़मीन में 70° से अधिक खड़ा मुख है जो सीधा नहीं है। इस विधि में वह या तो कम ढालू या बिल्कुल सीधा होना चाहिए।
+Anchor {1} ends outside the ground that is worked out. Set a lower hard base or widen the drawing.|एंकर {1} गणना वाली ज़मीन के बाहर ख़त्म होता है। कठोर आधार नीचे करें या ड्रॉइंग चौड़ी करें।
+Up to 60 boreholes can be on one section. Export only the ones near your line.|एक खंड में अधिकतम 60 बोरहोल हो सकते हैं। केवल अपनी रेखा के पास वाले निर्यात करें।
+{1} has no ground level.|{1} में ज़मीन का तल नहीं है।
+{1} has a gap in its log from {2} to {3} m.|{1} के लॉग में {2} से {3} m तक खाली जगह है।
+{1} has two soils at the same depth, near {2} m.|{1} में {2} m के पास एक ही गहराई पर दो मिट्टियाँ हैं।
+{1} has a layer with no thickness at {2} m.|{1} में {2} m पर बिना मोटाई की परत है।
+{1} has no soil layers.|{1} में मिट्टी की परतें नहीं हैं।
+{1} has a layer without its depths.|{1} में एक परत की गहराइयाँ नहीं हैं।
+The file gives no positions for every borehole, so they are set 20 m apart. Enter the real distances.|फ़ाइल में हर बोरहोल की स्थिति नहीं है, इसलिए वे 20 m की दूरी पर रखे गए हैं। असली दूरियाँ भरें।
+The section follows the best straight line through the boreholes.|खंड बोरहोलों से गुज़रती सबसे उपयुक्त सीधी रेखा पर है।
+{1} is furthest from it, {2} m to one side.|{1} उससे सबसे दूर है, एक ओर {2} m।
+This is an older AGS 3 file. Ask for AGS 4, or put the logs in a CSV file.|यह पुरानी AGS 3 फ़ाइल है। AGS 4 माँगें, या लॉग CSV फ़ाइल में डालें।
+No boreholes were found. The file needs AGS 4 data with a LOCA group.|कोई बोरहोल नहीं मिला। फ़ाइल में LOCA समूह वाला AGS 4 डेटा होना चाहिए।
+This file has no soil descriptions (GEOL group), so there are no layers to read.|इस फ़ाइल में मिट्टी के विवरण (GEOL समूह) नहीं हैं, इसलिए पढ़ने के लिए परतें नहीं हैं।
+No borehole could be used.|कोई बोरहोल इस्तेमाल नहीं हो सका।
+Some boreholes were left out.|कुछ बोरहोल छोड़ दिए गए।
+Others left out: {1}.|और छोड़े गए: {1}।
+Soils are named by the geology codes in the file.|मिट्टियों के नाम फ़ाइल के भूविज्ञान कोड से हैं।
+Soils are named from their descriptions. Give two layers the same name to join them.|मिट्टियों के नाम उनके विवरण से हैं। दो परतें जोड़ने के लिए उन्हें एक ही नाम दें।
+Water is the shallowest level noted while drilling. Use standpipe readings instead if you have them.|पानी ड्रिलिंग के दौरान दर्ज सबसे उथला स्तर है। स्टैंडपाइप के माप हों तो वही लें।
+This CSV is missing these columns: {1}. Save the CSV example to see the layout.|इस CSV में ये स्तंभ नहीं हैं: {1}। प्रारूप देखने के लिए CSV उदाहरण सहेजें।
+Row {1} has no borehole name.|पंक्ति {1} में बोरहोल का नाम नहीं है।
+Row {1} has a {w2} that is not a number.|पंक्ति {1} में यह मान संख्या नहीं है: {w2}।
+Row {1} has no soil name.|पंक्ति {1} में मिट्टी का नाम नहीं है।
+depth|गहराई
+distance|दूरी
+ground level|ज़मीन का तल
+water depth|पानी की गहराई
+This CSV has no rows under its headings.|इस CSV में शीर्षकों के नीचे कोई पंक्ति नहीं है।
+Add a borehole first.|पहले एक बोरहोल जोड़ें।
+{1} and {2} are at the same distance. Move one of them.|{1} और {2} एक ही दूरी पर हैं। उनमें से एक को हटाकर रखें।
+The ground runs straight between the boreholes. Add the real shape of the slope.|बोरहोलों के बीच ज़मीन सीधी है। ढाल का असली आकार जोड़ें।
+With one borehole the ground and layers are level. Draw the real ground.|एक बोरहोल से ज़मीन और परतें समतल बनती हैं। असली ज़मीन बनाएँ।
+Your ground line is more than 0.25 m from the ground level of {1}. Your line was kept.|आपकी ज़मीन रेखा {1} के ज़मीन तल से 0.25 m से अधिक दूर है। आपकी रेखा रखी गई।
+Beyond the ends of your ground line: {1}.|आपकी ज़मीन रेखा के सिरों के बाहर: {1}।
+Assumed, not drilled: layers below the end of {1}, from the boreholes beside them.|माना गया, ड्रिल नहीं हुआ: {1} के अंत के नीचे की परतें, पास के बोरहोलों से।
+Between boreholes the layers are straight lines. Real ground can differ, so check them against the geology.|बोरहोलों के बीच परतें सीधी रेखाएँ हैं। असली ज़मीन अलग हो सकती है, इसलिए भूविज्ञान से मिलाएँ।
+Click points along the ground surface, add soil layers and water, then find the critical slip surface.|ज़मीन की सतह पर बिंदु क्लिक करें, परतें और पानी जोड़ें, फिर क्रांतिक फिसलन सतह खोजें।
+Shaft, layer {1} ({w2})|पार्श्व, परत {1} ({w2})
+clay|चिकनी मिट्टी
+sand|रेत
 `;
 export const LANG = 'hi';
 export const SAY = {

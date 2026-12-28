@@ -111,7 +111,7 @@ export function fromAgs(text) {
   if (holes.length > MAX_HOLES) throw new Error(LIMIT);
   if (new Set(holes.map((h) => h.grid)).size > 1) for (const h of holes) h.at = null; // two grids cannot be mixed
   for (const h of holes) delete h.grid;
-  if (left.length) notes.push(`Left out: ${left.slice(0, 5).join(' ')}${left.length > 5 ? ` And ${left.length - 5} more.` : ''}`);
+  if (left.length) notes.push(`Some boreholes were left out. ${left.slice(0, 5).join(' ')}${left.length > 5 ? ` Others left out: ${left.length - 5}.` : ''}`);
   notes.push(coded ? 'Soils are named by the geology codes in the file.' : 'Soils are named from their descriptions. Give two layers the same name to join them.');
   if (holes.some((h) => h.water !== null)) notes.push('Water is the shallowest level noted while drilling. Use standpipe readings instead if you have them.');
   return { holes: lineUp(holes, notes), notes };

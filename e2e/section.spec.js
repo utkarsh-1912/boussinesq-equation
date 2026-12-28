@@ -149,7 +149,7 @@ test('example, DXF out and back, and bad files', async ({ page }) => {
   const dxf = await save('#save-dxf'), json = await save('#save-file');
   expect(dxf.name).toBe('Road embankment.dxf');
   await page.setInputFiles('#file', { ...dxf, mimeType: 'application/dxf' });
-  await expect(page.locator('#say')).toContainText('2 layer lines and the water table');
+  await expect(page.locator('#say')).toContainText('2 layer lines, read as metres. The water table was imported too.');
   await page.setInputFiles('#file', { ...json, mimeType: 'application/json' });
   await expect(page.locator('#project')).toHaveValue('Road embankment');
   await page.setInputFiles('#file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('nope') });
@@ -335,3 +335,31 @@ test('the prompt follows the tool and the drawing, and one yellow button says wh
   await page.click('[data-tab="check"]');
   await expect(page.locator('.limits li').first()).toBeHidden();
 });
+
+for (const lang of ['fr', 'hi', 'zh']) {
+  test(`the workspace leaves no English behind in ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
+    await page.goto('/section');
+    await page.click('#example');
+    await page.click('#calculate');
+    await expect(page.locator('#panel .result')).toBeVisible();
+    const left = () => page.evaluate(async (l) => {
+      const { translator } = await import('/js/translate.js'), say = translator(await import(`/js/lang/${l}.js`)), out = [];
+      const walk = document.createTreeWalker(document.querySelector('.studio'), NodeFilter.SHOW_TEXT);
+      for (let n; (n = walk.nextNode());) {
+        const t = n.data.trim(), next = say(t);
+        if (/[A-Za-z]{4}/.test(t) && !n.parentElement.closest('svg, [data-own], script') && (next ? next !== t : l !== 'fr' && !/[^\x00-\x7f]{2}/.test(t))) out.push(t);
+      }
+      return out;
+    }, lang);
+    for (const tab of ['check', 'holes', 'lines', 'soils', 'loads', 'built', 'settle', 'move']) {
+      await page.click(`[data-tab="${tab}"]`);
+      expect(await left(), tab).toEqual([]);
+      // Longer words still fit their buttons.
+      expect(await page.locator('#panel button').evaluateAll((all) => all.filter((b) => b.scrollHeight > b.clientHeight + 1).map((b) => b.textContent)), tab).toEqual([]);
+    }
+    for (const tool of ['ground', 'wall', 'measure', 'select']) { await page.click(`[data-tool="${tool}"]`); expect(await left(), tool).toEqual([]); }
+    // Names people typed stay as they are.
+    await expect(page.locator('#stages button').first()).toContainText('Built');
+  });
+}

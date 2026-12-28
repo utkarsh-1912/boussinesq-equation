@@ -47,3 +47,29 @@ test('the languages cover the same texts, and keep the numbers in them', async (
     }
   }
 });
+
+test('the workspace messages are worded in every language, with names and numbers kept', async () => {
+  const { readFileSync } = require('node:fs'), { translator } = await import('../public/js/translate.js');
+  // Example data, and column names that a file must have as they are.
+  const KEEP = /^(Borehole,Distance|Force \(kN\/m\)|Trench at the toe|Road embankment|Soft silty clay|The ground is flat$|Click points along the 7,|No borehole could be used\. 7)/;
+  for (const code of Object.keys(SAMPLE)) {
+    const say = translator(await import(`../public/js/lang/${code}.js`)), missing = new Set();
+    for (const file of ['app', 'model', 'holes', 'fem', 'settle']) {
+      const source = readFileSync(`${__dirname}/../public/js/section/${file}.mjs`, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+      for (const m of source.matchAll(/'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\]|\\.)*)`/g)) {
+        const raw = m[1] ?? m[2];
+        if (/\$\{[^}]*[?`]/.test(raw) || raw.includes('\\p{')) continue; // put together from other parts
+        const text = raw.replace(/\$\{[^}]*(\{[^}]*\}[^}]*)*\}/g, '7').trim();
+        if (/[A-Za-z]{3}.* .*[A-Za-z]{2}/.test(text) && /^[A-Z7“]/.test(text) && !KEEP.test(text) && !say(text)) missing.add(text);
+      }
+    }
+    assert.deepEqual([...missing], [], code);
+    const own = say('Sand (old): enter unit weight above water, cohesion.');
+    assert.ok(own.includes('Sand (old)') && !/unit weight|cohesion/.test(own), own);
+    assert.ok(say('Imported 3 boreholes. The ground and layers are drawn from them.').includes('3'));
+    assert.equal(say('Imported 3 boreholes. Something new.'), null);
+  }
+  // The gaps are the same in every language.
+  const gaps = (t) => (t.match(/\{w?\d\}/g) ?? []).sort().join();
+  for (const code of Object.keys(SAMPLE)) for (const pair of (await import(`../public/js/lang/${code}.js`)).PAIRS.trim().split('\n')) { const [en, own] = pair.split('|'); assert.equal(gaps(own), gaps(en), pair); }
+});

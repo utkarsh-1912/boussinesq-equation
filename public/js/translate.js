@@ -4,6 +4,16 @@ import { typeset } from './dom.js';
 export function translator({ PAIRS, SAY }) {
   const words = new Map(PAIRS.trim().split('\n').map((l) => l.split('|')));
   const word = (t) => words.get(t) ?? words.get(t[0].toUpperCase() + t.slice(1)) ?? t;
+  // Texts with gaps: {1} keeps what stands there, such as a name or number, and {w1} is worded too. The most specific come first.
+  const gaps = [...words].filter(([t]) => /\{w?\d\}/.test(t)).sort((a, b) => b[0].replace(/\{w?\d\}/g, '').length - a[0].replace(/\{w?\d\}/g, '').length)
+    .map(([t, own]) => ({ shape: new RegExp(`^${t.split(/\{w?\d\}/).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)')}$`), names: t.match(/\{w?\d\}/g), own }));
+  const fill = (t) => {
+    for (const { shape, names, own } of gaps) {
+      const m = t.match(shape);
+      if (m) return own.replace(/\{w?\d\}/g, (g) => { const v = m[names.indexOf(g) + 1]; return g[1] === 'w' ? fill(v) ?? v.split(', ').map(word).join(SAY.comma) : v; });
+    }
+    return null;
+  };
   // Sentences with a number or a name inside.
   const SHAPES = [
     [/^Combination (\d), (.+)$/, (_, n, rest) => SAY.combination(n, word(rest))],
@@ -17,12 +27,17 @@ export function translator({ PAIRS, SAY }) {
     [/^(Meets|Below) ([\d.e+-]+(?: \S+)?)$/, (_, w, n) => (w === 'Meets' ? SAY.meets(n) : SAY.below(n))],
     [/^(Enlarge|Rename|Duplicate|Delete|Remove|Update|Move up|Move down|Move) (.+)$/, (_, w, what) => SAY.doing(word(w), what.replace(/^layer (\d+)$/, (__, n) => SAY.layer(n)))],
     [/^(.+) \((\S+)\)$/, (all, name, unit) => (words.has(name) ? `${words.get(name)} (${unit})` : all)],
+    [/^(.+), (\S+)$/, (all, name, unit) => (words.has(name) && !words.has(unit) ? `${words.get(name)}${SAY.comma}${unit}` : all)],
     [/^About (.+)$/, (_, what) => SAY.about(word(what))],
   ];
   return (text) => {
     const t = text.trim();
-    let found = words.get(t);
-    for (const [shape, make] of SHAPES) { if (found) break; if (shape.test(t)) found = t.replace(shape, make); }
+    let found = words.get(t) ?? fill(t);
+    for (const [shape, make] of SHAPES) { if (found) break; if (shape.test(t)) { const next = t.replace(shape, make); if (next !== t) found = next; } }
+    if (!found) { // several sentences, if every one of them is known
+      const parts = t.split(/(?<=[.?!]) (?=\S)/), own = parts.length > 1 && parts.map((p) => words.get(p) ?? fill(p));
+      if (own && own.every(Boolean)) found = own.join(SAY.comma === '，' ? '' : ' ');
+    }
     return found ? text.replace(t, () => found) : null;
   };
 }
